@@ -1,5 +1,55 @@
 {
- "competizioni": {},
- "codici_it_visti": {},
- "partite_completate_in_questo_giro": 0
+ "competizioni": {
+  "Bundesliga 2026-2027": {
+   "partite_completate": 1,
+   "giocatori": 33,
+   "da_fare": 1
+  },
+  "Premier League 2026-2027": {
+   "partite_completate": 0,
+   "giocatori": 0,
+   "da_fare": 1
+  },
+  "Serie A 2026-2027": {
+   "partite_completate": 1,
+   "giocatori": 50,
+   "da_fare": 1
+  },
+  "Süper Lig 2026-2027": {
+   "partite_completate": 1,
+   "giocatori": 30,
+   "da_fare": 2
+  },
+  "Super League 2026-2027": {
+   "partite_completate": 2,
+   "giocatori": 79,
+   "da_fare": 2
+  },
+  "Ligat ha'Al 2026-2027": {
+   "partite_completate": 2,
+   "giocatori": 66,
+   "da_fare": 2
+  },
+  "1. liga 2026-2027": {
+   "partite_completate": 2,
+   "giocatori": 72,
+   "da_fare": 2
+  },
+  "HNL 2026-2027": {
+   "partite_completate": 2,
+   "giocatori": 74,
+   "da_fare": 2
+  }
+ },
+ "codici_it_visti": {
+  "4": 52,
+  "5": 52,
+  "36": 23,
+  "37": 1,
+  "43": 28,
+  "44": 1,
+  "45": 1,
+  "63": 21
+ },
+ "partite_completate_in_questo_giro": 12
 }
