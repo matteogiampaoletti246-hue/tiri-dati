@@ -9124,9 +9124,9 @@
  },
  "rose_per_ruolo": {
   "squadre": 3170,
-  "prima": 2365,
-  "dopo": 607,
-  "giocate_dopo": 530,
+  "prima": 2363,
+  "dopo": 610,
+  "giocate_dopo": 533,
   "elenco": [
    {
     "squadra": "1. BFK Frýdlant nad Ostravici",
@@ -11847,6 +11847,17 @@
     ]
    },
    {
+    "squadra": "NK Šencur",
+    "id": "187965",
+    "giocatori": 0,
+    "competizioni": [
+     "Slovenia Cup 2026-2027"
+    ],
+    "motivo": [
+     "0 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 0"
+    ]
+   },
+   {
     "squadra": "Netherlands/Portugal",
     "id": "2468484",
     "giocatori": 0,
@@ -13639,17 +13650,6 @@
     ]
    },
    {
-    "squadra": "NK Šencur",
-    "id": "187965",
-    "giocatori": 1,
-    "competizioni": [
-     "Slovenia Cup 2026-2027"
-    ],
-    "motivo": [
-     "1 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 1"
-    ]
-   },
-   {
     "squadra": "OFK Dunajska Luzna",
     "id": "489301",
     "giocatori": 1,
@@ -14742,6 +14742,17 @@
     ]
    },
    {
+    "squadra": "Partizán Bardejov",
+    "id": "1864",
+    "giocatori": 4,
+    "competizioni": [
+     "Slovak Cup 2026-2027"
+    ],
+    "motivo": [
+     "4 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 4"
+    ]
+   },
+   {
     "squadra": "SV Hemelingen",
     "id": "1073473",
     "giocatori": 4,
@@ -14819,6 +14830,17 @@
     ]
    },
    {
+    "squadra": "Vorwärts Steyr",
+    "id": "212825",
+    "giocatori": 4,
+    "competizioni": [
+     "Austrian Cup 2026-2027"
+    ],
+    "motivo": [
+     "4 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 4"
+    ]
+   },
+   {
     "squadra": "AD Castro Daire",
     "id": "1074308",
     "giocatori": 5,
@@ -14880,6 +14902,17 @@
     "competizioni": [
      "World Cup Qualification CONCACAF 2024-2025",
      "Friendlies 2026"
+    ],
+    "motivo": [
+     "5 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 5"
+    ]
+   },
+   {
+    "squadra": "Castlebar Celtic",
+    "id": "1738936",
+    "giocatori": 5,
+    "competizioni": [
+     "FAI Cup 2026"
     ],
     "motivo": [
      "5 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 5"
@@ -14996,17 +15029,6 @@
     ]
    },
    {
-    "squadra": "Partizán Bardejov",
-    "id": "1864",
-    "giocatori": 5,
-    "competizioni": [
-     "Slovak Cup 2026-2027"
-    ],
-    "motivo": [
-     "5 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 5"
-    ]
-   },
-   {
     "squadra": "Ristozi",
     "id": "1912767",
     "giocatori": 5,
@@ -15034,6 +15056,17 @@
     "giocatori": 5,
     "competizioni": [
      "Open Cup 2026"
+    ],
+    "motivo": [
+     "5 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 5"
+    ]
+   },
+   {
+    "squadra": "Tolka Rovers",
+    "id": "203760",
+    "giocatori": 5,
+    "competizioni": [
+     "FAI Cup 2026"
     ],
     "motivo": [
      "5 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 5"
@@ -15084,33 +15117,11 @@
     ]
    },
    {
-    "squadra": "Castlebar Celtic",
-    "id": "1738936",
-    "giocatori": 6,
-    "competizioni": [
-     "FAI Cup 2026"
-    ],
-    "motivo": [
-     "6 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 6"
-    ]
-   },
-   {
     "squadra": "FC Altai Oskemen",
     "id": "732295",
     "giocatori": 6,
     "competizioni": [
      "Premier League 2026"
-    ],
-    "motivo": [
-     "6 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 6"
-    ]
-   },
-   {
-    "squadra": "Inter Santa Tecla",
-    "id": "1783449",
-    "giocatori": 6,
-    "competizioni": [
-     "Primera Division 2026-2027 - Apertura"
     ],
     "motivo": [
      "6 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 6"
@@ -15177,17 +15188,6 @@
     "giocatori": 6,
     "competizioni": [
      "Prva Liga 2026-2027"
-    ],
-    "motivo": [
-     "6 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 6"
-    ]
-   },
-   {
-    "squadra": "Tolka Rovers",
-    "id": "203760",
-    "giocatori": 6,
-    "competizioni": [
-     "FAI Cup 2026"
     ],
     "motivo": [
      "6 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 6"
@@ -15266,6 +15266,17 @@
     "competizioni": [
      "Prva Liga 2026-2027",
      "Slovenia Cup 2026-2027"
+    ],
+    "motivo": [
+     "7 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 7"
+    ]
+   },
+   {
+    "squadra": "SV Horn",
+    "id": "2151",
+    "giocatori": 7,
+    "competizioni": [
+     "Austrian Cup 2026-2027"
     ],
     "motivo": [
      "7 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 7"
@@ -15372,6 +15383,17 @@
     ]
    },
    {
+    "squadra": "Dornbirn",
+    "id": "2026",
+    "giocatori": 8,
+    "competizioni": [
+     "Austrian Cup 2026-2027"
+    ],
+    "motivo": [
+     "8 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 8"
+    ]
+   },
+   {
     "squadra": "Erciyes 38",
     "id": "1559140",
     "giocatori": 8,
@@ -15421,6 +15443,17 @@
     "giocatori": 8,
     "competizioni": [
      "Kup Srbije 2025-2026"
+    ],
+    "motivo": [
+     "8 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 8"
+    ]
+   },
+   {
+    "squadra": "Kremser SC",
+    "id": "1691",
+    "giocatori": 8,
+    "competizioni": [
+     "Austrian Cup 2026-2027"
     ],
     "motivo": [
      "8 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 8"
@@ -15614,6 +15647,28 @@
     ]
    },
    {
+    "squadra": "Redcar Athletic",
+    "id": "1804164",
+    "giocatori": 9,
+    "competizioni": [
+     "FA Trophy 2026-2027"
+    ],
+    "motivo": [
+     "9 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 9"
+    ]
+   },
+   {
+    "squadra": "SC YF Juventus Zürich",
+    "id": "1758",
+    "giocatori": 9,
+    "competizioni": [
+     "Swiss Cup 2026-2027"
+    ],
+    "motivo": [
+     "9 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 9"
+    ]
+   },
+   {
     "squadra": "Three Bridges",
     "id": "338317",
     "giocatori": 9,
@@ -15633,17 +15688,6 @@
     ],
     "motivo": [
      "9 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 9"
-    ]
-   },
-   {
-    "squadra": "Airbus UK Broughton",
-    "id": "2200",
-    "giocatori": 10,
-    "competizioni": [
-     "Cymru Premier 2026-2027"
-    ],
-    "motivo": [
-     "10 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 10"
     ]
    },
    {
@@ -15779,17 +15823,6 @@
     ]
    },
    {
-    "squadra": "Redcar Athletic",
-    "id": "1804164",
-    "giocatori": 10,
-    "competizioni": [
-     "FA Trophy 2026-2027"
-    ],
-    "motivo": [
-     "10 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 10"
-    ]
-   },
-   {
     "squadra": "Reichenau",
     "id": "1684",
     "giocatori": 10,
@@ -15801,11 +15834,11 @@
     ]
    },
    {
-    "squadra": "SC YF Juventus Zürich",
-    "id": "1758",
+    "squadra": "Sloga Doboj",
+    "id": "187928",
     "giocatori": 10,
     "competizioni": [
-     "Swiss Cup 2026-2027"
+     "Premier League 2026-2027"
     ],
     "motivo": [
      "10 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 10"
