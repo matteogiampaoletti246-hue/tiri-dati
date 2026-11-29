@@ -62,6 +62,39 @@
    ]
   },
   {
+   "lega": "mls",
+   "fm": 130,
+   "stagione": "2026",
+   "squadra": "St. Louis City/Los Angeles FC",
+   "id": "2488938",
+   "motivo": [
+    "Statistiche: nessuna partita archiviata",
+    "Giocatori: nessuna partita archiviata"
+   ]
+  },
+  {
+   "lega": "mls",
+   "fm": 130,
+   "stagione": "2026",
+   "squadra": "New England Revolution/Philadelphia Union",
+   "id": "2488939",
+   "motivo": [
+    "Statistiche: nessuna partita archiviata",
+    "Giocatori: nessuna partita archiviata"
+   ]
+  },
+  {
+   "lega": "mls",
+   "fm": 130,
+   "stagione": "2026",
+   "squadra": "San Jose Earthquakes/Houston Dynamo FC",
+   "id": "2488937",
+   "motivo": [
+    "Statistiche: nessuna partita archiviata",
+    "Giocatori: nessuna partita archiviata"
+   ]
+  },
+  {
    "lega": "coupe-de-france",
    "fm": 134,
    "stagione": "2026-2027",
@@ -6407,11 +6440,11 @@
   }
  ],
  "competizioni_senza_dati": [],
- "squadre_controllate": 1523,
+ "squadre_controllate": 1526,
  "rose": {
-  "squadre": 3170,
-  "senza_rosa_prima": 2274,
-  "senza_rosa_dopo": 338,
+  "squadre": 3173,
+  "senza_rosa_prima": 2277,
+  "senza_rosa_dopo": 342,
   "senza_rosa": [
    {
     "squadra": "1A",
@@ -6940,6 +6973,14 @@
      "Supercopa de España 2025-2026"
     ],
     "motivo": "nessuna partita giocata nella stagione in corso"
+   },
+   {
+    "squadra": "Bassin d'Arcachon",
+    "id": "238941",
+    "competizioni": [
+     "Coupe de France 2026-2027"
+    ],
+    "motivo": "partite giocate ma l'archivio non ha formazioni, minuti, classifiche giocatori ne' marcatori della squadra"
    },
    {
     "squadra": "Baume-les-Dames",
@@ -8198,6 +8239,14 @@
     "motivo": "partite giocate ma l'archivio non ha formazioni, minuti, classifiche giocatori ne' marcatori della squadra"
    },
    {
+    "squadra": "New England Revolution/Philadelphia Union",
+    "id": "2488939",
+    "competizioni": [
+     "MLS 2026"
+    ],
+    "motivo": "nessuna partita giocata nella stagione in corso"
+   },
+   {
     "squadra": "Norway/England",
     "id": "2468482",
     "competizioni": [
@@ -8494,6 +8543,14 @@
     "motivo": "partite giocate ma l'archivio non ha formazioni, minuti, classifiche giocatori ne' marcatori della squadra"
    },
    {
+    "squadra": "San Jose Earthquakes/Houston Dynamo FC",
+    "id": "2488937",
+    "competizioni": [
+     "MLS 2026"
+    ],
+    "motivo": "nessuna partita giocata nella stagione in corso"
+   },
+   {
     "squadra": "Seyssinet Pariset",
     "id": "2520",
     "competizioni": [
@@ -8580,6 +8637,14 @@
      "Coupe de France 2026-2027"
     ],
     "motivo": "partite giocate ma l'archivio non ha formazioni, minuti, classifiche giocatori ne' marcatori della squadra"
+   },
+   {
+    "squadra": "St. Louis City/Los Angeles FC",
+    "id": "2488938",
+    "competizioni": [
+     "MLS 2026"
+    ],
+    "motivo": "nessuna partita giocata nella stagione in corso"
    },
    {
     "squadra": "Stade Castelbourgeois",
@@ -9123,10 +9188,10 @@
   ]
  },
  "rose_per_ruolo": {
-  "squadre": 3170,
-  "prima": 2363,
-  "dopo": 610,
-  "giocate_dopo": 533,
+  "squadre": 3173,
+  "prima": 2367,
+  "dopo": 617,
+  "giocate_dopo": 537,
   "elenco": [
    {
     "squadra": "1. BFK Frýdlant nad Ostravici",
@@ -9914,6 +9979,17 @@
     ],
     "motivo": [
      "0 giocatori: FotMob non ha la rosa e nessuna partita giocata nella stagione in corso"
+    ]
+   },
+   {
+    "squadra": "Bassin d'Arcachon",
+    "id": "238941",
+    "giocatori": 0,
+    "competizioni": [
+     "Coupe de France 2026-2027"
+    ],
+    "motivo": [
+     "0 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 0"
     ]
    },
    {
@@ -11880,6 +11956,17 @@
     ]
    },
    {
+    "squadra": "New England Revolution/Philadelphia Union",
+    "id": "2488939",
+    "giocatori": 0,
+    "competizioni": [
+     "MLS 2026"
+    ],
+    "motivo": [
+     "0 giocatori: FotMob non ha la rosa e nessuna partita giocata nella stagione in corso"
+    ]
+   },
+   {
     "squadra": "Norway/England",
     "id": "2468482",
     "giocatori": 0,
@@ -12342,6 +12429,17 @@
     ]
    },
    {
+    "squadra": "San Jose Earthquakes/Houston Dynamo FC",
+    "id": "2488937",
+    "giocatori": 0,
+    "competizioni": [
+     "MLS 2026"
+    ],
+    "motivo": [
+     "0 giocatori: FotMob non ha la rosa e nessuna partita giocata nella stagione in corso"
+    ]
+   },
+   {
     "squadra": "Sao Tome and Principe",
     "id": "287979",
     "giocatori": 0,
@@ -12507,6 +12605,17 @@
     ],
     "motivo": [
      "0 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 0"
+    ]
+   },
+   {
+    "squadra": "St. Louis City/Los Angeles FC",
+    "id": "2488938",
+    "giocatori": 0,
+    "competizioni": [
+     "MLS 2026"
+    ],
+    "motivo": [
+     "0 giocatori: FotMob non ha la rosa e nessuna partita giocata nella stagione in corso"
     ]
    },
    {
@@ -13870,17 +13979,6 @@
     ]
    },
    {
-    "squadra": "Bassin d'Arcachon",
-    "id": "238941",
-    "giocatori": 2,
-    "competizioni": [
-     "Coupe de France 2026-2027"
-    ],
-    "motivo": [
-     "2 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 2"
-    ]
-   },
-   {
     "squadra": "Bethune",
     "id": "592192",
     "giocatori": 2,
@@ -14510,6 +14608,17 @@
     ]
    },
    {
+    "squadra": "Vertou",
+    "id": "238893",
+    "giocatori": 3,
+    "competizioni": [
+     "Coupe de France 2026-2027"
+    ],
+    "motivo": [
+     "3 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 3"
+    ]
+   },
+   {
     "squadra": "VfB Krieschow",
     "id": "860781",
     "giocatori": 3,
@@ -14819,17 +14928,6 @@
     ]
    },
    {
-    "squadra": "Vertou",
-    "id": "238893",
-    "giocatori": 4,
-    "competizioni": [
-     "Coupe de France 2026-2027"
-    ],
-    "motivo": [
-     "4 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 4"
-    ]
-   },
-   {
     "squadra": "Vorwärts Steyr",
     "id": "212825",
     "giocatori": 4,
@@ -14913,6 +15011,17 @@
     "giocatori": 5,
     "competizioni": [
      "FAI Cup 2026"
+    ],
+    "motivo": [
+     "5 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 5"
+    ]
+   },
+   {
+    "squadra": "Challans",
+    "id": "238940",
+    "giocatori": 5,
+    "competizioni": [
+     "Coupe de France 2026-2027"
     ],
     "motivo": [
      "5 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 5"
@@ -15216,6 +15325,17 @@
     ]
    },
    {
+    "squadra": "Buochs",
+    "id": "2439",
+    "giocatori": 7,
+    "competizioni": [
+     "Swiss Cup 2026-2027"
+    ],
+    "motivo": [
+     "7 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 7"
+    ]
+   },
+   {
     "squadra": "FKM Nové Zámky",
     "id": "580278",
     "giocatori": 7,
@@ -15460,6 +15580,17 @@
     ]
    },
    {
+    "squadra": "Oliveira Hospital",
+    "id": "2502",
+    "giocatori": 8,
+    "competizioni": [
+     "Taça de Portugal 2026-2027"
+    ],
+    "motivo": [
+     "8 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 8"
+    ]
+   },
+   {
     "squadra": "Podravina",
     "id": "103465",
     "giocatori": 8,
@@ -15487,17 +15618,6 @@
     "giocatori": 8,
     "competizioni": [
      "Open Cup 2026"
-    ],
-    "motivo": [
-     "8 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 8"
-    ]
-   },
-   {
-    "squadra": "Turan Tovuz",
-    "id": "4674",
-    "giocatori": 8,
-    "competizioni": [
-     "Premier League 2026-2027"
     ],
     "motivo": [
      "8 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 8"
@@ -15691,6 +15811,17 @@
     ]
    },
    {
+    "squadra": "Vítkovice",
+    "id": "2405",
+    "giocatori": 9,
+    "competizioni": [
+     "Czech Cup 2026-2027"
+    ],
+    "motivo": [
+     "9 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 9"
+    ]
+   },
+   {
     "squadra": "Atyrau",
     "id": "2349",
     "giocatori": 10,
@@ -15718,6 +15849,17 @@
     "giocatori": 10,
     "competizioni": [
      "LPF 2026"
+    ],
+    "motivo": [
+     "10 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 10"
+    ]
+   },
+   {
+    "squadra": "Chambéry",
+    "id": "238924",
+    "giocatori": 10,
+    "competizioni": [
+     "Coupe de France 2026-2027"
     ],
     "motivo": [
      "10 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 10"
@@ -15869,14 +16011,14 @@
   ]
  },
  "giocatori_competizioni": {
-  "squadre": 8140,
-  "coppie_squadra_competizione": 12528,
+  "squadre": 8143,
+  "coppie_squadra_competizione": 12531,
   "con_frase_prima": 4679,
   "squadre_con_frase_prima": 2171,
   "con_frase_e_dati_ora_visibili": 3189,
   "con_frase_dopo": 0,
-  "competizioni_senza_dati_tolte_dalla_tendina": 6479,
-  "squadre_senza_scheda_giocatori": 4834,
+  "competizioni_senza_dati_tolte_dalla_tendina": 6482,
+  "squadre_senza_scheda_giocatori": 4837,
   "senza_scheda": [
    {
     "squadra": "Esperanca de Lagos",
@@ -17086,8 +17228,8 @@
   "mancanti_dopo": []
  },
  "forma": {
-  "squadre_senza_forma_prima": 1969,
-  "squadre_senza_forma_dopo": 91,
+  "squadre_senza_forma_prima": 1972,
+  "squadre_senza_forma_dopo": 94,
   "motivo_dopo": "nessuna partita giocata nella stagione in corso: niente riquadro"
  }
 }
