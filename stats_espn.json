@@ -1,34 +1,94 @@
 {
  "competizioni": {
-  "Serie B 2026-2027": {
-   "con_statistiche": 4,
+  "Friendlies 2026": {
+   "con_statistiche": 0,
+   "senza": 3,
+   "da_fare": 3
+  },
+  "LaLiga2 2026-2027": {
+   "con_statistiche": 2,
    "senza": 0,
-   "da_fare": 4
+   "da_fare": 2
   },
-  "Serie B 2014-2015": {
-   "con_statistiche": 0,
-   "senza": 231,
-   "da_fare": 231
-  },
-  "Serie B 2013-2014": {
-   "con_statistiche": 0,
-   "senza": 472,
-   "da_fare": 472
-  },
-  "Serie B 2012-2013": {
-   "con_statistiche": 0,
-   "senza": 468,
-   "da_fare": 468
-  },
-  "Serie B 2011-2012": {
-   "con_statistiche": 0,
-   "senza": 470,
-   "da_fare": 470
+  "Serie B 2026-2027": {
+   "con_statistiche": 2,
+   "senza": 0,
+   "da_fare": 2
   },
   "Serie B 2010-2011": {
    "con_statistiche": 0,
-   "senza": 135,
-   "da_fare": 470
+   "senza": 335,
+   "da_fare": 335
+  },
+  "Primera A 2022 - Apertura": {
+   "con_statistiche": 0,
+   "senza": 1,
+   "da_fare": 1
+  },
+  "Primera A 2020 - Apertura": {
+   "con_statistiche": 0,
+   "senza": 2,
+   "da_fare": 2
+  },
+  "Ligue 2 2021-2022": {
+   "con_statistiche": 0,
+   "senza": 1,
+   "da_fare": 1
+  },
+  "Ligue 2 2020-2021": {
+   "con_statistiche": 0,
+   "senza": 1,
+   "da_fare": 1
+  },
+  "Liga de Primera 2026": {
+   "con_statistiche": 0,
+   "senza": 2,
+   "da_fare": 2
+  },
+  "Liga de Primera 2022": {
+   "con_statistiche": 0,
+   "senza": 1,
+   "da_fare": 1
+  },
+  "Super League 2022": {
+   "con_statistiche": 0,
+   "senza": 8,
+   "da_fare": 8
+  },
+  "Série A 2020": {
+   "con_statistiche": 0,
+   "senza": 1,
+   "da_fare": 1
+  },
+  "Série A 2016": {
+   "con_statistiche": 0,
+   "senza": 26,
+   "da_fare": 26
+  },
+  "Série A 2015": {
+   "con_statistiche": 0,
+   "senza": 7,
+   "da_fare": 7
+  },
+  "Série A 2014": {
+   "con_statistiche": 0,
+   "senza": 1,
+   "da_fare": 1
+  },
+  "Série A 2013": {
+   "con_statistiche": 0,
+   "senza": 380,
+   "da_fare": 380
+  },
+  "Série A 2012": {
+   "con_statistiche": 0,
+   "senza": 379,
+   "da_fare": 379
+  },
+  "Série A 2011": {
+   "con_statistiche": 0,
+   "senza": 355,
+   "da_fare": 380
   }
  }
 }
