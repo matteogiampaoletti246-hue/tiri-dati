@@ -1,83 +1,13 @@
 {
  "competizioni": {
-  "Liga Profesional 2026 - Clausura": {
-   "partite_completate": 2,
-   "giocatori": 60,
-   "da_fare": 2
-  },
-  "Primera B Nacional 2026": {
-   "partite_completate": 1,
-   "giocatori": 29,
-   "da_fare": 1
-  },
-  "Série B 2026": {
-   "partite_completate": 0,
-   "giocatori": 0,
-   "da_fare": 1
-  },
-  "Liga de Primera 2026": {
-   "partite_completate": 1,
-   "giocatori": 27,
-   "da_fare": 1
-  },
-  "Primera A 2026 - Clausura": {
-   "partite_completate": 1,
-   "giocatori": 23,
-   "da_fare": 1
-  },
-  "Coupe de France 2026-2027": {
-   "partite_completate": 0,
-   "giocatori": 0,
-   "da_fare": 26
-  },
-  "MLS 2026": {
-   "partite_completate": 0,
-   "giocatori": 0,
-   "da_fare": 1
-  },
-  "Liga MX 2026-2027 - Apertura": {
-   "partite_completate": 0,
-   "giocatori": 0,
-   "da_fare": 2
-  },
-  "Liga de Expansión MX 2026-2027": {
-   "partite_completate": 1,
-   "giocatori": 22,
-   "da_fare": 1
-  },
-  "Primera Division 2026-2027": {
-   "partite_completate": 4,
-   "giocatori": 98,
-   "da_fare": 4
-  },
-  "Primera Division 2026-2027 - Apertura": {
-   "partite_completate": 0,
-   "giocatori": 0,
-   "da_fare": 1
-  },
-  "J. League 2026-2027": {
-   "partite_completate": 2,
-   "giocatori": 61,
-   "da_fare": 2
-  },
-  "LPF 2026": {
-   "partite_completate": 1,
-   "giocatori": 17,
-   "da_fare": 1
-  },
-  "Division Profesional 2026 - Clausura": {
-   "partite_completate": 1,
-   "giocatori": 29,
-   "da_fare": 1
-  },
   "K League 1 2026": {
    "partite_completate": 1,
-   "giocatori": 25,
+   "giocatori": 29,
    "da_fare": 1
   }
  },
- "partite_completate": 15,
- "giocatori": 391,
- "senza_abbinamento": 5,
- "senza_formazioni_diretta": 26
+ "partite_completate": 1,
+ "giocatori": 29,
+ "senza_abbinamento": 0,
+ "senza_formazioni_diretta": 0
 }
