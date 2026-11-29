@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { View, Text, Pressable } from 'react-native';
 import Svg, { G, Rect, Line, Circle, Polyline, Polygon } from 'react-native-svg';
+import { goalFrame } from './goalFrame';
 import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { shown, inkOn, colorDist, matchColors, teamGrad, teamText } from '@/lib/tint';
@@ -120,17 +121,16 @@ export default function ShotMap({ C, shots = [], home, away, match = null, openR
     </G>
   );
   const goal = (side) => {
-    const w = 11.5; const x0 = 10;
     const gl = list.filter((s) => s.side === side && s.gy != null && s.gz != null && !isBlocked(s));
+    const gf = goalFrame(gl);
     return (
       <Svg width="100%" viewBox="0 0 100 52" style={{ aspectRatio: 100 / 52, backgroundColor: GOALBG, borderRadius: 10 }}>
         <Line x1="2" x2="98" y1="44" y2="44" strokeWidth="0.5" stroke={GOALLINE} />
-        <Rect x={x0 + 4} y={44 - 2.44 * w * 0.9} width={7.32 * w * 0.9} height={2.44 * w * 0.9} strokeWidth="1.2" fill="rgba(255,255,255,.05)" stroke="#ffffff" />
+        <Rect x={gf.x0} y={gf.barY} width={gf.w} height={gf.h} strokeWidth="1.2" fill="rgba(255,255,255,.05)" stroke="#ffffff" />
         {gl.map((s) => {
           const i = list.indexOf(s);
-          const cx = x0 + 4 + (s.gy - 30.34) * w * 0.9;
-          const cy = 44 - Math.max(0, Math.min(s.gz, 3.4)) * w * 0.9;
-          return dot(s, i, Math.max(3, Math.min(97, cx)), cy, 2.1, () => setSel(i));
+          const [cx, cy] = gf.pos(s);
+          return dot(s, i, cx, cy, 2.1, () => setSel(i));
         })}
       </Svg>
     );

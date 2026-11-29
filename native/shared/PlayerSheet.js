@@ -9,6 +9,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import Svg, { G, Rect, Line, Circle, Polyline, Path } from 'react-native-svg';
 import './shim';
+import { goalFrame } from './goalFrame';
 import { closePlayer, openPlayer, findInMatch, matchOf, ourPlayerId, usePlayerSheet } from '@/data/playerSheet';
 import { norm } from '@/data/util';
 import { teamById } from '@/data/teams';
@@ -188,7 +189,7 @@ function ShotExplorer({ C, shots, colors }) {
   const tc = seen(color); const onTc = lum(tc) > 0.6 ? '#111' : '#fff';
   useEffect(() => { if (chipsRef.current) chipsRef.current.scrollTo({ x: sel == null ? 0 : Math.max(0, (sel + 1) * 50 - 60), animated: true }); }, [sel]);
   if (!list.length) return null; // senza tiri il riquadro non si mostra
-  const Wg = 11.5 * 0.9; const x0 = 14;
+  const gf = goalFrame(list.filter((s) => s.gy != null && s.gz != null && !isBlocked(s)));
   // mappa del giocatore (17/11/2026, richiesta utente): di base dalla tre quarti alla porta; se un tiro (o il punto del muro) e' piu' lontano,
   // SOLO per quel giocatore il campo si allarga fino a contenerlo (anche oltre meta' campo), con linea e cerchio di centrocampo
   const far = list.reduce((m, s) => Math.min(m, s.px != null ? rawX(s.px) : 999, s.bx != null ? rawX(s.bx) : 999), 999);
@@ -206,11 +207,11 @@ function ShotExplorer({ C, shots, colors }) {
       <View style={{ borderRadius: 14, paddingHorizontal: 8, paddingTop: 8, backgroundColor: 'rgba(8,16,28,.55)' }}>
         <Svg width="100%" viewBox="0 0 100 52" style={{ aspectRatio: 100 / 52, backgroundColor: GOALBG, borderRadius: 10 }}>
           <Line x1="2" x2="98" y1="44" y2="44" strokeWidth="0.5" stroke={GOALLINE} />
-          <Rect x={x0} y={44 - 2.44 * Wg} width={7.32 * Wg} height={2.44 * Wg} strokeWidth="1.2" fill="rgba(255,255,255,.05)" stroke="#ffffff" />
+          <Rect x={gf.x0} y={gf.barY} width={gf.w} height={gf.h} strokeWidth="1.2" fill="rgba(255,255,255,.05)" stroke="#ffffff" />
           {list.map((s, i) => {
             if (s.gy == null || s.gz == null || isBlocked(s)) return null; // la porta non mostra i tiri murati
-            const cx = Math.max(3, Math.min(97, x0 + (s.gy - 30.34) * Wg));
-            return <Dot key={i} s={s} i={i} sel={sel} cx={cx} cy={44 - Math.max(0, Math.min(s.gz, 3.4)) * Wg} r={2.2} color={color} onPress={() => pick(i)} />;
+            const [cx, cy] = gf.pos(s);
+            return <Dot key={i} s={s} i={i} sel={sel} cx={cx} cy={cy} r={2.2} color={color} onPress={() => pick(i)} />;
           })}
         </Svg>
       </View>
