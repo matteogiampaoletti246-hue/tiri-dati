@@ -42,7 +42,7 @@ const SHADOW = { filter: 'drop-shadow(0 1px 2px rgba(0,0,0,.9)) drop-shadow(0 0 
 
 function Face({ p, size = 46, team, ring }) {
   return (
-    <span className="avatar relative shrink-0 overflow-visible" style={{ width: size, height: size, background: `linear-gradient(150deg, ${team.colors[0]}, ${team.colors[1]})`, boxShadow: ring ? '0 0 0 2.5px #FFC83D, 0 0 14px rgba(255,200,61,.55)' : undefined }}>
+    <span className="avatar relative block shrink-0 overflow-visible" style={{ width: size, height: size, background: `linear-gradient(150deg, ${team.colors[0]}, ${team.colors[1]})`, boxShadow: ring ? '0 0 0 2.5px #FFC83D, 0 0 14px rgba(255,200,61,.55)' : undefined }}>
       <span className="block h-full w-full overflow-hidden rounded-full">
         <PlayerPhoto src={p.photo} alt={p.name} />
       </span>
@@ -83,7 +83,7 @@ function PitchNode({ p, team, val, match, compact, mvp, pre }) {
   const ic = compact ? 14 : 16;
   return (
     <PlayerLink match={match} name={p.name} fmId={p.fmId} className="flex min-w-0 max-w-[72px] flex-1 basis-0 flex-col items-center">
-      <span className="relative">
+      <span className="relative block shrink-0" style={{ width: size, height: size }}>
         <Face p={p} team={team} size={size} ring={mvp} />
         <Events p={p} size={ic} mvp={mvp} />
         {pre ? <VoteBadge v={val} /> : <Badge v={val} />}
