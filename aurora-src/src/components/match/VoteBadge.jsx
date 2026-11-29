@@ -128,5 +128,5 @@ export default function VoteBadge({ v, inline = false }) {
     </span>
   );
   if (inline) return pillEl;
-  return <span className="absolute left-1/2 -translate-x-1/2" style={{ bottom: -7 }}>{pillEl}</span>;
+  return <span className="absolute left-1/2 -translate-x-1/2" style={{ top: '100%', marginTop: 2 }}>{pillEl}</span>;
 }

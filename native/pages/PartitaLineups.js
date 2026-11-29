@@ -99,14 +99,14 @@ function Badge({ v, pre, inline }) {
     return () => { t.removeListener(id); from.current = v; };
   }, [v, pre]);
   if (wait) {
-    const sk = inline ? { borderRadius: 999, paddingHorizontal: 8, paddingVertical: 1 } : { position: 'absolute', alignSelf: 'center', bottom: -7, borderRadius: 999, paddingHorizontal: 6, paddingVertical: 1, borderWidth: 1.5, borderColor: 'rgba(0,0,0,.4)' };
+    const sk = inline ? { borderRadius: 999, paddingHorizontal: 8, paddingVertical: 1 } : { position: 'absolute', alignSelf: 'center', top: '100%', marginTop: 2, borderRadius: 999, paddingHorizontal: 6, paddingVertical: 1, borderWidth: 1.5, borderColor: 'rgba(0,0,0,.4)' };
     return <View style={[sk, { backgroundColor: 'rgba(128,128,128,.45)' }]}><Text style={{ color: 'transparent', fontSize: inline ? 11 : 10.5, fontWeight: '800' }}>0,0</Text></View>;
   }
   if (v == null) return null;
   const cur = shown == null ? v : shown;
   const bg = pre ? scoreColorSmooth(cur) : tone(v);
   const glow = pre && cur >= 8.8 ? { shadowColor: '#38BDF8', shadowOpacity: Math.min(0.85, (cur - 8.8) / 0.4), shadowRadius: 6 } : null;
-  const st = inline ? { borderRadius: 999, paddingHorizontal: 8, paddingVertical: 1 } : { position: 'absolute', alignSelf: 'center', bottom: -7, borderRadius: 999, paddingHorizontal: 6, paddingVertical: 1, borderWidth: 1.5, borderColor: 'rgba(0,0,0,.4)' };
+  const st = inline ? { borderRadius: 999, paddingHorizontal: 8, paddingVertical: 1 } : { position: 'absolute', alignSelf: 'center', top: '100%', marginTop: 2, borderRadius: 999, paddingHorizontal: 6, paddingVertical: 1, borderWidth: 1.5, borderColor: 'rgba(0,0,0,.4)' };
   return <View style={[st, { backgroundColor: bg }, glow]}><Text style={{ color: '#fff', fontSize: inline ? 11 : 10.5, fontWeight: '800' }}>{comma(cur, 1)}</Text></View>;
 }
 
@@ -121,7 +121,7 @@ function PitchNode({ C, p, team, val, match, compact, mvp, pre, openRoute }) {
         <Badge v={val} pre={pre} />
         {match.status === 'scheduled' && p.playerId && injuryOf(p.playerId) ? <View style={{ position: 'absolute', left: -4, top: -4, width: 14, height: 14, borderRadius: 7, backgroundColor: '#E5484D', alignItems: 'center', justifyContent: 'center' }}><Ionicons name="add" size={11} color="#fff" /></View> : null}
       </View>
-      <Text numberOfLines={1} style={{ marginTop: 11, maxWidth: '100%', color: '#fff', fontSize: 10.5, fontWeight: '700', backgroundColor: 'rgba(0,0,0,.32)', borderRadius: 999, paddingHorizontal: 6, overflow: 'hidden' }}>{last(p.name)}</Text>
+      <Text numberOfLines={1} style={{ marginTop: 24, maxWidth: '100%', color: '#fff', fontSize: 10.5, fontWeight: '700', backgroundColor: 'rgba(0,0,0,.32)', borderRadius: 999, paddingHorizontal: 6, overflow: 'hidden' }}>{last(p.name)}</Text>
     </PlayerTap>
   );
 }
