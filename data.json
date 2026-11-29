@@ -1515,10 +1515,10 @@
    "country": "ENG",
    "label": "Premier League",
    "league_avg": {
-    "sotAgainst": 4.367,
-    "sotFor": 4.386,
-    "totalAgainst": 13.76,
-    "totalFor": 13.774
+    "sotAgainst": 4.364,
+    "sotFor": 4.374,
+    "totalAgainst": 13.789,
+    "totalFor": 13.793
    },
    "logo": "https://cdn.pitchapi.dev/images/leagues/91b2d9475023f0a6197af3d0d9295809f8a2ba871e9a8dc538da6a3d5604bb3e.webp",
    "logos": {
@@ -1543,7 +1543,7 @@
     "Sunderland": "https://cdn.pitchapi.dev/images/teams/c7480c6686f3054f22a90d172989397e9e1716ac05bd71149b2853a7fb86c28c.webp",
     "Tottenham Hotspur": "https://cdn.pitchapi.dev/images/teams/00b0e0e6c36a26b40a6526b0a180ff5b136c5a6b6510bd3d73e2e17d38c9aa9d.webp"
    },
-   "matches": 114,
+   "matches": 115,
    "matches_without_stats": 0,
    "name": "Premier League",
    "restricted": false,
@@ -1607,11 +1607,11 @@
      "totalFor": 11.182
     },
     "Everton": {
-     "games": 11,
-     "sotAgainst": 4.273,
-     "sotFor": 4.727,
-     "totalAgainst": 15.364,
-     "totalFor": 13.182
+     "games": 12,
+     "sotAgainst": 4.167,
+     "sotFor": 4.667,
+     "totalAgainst": 15.833,
+     "totalFor": 13.25
     },
     "Fulham": {
      "games": 11,
@@ -1642,11 +1642,11 @@
      "totalFor": 13.667
     },
     "Liverpool": {
-     "games": 11,
-     "sotAgainst": 3.455,
-     "sotFor": 5.273,
-     "totalAgainst": 12.636,
-     "totalFor": 17.091
+     "games": 12,
+     "sotAgainst": 3.5,
+     "sotFor": 5.083,
+     "totalAgainst": 12.75,
+     "totalFor": 17.417
     },
     "Manchester City": {
      "games": 11,
@@ -1772,10 +1772,10 @@
    "country": "ITA",
    "label": "Serie A",
    "league_avg": {
-    "sotAgainst": 4.965,
-    "sotFor": 4.975,
-    "totalAgainst": 14.549,
-    "totalFor": 14.562
+    "sotAgainst": 4.947,
+    "sotFor": 4.965,
+    "totalAgainst": 14.516,
+    "totalFor": 14.522
    },
    "logo": "https://cdn.pitchapi.dev/images/leagues/1e6b2d0d7b14ef10ae27b51a6a7f536b32fdceea229d84c475be346978232f22.webp",
    "logos": {
@@ -1800,7 +1800,7 @@
     "Udinese": "https://cdn.pitchapi.dev/images/teams/bf074b2992c5c0d8bb4fefdf71b549070c402656ac2e6405a52e8ee9ef6c8801.webp",
     "Venezia": "https://cdn.pitchapi.dev/images/teams/ef4cf59b13e1d9d130d304bad00d700783a9783ba1c0469952db26a8a76a5b38.webp"
    },
-   "matches": 124,
+   "matches": 125,
    "matches_without_stats": 0,
    "name": "Serie A",
    "restricted": false,
@@ -1836,11 +1836,11 @@
      "totalFor": 18.083
     },
     "Fiorentina": {
-     "games": 12,
-     "sotAgainst": 5.583,
-     "sotFor": 5.333,
-     "totalAgainst": 13.833,
-     "totalFor": 16.917
+     "games": 13,
+     "sotAgainst": 5.462,
+     "sotFor": 5.154,
+     "totalAgainst": 13.846,
+     "totalFor": 16.154
     },
     "Frosinone": {
      "games": 13,
@@ -1934,11 +1934,11 @@
      "totalFor": 10.846
     },
     "Udinese": {
-     "games": 12,
-     "sotAgainst": 6.0,
-     "sotFor": 4.333,
-     "totalAgainst": 15.75,
-     "totalFor": 14.25
+     "games": 13,
+     "sotAgainst": 5.769,
+     "sotFor": 4.308,
+     "totalAgainst": 15.077,
+     "totalFor": 14.231
     },
     "Venezia": {
      "games": 13,
@@ -2027,5 +2027,5 @@
   }
  },
  "season_start": "2026",
- "updated_at": "2026-11-29T03:36:58+00:00"
+ "updated_at": "2026-11-29T14:00:42+00:00"
 }
