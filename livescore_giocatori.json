@@ -1,38 +1,5 @@
 {
- "competizioni": {
-  "Premier League 2026-2027": {
-   "partite_completate": 0,
-   "giocatori": 0,
-   "da_fare": 2
-  },
-  "Serie A 2026-2027": {
-   "partite_completate": 1,
-   "giocatori": 44,
-   "da_fare": 1
-  },
-  "1. Division 2026-2027": {
-   "partite_completate": 1,
-   "giocatori": 44,
-   "da_fare": 1
-  },
-  "Prva Liga 2026-2027": {
-   "partite_completate": 0,
-   "giocatori": 0,
-   "da_fare": 2
-  },
-  "HNL 2026-2027": {
-   "partite_completate": 1,
-   "giocatori": 40,
-   "da_fare": 1
-  }
- },
- "codici_it_visti": {
-  "4": 16,
-  "5": 16,
-  "36": 10,
-  "37": 1,
-  "43": 8,
-  "63": 8
- },
- "partite_completate_in_questo_giro": 6
+ "competizioni": {},
+ "codici_it_visti": {},
+ "partite_completate_in_questo_giro": 0
 }
