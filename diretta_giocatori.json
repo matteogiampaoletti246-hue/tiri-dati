@@ -1,38 +1,103 @@
 {
  "competizioni": {
-  "Premier League 2026-2027": {
-   "partite_completate": 0,
-   "giocatori": 0,
+  "Copa Libertadores 2026": {
+   "partite_completate": 1,
+   "giocatori": 29,
+   "da_fare": 1
+  },
+  "Bundesliga 2026-2027": {
+   "partite_completate": 1,
+   "giocatori": 29,
+   "da_fare": 1
+  },
+  "First Division A 2026-2027": {
+   "partite_completate": 2,
+   "giocatori": 59,
+   "da_fare": 2
+  },
+  "First Division B 2026-2027": {
+   "partite_completate": 1,
+   "giocatori": 27,
+   "da_fare": 1
+  },
+  "Primera Division 2026": {
+   "partite_completate": 1,
+   "giocatori": 32,
+   "da_fare": 1
+  },
+  "Liga de Primera 2026": {
+   "partite_completate": 1,
+   "giocatori": 29,
+   "da_fare": 1
+  },
+  "Serie A 2026-2027": {
+   "partite_completate": 1,
+   "giocatori": 31,
+   "da_fare": 1
+  },
+  "Serie B 2026-2027": {
+   "partite_completate": 1,
+   "giocatori": 32,
+   "da_fare": 1
+  },
+  "LaLiga 2026-2027": {
+   "partite_completate": 1,
+   "giocatori": 29,
    "da_fare": 1
   },
   "Primera Federación 2026-2027": {
-   "partite_completate": 6,
-   "giocatori": 110,
-   "da_fare": 6
-  },
-  "Liga Portugal 2 2026-2027": {
-   "partite_completate": 2,
-   "giocatori": 42,
-   "da_fare": 2
-  },
-  "Nemzeti Bajnokság I 2026-2027": {
    "partite_completate": 1,
-   "giocatori": 22,
+   "giocatori": 14,
    "da_fare": 1
   },
-  "National Division 2026-2027": {
+  "Ligue 1 2026-2027": {
+   "partite_completate": 4,
+   "giocatori": 123,
+   "da_fare": 4
+  },
+  "Liga Portugal 2026-2027": {
+   "partite_completate": 1,
+   "giocatori": 23,
+   "da_fare": 1
+  },
+  "Eredivisie 2026-2027": {
+   "partite_completate": 1,
+   "giocatori": 30,
+   "da_fare": 1
+  },
+  "MLS 2026": {
+   "partite_completate": 1,
+   "giocatori": 26,
+   "da_fare": 1
+  },
+  "Primera B 2026": {
    "partite_completate": 0,
    "giocatori": 0,
    "da_fare": 1
   },
-  "Premiership 2026-2027": {
+  "Super League 2026-2027": {
+   "partite_completate": 1,
+   "giocatori": 30,
+   "da_fare": 1
+  },
+  "Ekstraklasa 2026-2027": {
+   "partite_completate": 1,
+   "giocatori": 27,
+   "da_fare": 1
+  },
+  "Serie A 2026": {
+   "partite_completate": 2,
+   "giocatori": 47,
+   "da_fare": 2
+  },
+  "Primera Division 2026-2027 - Apertura": {
    "partite_completate": 0,
    "giocatori": 0,
    "da_fare": 1
   }
  },
- "partite_completate": 9,
- "giocatori": 174,
+ "partite_completate": 22,
+ "giocatori": 617,
  "senza_abbinamento": 0,
- "senza_formazioni_diretta": 3
+ "senza_formazioni_diretta": 2
 }
