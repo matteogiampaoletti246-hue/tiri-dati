@@ -8,7 +8,7 @@ import Animated, { useSharedValue, useAnimatedStyle, withTiming, cancelAnimation
 import { useInView } from './inView';
 import { TeamCrest, CompLogo } from './ui';
 import { TAB_MEM } from './tabMem';
-import { pagerTouch } from './backGate';
+import { pagerTouch, innerPagerTouch } from './backGate';
 
 
 // Colonne che salgono dal basso (12/11/2026): quando il grafico entra nello schermo scorrendo e, dopo lo swipe, quando arriva una nuova competizione.
@@ -147,7 +147,7 @@ export default function HitChart({ C, pages, line, under, statLabel, openRoute, 
           {ticks.map((v) => <TickLine key={v} v={v} mx={mx} C={C} />)}
           {W > 0 ? (
             <ScrollView ref={ref} horizontal pagingEnabled showsHorizontalScrollIndicator={false} bounces={list.length > 1} scrollEnabled={list.length > 1} onScroll={onScroll} scrollEventThrottle={16}
-              onTouchStart={() => { pagerTouch.value = 1; }} onTouchEnd={release} onTouchCancel={release} onScrollEndDrag={release} onMomentumScrollEnd={settle}
+              onTouchStart={() => { pagerTouch.value = 1; innerPagerTouch.value = 1; }} onTouchEnd={() => { release(); innerPagerTouch.value = 0; }} onTouchCancel={() => { release(); innerPagerTouch.value = 0; }} onScrollEndDrag={release} onMomentumScrollEnd={(e) => { innerPagerTouch.value = 0; settle(e); }}
               style={{ overflow: 'hidden' }}>
               {list.map((p, pi) => {
                 const n = p.values.length;

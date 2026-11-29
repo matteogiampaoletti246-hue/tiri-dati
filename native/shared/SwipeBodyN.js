@@ -1,7 +1,7 @@
 // Corpo a schede con swipe laterale dentro una pagina che scorre tutta insieme (Partita): le schede scorrono davvero col dito
 // (come lo swipe tra i giorni della Home): la scheda vicina si monta appena il dito inizia a trascinare e arriva da lato insieme a quella attuale.
 // La barra segue con `pos` (indice frazionario). Thread UI.
-import { useBackGate, pagerTouch } from './backGate';
+import { useBackGate, pagerTouch, innerPagerTouch } from './backGate';
 import React, { useEffect, useRef, useState } from 'react';
 import { View, useWindowDimensions } from 'react-native';
 import Animated, { useSharedValue, useAnimatedStyle, withTiming, cancelAnimation, runOnJS, Easing } from 'react-native-reanimated';
@@ -28,8 +28,17 @@ export default function SwipeBodyN({ index, count, onIndex, pos, render }) {
     }
     setNb(null);
   }, [index]); // eslint-disable-line react-hooks/exhaustive-deps
-  const pan = Gesture.Pan().activeOffsetX([-12, index > 0 ? 12 : 100000]).failOffsetY([-14, 14])
-    .onTouchesDown(() => { pagerTouch.value = 1; })
+  const ox = useSharedValue(0); const oy = useSharedValue(0);
+  // attivazione a mano: se il dito parte dentro un pager orizzontale (tiri) il gesto non e' nostro, e il pager scorre alla velocita' del dito
+  const pan = Gesture.Pan().manualActivation(true)
+    .onTouchesDown((e) => { const t = e.allTouches[0]; if (t) { ox.value = t.absoluteX; oy.value = t.absoluteY; } pagerTouch.value = 1; })
+    .onTouchesMove((e, st) => {
+      if (innerPagerTouch.value) { st.fail(); return; }
+      const t = e.allTouches[0]; if (!t) return;
+      const dx = t.absoluteX - ox.value, dy = t.absoluteY - oy.value;
+      if (Math.abs(dy) > 14) st.fail();
+      else if (dx < -12 || (index > 0 && dx > 12)) st.activate();
+    })
     .onTouchesUp(() => { pagerTouch.value = 0; })
     .onFinalize(() => { pagerTouch.value = 0; })
     .onStart(() => { cancelAnimation(pos); start.value = Math.round(pos.value); dirSet.value = 0; })

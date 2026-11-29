@@ -9,6 +9,8 @@ export const backAny = makeMutable(1);
 // partendo dalla testata (risultato, squadre) o dalla barra delle schede torna sempre indietro.
 export const backScoped = makeMutable(0);
 export const pagerTouch = makeMutable(0);
+// 1 mentre il dito e' su un pager orizzontale interno (tiri della scheda giocatore, Hit rate): schede e giorni non devono rubare il gesto
+export const innerPagerTouch = makeMutable(0);
 export const LiveLayerCtx = createContext(true);
 let blockers = 0;
 let scoped = 0;

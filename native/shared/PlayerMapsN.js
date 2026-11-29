@@ -12,6 +12,7 @@ import { DotShape, shotColor, situationOf, zoneOf, outcomeOf, isBlocked, HIT, PI
 import { FM_ID, teamLogo, playerFace } from '@/data/archive';
 import { usePlayerMaps, mapSeasons, loadPlayerMaps } from '@/data/playerMaps';
 import { comma } from '@/lib/format';
+import { innerPagerTouch } from './backGate';
 
 const MESI = ['gen', 'feb', 'mar', 'apr', 'mag', 'giu', 'lug', 'ago', 'set', 'ott', 'nov', 'dic'];
 const dateIt = (ts) => { const d = ts ? new Date(ts) : null; return d && !Number.isNaN(d.getTime()) ? `${d.getDate()} ${MESI[d.getMonth()]} ${d.getFullYear()}` : ''; };
@@ -208,7 +209,9 @@ export default function PlayerMapsN({ C, comps, fmPid, name, color, openRoute })
           </View>
           <View onLayout={(e) => setW(Math.round(e.nativeEvent.layout.width))}>
             {W ? (
-              <ScrollView key={sig} horizontal pagingEnabled showsHorizontalScrollIndicator={false} nestedScrollEnabled onMomentumScrollEnd={(e) => { setPage(Math.round(e.nativeEvent.contentOffset.x / W)); setSel(null); }} style={{ width: W }}>
+              <ScrollView key={sig} horizontal pagingEnabled showsHorizontalScrollIndicator={false} nestedScrollEnabled
+                onTouchStart={() => { innerPagerTouch.value = 1; }} onTouchEnd={() => { innerPagerTouch.value = 0; }} onTouchCancel={() => { innerPagerTouch.value = 0; }} onScrollEndDrag={() => { innerPagerTouch.value = 0; }}
+                onMomentumScrollEnd={(e) => { innerPagerTouch.value = 0; setPage(Math.round(e.nativeEvent.contentOffset.x / W)); setSel(null); }} style={{ width: W }}>
                 {pages.map(([nm, list, kind], k) => (
                   <View key={nm} style={{ width: W, alignItems: 'center' }}>
                     <View style={{ width: pw }}><Pitch list={list} color={col} kind={kind} sel={k === pi ? sel : null} onSel={setSel} cur={k === pi && kind === 'shot' ? curE : null} /></View>

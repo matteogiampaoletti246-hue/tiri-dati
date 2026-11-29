@@ -21,6 +21,7 @@ Testo completo delle regole fisse di quest'area (indice in CLAUDE.md). Valgono p
 - Prove: "swipe indietro da partite squadra..." e "swipe indietro verso la Home: giorno scelto..." in `preview.mjs` (misura a ogni fotogramma).
 
 ## Swipe tra giorni / schede
+- Pager interni (tiri della scheda giocatore, Hit rate): il dito che parte sopra un pager orizzontale (`innerPagerTouch` in `native/shared/backGate.js`) non passa mai alle schede ne' ai giorni (`SwipeBodyN`, `DayNav` in attivazione manuale). Scorrimento tiri libero, nessun salto di giocatore (29/11/2026).
 - Nel passaggio tra giorni il riquadro e' alto quanto il giorno piu' lungo (`growBox`): nessuna scheda tagliata. I giorni vicini sono costruiti per intero.
 - I titoli delle schede (`SwipeTabs`) si accendono gradualmente con la barra (colore interpolato, stesso peso per tutti). Le righe di pillole non scorrono in verticale (`overflowY: hidden`).
 
