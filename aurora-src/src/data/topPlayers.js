@@ -3,7 +3,7 @@ import { FALLI_KEYS, ROLE_KEYS, autoDuel, falliKeysFor, indexRoles, loadFalli } 
 import { RAW } from './load';
 import { PLAYERS } from './players';
 import { teamById, teamByName } from './teams';
-import { blendTeam, domesticKey, pickLeagueKey, CUPS, DOMESTIC_KEYS, NATIONS_KEYS } from './calcData';
+import { blendTeam, cupPref, domesticKey, pickLeagueKey, CUPS, DOMESTIC_KEYS, NATIONS_KEYS } from './calcData';
 import { romeDay } from './util';
 import { calcReliability, fillFrom, hitFromValues, hitRows, initialForm, resultFromFouls } from './calcPlayer';
 import { fmTeamIn, foulKeysFor, foulSeasonOf, loadFouls, playerFoulsOf, teamFoulStats } from './calcFouls';
@@ -77,8 +77,9 @@ function lambdaOf(p, f, idx) {
   const cup = CUPS.includes(comp);
   const fo = idx ? 'sotFor' : 'totalFor';
   const ag = idx ? 'sotAgainst' : 'totalAgainst';
-  const ownKey = pickKey(p.teamName, cup ? comp : null);
-  const oppKey = pickKey(f[1], cup ? comp : null);
+  const pref = cupPref({ comp, cup });
+  const ownKey = pickKey(p.teamName, pref);
+  const oppKey = pickKey(f[1], pref);
   const own = ownKey && blendTeam(ownKey, p.teamName, fo);
   const opp = oppKey && blendTeam(oppKey, f[1], ag);
   if (!own || !opp) return null;

@@ -11,6 +11,7 @@ import Statistiche, { hasPlayedStats } from './PartitaStats';
 import Tabellone from './PartitaBracket';
 import Affidabilita, { hasReliability } from './PartitaRel';
 import { ALL_KEYS } from '@/data/calcData';
+import { isDomCupKey } from '@/data/domCups';
 import useAsync from '@/hooks/useAsync';
 import { FM_ID, currentSeason, loadSeason } from '@/data/archive';
 import { ClassificaSwitchN } from './CampionatoArch';
@@ -51,7 +52,7 @@ export function hasPanel(key, raw, view, home, away, pre, cup) {
   if (!PANELS[key]) return false; // scheda non ancora portata
   if (key === 'stats') return pre ? preStatsOk(raw, home, away) : hasPlayedStats(view);
   if (key === 'lineups') return hasLineups(view);
-  if (key === 'rel') return (!raw.archive || ALL_KEYS.includes(raw.leagueId)) && hasReliability(raw);
+  if (key === 'rel') return (!raw.archive || ALL_KEYS.includes(raw.leagueId) || isDomCupKey(raw.leagueId)) && hasReliability(raw);
   if (key === 'standings') return cup ? true : (!raw.archive && !!FM_ID[raw.leagueId]) || !raw.archive || !!(raw.season && (raw.season.table || (raw.season.groups && raw.season.groups.length)));
   return true;
 }

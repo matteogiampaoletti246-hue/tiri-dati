@@ -3,7 +3,7 @@
 // Cache a capienza fissa (lib/lru.js).
 import { useEffect, useState } from 'react';
 import { FM_ID, currentSeason, loadSeason, loadSeasonFouls, teamIdByName } from './archive';
-import { CUPS, NATIONS_KEYS, domesticKey } from './calcData';
+import { CALC_DATA, CUPS, NATIONS_KEYS, domesticKey } from './calcData';
 import { lruGet, lruSet } from '@/lib/lru';
 import { comma } from '@/lib/format';
 
@@ -147,8 +147,10 @@ const rankIn = (L, fmTeam, stat) => {
 };
 
 // Squadra per il calcolo: `leagueId` e' il campionato scelto nel blocco (in coppa europea: media tra campionato nazionale e coppa, senza handicap).
-export function teamFoulStats(data, fmTeam, leagueId, name, stat) {
-  if (!data || !fmTeam || !leagueId) return null;
+export function teamFoulStats(data, fmTeam, leagueId0, name, stat) {
+  if (!data || !fmTeam || !leagueId0) return null;
+  // coppa nazionale (29/11/2026): i falli restano quelli del campionato della squadra (la media tra campionato e coppa vale solo per i tiri)
+  const leagueId = CALC_DATA[leagueId0] && CALC_DATA[leagueId0].dom ? domesticKey(name) || leagueId0 : leagueId0;
   const cup = CUPS.includes(leagueId);
   const dk = cup ? domesticKey(name) : leagueId;
   const parts = [dk, cup ? leagueId : null].filter(Boolean).map((k) => ({ k, a: teamAvgIn(data[k], fmTeam, stat), avg: leagueAvgIn(data[k], stat) })).filter((x) => x.a && x.a.v !== null && x.avg !== null);

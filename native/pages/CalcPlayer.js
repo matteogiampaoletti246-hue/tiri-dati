@@ -17,7 +17,7 @@ import { useUpcoming, loadUpcoming } from '../shared/useUpcoming';
 import { allTeamMatches, nextMatchOf, nextMatchVs } from '@/data/extras';
 import { prepareMatch } from '@/data/prepare';
 import { romeDay, logoFm } from '@/data/util';
-import { NATIONS_KEYS, calcTeamsOf, calcLeagues, leagueName, cupOf, domesticKey, nextFixture, fixtureAt, pickLeagueKey, prefillShots, splitBoxes, teamShots } from '@/data/calcData';
+import { NATIONS_KEYS, cupPref, calcTeamsOf, calcLeagues, leagueName, cupOf, domesticKey, nextFixture, fixtureAt, pickLeagueKey, prefillShots, splitBoxes, teamShots } from '@/data/calcData';
 import { emptyFouls, fillFrom, hitFromValues, hitRows, initialForm, isFouls, natHitOf, resultFromForm, resultFromFouls, viewFor } from '@/data/calcPlayer';
 import { fmTeamIn, foulKeysFor, foulSeasonOf, leaguePlayerAvg, playerFoulsOf, rosterFouls, teamFoulStats, useFouls } from '@/data/calcFouls';
 import { ROLE_KEYS, loadFalli, cardRole, autoDuelIds, falliKeysFor, playerRoles, roleBreakdown, useFalli } from '@/data/calcRoles';
@@ -227,7 +227,7 @@ function PlayerPick({ embedded, C, form, set, player, onSelectPlayer, stat, onSt
   const hitTitle = form.playerId && hitN > 0 && hitN < 5 ? `Hit rate su ${hitN} ${hitN === 1 ? 'partita' : 'partite'}` : 'Hit rate ultime 5';
   const ptTeam = pt && pt.v ? teamByName(pt.v.teamName) : null;
   const ownId = pendP ? (ptTeam ? ptTeam.id : club && club.teamId) : form.team && form.team.id ? form.team.id : club && club.teamId;
-  const comp = pendP ? (pt && pt.v ? pickLeagueKey(pt.v.teamName, pt.fx && pt.fx.cup ? pt.fx.comp : null) || undefined : undefined) : form.competizione === 'coppa' ? cupOf(teamById(ownId)) || 'nessuna' : (form.team && form.team.leagueId) || undefined;
+  const comp = pendP ? (pt && pt.v ? pickLeagueKey(pt.v.teamName, cupPref(pt.fx)) || undefined : undefined) : form.competizione === 'coppa' ? cupOf(teamById(ownId)) || 'nessuna' : (form.team && form.team.leagueId) || undefined;
   // Affidabilita' della scheda giocatore: solo i 3 tasti (statistica, over/under, linea), senza etichette
   if (embedded) {
     return (

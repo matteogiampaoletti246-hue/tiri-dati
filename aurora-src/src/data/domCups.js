@@ -1,7 +1,7 @@
 // Coppe nazionali (regola fissa 17/11/2026): nel Calcolatore ogni giocatore ha anche la coppa nazionale della sua squadra
 // (Coppa Italia, Copa del Rey, DFB Pokal, FA Cup...) se la squadra la gioca in questa stagione. Elenco dall'indice dell'archivio
-// FotMob (arch/index.json, solo coppe di club di un paese). Le statistiche di squadra e del giocatore sono quelle del campionato:
-// nelle coppe nazionali le squadre giocano poche partite e non c'e' una media affidabile.
+// FotMob (arch/index.json, solo coppe di club di un paese). Tiri di squadra: media tra campionato (con handicap per ranking) e coppa (calcData.js `blendDomCup`,
+// 29/11/2026); giocatore e falli restano quelli del campionato.
 import { FM_ID } from './archive';
 
 const PAESE = {

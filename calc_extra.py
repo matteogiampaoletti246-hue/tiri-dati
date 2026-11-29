@@ -143,6 +143,16 @@ HANDI = {"NED": 0.85, "POR": 0.85, "BEL": 0.85, "TUR": 0.80, "GRE": 0.80, "DEN":
 NO_HANDI = {"ENG", "ESP", "ITA", "GER", "FRA"}
 MIN_PARTITE_COMP = 6    # partite finite con statistiche per tenere una competizione
 MIN_PARTITE_SQ = 3      # partite con statistiche per tenere una squadra (medie)
+# Coppe nazionali (29/11/2026, regola fissa): le squadre giocano poche partite, quindi bastano 1 partita con statistiche per la competizione e per la squadra
+# (l'app fa la media tra campionato e coppa); il calendario entra SEMPRE, anche se la coppa non ha ancora statistiche (cosi' c'e' l'affidabilita' dalle formazioni).
+# id FotMob = elenco di aurora-src/src/data/domCups.js + EFL Trophy
+DOM_CUPS = {9305, 278, 149, 9067, 9490, 275, 254, 132, 133, 138, 134, 209, 145, 219, 141, 235, 198, 187, 186, 190, 180, 137, 183, 164, 177, 174, 151, 9441, 142}
+MIN_PARTITE_COMP_COPPA = 1
+MIN_PARTITE_SQ_COPPA = 1
+# Handicap delle divisioni sotto la massima serie (29/11/2026): stesso schema degli altri campionati (scaglioni da 0,05 ogni 3 posizioni del ranking dei campionati),
+# ranking Opta Power Rankings dei campionati (seconde divisioni comprese, theanalyst.com giugno 2025): Championship 6a, LaLiga 2 ~9a, Serie B 18a, 2. Bundesliga ~18a;
+# le altre divisioni non hanno un posto nel ranking pubblicato: stima per scaglioni (terza serie e inferiori 0,55; seconde serie di campionati medi 0,60).
+DIV_HANDI = {48: 0.85, 140: 0.80, 86: 0.65, 146: 0.65, 110: 0.60, 108: 0.60, 109: 0.55, 147: 0.55, 208: 0.55, 264: 0.60, 111: 0.65, 165: 0.60, 85: 0.60, 185: 0.60, 123: 0.55, 181: 0.55}
 
 
 # nomi brevi di FotMob -> nome dell'app (data.json: API-Football) per le squadre dei top 5 e di Champions/Europa League: "Brighton" e "Brighton & Hove Albion"
@@ -222,7 +232,7 @@ def main_tutte():
             continue
         cal = load(cp)
         nfin = sum(1 for r in cal.get("fix") or [] if r[7])
-        if nfin < MIN_PARTITE_COMP:
+        if nfin < MIN_PARTITE_COMP and fm not in DOM_CUPS:
             continue
         name, c = e.get("n") or str(fm), e.get("c") or ""
         women = is_women_comp(fm, name)
@@ -295,6 +305,16 @@ def main_tutte():
     out = {"leagues": {}, "players": [], "upd": [], "fix": {}, "nat": [], "order": []}
     deferred = []      # (ordine competizione, fm, sk, chiave, id giocatore, squadra, partite)
     nxt_all = {}
+
+    def add_fix(cal, tname, key):
+        """Partite ancora da giocare della competizione, per ogni squadra (calendario dell'affidabilita')."""
+        for r in cal.get("fix") or []:
+            hid, aid, utc, started, canc = str(r[2]), str(r[3]), r[4], r[6], r[8]
+            if started or canc or hid not in tname or aid not in tname or rome_day(utc) < today:
+                continue
+            dd = rome_day(utc)
+            nxt_all.setdefault(tname[hid], []).append((utc, [dd, tname[aid], 1, key]))
+            nxt_all.setdefault(tname[aid], []).append((utc, [dd, tname[hid], 0, key]))
     for pos, d in enumerate(cand):
         fm, sk, women = d["fm"], d["sk"], d["women"]
         key = SLUG.get(fm) or f"fm-{fm}"
@@ -328,23 +348,30 @@ def main_tutte():
                 tid, nm = side[str(pid)]
                 p = rows.setdefault(str(pid), {"n": nm, "t": tid, "ms": []})
                 p["ms"].append((utc, int(v.get("total_shots") or 0), int(v.get("ShotsOnTarget") or 0), int(round(mins)), starter_of(m, pid)))
-        if n_fin < MIN_PARTITE_COMP:
+        dom_cup = fm in DOM_CUPS
+        if n_fin < (MIN_PARTITE_COMP_COPPA if dom_cup else MIN_PARTITE_COMP):
             print(f"{d['name']} ({d['c']}): solo {n_fin} partite con statistiche, salto")
+            if dom_cup:
+                add_fix(cal, tname, key)   # coppa nazionale senza statistiche: il calendario serve lo stesso (affidabilita' dalle formazioni, media di campionato)
             continue
         teams, logos = {}, {}
         fmid = {v: k for k, v in tname.items()}
         for n, t in T.items():
             g = len(t["for"])
-            if g < MIN_PARTITE_SQ:
+            if g < (MIN_PARTITE_SQ_COPPA if dom_cup else MIN_PARTITE_SQ):
                 continue
             teams[n] = {"games": g, "totalFor": r3(sum(t["for"]) / g), "totalAgainst": r3(sum(t["ag"]) / g), "sotFor": r3(sum(t["sf"]) / g), "sotAgainst": r3(sum(t["sa"]) / g)}
             logos[n] = f"https://images.fotmob.com/image_resources/logo/teamlogo/{fmid[n]}.png"
-        if len(teams) < 2:
+        if len(teams) < (1 if dom_cup else 2):
             print(f"{d['name']} ({d['c']}): meno di 2 squadre con {MIN_PARTITE_SQ} partite, salto")
+            if dom_cup:
+                add_fix(cal, tname, key)
             continue
         vals = list(teams.values())
         avg = {k: r3(sum(v[k] for v in vals) / len(vals)) for k in ("totalFor", "totalAgainst", "sotFor", "sotAgainst")}
         handi = None if (d["c"] in NO_HANDI or d["c"] not in UEFA or d["cup"]) else HANDI.get(d["c"], 0.60)
+        if fm in DIV_HANDI and not d["cup"]:
+            handi = DIV_HANDI[fm]
         out["leagues"][key] = {"label": d["name"], "name": d["name"], "handicap": handi, "league_avg": avg, "logos": logos, "matches": n_fin, "restricted": False,
                                "season": sk.replace("-", "/"), "size": len(teams), "teams": teams, "country": d["c"], "cup": d["cup"], "women": women}
         out["order"].append(key)
@@ -352,13 +379,7 @@ def main_tutte():
             tn = tname[p["t"]]
             if tn in teams:
                 deferred.append((pos, fm, sk, key, pid, tn, p))
-        for r in cal.get("fix") or []:
-            hid, aid, utc, started, canc = str(r[2]), str(r[3]), r[4], r[6], r[8]
-            if started or canc or hid not in tname or aid not in tname or rome_day(utc) < today:
-                continue
-            dd = rome_day(utc)
-            nxt_all.setdefault(tname[hid], []).append((utc, [dd, tname[aid], 1, key]))
-            nxt_all.setdefault(tname[aid], []).append((utc, [dd, tname[hid], 0, key]))
+        add_fix(cal, tname, key)
         print(f"{d['name']} ({d['c']}) -> {key}: {n_fin} partite, {len(teams)} squadre")
     # un giocatore = un profilo: quello della prima competizione (campionato prima delle coppe) in cui ha giocato; profili.py ricalcola poi
     # campionato, coppe, ultime 5 e hit rate su tutte le sue competizioni

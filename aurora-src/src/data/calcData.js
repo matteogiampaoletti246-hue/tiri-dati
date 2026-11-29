@@ -55,7 +55,8 @@ export function buildCalcData() {
     Object.entries(src.teams || {}).forEach(([n, t]) => {
       teams[n] = { totalFor: t.totalFor, totalAgainst: t.totalAgainst, sotFor: t.sotFor, sotAgainst: t.sotAgainst };
     });
-    LD[k] = { label: src.label || src.name || k, teams, avg: h ? src.league_avg : null, strength: 1, hcap: h, cup: CUPS.includes(k), dcup: !!src.cup };
+    // dcup = coppa (anche internazionale, fuori dai campionati); dom = coppa NAZIONALE di un paese: media tra campionato e coppa (29/11/2026, vedi blendDomCup)
+    LD[k] = { label: src.label || src.name || k, teams, avg: h ? src.league_avg : null, strength: 1, hcap: h, cup: CUPS.includes(k), dcup: !!src.cup, dom: !!(src.cup && src.country && src.country !== 'INT') };
   });
 }
 
@@ -88,8 +89,27 @@ const domesticKey = (name) => ALL_KEYS.find((k) => !CUPS.includes(k) && LD[k] &&
 
 // valore squadra per un campo: in coppa è la media tra campionato (corretto per la forza del
 // campionato) e coppa, come nell'app originale.
+// Coppa NAZIONALE (Coppa Italia, DFB-Pokal, FA Cup...; regola fissa 29/11/2026): valore squadra = media tra il suo campionato (con l'handicap del ranking del
+// campionato, anche per le divisioni minori: Serie B, Championship...) e la sua media nella coppa; la media della COMPETIZIONE e' quella della coppa stessa.
+// Squadra senza partite in coppa (ancora non l'ha giocata): solo il campionato, sempre con la media della coppa come riferimento.
+function blendDomCup(key, name, field) {
+  const L = LD[key];
+  const t = L.teams[name];
+  const cupVal = t ? t[field] : null;
+  const cupAvg = lgAvg(key, field);
+  const dk = domesticKey(name);
+  if (!dk) return cupVal == null ? null : { v: cupVal, avg: cupAvg, str: 1, cup: true, domKey: null, cupVal };
+  const hc = LD[dk].hcap;
+  const dv0 = LD[dk].teams[name][field];
+  const dv = hc ? (/Against$/.test(field) ? dv0 / hc : dv0 * hc) : dv0;
+  const da = lgAvg(dk, field);
+  const domAdj = adj(dv, da, LD[dk].strength || 1);
+  return { v: cupVal == null ? domAdj : (domAdj + cupVal) / 2, avg: cupAvg > 0 ? cupAvg : da, str: 1, cup: true, domKey: dk, domVal: dv, cupVal };
+}
+
 function blend(key, name, field) {
   const L = LD[key];
+  if (L && L.dom) return blendDomCup(key, name, field);
   if (!L || !L.teams[name]) return null;
   const t = L.teams[name];
   const avg = lgAvg(key, field);
@@ -141,13 +161,16 @@ export function teamShots(teamId, leagueId) {
   const aTot = blend(leagueId, name, 'totalAgainst');
   const aSot = blend(leagueId, name, 'sotAgainst');
   const dom = domesticKey(name);
-  const own = LD[leagueId].cup ? dom : leagueId;
+  const domCup = !!LD[leagueId].dom;
+  const own = LD[leagueId].cup || domCup ? dom : leagueId;
   const sTot = own ? split(name, own, 'sh', 0) : null;
   const sSot = own ? split(name, own, 'st', 0) : null;
   const aSplitTot = own ? split(name, own, 'sh', 1) : null;
   const aSplitSot = own ? split(name, own, 'st', 1) : null;
-  const cup = LD[leagueId].cup;
-  const size = Object.keys(LD[leagueId].teams).length;
+  const cup = LD[leagueId].cup || domCup;
+  // coppa nazionale: posizione e dimensione sono quelle del campionato della squadra (nella coppa le squadre hanno 1-3 partite)
+  const rl = domCup && dom ? dom : leagueId;
+  const size = Object.keys(LD[rl].teams).length;
 
   return {
     leagueId,
@@ -158,12 +181,12 @@ export function teamShots(teamId, leagueId) {
     against: { totali: aTot.v, inPorta: aSot.v, casa: { totali: aSplitTot && aSplitTot.casa, inPorta: aSplitSot && aSplitSot.casa }, trasferta: { totali: aSplitTot && aSplitTot.trasferta, inPorta: aSplitSot && aSplitSot.trasferta } },
     avg: { for: { totali: fTot.avg, inPorta: fSot.avg }, against: { totali: aTot.avg, inPorta: aSot.avg } },
     // posizione nella statistica DENTRO la competizione scelta, anche in coppa (Champions/Europa: tra le squadre della coppa) — 23/11/2026
-    rankFor: ranks(leagueId, 'totalFor')[name],
-    rankAgainst: ranks(leagueId, 'totalAgainst')[name],
-    rankSotFor: ranks(leagueId, 'sotFor')[name],
-    rankSotAgainst: ranks(leagueId, 'sotAgainst')[name],
+    rankFor: ranks(rl, 'totalFor')[name],
+    rankAgainst: ranks(rl, 'totalAgainst')[name],
+    rankSotFor: ranks(rl, 'sotFor')[name],
+    rankSotAgainst: ranks(rl, 'sotAgainst')[name],
     breakdown: cup ? { for: fTot, against: aTot } : null,
-    raw: { for: LD[leagueId].teams[name], against: LD[leagueId].teams[name] },
+    raw: { for: LD[rl].teams[name], against: LD[rl].teams[name] },
   };
 }
 
@@ -172,6 +195,7 @@ export const rankNote = (stats, mode) => {
   if (stats.cup) {
     const b = stats.breakdown[mode];
     if (!b.domKey) return `Campionato non presente nel database: uso la sola media di coppa (${comma(b.cupVal, 2)})`;
+    if (b.cupVal == null) return `Media di campionato (${comma(b.domVal, 2)}): la squadra non ha ancora partite in coppa`;
     return `Media tra campionato (${comma(b.domVal, 2)}) e coppa (${comma(b.cupVal, 2)})`;
   }
   const rank = mode === 'against' ? stats.rankAgainst : stats.rankFor;
@@ -196,6 +220,8 @@ export const adjustedValue = (value, avg, strength) => (value > 0 && strength < 
 
 // campionato in cui cercare una squadra (prima quello indicato, poi i nazionali, poi le coppe)
 export function pickLeagueKey(name, prefer) {
+  // coppa nazionale della partita: vale sempre (anche per la squadra senza partite in coppa, purche' abbia un campionato)
+  if (prefer && LD[prefer] && LD[prefer].dom && (LD[prefer].teams[name] || domesticKey(name))) return prefer;
   const order = [];
   if (prefer) order.push(prefer);
   ALL_KEYS.forEach((k) => {
@@ -206,6 +232,9 @@ export function pickLeagueKey(name, prefer) {
   });
   return order.find((k) => LD[k] && LD[k].teams[name]) || null;
 }
+
+// competizione preferita per le medie squadra di una partita: coppa europea o coppa nazionale (con i suoi dati), altrimenti nessuna (campionato)
+export const cupPref = (fx) => (fx && (fx.cup || (LD[fx.comp] && LD[fx.comp].dom)) ? fx.comp : null);
 
 // handicap dei campionati minori applicato alla media del GIOCATORE (solo nel calcolo, solo per la riga del suo campionato, a meta' forza): 1 = nessuno
 export const playerLeagueHcap = (teamName) => {

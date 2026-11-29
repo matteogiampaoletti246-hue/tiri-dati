@@ -1,6 +1,6 @@
 // Calcolo unico dell'affidabilità di un giocatore: lo usano sia il Calcolatore sia la Home / schede giocatore.
 import { teamByName } from './teams';
-import { NATIONS_KEYS, nextFixture, playerLeagueHcap, pickLeagueKey, prefillShots, teamCupKey, teamShots } from './calcData';
+import { NATIONS_KEYS, cupPref, nextFixture, playerLeagueHcap, pickLeagueKey, prefillShots, teamCupKey, teamShots } from './calcData';
 import { hitOk, HIT_OPTIONS, SEASON_COMPETITIONS, computeFoulsResult, computePlayerResult, parseDash, parseNum } from '@/lib/calc';
 import { teamById } from './teams';
 import { isDomCupKey } from './domCups';
@@ -88,7 +88,7 @@ export function fillFrom(f, p, fam, fx) {
     if (a && a[0] > 0 && a[3] > 0) season[key] = { tiri: String(Math.round((a[1 + k] / a[0]) * 100) / 100), minuti: String(Math.round(a[3] / a[0])) };
   });
   const own = teamByName(p.teamName);
-  const ownKey = pickLeagueKey(p.teamName, fx && fx.cup ? fx.comp : null);
+  const ownKey = pickLeagueKey(p.teamName, cupPref(fx));
   const team = { leagueId: ownKey || 'serie-a', id: own ? own.id : null, totali: '', inPorta: '' };
   if (own && ownKey) Object.assign(team, prefillShots(teamShots(own.id, ownKey), 'for'));
   let opp = f.opp;
@@ -96,7 +96,7 @@ export function fillFrom(f, p, fam, fx) {
   let competizione = f.competizione;
   if (fx) {
     const o = teamByName(fx.opp);
-    const oKey = pickLeagueKey(fx.opp, fx.cup ? fx.comp : null);
+    const oKey = pickLeagueKey(fx.opp, cupPref(fx));
     opp = { leagueId: oKey || 'serie-a', id: o ? o.id : null, totali: '', inPorta: '' };
     if (o && oKey) Object.assign(opp, prefillShots(teamShots(o.id, oKey), 'against'));
     sede = fx.home ? 'casa' : 'trasferta';
