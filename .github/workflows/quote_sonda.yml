@@ -1,0 +1,13 @@
+name: Sonda raggiungibilita siti quote
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  sonda:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - run: |
+          for u in "https://betting.sisal.it/api/lettura-palinsesto-sport/palinsesto/prematch/schedaManifestazione/0/1-209" "https://www.sisal.it/scommesse-matchpoint" "https://sportium.it/scommesse/prematch/calcio/1/palinsesto/home" "https://api.sportium.it/api/Palinsesto/GetNextEvents?sport_id=1&types=1&top_n=10" "https://www.goldbet.it/scommesse/sport/calcio/italia/serie-a"; do
+            echo "$u -> $(curl -s -o /dev/null -m 25 -w '%{http_code} %{size_download}' -A 'Mozilla/5.0' "$u")"
+          done
