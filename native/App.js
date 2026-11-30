@@ -118,8 +118,18 @@ function promoOf(rows) {
   for (const m of rows) { const c = META.comps[m[1]]; if (!c) continue; if (c.open) return null; if (!FRIENDLY.test(c.name || '')) seen.add(m[1]); }
   return new Set([...seen].sort((a, b) => prOf(META.comps[a]) - prOf(META.comps[b])).slice(0, PROMO_N));
 }
+// Coppe nazionali dei top campionati (esclusa la Francia, regola fissa 30/11/2026): se il campionato non gioca ma la coppa si', la coppa sale in cima, aperta
+// (id FotMob campionato -> coppe: Serie A -> Coppa Italia, Premier -> EFL Cup e FA Cup, LaLiga -> Copa del Rey, Bundesliga -> DFB Pokal)
+const PIN_CUPS = { 55: [141], 47: [133, 132], 87: [138], 54: [209] };
+function pinnedCups(rows) {
+  const seen = new Set(rows.map((m) => Number(m[1])));
+  const out = new Set();
+  Object.entries(PIN_CUPS).forEach(([lg, cups]) => { if (!seen.has(Number(lg))) cups.forEach((c) => { if (seen.has(c)) out.add(c); }); });
+  return out;
+}
 function groupsOf(rows, filter) {
   const promo = promoOf(rows);
+  const pin = pinnedCups(rows);
   const up = [];
   const by = new Map();
   rows.forEach((m) => {
@@ -133,7 +143,7 @@ function groupsOf(rows, filter) {
     if (!c) return;
     const g = { fm, c, matches: ms.sort((a, b) => (a[2] < b[2] ? -1 : 1)) };
     // promossa: aperta, con la tinta della sua finestra (bandiera del paese, come la pagina partita)
-    if (promo && promo.has(fm)) { up.push({ ...g, open: true, tint: (c.solo < 0 && META.tints && META.tints[c.fc]) || c.tint }); return; }
+    if ((promo && promo.has(fm)) || pin.has(Number(fm))) { up.push({ ...g, open: true, tint: (c.solo < 0 && META.tints && META.tints[c.fc]) || c.tint }); return; }
     if (c.solo >= 0) { top.push(g); return; }
     const k = c.cc || `N:${c.country}`;
     if (!countries.has(k)) countries.set(k, { k, flag: c.flag, fc: c.fc || '', tint: (META.tints && META.tints[c.fc]) || '', name: c.country || '', comps: [] });
