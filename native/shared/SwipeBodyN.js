@@ -36,8 +36,12 @@ export default function SwipeBodyN({ index, count, onIndex, pos, render }) {
       if (innerPagerTouch.value) { st.fail(); return; }
       const t = e.allTouches[0]; if (!t) return;
       const dx = t.absoluteX - ox.value, dy = t.absoluteY - oy.value;
-      if (Math.abs(dy) > 14) st.fail();
-      else if (dx < -12 || (index > 0 && dx > 12)) st.activate();
+      const ax = Math.abs(dx), ay = Math.abs(dy);
+      // precedenza allo scorrimento verticale: appena il dito va piu' in verticale che di lato il gesto cede subito e la pagina scorre libera
+      // (prima bastavano 12 px di deriva laterale entro 14 px verticali per bloccare la pagina)
+      if (ay > 8 && ay > ax) st.fail();
+      else if (ax > 12 && ax > ay * 1.6 && (dx < 0 || index > 0)) st.activate();
+      else if (ay > 14) st.fail();
     })
     .onTouchesUp(() => { pagerTouch.value = 0; })
     .onFinalize(() => { pagerTouch.value = 0; })

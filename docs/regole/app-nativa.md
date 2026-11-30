@@ -316,3 +316,7 @@ Come nel sito: il filtro delle linee (`Segmented fit pad={10}`) prende lo spazio
 ## Ritorno dal background: le partite aperte non si svuotano (21/11/2026)
 - Al ritorno nell'app `bootShared` puo' ricostruire i dati (file arrivato a meta'). `buildMatches` tiene cio' che le partite gia' aperte avevano ricevuto dopo l'avvio (formazioni, statistiche, live, eventi, stato piu' avanti) e lascia registrate le partite aggiunte al volo (archivio, campionati aggiunti). Mai uno stato che torna indietro (live -> in programma).
 - Pagina partita (nativa): se la partita risulta svuotata (non in programma e senza `fm`, dettaglio o formazioni) si riprepara subito, al massimo 5 giri.
+
+## App nativa: scorrimento verticale sempre libero (regola fissa, 30/11/2026)
+- I gesti laterali (giorni della Home in `App.js`, schede `SwipeBodyN`, giorni `DayNav`) sono a attivazione manuale e cedono subito allo scorrimento: `fail` appena il dito va piu' in verticale che di lato (>8 px), `activate` solo se il movimento e' orizzontale (>1,6 volte il verticale). Prima 10-12 px di deriva laterale entro 14-28 px verticali bloccavano la pagina.
+- Tendina Competizione del Calcolatore (`Select` in `pages/CalcPlayer.js`): dentro il cerchio bianco il logo e' la versione originale per sfondo chiaro (Champions, Europa League, Premier... scuri), mai bianca; sulla pillola scura resta la versione chiara.

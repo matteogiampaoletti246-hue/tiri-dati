@@ -125,8 +125,12 @@ function ChipList({ C, value, onChange, max = 5 }) {
 // tendina a scelta (valore linea, hit rate, competizione): si apre sotto la pillola
 function Select({ C, value, options, onChange, placeholder }) {
   const rich = options.some((o) => o.comp);
-  const logo = (o, size) => (o.comp && o.comp.logo ? <CompLogo uri={o.comp.logo} size={size} C={C} bare /> : <Text style={{ color: o.color || '#fff', fontSize: 11, fontWeight: '700' }}>{String(o.label).slice(0, 2).toUpperCase()}</Text>);
-  const opts = rich ? options.map((o) => ({ ...o, logoNode: logo(o, 28) })) : options;
+  // onWhite = logo dentro il cerchio bianco delle voci della tendina: versione originale per sfondo chiaro (Champions, Europa League, Premier... scure, mai bianche);
+  // sulla pillola (sfondo scuro) resta la versione chiara "bare"
+  const logo = (o, size, onWhite) => (o.comp && o.comp.logo
+    ? <CompLogo uri={o.comp.logo} size={size} C={onWhite ? { ...C, dark: false } : C} bare={!onWhite} />
+    : <Text style={{ color: onWhite ? '#0B1A3A' : o.color || '#fff', fontSize: 11, fontWeight: '700' }}>{String(o.label).slice(0, 2).toUpperCase()}</Text>);
+  const opts = rich ? options.map((o) => ({ ...o, logoNode: logo(o, 28, true) })) : options;
   return <Dropdown C={C} fill options={opts} value={value} onChange={onChange} placeholder={placeholder || '—'} pillKey="label"
     icon={options.some((o) => o.ic) ? (o, col) => (o.ic ? <StatIconN k={o.ic} size={20} color={col} /> : null) : rich ? (o) => logo(o, 24) : undefined} />;
 }

@@ -1490,7 +1490,18 @@ function Screen({ onTheme, onReset, themePref }) {
   };
 
   // swipe tra i giorni: parte anche mentre la lista scorre in verticale o l'animazione precedente non e' finita
-  const pan = useMemo(() => Gesture.Pan().activeOffsetX([-10, 10]).failOffsetY([-28, 28])
+  // attivazione a mano: il gesto e' dei giorni solo se il dito va piu' di lato che in verticale (prima 10 px di deriva laterale entro 28 verticali
+  // bloccavano lo scorrimento della lista); parte comunque anche mentre la lista scorre
+  const hpx = useSharedValue(0); const hpy = useSharedValue(0);
+  const pan = useMemo(() => Gesture.Pan().manualActivation(true)
+    .onTouchesDown((e) => { const t = e.allTouches[0]; if (t) { hpx.value = t.absoluteX; hpy.value = t.absoluteY; } })
+    .onTouchesMove((e, st) => {
+      const t = e.allTouches[0]; if (!t) return;
+      const ax = Math.abs(t.absoluteX - hpx.value), ay = Math.abs(t.absoluteY - hpy.value);
+      if (ay > 8 && ay > ax) st.fail();
+      else if (ax > 10 && ax > ay * 1.6) st.activate();
+      else if (ay > 28) st.fail();
+    })
     .onStart(() => { cancelAnimation(x); x0.value = x.value; runOnJS(cancelWant)(); })
     .onUpdate((e) => {
       let v = x0.value - e.translationX / W;
@@ -1503,7 +1514,7 @@ function Screen({ onTheme, onReset, themePref }) {
       t = Math.max(base - 1, Math.min(base + 1, t));
       t = Math.max(0, Math.min(N - 1, t));
       x.value = withTiming(t, { duration: 240, easing: Easing.out(Easing.cubic) });
-    }), [x, x0, N, epoch]);
+    }), [x, x0, hpx, hpy, N, epoch]);
 
   // bordo sinistro: scorrimento indietro dalla pagina web
   const bx = useSharedValue(0); const by = useSharedValue(0); const sheetSV = useSharedValue(0);

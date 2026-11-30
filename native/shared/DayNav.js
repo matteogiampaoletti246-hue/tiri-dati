@@ -62,8 +62,11 @@ export function DayPagerN({ count, index, onIndex, x, render }) {
       if (innerPagerTouch.value) { st.fail(); return; }
       const t = e.allTouches[0]; if (!t) return;
       const dx = t.absoluteX - ox.value, dy = t.absoluteY - oy.value;
-      if (Math.abs(dy) > 28) st.fail();
-      else if (dx < -10 || (index > 0 && dx > 10)) st.activate();
+      const ax = Math.abs(dx), ay = Math.abs(dy);
+      // precedenza allo scorrimento verticale (vedi SwipeBodyN): niente blocco della pagina per una deriva laterale del dito
+      if (ay > 8 && ay > ax) st.fail();
+      else if (ax > 10 && ax > ay * 1.6 && (dx < 0 || index > 0)) st.activate();
+      else if (ay > 28) st.fail();
     })
     .onTouchesUp(() => { pagerTouch.value = 0; })
     .onFinalize(() => { pagerTouch.value = 0; })
