@@ -506,6 +506,8 @@ def main():
                     same["fo"], same["fs"], same["fm"], same["st"] = x[6], x[7], x[1], x[10]
                     if tr:
                         same["k"] = "c" if x[1] in CUPK else ("l" if x[1] == dl else "o")
+                    elif x[1] in DOM_CUPS:
+                        same["k"] = "c"
                     continue
                 if not x[8]:
                     continue        # partita senza tiri (solo LiveScore): non entra nei conteggi dei tiri
