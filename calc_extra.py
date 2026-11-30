@@ -149,10 +149,10 @@ MIN_PARTITE_SQ = 3      # partite con statistiche per tenere una squadra (medie)
 DOM_CUPS = {9305, 278, 149, 9067, 9490, 275, 254, 132, 133, 138, 134, 209, 145, 219, 141, 235, 198, 187, 186, 190, 180, 137, 183, 164, 177, 174, 151, 9441, 142}
 MIN_PARTITE_COMP_COPPA = 1
 MIN_PARTITE_SQ_COPPA = 1
-# Handicap delle divisioni sotto la massima serie (29/11/2026): stesso schema degli altri campionati (scaglioni da 0,05 ogni 3 posizioni del ranking dei campionati),
-# ranking Opta Power Rankings dei campionati (seconde divisioni comprese, theanalyst.com giugno 2025): Championship 6a, LaLiga 2 ~9a, Serie B 18a, 2. Bundesliga ~18a;
-# le altre divisioni non hanno un posto nel ranking pubblicato: stima per scaglioni (terza serie e inferiori 0,55; seconde serie di campionati medi 0,60).
-DIV_HANDI = {48: 0.85, 140: 0.80, 86: 0.65, 146: 0.65, 110: 0.60, 108: 0.60, 109: 0.55, 147: 0.55, 208: 0.55, 264: 0.60, 111: 0.65, 165: 0.60, 85: 0.60, 185: 0.60, 123: 0.55, 181: 0.55}
+# Handicap delle divisioni sotto la massima serie (29/11/2026): dalla CLASSIFICA DEI CAMPIONATI (classifica_campionati.json, Opta Power Rankings,
+# `handicap_campionati.py`): primi 5 senza handicap, poi -0,05 ogni 3 posizioni da 0,85 fino al minimo 0,50. Qui solo l'elenco delle divisioni minori.
+from handicap_campionati import handicap_campionato
+DIV_HANDI = {fm: handicap_campionato(fm) for fm in (48, 140, 86, 146, 110, 108, 109, 147, 208, 264, 111, 165, 85, 185, 123, 181)}
 
 
 # nomi brevi di FotMob -> nome dell'app (data.json: API-Football) per le squadre dei top 5 e di Champions/Europa League: "Brighton" e "Brighton & Hove Albion"
