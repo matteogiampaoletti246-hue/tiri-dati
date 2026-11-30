@@ -5,10 +5,10 @@
    "handicap": 0.65,
    "label": "Bundesliga (AUT)",
    "league_avg": {
-    "sotAgainst": 3.41,
-    "sotFor": 6.205,
-    "totalAgainst": 11.308,
-    "totalFor": 18.128
+    "sotAgainst": 3.524,
+    "sotFor": 6.119,
+    "totalAgainst": 11.429,
+    "totalFor": 18.024
    },
    "logo": "https://cdn.pitchapi.dev/images/leagues/ab03095cf3cc559226c13cadabffdede1ed5217913c05fa4d1bb5a0e612176fd.webp",
    "logos": {
@@ -16,7 +16,7 @@
     "Salzburg": "https://cdn.pitchapi.dev/images/teams/4005f060b534d25f4c041f7cfb9bd85860fcfac123d6db20ec4161fe6bacd761.webp",
     "Sturm Graz": "https://cdn.pitchapi.dev/images/teams/b8c2144240c8ec6c3c13421724548b48d5c33ad8ac69fe0d444c73e4541267af.webp"
    },
-   "matches": 35,
+   "matches": 37,
    "matches_without_stats": 0,
    "name": "Bundesliga",
    "restricted": true,
@@ -24,25 +24,25 @@
    "size": 3,
    "teams": {
     "LASK": {
-     "games": 13,
-     "sotAgainst": 3.231,
-     "sotFor": 6.538,
-     "totalAgainst": 8.769,
-     "totalFor": 19.538
+     "games": 14,
+     "sotAgainst": 3.357,
+     "sotFor": 6.5,
+     "totalAgainst": 8.857,
+     "totalFor": 19.786
     },
     "Salzburg": {
-     "games": 13,
-     "sotAgainst": 3.154,
-     "sotFor": 7.0,
-     "totalAgainst": 12.154,
-     "totalFor": 18.231
+     "games": 14,
+     "sotAgainst": 3.357,
+     "sotFor": 6.857,
+     "totalAgainst": 12.929,
+     "totalFor": 17.643
     },
     "Sturm Graz": {
-     "games": 13,
-     "sotAgainst": 3.846,
-     "sotFor": 5.077,
-     "totalAgainst": 13.0,
-     "totalFor": 16.615
+     "games": 14,
+     "sotAgainst": 3.857,
+     "sotFor": 5.0,
+     "totalAgainst": 12.5,
+     "totalFor": 16.643
     }
    }
   },
@@ -50,10 +50,10 @@
    "country": "GER",
    "label": "Bundesliga",
    "league_avg": {
-    "sotAgainst": 5.276,
-    "sotFor": 5.317,
-    "totalAgainst": 15.346,
-    "totalFor": 15.452
+    "sotAgainst": 5.298,
+    "sotFor": 5.298,
+    "totalAgainst": 15.434,
+    "totalFor": 15.434
    },
    "logo": "https://cdn.pitchapi.dev/images/leagues/f798d3b662336f2336cbd121d4e83958ae3205fb9922b6716e2e9bd5eb7c6050.webp",
    "logos": {
@@ -76,7 +76,7 @@
     "VfB Stuttgart": "https://cdn.pitchapi.dev/images/teams/3e4064e2cf85702db11b273fb3d69d3bad241733eba932255961f48a2a08b452.webp",
     "Werder Bremen": "https://cdn.pitchapi.dev/images/teams/9d49871d125a1287776ac7b6707f594a67dcb299298a7ca069c68dd3863cb861.webp"
    },
-   "matches": 96,
+   "matches": 99,
    "matches_without_stats": 0,
    "name": "Bundesliga",
    "restricted": false,
@@ -91,18 +91,18 @@
      "totalFor": 14.818
     },
     "Augsburg": {
-     "games": 10,
-     "sotAgainst": 6.1,
-     "sotFor": 6.9,
-     "totalAgainst": 17.2,
-     "totalFor": 17.2
+     "games": 11,
+     "sotAgainst": 5.909,
+     "sotFor": 7.0,
+     "totalAgainst": 16.818,
+     "totalFor": 17.364
     },
     "Bayer Leverkusen": {
-     "games": 10,
-     "sotAgainst": 4.1,
-     "sotFor": 6.4,
-     "totalAgainst": 12.5,
-     "totalFor": 18.5
+     "games": 11,
+     "sotAgainst": 4.091,
+     "sotFor": 6.455,
+     "totalAgainst": 12.545,
+     "totalFor": 19.091
     },
     "Bayern München": {
      "games": 11,
@@ -112,11 +112,11 @@
      "totalFor": 21.818
     },
     "Borussia Dortmund": {
-     "games": 10,
-     "sotAgainst": 3.5,
-     "sotFor": 5.3,
-     "totalAgainst": 12.6,
-     "totalFor": 15.5
+     "games": 11,
+     "sotAgainst": 3.818,
+     "sotFor": 5.182,
+     "totalAgainst": 13.727,
+     "totalFor": 15.273
     },
     "Borussia Mönchengladbach": {
      "games": 11,
@@ -140,11 +140,11 @@
      "totalFor": 12.273
     },
     "Freiburg": {
-     "games": 10,
-     "sotAgainst": 3.1,
-     "sotFor": 4.8,
-     "totalAgainst": 10.1,
-     "totalFor": 15.2
+     "games": 11,
+     "sotAgainst": 3.364,
+     "sotFor": 4.636,
+     "totalAgainst": 10.636,
+     "totalFor": 15.0
     },
     "Hamburger SV": {
      "games": 11,
@@ -154,11 +154,11 @@
      "totalFor": 11.909
     },
     "Hoffenheim": {
-     "games": 10,
-     "sotAgainst": 4.4,
-     "sotFor": 5.1,
-     "totalAgainst": 15.3,
-     "totalFor": 17.4
+     "games": 11,
+     "sotAgainst": 4.727,
+     "sotFor": 5.0,
+     "totalAgainst": 15.636,
+     "totalFor": 17.0
     },
     "Mainz 05": {
      "games": 11,
@@ -175,11 +175,11 @@
      "totalFor": 14.0
     },
     "RB Leipzig": {
-     "games": 10,
-     "sotAgainst": 6.5,
-     "sotFor": 7.2,
-     "totalAgainst": 13.9,
-     "totalFor": 18.7
+     "games": 11,
+     "sotAgainst": 6.182,
+     "sotFor": 7.091,
+     "totalAgainst": 13.818,
+     "totalFor": 18.455
     },
     "Schalke 04": {
      "games": 11,
@@ -525,16 +525,16 @@
    "handicap": 0.65,
    "label": "HNL (CRO)",
    "league_avg": {
-    "sotAgainst": 3.308,
-    "sotFor": 6.923,
-    "totalAgainst": 9.077,
-    "totalFor": 20.692
+    "sotAgainst": 3.214,
+    "sotFor": 6.786,
+    "totalAgainst": 8.786,
+    "totalFor": 20.143
    },
    "logo": "https://cdn.pitchapi.dev/images/leagues/4465aea105839a24f2d53ead9c53bda99ad9ac5ef046d92dd47db55804698e1a.webp",
    "logos": {
     "Dinamo Zagreb": "https://cdn.pitchapi.dev/images/teams/156d34e6aa49318bc7cca25f3d06df36a7d09c4651d715fc5dd4dfca4a81ff65.webp"
    },
-   "matches": 13,
+   "matches": 14,
    "matches_without_stats": 0,
    "name": "HNL",
    "restricted": true,
@@ -542,11 +542,11 @@
    "size": 1,
    "teams": {
     "Dinamo Zagreb": {
-     "games": 13,
-     "sotAgainst": 3.308,
-     "sotFor": 6.923,
-     "totalAgainst": 9.077,
-     "totalFor": 20.692
+     "games": 14,
+     "sotAgainst": 3.214,
+     "sotFor": 6.786,
+     "totalAgainst": 8.786,
+     "totalFor": 20.143
     }
    }
   },
@@ -555,10 +555,10 @@
    "handicap": 0.75,
    "label": "1. Liga (CZE)",
    "league_avg": {
-    "sotAgainst": 3.333,
-    "sotFor": 5.645,
-    "totalAgainst": 11.511,
-    "totalFor": 17.178
+    "sotAgainst": 3.271,
+    "sotFor": 5.708,
+    "totalAgainst": 11.437,
+    "totalFor": 17.334
    },
    "logo": "https://cdn.pitchapi.dev/images/leagues/6663e17874784ca64814cbe92ad8abf528efeaed372f46eee0e4109890b1afc0.webp",
    "logos": {
@@ -566,7 +566,7 @@
     "Sparta Prague": "https://cdn.pitchapi.dev/images/teams/83110e344a5a5bfa92691b7abc038174e25dc66146f033631a31c9ff9a4b6d7b.webp",
     "Viktoria Plzeň": "https://cdn.pitchapi.dev/images/teams/786d8290c958c4b312b4c64ad9293e7e29ef4a0b2b0a97fa3f33efbeb8f9c80d.webp"
    },
-   "matches": 42,
+   "matches": 45,
    "matches_without_stats": 0,
    "name": "1. Liga",
    "restricted": true,
@@ -574,25 +574,25 @@
    "size": 3,
    "teams": {
     "Slavia Prague": {
-     "games": 15,
-     "sotAgainst": 2.0,
-     "sotFor": 6.0,
-     "totalAgainst": 9.2,
-     "totalFor": 19.333
+     "games": 16,
+     "sotAgainst": 2.062,
+     "sotFor": 6.062,
+     "totalAgainst": 9.25,
+     "totalFor": 19.438
     },
     "Sparta Prague": {
-     "games": 15,
-     "sotAgainst": 3.867,
-     "sotFor": 6.067,
-     "totalAgainst": 11.533,
-     "totalFor": 16.867
+     "games": 16,
+     "sotAgainst": 3.812,
+     "sotFor": 6.062,
+     "totalAgainst": 11.812,
+     "totalFor": 16.438
     },
     "Viktoria Plzeň": {
-     "games": 15,
-     "sotAgainst": 4.133,
-     "sotFor": 4.867,
-     "totalAgainst": 13.8,
-     "totalFor": 15.333
+     "games": 16,
+     "sotAgainst": 3.938,
+     "sotFor": 5.0,
+     "totalAgainst": 13.25,
+     "totalFor": 16.125
     }
    }
   },
@@ -601,17 +601,17 @@
    "handicap": 0.8,
    "label": "Ekstraklasa",
    "league_avg": {
-    "sotAgainst": 4.536,
-    "sotFor": 5.464,
-    "totalAgainst": 13.214,
-    "totalFor": 16.785
+    "sotAgainst": 4.567,
+    "sotFor": 5.434,
+    "totalAgainst": 13.1,
+    "totalFor": 17.034
    },
    "logo": "https://cdn.pitchapi.dev/images/leagues/2289755df60e9dd84b250dab0fe6d1927b7c92f7ad81e1b311c633b8e234af22.webp",
    "logos": {
     "Jagiellonia Białystok": "https://cdn.pitchapi.dev/images/teams/47e1867f61861e48792173502c2a38955d41403b5a2e2e9297259602d2a93ec2.webp",
     "Lech Poznań": "https://cdn.pitchapi.dev/images/teams/fd3bdf85190407a7f7bb4182d58a1240186a2b105c4af98b4278d48aadd119ff.webp"
    },
-   "matches": 27,
+   "matches": 29,
    "matches_without_stats": 0,
    "name": "Ekstraklasa",
    "restricted": true,
@@ -619,18 +619,18 @@
    "size": 2,
    "teams": {
     "Jagiellonia Białystok": {
-     "games": 14,
-     "sotAgainst": 5.143,
-     "sotFor": 4.357,
-     "totalAgainst": 15.071,
-     "totalFor": 15.214
+     "games": 15,
+     "sotAgainst": 5.067,
+     "sotFor": 4.4,
+     "totalAgainst": 14.6,
+     "totalFor": 16.067
     },
     "Lech Poznań": {
-     "games": 14,
-     "sotAgainst": 3.929,
-     "sotFor": 6.571,
-     "totalAgainst": 11.357,
-     "totalFor": 18.357
+     "games": 15,
+     "sotAgainst": 4.067,
+     "sotFor": 6.467,
+     "totalAgainst": 11.6,
+     "totalFor": 18.0
     }
    }
   },
@@ -639,10 +639,10 @@
    "handicap": 0.85,
    "label": "Eredivisie",
    "league_avg": {
-    "sotAgainst": 4.114,
-    "sotFor": 6.404,
-    "totalAgainst": 11.319,
-    "totalFor": 17.822
+    "sotAgainst": 4.125,
+    "sotFor": 6.286,
+    "totalAgainst": 11.286,
+    "totalFor": 17.839
    },
    "logo": "https://cdn.pitchapi.dev/images/leagues/cd4ca82beee5e39109d10d15ddc619df0948f8cb4af588820111ec4e210db9b3.webp",
    "logos": {
@@ -651,7 +651,7 @@
     "NEC Nijmegen": "https://cdn.pitchapi.dev/images/teams/f613e43094de4e468b9b1708d16725a8789e407c4f73c9989cf4b1b551f446fd.webp",
     "PSV Eindhoven": "https://cdn.pitchapi.dev/images/teams/e89b7540c69dc8b8a7b32bc58f807d304e60d8223890a76a60beaef26980e882.webp"
    },
-   "matches": 49,
+   "matches": 52,
    "matches_without_stats": 0,
    "name": "Eredivisie",
    "restricted": true,
@@ -659,25 +659,25 @@
    "size": 4,
    "teams": {
     "AZ Alkmaar": {
-     "games": 13,
-     "sotAgainst": 3.077,
-     "sotFor": 6.308,
-     "totalAgainst": 9.846,
-     "totalFor": 16.923
+     "games": 14,
+     "sotAgainst": 3.071,
+     "sotFor": 6.214,
+     "totalAgainst": 9.857,
+     "totalFor": 17.357
     },
     "Feyenoord": {
-     "games": 13,
-     "sotAgainst": 4.154,
-     "sotFor": 7.385,
-     "totalAgainst": 12.231,
-     "totalFor": 18.923
+     "games": 14,
+     "sotAgainst": 4.214,
+     "sotFor": 7.143,
+     "totalAgainst": 12.071,
+     "totalFor": 18.714
     },
     "NEC Nijmegen": {
-     "games": 13,
-     "sotAgainst": 4.154,
-     "sotFor": 4.923,
-     "totalAgainst": 11.769,
-     "totalFor": 16.154
+     "games": 14,
+     "sotAgainst": 4.143,
+     "sotFor": 4.786,
+     "totalAgainst": 11.786,
+     "totalFor": 16.0
     },
     "PSV Eindhoven": {
      "games": 14,
@@ -1002,10 +1002,10 @@
    "handicap": 0.8,
    "label": "Super League 1 (GRE)",
    "league_avg": {
-    "sotAgainst": 3.436,
-    "sotFor": 5.03,
-    "totalAgainst": 11.13,
-    "totalFor": 15.118
+    "sotAgainst": 3.409,
+    "sotFor": 5.061,
+    "totalAgainst": 11.424,
+    "totalFor": 15.023
    },
    "logo": "https://cdn.pitchapi.dev/images/leagues/aa6a914490792f6f8c2e59184934e3b1913f63d8becaa4a50c8a4e32c297eaf2.webp",
    "logos": {
@@ -1013,7 +1013,7 @@
     "OFI Crete": "https://cdn.pitchapi.dev/images/teams/aa9039a0708e4abc0ffb051bd797d785c097ca5cb2fab9218058f9eb34def5bf.webp",
     "Olympiacos": "https://cdn.pitchapi.dev/images/teams/ea1fefc2563aefd76618df1445958002c0e5a43626a3e4a9054d99ade2d224df.webp"
    },
-   "matches": 30,
+   "matches": 33,
    "matches_without_stats": 0,
    "name": "Super League 1",
    "restricted": true,
@@ -1021,25 +1021,25 @@
    "size": 3,
    "teams": {
     "AEK Athens": {
-     "games": 10,
-     "sotAgainst": 2.4,
-     "sotFor": 6.0,
-     "totalAgainst": 9.3,
-     "totalFor": 17.9
+     "games": 11,
+     "sotAgainst": 2.727,
+     "sotFor": 6.182,
+     "totalAgainst": 10.273,
+     "totalFor": 17.818
     },
     "OFI Crete": {
-     "games": 11,
-     "sotAgainst": 5.0,
-     "sotFor": 3.091,
-     "totalAgainst": 15.273,
-     "totalFor": 9.364
+     "games": 12,
+     "sotAgainst": 4.75,
+     "sotFor": 3.167,
+     "totalAgainst": 14.667,
+     "totalFor": 9.5
     },
     "Olympiacos": {
-     "games": 11,
-     "sotAgainst": 2.909,
-     "sotFor": 6.0,
-     "totalAgainst": 8.818,
-     "totalFor": 18.091
+     "games": 12,
+     "sotAgainst": 2.75,
+     "sotFor": 5.833,
+     "totalAgainst": 9.333,
+     "totalFor": 17.75
     }
    }
   },
@@ -1077,10 +1077,10 @@
    "country": "ESP",
    "label": "LaLiga",
    "league_avg": {
-    "sotAgainst": 4.636,
-    "sotFor": 4.63,
-    "totalAgainst": 13.643,
-    "totalFor": 13.653
+    "sotAgainst": 4.675,
+    "sotFor": 4.661,
+    "totalAgainst": 13.638,
+    "totalFor": 13.624
    },
    "logo": "https://cdn.pitchapi.dev/images/leagues/4a840c09a3b5d1b2150eeba66e2c31d83d23503c0df04b3ddd04341f9c7b2b48.webp",
    "logos": {
@@ -1105,7 +1105,7 @@
     "Valencia": "https://cdn.pitchapi.dev/images/teams/798571c3b79c5fbf5e97ebefe2a17884f1e74c3c6d5186e04736f6c482a3c12d.webp",
     "Villarreal": "https://cdn.pitchapi.dev/images/teams/9cd74c38ef6d75a878041878ed6f18da3fb9e6cf81baae23d266a64821a63a71.webp"
    },
-   "matches": 134,
+   "matches": 138,
    "matches_without_stats": 0,
    "name": "LaLiga",
    "restricted": false,
@@ -1127,25 +1127,25 @@
      "totalFor": 16.714
     },
     "Barcelona": {
-     "games": 13,
-     "sotAgainst": 3.231,
-     "sotFor": 7.846,
+     "games": 14,
+     "sotAgainst": 3.357,
+     "sotFor": 8.143,
      "totalAgainst": 7.0,
-     "totalFor": 20.846
+     "totalFor": 21.0
     },
     "Celta Vigo": {
-     "games": 13,
-     "sotAgainst": 4.308,
-     "sotFor": 3.462,
-     "totalAgainst": 13.769,
-     "totalFor": 10.692
+     "games": 14,
+     "sotAgainst": 4.143,
+     "sotFor": 3.429,
+     "totalAgainst": 13.143,
+     "totalFor": 10.714
     },
     "Deportivo A Coruña": {
-     "games": 13,
-     "sotAgainst": 4.385,
-     "sotFor": 4.154,
-     "totalAgainst": 13.538,
-     "totalFor": 11.538
+     "games": 14,
+     "sotAgainst": 4.929,
+     "sotFor": 4.214,
+     "totalAgainst": 14.214,
+     "totalFor": 11.214
     },
     "Deportivo Alavés": {
      "games": 14,
@@ -1190,11 +1190,11 @@
      "totalFor": 11.286
     },
     "Osasuna": {
-     "games": 13,
-     "sotAgainst": 4.077,
-     "sotFor": 3.846,
-     "totalAgainst": 13.462,
-     "totalFor": 11.231
+     "games": 14,
+     "sotAgainst": 4.0,
+     "sotFor": 3.929,
+     "totalAgainst": 13.429,
+     "totalFor": 11.357
     },
     "Racing Santander": {
      "games": 14,
@@ -1225,32 +1225,32 @@
      "totalFor": 18.357
     },
     "Real Sociedad": {
-     "games": 13,
-     "sotAgainst": 5.538,
-     "sotFor": 5.154,
-     "totalAgainst": 14.615,
-     "totalFor": 15.846
+     "games": 14,
+     "sotAgainst": 5.643,
+     "sotFor": 5.429,
+     "totalAgainst": 14.214,
+     "totalFor": 16.143
     },
     "Sevilla": {
-     "games": 13,
-     "sotAgainst": 4.385,
-     "sotFor": 4.538,
-     "totalAgainst": 11.538,
-     "totalFor": 13.385
+     "games": 14,
+     "sotAgainst": 4.714,
+     "sotFor": 4.714,
+     "totalAgainst": 12.143,
+     "totalFor": 13.071
     },
     "Valencia": {
-     "games": 13,
-     "sotAgainst": 5.231,
-     "sotFor": 2.769,
-     "totalAgainst": 16.231,
-     "totalFor": 9.846
+     "games": 14,
+     "sotAgainst": 5.214,
+     "sotFor": 2.786,
+     "totalAgainst": 16.0,
+     "totalFor": 10.071
     },
     "Villarreal": {
-     "games": 13,
-     "sotAgainst": 3.769,
-     "sotFor": 5.615,
-     "totalAgainst": 12.385,
-     "totalFor": 15.846
+     "games": 14,
+     "sotAgainst": 3.714,
+     "sotFor": 5.357,
+     "totalAgainst": 12.286,
+     "totalFor": 15.071
     }
    }
   },
@@ -1259,10 +1259,10 @@
    "handicap": 0.85,
    "label": "Liga Portugal",
    "league_avg": {
-    "sotAgainst": 2.533,
-    "sotFor": 6.0,
-    "totalAgainst": 9.233,
-    "totalFor": 16.7
+    "sotAgainst": 2.682,
+    "sotFor": 5.927,
+    "totalAgainst": 9.367,
+    "totalFor": 16.433
    },
    "logo": "https://cdn.pitchapi.dev/images/leagues/77c078948ff67bf4bf3b7f156f4dbbd4c46d6eb043a3563098a11b432aa39117.webp",
    "logos": {
@@ -1270,7 +1270,7 @@
     "FC Porto": "https://cdn.pitchapi.dev/images/teams/32b58b1949ae598ee4f05086017e0bf309cbc15846c63a60955beccf41726790.webp",
     "Sporting CP": "https://cdn.pitchapi.dev/images/teams/5817bbd34cd3f72b924b6fe60740c7176bc383aa030a4d10832bffab27318dd9.webp"
    },
-   "matches": 29,
+   "matches": 30,
    "matches_without_stats": 0,
    "name": "Liga Portugal",
    "restricted": true,
@@ -1285,18 +1285,18 @@
      "totalFor": 17.3
     },
     "FC Porto": {
-     "games": 10,
-     "sotAgainst": 2.5,
-     "sotFor": 6.8,
-     "totalAgainst": 10.0,
-     "totalFor": 16.9
+     "games": 11,
+     "sotAgainst": 2.545,
+     "sotFor": 6.818,
+     "totalAgainst": 9.818,
+     "totalFor": 16.818
     },
     "Sporting CP": {
-     "games": 10,
-     "sotAgainst": 2.6,
-     "sotFor": 5.6,
-     "totalAgainst": 9.6,
-     "totalFor": 15.9
+     "games": 11,
+     "sotAgainst": 3.0,
+     "sotFor": 5.364,
+     "totalAgainst": 10.182,
+     "totalFor": 15.182
     }
    }
   },
@@ -1304,10 +1304,10 @@
    "country": "FRA",
    "label": "Ligue 1",
    "league_avg": {
-    "sotAgainst": 4.788,
-    "sotFor": 4.78,
-    "totalAgainst": 13.37,
-    "totalFor": 13.335
+    "sotAgainst": 4.778,
+    "sotFor": 4.778,
+    "totalAgainst": 13.398,
+    "totalFor": 13.398
    },
    "logo": "https://cdn.pitchapi.dev/images/leagues/60132b94cec9376428f59561ef11650b8a69b097d492642f9b737dc76f45cf94.webp",
    "logos": {
@@ -1330,7 +1330,7 @@
     "Toulouse": "https://cdn.pitchapi.dev/images/teams/1f5139af48bf869cbecf3c4444a0761f443e5feaf6ff3b8a559c6d0bc1631d8f.webp",
     "Troyes": "https://cdn.pitchapi.dev/images/teams/a805183b27f376ca106faf014559528f32f291be0a93b621357697efc173aeeb.webp"
    },
-   "matches": 105,
+   "matches": 108,
    "matches_without_stats": 0,
    "name": "Ligue 1",
    "restricted": false,
@@ -1345,11 +1345,11 @@
      "totalFor": 11.917
     },
     "Auxerre": {
-     "games": 11,
-     "sotAgainst": 5.455,
-     "sotFor": 4.273,
-     "totalAgainst": 14.455,
-     "totalFor": 10.636
+     "games": 12,
+     "sotAgainst": 5.417,
+     "sotFor": 4.25,
+     "totalAgainst": 14.333,
+     "totalFor": 11.167
     },
     "Brest": {
      "games": 12,
@@ -1394,25 +1394,25 @@
      "totalFor": 9.917
     },
     "Lyon": {
-     "games": 11,
-     "sotAgainst": 4.727,
-     "sotFor": 4.727,
-     "totalAgainst": 12.273,
-     "totalFor": 12.364
+     "games": 12,
+     "sotAgainst": 4.833,
+     "sotFor": 4.5,
+     "totalAgainst": 12.583,
+     "totalFor": 12.417
     },
     "Marseille": {
-     "games": 11,
-     "sotAgainst": 6.0,
-     "sotFor": 4.727,
-     "totalAgainst": 16.091,
+     "games": 12,
+     "sotAgainst": 5.833,
+     "sotFor": 4.75,
+     "totalAgainst": 16.167,
      "totalFor": 13.0
     },
     "Monaco": {
-     "games": 11,
-     "sotAgainst": 4.364,
-     "sotFor": 4.182,
-     "totalAgainst": 12.818,
-     "totalFor": 12.0
+     "games": 12,
+     "sotAgainst": 4.167,
+     "sotFor": 4.333,
+     "totalAgainst": 12.833,
+     "totalFor": 12.333
     },
     "Nice": {
      "games": 12,
@@ -1436,11 +1436,11 @@
      "totalFor": 19.417
     },
     "Rennes": {
-     "games": 11,
-     "sotAgainst": 5.364,
-     "sotFor": 5.818,
-     "totalAgainst": 14.364,
-     "totalFor": 15.909
+     "games": 12,
+     "sotAgainst": 5.25,
+     "sotFor": 5.917,
+     "totalAgainst": 13.917,
+     "totalFor": 16.417
     },
     "Strasbourg": {
      "games": 12,
@@ -1450,11 +1450,11 @@
      "totalFor": 13.833
     },
     "Toulouse": {
-     "games": 11,
-     "sotAgainst": 4.182,
-     "sotFor": 4.727,
-     "totalAgainst": 14.0,
-     "totalFor": 12.364
+     "games": 12,
+     "sotAgainst": 4.417,
+     "sotFor": 4.667,
+     "totalAgainst": 14.667,
+     "totalFor": 12.083
     },
     "Troyes": {
      "games": 12,
@@ -1470,10 +1470,10 @@
    "handicap": 0.75,
    "label": "Eliteserien (NOR)",
    "league_avg": {
-    "sotAgainst": 4.217,
-    "sotFor": 5.741,
-    "totalAgainst": 12.854,
-    "totalFor": 16.122
+    "sotAgainst": 4.197,
+    "sotFor": 5.864,
+    "totalAgainst": 12.879,
+    "totalFor": 16.303
    },
    "logo": "https://cdn.pitchapi.dev/images/leagues/60acf74d0d7f366ffc9bb1d0e83c03ed7835fb095a2d957a76f311f90b2d37fc.webp",
    "logos": {
@@ -1481,7 +1481,7 @@
     "Lillestrøm": "https://cdn.pitchapi.dev/images/teams/b581a614bcdfacf0fd8ab791f9056d9bd7f7cb538a7900175970c7d46bb1f123.webp",
     "Viking": "https://cdn.pitchapi.dev/images/teams/451feb97f5b2d5f6f3a7a294ea3b95b7b1ed40eca67ef15729cd78071318f4f2.webp"
    },
-   "matches": 61,
+   "matches": 62,
    "matches_without_stats": 0,
    "name": "Eliteserien",
    "restricted": true,
@@ -1503,11 +1503,11 @@
      "totalFor": 13.636
     },
     "Viking": {
-     "games": 21,
-     "sotAgainst": 3.333,
-     "sotFor": 5.905,
-     "totalAgainst": 12.381,
-     "totalFor": 16.095
+     "games": 22,
+     "sotAgainst": 3.273,
+     "sotFor": 6.273,
+     "totalAgainst": 12.455,
+     "totalFor": 16.636
     }
    }
   },
@@ -1515,10 +1515,10 @@
    "country": "ENG",
    "label": "Premier League",
    "league_avg": {
-    "sotAgainst": 4.364,
-    "sotFor": 4.374,
-    "totalAgainst": 13.789,
-    "totalFor": 13.793
+    "sotAgainst": 4.371,
+    "sotFor": 4.371,
+    "totalAgainst": 13.717,
+    "totalFor": 13.717
    },
    "logo": "https://cdn.pitchapi.dev/images/leagues/91b2d9475023f0a6197af3d0d9295809f8a2ba871e9a8dc538da6a3d5604bb3e.webp",
    "logos": {
@@ -1543,7 +1543,7 @@
     "Sunderland": "https://cdn.pitchapi.dev/images/teams/c7480c6686f3054f22a90d172989397e9e1716ac05bd71149b2853a7fb86c28c.webp",
     "Tottenham Hotspur": "https://cdn.pitchapi.dev/images/teams/00b0e0e6c36a26b40a6526b0a180ff5b136c5a6b6510bd3d73e2e17d38c9aa9d.webp"
    },
-   "matches": 115,
+   "matches": 120,
    "matches_without_stats": 0,
    "name": "Premier League",
    "restricted": false,
@@ -1551,18 +1551,18 @@
    "size": 20,
    "teams": {
     "AFC Bournemouth": {
-     "games": 11,
-     "sotAgainst": 3.182,
-     "sotFor": 5.091,
-     "totalAgainst": 11.091,
-     "totalFor": 14.636
+     "games": 12,
+     "sotAgainst": 3.167,
+     "sotFor": 5.167,
+     "totalAgainst": 10.833,
+     "totalFor": 14.333
     },
     "Arsenal": {
-     "games": 11,
-     "sotAgainst": 2.636,
-     "sotFor": 4.727,
-     "totalAgainst": 11.091,
-     "totalFor": 13.727
+     "games": 12,
+     "sotAgainst": 2.833,
+     "sotFor": 4.75,
+     "totalAgainst": 11.417,
+     "totalFor": 13.667
     },
     "Aston Villa": {
      "games": 12,
@@ -1579,11 +1579,11 @@
      "totalFor": 13.667
     },
     "Brighton & Hove Albion": {
-     "games": 11,
-     "sotAgainst": 3.455,
-     "sotFor": 5.455,
-     "totalAgainst": 11.364,
-     "totalFor": 16.727
+     "games": 12,
+     "sotAgainst": 3.333,
+     "sotFor": 5.667,
+     "totalAgainst": 10.917,
+     "totalFor": 17.5
     },
     "Chelsea": {
      "games": 12,
@@ -1600,11 +1600,11 @@
      "totalFor": 10.917
     },
     "Crystal Palace": {
-     "games": 11,
-     "sotAgainst": 6.273,
-     "sotFor": 3.909,
-     "totalAgainst": 18.182,
-     "totalFor": 11.182
+     "games": 12,
+     "sotAgainst": 6.167,
+     "sotFor": 3.917,
+     "totalAgainst": 17.583,
+     "totalFor": 11.0
     },
     "Everton": {
      "games": 12,
@@ -1614,18 +1614,18 @@
      "totalFor": 13.25
     },
     "Fulham": {
-     "games": 11,
-     "sotAgainst": 3.818,
-     "sotFor": 4.545,
-     "totalAgainst": 13.818,
-     "totalFor": 13.182
+     "games": 12,
+     "sotAgainst": 4.0,
+     "sotFor": 4.417,
+     "totalAgainst": 13.583,
+     "totalFor": 12.75
     },
     "Hull City": {
-     "games": 11,
-     "sotAgainst": 5.545,
-     "sotFor": 3.273,
-     "totalAgainst": 15.182,
-     "totalFor": 10.273
+     "games": 12,
+     "sotAgainst": 5.417,
+     "sotFor": 3.417,
+     "totalAgainst": 14.667,
+     "totalFor": 10.333
     },
     "Ipswich Town": {
      "games": 12,
@@ -1649,10 +1649,10 @@
      "totalFor": 17.417
     },
     "Manchester City": {
-     "games": 11,
-     "sotAgainst": 3.909,
-     "sotFor": 5.182,
-     "totalAgainst": 10.091,
+     "games": 12,
+     "sotAgainst": 4.0,
+     "sotFor": 5.167,
+     "totalAgainst": 10.333,
      "totalFor": 15.0
     },
     "Manchester United": {
@@ -1663,11 +1663,11 @@
      "totalFor": 19.0
     },
     "Newcastle United": {
-     "games": 11,
-     "sotAgainst": 5.0,
-     "sotFor": 3.364,
-     "totalAgainst": 16.273,
-     "totalFor": 12.182
+     "games": 12,
+     "sotAgainst": 5.25,
+     "sotFor": 3.25,
+     "totalAgainst": 17.083,
+     "totalFor": 11.667
     },
     "Nottingham Forest": {
      "games": 12,
@@ -1677,18 +1677,18 @@
      "totalFor": 15.917
     },
     "Sunderland": {
-     "games": 11,
-     "sotAgainst": 4.091,
-     "sotFor": 3.364,
-     "totalAgainst": 14.0,
-     "totalFor": 11.727
+     "games": 12,
+     "sotAgainst": 4.083,
+     "sotFor": 3.167,
+     "totalAgainst": 13.667,
+     "totalFor": 11.333
     },
     "Tottenham Hotspur": {
-     "games": 11,
-     "sotAgainst": 3.455,
-     "sotFor": 4.818,
-     "totalAgainst": 12.364,
-     "totalFor": 15.727
+     "games": 12,
+     "sotAgainst": 3.25,
+     "sotFor": 4.75,
+     "totalAgainst": 11.917,
+     "totalFor": 15.25
     }
    }
   },
@@ -1697,10 +1697,10 @@
    "handicap": 0.85,
    "label": "First Division A",
    "league_avg": {
-    "sotAgainst": 3.445,
-    "sotFor": 6.195,
-    "totalAgainst": 11.472,
-    "totalFor": 17.75
+    "sotAgainst": 3.41,
+    "sotFor": 6.205,
+    "totalAgainst": 11.333,
+    "totalFor": 17.949
    },
    "logo": "https://cdn.pitchapi.dev/images/leagues/4e1b52473f2533fc6ee7ab9cc8c4f75bea3a214ad590a0153937427ec835f554.webp",
    "logos": {
@@ -1708,7 +1708,7 @@
     "Club Brugge": "https://cdn.pitchapi.dev/images/teams/27ed7332a13ab1db112824396edb58f2636ca7955b5cf2fd46e64b37afadbee0.webp",
     "Union St.Gilloise": "https://cdn.pitchapi.dev/images/teams/cc9e82f36cf9b8918eec77a1ca09fa19a35f1907a32b1ea9c3abcf1526761123.webp"
    },
-   "matches": 34,
+   "matches": 37,
    "matches_without_stats": 0,
    "name": "First Division A",
    "restricted": true,
@@ -1716,25 +1716,25 @@
    "size": 3,
    "teams": {
     "Anderlecht": {
-     "games": 12,
-     "sotAgainst": 4.417,
-     "sotFor": 4.917,
-     "totalAgainst": 11.583,
-     "totalFor": 16.333
+     "games": 13,
+     "sotAgainst": 4.231,
+     "sotFor": 4.923,
+     "totalAgainst": 11.154,
+     "totalFor": 16.462
     },
     "Club Brugge": {
-     "games": 12,
-     "sotAgainst": 3.25,
-     "sotFor": 6.667,
-     "totalAgainst": 11.917,
-     "totalFor": 18.583
+     "games": 13,
+     "sotAgainst": 3.462,
+     "sotFor": 6.769,
+     "totalAgainst": 12.0,
+     "totalFor": 19.154
     },
     "Union St.Gilloise": {
-     "games": 12,
-     "sotAgainst": 2.667,
-     "sotFor": 7.0,
-     "totalAgainst": 10.917,
-     "totalFor": 18.333
+     "games": 13,
+     "sotAgainst": 2.538,
+     "sotFor": 6.923,
+     "totalAgainst": 10.846,
+     "totalFor": 18.231
     }
    }
   },
@@ -1743,16 +1743,16 @@
    "handicap": 0.65,
    "label": "Premiership",
    "league_avg": {
-    "sotAgainst": 3.846,
-    "sotFor": 8.615,
-    "totalAgainst": 11.154,
-    "totalFor": 20.923
+    "sotAgainst": 3.857,
+    "sotFor": 8.214,
+    "totalAgainst": 11.214,
+    "totalFor": 20.214
    },
    "logo": "https://cdn.pitchapi.dev/images/leagues/e9f616ee8f6d62d139ad75eb85cca5d279dd90bbece3157ba434a6db4e8307f7.webp",
    "logos": {
     "Celtic": "https://cdn.pitchapi.dev/images/teams/962c70903cb3c720b0baedc22bee5480b8d41fce1ba696b043ae311d3103de14.webp"
    },
-   "matches": 13,
+   "matches": 14,
    "matches_without_stats": 0,
    "name": "Premiership",
    "restricted": true,
@@ -1760,11 +1760,11 @@
    "size": 1,
    "teams": {
     "Celtic": {
-     "games": 13,
-     "sotAgainst": 3.846,
-     "sotFor": 8.615,
-     "totalAgainst": 11.154,
-     "totalFor": 20.923
+     "games": 14,
+     "sotAgainst": 3.857,
+     "sotFor": 8.214,
+     "totalAgainst": 11.214,
+     "totalFor": 20.214
     }
    }
   },
@@ -1772,10 +1772,10 @@
    "country": "ITA",
    "label": "Serie A",
    "league_avg": {
-    "sotAgainst": 4.947,
-    "sotFor": 4.965,
-    "totalAgainst": 14.516,
-    "totalFor": 14.522
+    "sotAgainst": 4.956,
+    "sotFor": 4.945,
+    "totalAgainst": 14.552,
+    "totalFor": 14.497
    },
    "logo": "https://cdn.pitchapi.dev/images/leagues/1e6b2d0d7b14ef10ae27b51a6a7f536b32fdceea229d84c475be346978232f22.webp",
    "logos": {
@@ -1800,7 +1800,7 @@
     "Udinese": "https://cdn.pitchapi.dev/images/teams/bf074b2992c5c0d8bb4fefdf71b549070c402656ac2e6405a52e8ee9ef6c8801.webp",
     "Venezia": "https://cdn.pitchapi.dev/images/teams/ef4cf59b13e1d9d130d304bad00d700783a9783ba1c0469952db26a8a76a5b38.webp"
    },
-   "matches": 125,
+   "matches": 128,
    "matches_without_stats": 0,
    "name": "Serie A",
    "restricted": false,
@@ -1829,11 +1829,11 @@
      "totalFor": 10.5
     },
     "Como": {
-     "games": 12,
-     "sotAgainst": 3.083,
-     "sotFor": 5.833,
-     "totalAgainst": 12.333,
-     "totalFor": 18.083
+     "games": 13,
+     "sotAgainst": 2.923,
+     "sotFor": 6.0,
+     "totalAgainst": 11.846,
+     "totalFor": 18.077
     },
     "Fiorentina": {
      "games": 13,
@@ -1864,11 +1864,11 @@
      "totalFor": 20.385
     },
     "Juventus": {
-     "games": 12,
-     "sotAgainst": 2.75,
-     "sotFor": 5.417,
-     "totalAgainst": 10.417,
-     "totalFor": 15.917
+     "games": 13,
+     "sotAgainst": 3.154,
+     "sotFor": 5.077,
+     "totalAgainst": 11.0,
+     "totalFor": 15.154
     },
     "Lazio": {
      "games": 13,
@@ -1892,18 +1892,18 @@
      "totalFor": 11.5
     },
     "Monza": {
-     "games": 12,
-     "sotAgainst": 5.833,
-     "sotFor": 5.5,
-     "totalAgainst": 13.75,
-     "totalFor": 13.333
+     "games": 13,
+     "sotAgainst": 6.0,
+     "sotFor": 5.308,
+     "totalAgainst": 14.154,
+     "totalFor": 13.462
     },
     "Napoli": {
-     "games": 12,
-     "sotAgainst": 4.0,
-     "sotFor": 6.0,
-     "totalAgainst": 15.833,
-     "totalFor": 16.167
+     "games": 13,
+     "sotAgainst": 3.769,
+     "sotFor": 6.154,
+     "totalAgainst": 15.462,
+     "totalFor": 16.538
     },
     "Parma": {
      "games": 13,
@@ -1913,18 +1913,18 @@
      "totalFor": 10.846
     },
     "Roma": {
-     "games": 12,
-     "sotAgainst": 4.417,
-     "sotFor": 6.75,
-     "totalAgainst": 12.167,
-     "totalFor": 19.333
+     "games": 13,
+     "sotAgainst": 4.308,
+     "sotFor": 6.846,
+     "totalAgainst": 12.385,
+     "totalFor": 19.308
     },
     "Sassuolo": {
-     "games": 12,
-     "sotAgainst": 6.667,
-     "sotFor": 4.667,
-     "totalAgainst": 16.167,
-     "totalFor": 13.667
+     "games": 13,
+     "sotAgainst": 6.769,
+     "sotFor": 4.385,
+     "totalAgainst": 16.538,
+     "totalFor": 13.462
     },
     "Torino": {
      "games": 13,
@@ -1954,10 +1954,10 @@
    "handicap": 0.8,
    "label": "Super Lig",
    "league_avg": {
-    "sotAgainst": 4.222,
-    "sotFor": 6.805,
-    "totalAgainst": 11.778,
-    "totalFor": 17.806
+    "sotAgainst": 4.094,
+    "sotFor": 6.893,
+    "totalAgainst": 11.474,
+    "totalFor": 18.113
    },
    "logo": "https://cdn.pitchapi.dev/images/leagues/d5970027bace5c4d9d323de8cb7d4d10359bfeccc0f38cb85c353c3373a79325.webp",
    "logos": {
@@ -1965,7 +1965,7 @@
     "Fenerbahçe": "https://cdn.pitchapi.dev/images/teams/c3f91e2fb35d5962a65d5ee8e24dccba47d82e950e152a39e28c1a3e733b8397.webp",
     "Galatasaray": "https://cdn.pitchapi.dev/images/teams/b2f762b5bacdd581c3d182ca109615814151ee90e37749cb276d5a9bda88b13a.webp"
    },
-   "matches": 34,
+   "matches": 35,
    "matches_without_stats": 0,
    "name": "Super Lig",
    "restricted": true,
@@ -1980,11 +1980,11 @@
      "totalFor": 16.917
     },
     "Fenerbahçe": {
-     "games": 12,
-     "sotAgainst": 5.0,
-     "sotFor": 6.583,
-     "totalAgainst": 14.833,
-     "totalFor": 16.0
+     "games": 13,
+     "sotAgainst": 4.615,
+     "sotFor": 6.846,
+     "totalAgainst": 13.923,
+     "totalFor": 16.923
     },
     "Galatasaray": {
      "games": 12,
@@ -2027,5 +2027,5 @@
   }
  },
  "season_start": "2026",
- "updated_at": "2026-11-29T14:00:42+00:00"
+ "updated_at": "2026-11-30T04:04:16+00:00"
 }
