@@ -1,13 +1,18 @@
 {
  "competizioni": {
-  "Coupe de France 2026-2027": {
+  "Premier League 2026-2027": {
+   "partite_completate": 1,
+   "giocatori": 27,
+   "da_fare": 1
+  },
+  "1. CFL 2026-2027": {
    "partite_completate": 0,
    "giocatori": 0,
-   "da_fare": 2
+   "da_fare": 1
   }
  },
- "partite_completate": 0,
- "giocatori": 0,
+ "partite_completate": 1,
+ "giocatori": 27,
  "senza_abbinamento": 0,
  "senza_formazioni_diretta": 2
 }
