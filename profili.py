@@ -26,6 +26,9 @@ def always(m, st):
     return (m or 0) >= (46 if st == 1 else 50 if st == 0 else MIN_HIT)
 SEASON_START = os.environ.get("SEASON_START", "2026")   # come update_data.py: stagione 2026/2027 (e 2026 per i campionati ad anno solare)
 EURO = {42, 73, 10216}
+# coppe nazionali (FotMob): le partite contano nella colonna "coppa" (c) insieme a quelle europee, cosi' la media stagione e' su tutte le competizioni col club
+DOM_CUPS = {9305, 278, 149, 9067, 9490, 275, 254, 132, 133, 138, 134, 209, 145, 219, 141, 235, 198, 187, 186, 190, 180, 137, 183, 164, 177, 174, 151, 9441, 142}
+CUPK = EURO | DOM_CUPS
 _nt = lambda x: re.sub(r"[^a-z0-9]+", "", unicodedata.normalize("NFKD", str(x or "")).encode("ascii", "ignore").decode().lower())
 RISERVE = re.compile(r"\b(U ?\d{2}|Jong|Next Gen|NXT|Futures|II|B|Fortuna|Castilla|Atl[eé]tico B|Reserves?|Academy|Primavera)\b", re.I)
 CUP_RX = re.compile(r"cup|pokal|copa|coppa|coupe|ta[cç]a|beker|kupa|puchar|trophy|shield|super ?cup|supercopa|supercoppa|troph|pokalen|kupok|cupa|kubok|league cup", re.I)
@@ -478,11 +481,16 @@ def main():
                 last_pr = max((x[0] for x in pr), default=date.min)
                 pT = str(tmap.get(ptid) or "")
                 nT = str(lastf[2])
+                # PitchAPI ha gia' le partite col nuovo club ma la squadra abbinata e' ancora la vecchia (Čović: Werder -> Dresden): si confronta con
+                # l'ultima partita FotMob col vecchio club
+                old_f = [x[0] for x in frc if str(x[2]) == pT]
+                if old_f:
+                    last_pr = max(old_f)
                 newer = [x for x in frc if str(x[2]) == nT and x[0] > last_pr]
                 # mai le squadre B / riserve (Jong, U21/U23, Next Gen...: chi scende per una partita resta della prima squadra), mai la stessa squadra
                 # con nome uguale, e almeno 2 partite col nuovo club dopo l'ultima col vecchio (una partita sola puo' essere un errore della fonte)
                 nm_new, nm_old = fteam_name.get(nT) or "", str(base.get("t") or "")
-                if nT != pT and lastf[0] > last_pr and len(newer) >= 2 and not RISERVE.search(nm_new) and _nt(nm_new) != _nt(nm_old):
+                if nT != pT and lastf[0] > last_pr and len(newer) >= 2 and not RISERVE.search(nm_new) and (_nt(nm_new) != _nt(nm_old) or _nt(nm_new) != _nt(fteam_name.get(pT) or '')):
                     tr = nT
         dl = dom_league(fid, tr or tmap.get(ptid)) if fid else None
         cut = cutoff(dl)
@@ -497,11 +505,11 @@ def main():
                 if same:
                     same["fo"], same["fs"], same["fm"], same["st"] = x[6], x[7], x[1], x[10]
                     if tr:
-                        same["k"] = "c" if x[1] in EURO else ("l" if x[1] == dl else "o")
+                        same["k"] = "c" if x[1] in CUPK else ("l" if x[1] == dl else "o")
                     continue
                 if not x[8]:
                     continue        # partita senza tiri (solo LiveScore): non entra nei conteggi dei tiri
-                k = "c" if x[1] in EURO else ("l" if x[1] == dl else "o")
+                k = "c" if x[1] in CUPK else ("l" if x[1] == dl else "o")
                 cur.append({"d": x[0], "k": k, "min": x[3], "sh": x[4], "so": x[5], "fo": x[6], "fs": x[7], "fm": x[1], "st": x[10]})
                 added[pid or fid].add((IDX.get(str(x[1]), {}).get("n") or str(x[1])))
         cur.sort(key=lambda c: c["d"], reverse=True)

@@ -278,3 +278,7 @@ Testo completo delle regole fisse di quest'area (indice in CLAUDE.md). Valgono p
 
 
 - **Handicap delle divisioni minori dalla classifica dei CAMPIONATI (29/11/2026, regola fissa)**: non per paese. `classifica_campionati.json` (Opta Power Rankings dei campionati) + `handicap_campionati.py`: primi 5 campionati senza handicap, dal 6o scende di 0,05 ogni 3 posizioni, da 0,85 a un minimo di 0,50 (dalla 27a). Serie B 18a = 0,65; Championship 0,80; LaLiga 2 0,60; 2. Bundesliga, Ligue 2, Serie C... 0,50. `DIV_HANDI` di `calc_extra.py` ne usa i valori. Per aggiungere un campionato: la sua posizione in `classifica_campionati.json`.
+
+## Medie stagione: tutte le competizioni col club (30/11/2026, regola fissa)
+- La media stagionale di OGNI giocatore e' su tutte le competizioni giocate col club della stagione in corso: campionato (`l`) + coppa nazionale + Champions/Europa/Conference (`c`, in `profili.py` le coppe nazionali `DOM_CUPS` contano nella colonna coppa). Le nazionali restano a parte (Nations).
+- Trasferiti: la squadra attuale e' quella dell'ultima partita FotMob se ha almeno 2 partite dopo l'ultima col vecchio club, anche quando PitchAPI ha gia' le nuove partite ma la squadra abbinata e' ancora la vecchia (caso Čović: `dl` era la Bundesliga del vecchio club e il campionato si riduceva a 1 partita da 5'). `dl` = campionato della squadra attuale.
