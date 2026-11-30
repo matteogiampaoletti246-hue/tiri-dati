@@ -182,6 +182,7 @@ export const CATEGORY_DEFS = [
       { key: 'precisione', label: 'Precisione passaggi' },
       { key: 'cross', label: 'Cross riusciti' },
       { key: 'fuorigioco', label: 'Fuorigioco' },
+      { key: 'fuorigiocoAvv', label: 'Fuorigioco subiti' },
     ],
   },
 ];
@@ -232,6 +233,16 @@ const raw = (teamId, key, part = 0, comp = null) => {
   return cell ? cell[0] : null;
 };
 
+// lato opposto di una statistica (cio' che le avversarie fanno contro la squadra): per il tasto VS delle Stat. squadre del campionato
+export const metricAgainst = (teamId, key, part = 0, comp = null) => {
+  const t = teamById(teamId);
+  const src = SRC[key];
+  if (!t || !src || !RAW.squadreEx) return null;
+  const lgData = RAW.squadreEx.lg && RAW.squadreEx.lg[compOf(t, comp)];
+  const e = lgData && lgData[t.name] && lgData[t.name][src[1]];
+  const cell = e && e[1 - src[2]] && e[1 - src[2]][part];
+  return cell ? r2(cell[0]) : null;
+};
 export const metricOf = (teamId, key, part = 0, comp = null) => {
   const v = raw(teamId, key, part, comp);
   return v === null || v === undefined ? 0 : r2(v);

@@ -40,6 +40,7 @@ const VS = {
   falli: { opp: 'fallisubiti', mode: 'foul', t: 'subisce' },
   gialli: { opp: 'gialli', mode: 'cmp', t: 'ne ha' },
   fuorigioco: { opp: 'fuorigioco', mode: 'cmp', more: true, t: 'ne ha' },
+  fuorigiocoAvv: { opp: 'fuorigioco', mode: 'att', t: 'ne fa' }, // fuorigioco subiti: favorevole se l'avversaria cade spesso in fuorigioco
 };
 const AZ = '#3B9DFF';
 const badge = (r, t, frac) => bandColor(frac !== undefined ? frac : t > 1 ? (t - r) / (t - 1) : 1);
