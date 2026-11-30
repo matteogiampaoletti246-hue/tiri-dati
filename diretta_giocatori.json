@@ -1,7 +1,23 @@
 {
- "competizioni": {},
- "partite_completate": 0,
- "giocatori": 0,
+ "competizioni": {
+  "Kategoria Superiore 2026-2027": {
+   "partite_completate": 0,
+   "giocatori": 0,
+   "da_fare": 1
+  },
+  "First Division B 2026-2027": {
+   "partite_completate": 1,
+   "giocatori": 32,
+   "da_fare": 1
+  },
+  "Primera Federación 2026-2027": {
+   "partite_completate": 2,
+   "giocatori": 34,
+   "da_fare": 2
+  }
+ },
+ "partite_completate": 3,
+ "giocatori": 66,
  "senza_abbinamento": 0,
- "senza_formazioni_diretta": 0
+ "senza_formazioni_diretta": 1
 }
