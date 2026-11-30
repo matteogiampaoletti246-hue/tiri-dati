@@ -108,7 +108,7 @@ function Poster({ t, names, fm, tint, mid, name }) {
 function BracketView({ data, fm, sk }) {
   const nav = useNavigate();
   const col = useTeamColors();
-  const { rounds, slots, names } = data;
+  const { rounds, slots, names, gaps } = data;
   const L = rounds.length;
   const hasFinal = rounds[L - 1].key === 'final';
   const lg = lgFor(fm);
@@ -142,10 +142,11 @@ function BracketView({ data, fm, sk }) {
   if (P.current == null) P.current = first;
 
   const scale = useMemo(() => {
-    const a = rounds.map((r) => 1 / Math.max(1, slots / r.ties.length));
+    // altezza: la distanza minima tra due riquadri (turno in primo piano e quello dopo) vale sempre U
+    const a = rounds.map((r, k) => 1 / Math.max(0.5, Math.min((gaps && gaps[k]) || 1, (gaps && gaps[Math.min(k + 1, L - 1)]) || 1)));
     if (L > 1) a[L - 1] = a[L - 2];
     return a;
-  }, [rounds, slots, L]);
+  }, [rounds, gaps, L]);
   const SY = useCallback((p) => {
     const k = clamp(Math.floor(p), 0, L - 1);
     const n = Math.min(k + 1, L - 1);

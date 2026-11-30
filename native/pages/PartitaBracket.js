@@ -1,7 +1,8 @@
 // Tabellone delle coppe a eliminazione diretta (nativo): due fasi per schermata, le pillole dei turni fanno scorrere il tabellone.
 // Un solo valore animato `p` (turno in primo piano): riquadri e fondale ne derivano per interpolazione, i connettori si ridisegnano da p.
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { View, Text, Pressable, ScrollView, Animated, Easing, Dimensions } from 'react-native';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { View, Text, Pressable, ScrollView, Dimensions } from 'react-native';
+import Animated, { useSharedValue, useAnimatedStyle, useAnimatedProps, withTiming, interpolate, Extrapolation, Easing } from 'react-native-reanimated';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
@@ -17,7 +18,6 @@ import { useSel } from '../shared/hooks';
 import { logoFm } from '@/data/util';
 
 const H = 62; const U = 74; const X0 = 16; const GAP = 18; const POSTER_H = 250;
-const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const POSTER_GOLD = '#ffd66b'; // la finale e' un manifesto scuro fisso (come i colori del campo): l'oro vale in entrambi i temi
 
 const sigla = (name) => {
@@ -111,22 +111,52 @@ function Poster({ t, names, fm, tint, mid, name, w }) {
   );
 }
 
-// connettori: si ridisegnano da p (stato piccolo, solo due tracciati)
-function Lines({ C, p, build, height }) {
-  const [v, setV] = useState(() => p.__getValue());
-  useEffect(() => { const id = p.addListener(({ value }) => setV(value)); return () => p.removeListener(id); }, [p]);
-  const { d1, d2, a2 } = build(v);
+// connettori: il tracciato si ricalcola da p sul thread dell'interfaccia (nessun render React a ogni fotogramma)
+const APath = Animated.createAnimatedComponent(Path);
+function pathAt(pv, Ya, edges, step, cw, L, hasFinal, finalOnly) {
+  'worklet';
+  const k0 = Math.min(Math.max(Math.floor(pv), 0), L - 1); const k1 = Math.min(k0 + 1, L - 1); const f = Math.min(Math.max(pv - k0, 0), 1);
+  let d = '';
+  for (let e = 0; e < edges.length; e += 1) {
+    const E = edges[e];
+    const isFinal = hasFinal && E.rt === L - 1;
+    if (isFinal !== finalOnly) continue;
+    const yf = Ya[k0][E.rf][E.fi] + (Ya[k1][E.rf][E.fi] - Ya[k0][E.rf][E.fi]) * f;
+    const yt = Ya[k0][E.rt][E.ti] + (Ya[k1][E.rt][E.ti] - Ya[k0][E.rt][E.ti]) * f;
+    const x1 = X0 + (E.rf - pv) * step + cw; const y1 = yf + H / 2; const x2 = X0 + (E.rt - pv) * step; const y2 = yt + H / 2; const mx = (x1 + x2) / 2;
+    d += `M${x1.toFixed(1)} ${y1.toFixed(1)}H${mx.toFixed(1)}V${y2.toFixed(1)}H${x2.toFixed(1)}`;
+  }
+  return d;
+}
+function Lines({ C, p, Ya, edges, step, cw, L, hasFinal, height }) {
+  const a1 = useAnimatedProps(() => ({ d: pathAt(p.value, Ya, edges, step, cw, L, hasFinal, false) }));
+  const a2 = useAnimatedProps(() => {
+    const pv = p.value;
+    const s = hasFinal ? Math.min(1, Math.max(0, (pv - (L - 1) + 0.45) / 0.45)) : 0;
+    return { d: pathAt(pv, Ya, edges, step, cw, L, hasFinal, true), opacity: 1 - s };
+  });
   return (
     <Svg style={{ position: 'absolute', left: 0, top: 0 }} width="100%" height={height} pointerEvents="none">
-      <Path d={d1} stroke={C.hair} strokeWidth={1.6} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      <Path d={d2} stroke={C.hair} strokeWidth={1.6} fill="none" strokeLinecap="round" strokeLinejoin="round" opacity={a2} />
+      <APath animatedProps={a1} stroke={C.hair} strokeWidth={1.6} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <APath animatedProps={a2} stroke={C.hair} strokeWidth={1.6} fill="none" strokeLinecap="round" strokeLinejoin="round" />
     </Svg>
   );
 }
 
+// riquadro di una sfida: posizione e opacita' calcolate da p sul thread dell'interfaccia
+const TieSlot = React.memo(function TieSlot({ p, ri, ys, ks, step, cw, hasFinal, L, children }) {
+  const st = useAnimatedStyle(() => {
+    const pv = p.value;
+    const y = L > 1 ? interpolate(pv, ks, ys, Extrapolation.CLAMP) : ys[0];
+    const sp = hasFinal && ri === L - 1 ? Math.min(1, Math.max(0, (pv - (L - 1.45)) / 0.45)) : 0;
+    return { opacity: 1 - sp, transform: [{ translateX: X0 + (ri - pv) * step }, { translateY: y }] };
+  });
+  return <Animated.View style={[{ position: 'absolute', left: 0, top: 0, width: cw, height: H }, st]}>{children}</Animated.View>;
+});
+
 function BracketView({ C, data, fm, sk, openRoute }) {
   const col = useTeamCol();
-  const { rounds, slots, names } = data;
+  const { rounds, slots, names, gaps } = data;
   const L = rounds.length;
   const hasFinal = rounds[L - 1].key === 'final';
   const lg = lgFor(fm);
@@ -145,11 +175,11 @@ function BracketView({ C, data, fm, sk, openRoute }) {
   const [saved, setSaved] = useSel(`lg-${fm}`, `ph-${sk}`, null);
   const first = saved != null && saved < L ? saved : start;
   const [active, setActive] = useState(first);
-  const p = useRef(new Animated.Value(first)).current;
+  const p = useSharedValue(first);
 
   // ordine verticale dei riquadri di ogni turno (mai uno dentro l'altro)
   const ord = useMemo(() => rounds.map((r) => r.ties.map((_, i) => i).sort((a, b) => r.ties[a].cy - r.ties[b].cy)), [rounds]);
-  const scale = useMemo(() => { const a = rounds.map((r) => 1 / Math.max(1, slots / r.ties.length)); if (L > 1) a[L - 1] = a[L - 2]; return a; }, [rounds, slots, L]);
+  const scale = useMemo(() => { const a = rounds.map((r, k) => 1 / Math.max(0.5, Math.min((gaps && gaps[k]) || 1, (gaps && gaps[Math.min(k + 1, L - 1)]) || 1))); if (L > 1) a[L - 1] = a[L - 2]; return a; }, [rounds, gaps, L]);
   // posizioni verticali ai turni interi (con la distanza minima); fra due interi si interpola
   const grid = useMemo(() => {
     const Y = []; const B = [];
@@ -172,50 +202,45 @@ function BracketView({ C, data, fm, sk, openRoute }) {
   }, [rounds, ord, scale, slots, L, hasFinal]);
 
   const ks = L > 1 ? rounds.map((_, i) => i) : [0, 1];
-  const ip = (arr) => p.interpolate({ inputRange: ks, outputRange: L > 1 ? arr : [arr[0], arr[0]], extrapolate: 'clamp' });
-  const sP = p.interpolate({ inputRange: [L - 1.45, L - 1], outputRange: [0, 1], extrapolate: 'clamp' });
-  const boxH = ip(grid.B);
-
-  // connettori alla posizione p (stessa interpolazione dei riquadri)
-  const build = useCallback((pv) => {
-    const k0 = clamp(Math.floor(pv), 0, L - 1); const k1 = clamp(k0 + 1, 0, L - 1); const f = clamp(pv - k0);
-    const at = (ri, i) => ({ x: X0 + (ri - pv) * step, y: grid.Y[k0][`${ri}-${i}`] + (grid.Y[k1][`${ri}-${i}`] - grid.Y[k0][`${ri}-${i}`]) * f });
-    let d1 = ''; let d2 = '';
+  // posizioni verticali come matrici di numeri (leggibili dal thread dell'interfaccia): Ya[turno in primo piano][turno][sfida]
+  const Ya = useMemo(() => grid.Y.map((y) => rounds.map((r, ri) => r.ties.map((_, i) => y[`${ri}-${i}`]))), [grid, rounds]);
+  // connettori: da ogni sfida del turno prima alla sua del turno dopo
+  const edges = useMemo(() => {
+    const out = [];
     rounds.forEach((r, ri) => {
       if (!ri) return;
-      r.ties.forEach((t, i) => {
-        const to = at(ri, i);
-        (t.kids || []).forEach((kid) => {
-          const fi = rounds[ri - 1].ties.indexOf(kid); if (fi < 0) return;
-          const fr = at(ri - 1, fi);
-          const x1 = fr.x + cw; const y1 = fr.y + H / 2; const x2 = to.x; const y2 = to.y + H / 2; const mx = (x1 + x2) / 2;
-          const seg = `M${x1.toFixed(1)} ${y1.toFixed(1)}H${mx.toFixed(1)}V${y2.toFixed(1)}H${x2.toFixed(1)}`;
-          if (hasFinal && ri === L - 1) d2 += seg; else d1 += seg;
-        });
-      });
+      r.ties.forEach((t, ti) => (t.kids || []).forEach((kid) => { const fi = rounds[ri - 1].ties.indexOf(kid); if (fi >= 0) out.push({ rf: ri - 1, fi, rt: ri, ti }); }));
     });
-    const s = hasFinal ? clamp((pv - (L - 1) + 0.45) / 0.45) : 0;
-    return { d1, d2, a2: 1 - s };
-  }, [rounds, grid, step, cw, hasFinal, L]);
+    return out;
+  }, [rounds]);
+  const Bs = grid.B;
+  const boxSt = useAnimatedStyle(() => ({ height: L > 1 ? interpolate(p.value, ks, Bs, Extrapolation.CLAMP) : Bs[0] }));
 
   // pillole dei turni: posizione/larghezza misurate, l'indicatore le segue
-  const pillsX = useRef([]); const [pillsOk, setPillsOk] = useState(false);
+  const pillsX = useRef([]); const [pillGeo, setPillGeo] = useState(null);
+  const pillsOk = !!pillGeo;
   const rowRef = useRef(null); const rowW = useRef(0);
-  const onPill = (i) => (e) => { pillsX.current[i] = e.nativeEvent.layout; if (pillsX.current.filter(Boolean).length === L) setPillsOk(true); };
+  const onPill = (i) => (e) => {
+    pillsX.current[i] = e.nativeEvent.layout;
+    if (pillsX.current.filter(Boolean).length === L) setPillGeo({ xs: pillsX.current.map((l) => l.x), ws: pillsX.current.map((l) => l.width) });
+  };
   const centerOn = (to, animated) => {
     const l = pillsX.current[to]; if (!l || !rowRef.current) return;
     rowRef.current.scrollTo({ x: Math.max(0, l.x + l.width / 2 - rowW.current / 2), animated });
   };
   useEffect(() => { if (pillsOk) centerOn(first, false); }, [pillsOk]); // eslint-disable-line react-hooks/exhaustive-deps
-  const indX = pillsOk ? p.interpolate({ inputRange: ks, outputRange: L > 1 ? pillsX.current.map((l) => l.x) : [pillsX.current[0].x, pillsX.current[0].x], extrapolate: 'clamp' }) : null;
-  const indW = pillsOk ? p.interpolate({ inputRange: ks, outputRange: L > 1 ? pillsX.current.map((l) => l.width) : [pillsX.current[0].width, pillsX.current[0].width], extrapolate: 'clamp' }) : null;
+  const pxs = pillGeo ? pillGeo.xs : ks.map(() => 0); const pws = pillGeo ? pillGeo.ws : ks.map(() => 0);
+  const indSt = useAnimatedStyle(() => ({
+    width: L > 1 ? interpolate(p.value, ks, pws, Extrapolation.CLAMP) : pws[0],
+    transform: [{ translateX: L > 1 ? interpolate(p.value, ks, pxs, Extrapolation.CLAMP) : pxs[0] }],
+  }));
 
   const go = (to) => {
     setActive(to); setSaved(to);
-    const from = p.__getValue();
+    const from = p.value;
     if (from === to) return;
-    p.stopAnimation();
-    Animated.timing(p, { toValue: to, duration: 750 + 100 * Math.max(0, Math.abs(to - from) - 1), easing: Easing.inOut(Easing.cubic), useNativeDriver: false }).start();
+    // un solo movimento continuo sul thread dell'interfaccia: nessun lavoro JS durante lo scorrimento
+    p.value = withTiming(to, { duration: 460 + 70 * Math.max(0, Math.abs(to - from) - 1), easing: Easing.inOut(Easing.cubic) });
     centerOn(to, true);
   };
   const open = (t) => {
@@ -223,34 +248,38 @@ function BracketView({ C, data, fm, sk, openRoute }) {
     if (l) openRoute(`/match/a-${fm}-${sk}-${l.mid}`);
   };
 
+  const openRef = useRef(open); openRef.current = open;
+  // i riquadri non si ricostruiscono quando cambia solo la pillola attiva
+  const tiles = useMemo(() => rounds.map((r, ri) => r.ties.map((t, i) => (
+    <TieSlot key={`${ri}-${i}`} p={p} ri={ri} ys={grid.Y.map((yy) => yy[`${ri}-${i}`])} ks={ks} step={step} cw={cw} hasFinal={hasFinal} L={L}>
+      <Pressable onPress={() => openRef.current(t)} style={({ pressed }) => pressed && { opacity: 0.8 }}><Tie C={C} t={t} names={names} col={col} w={cw} /></Pressable>
+    </TieSlot>
+  ))), [rounds, grid, ks, step, cw, hasFinal, L, C, names, col, p]);
   const pw = W - 2 * X0;
   const finalTie = rounds[L - 1].ties[0];
-  const finY = hasFinal ? ip(grid.Y.map((y) => y[`${L - 1}-0`])) : null;
+  const finYs = hasFinal ? grid.Y.map((y) => y[`${L - 1}-0`]) : [0, 0];
+  const posterSt = useAnimatedStyle(() => {
+    const pv = p.value;
+    const sp = Math.min(1, Math.max(0, (pv - (L - 1.45)) / 0.45));
+    const fy = L > 1 ? interpolate(pv, ks, finYs, Extrapolation.CLAMP) : finYs[0];
+    return { opacity: sp, transform: [{ translateX: X0 + (L - 1 - pv) * step }, { translateY: fy + (14 - fy) * sp }] };
+  });
   return (
     <View onLayout={(e) => setW(e.nativeEvent.layout.width)} style={{ paddingBottom: 24, overflow: 'hidden' }}>
       <LinearGradient pointerEvents="none" colors={[hexA(glow, C.dark ? 0.28 : 0.2), hexA(glow, 0)]} style={{ position: 'absolute', left: 0, right: 0, top: 0, height: 360 }} />
       <ScrollView ref={rowRef} horizontal showsHorizontalScrollIndicator={false} onLayout={(e) => { rowW.current = e.nativeEvent.layout.width; }} style={{ marginHorizontal: 16, marginTop: 12, flexGrow: 0 }} contentContainerStyle={{ alignItems: 'center', gap: 6 }}>
-        {pillsOk ? <Animated.View pointerEvents="none" style={{ position: 'absolute', left: 0, top: 0, bottom: 0, borderRadius: 999, backgroundColor: C.accent, width: indW, transform: [{ translateX: indX }] }} /> : null}
+        {pillsOk ? <Animated.View pointerEvents="none" style={[{ position: 'absolute', left: 0, top: 0, bottom: 0, borderRadius: 999, backgroundColor: C.accent }, indSt]} /> : null}
         {rounds.map((r, i) => (
           <Pressable key={r.key} onLayout={onPill(i)} onPress={() => go(i)} style={{ paddingHorizontal: 13, paddingVertical: 8, borderRadius: 999 }}>
             <Text style={{ color: active === i ? '#fff' : C.ink3, fontSize: 12.5, fontWeight: '800' }}>{r.label}</Text>
           </Pressable>
         ))}
       </ScrollView>
-      <Animated.View style={{ marginTop: 12, height: boxH, overflow: 'hidden' }}>
-        <Lines C={C} p={p} build={build} height={grid.B[L - 1] + 400} />
-        {rounds.map((r, ri) => r.ties.map((t, i) => {
-          const x = p.interpolate({ inputRange: ks, outputRange: L > 1 ? ks.map((k) => X0 + (ri - k) * step) : [X0 + ri * step, X0 + ri * step], extrapolate: 'extend' });
-          const y = ip(grid.Y.map((yy) => yy[`${ri}-${i}`]));
-          const op = hasFinal && ri === L - 1 ? Animated.subtract(1, sP) : 1;
-          return (
-            <Animated.View key={`${ri}-${i}`} style={{ position: 'absolute', left: 0, top: 0, width: cw, height: H, opacity: op, transform: [{ translateX: x }, { translateY: y }] }}>
-              <Pressable onPress={() => open(t)} style={({ pressed }) => pressed && { opacity: 0.8 }}><Tie C={C} t={t} names={names} col={col} w={cw} /></Pressable>
-            </Animated.View>
-          );
-        }))}
+      <Animated.View style={[{ marginTop: 12, overflow: 'hidden' }, boxSt]}>
+        <Lines C={C} p={p} Ya={Ya} edges={edges} step={step} cw={cw} L={L} hasFinal={hasFinal} height={Math.max(...grid.B) + 40} />
+        {tiles}
         {hasFinal ? (
-          <Animated.View pointerEvents={active === L - 1 ? 'box-none' : 'none'} style={{ position: 'absolute', left: 0, top: 0, width: pw, height: POSTER_H, opacity: sP, transform: [{ translateX: p.interpolate({ inputRange: ks, outputRange: L > 1 ? ks.map((k) => X0 + (L - 1 - k) * step) : [X0, X0], extrapolate: 'extend' }) }, { translateY: Animated.add(finY, Animated.multiply(Animated.subtract(14, finY), sP)) }] }}>
+          <Animated.View pointerEvents={active === L - 1 ? 'box-none' : 'none'} style={[{ position: 'absolute', left: 0, top: 0, width: pw, height: POSTER_H }, posterSt]}>
             <Pressable onPress={() => open(finalTie)}><Poster t={finalTie} names={names} fm={fm} tint={tint} mid={mid} name={CUP_NAME[fm] || (lg && lg.name) || ''} w={pw} /></Pressable>
           </Animated.View>
         ) : null}

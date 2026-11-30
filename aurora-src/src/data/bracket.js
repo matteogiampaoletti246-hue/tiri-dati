@@ -3,6 +3,7 @@ import { lruSet } from '@/lib/lru';
 // Regola: vale per ogni competizione con fasi a eliminazione (coppe europee e, in futuro, coppe nazionali):
 // basta aggiungere l'id FotMob in CUP_FM. Ogni turno e' formato da "sfide" (andata+ritorno o gara unica).
 import { loadSeason, loadSeasonMatches, teamLogo } from './archive';
+import { layoutBracket } from './bracketLayout';
 
 export const CUP_FM = new Set([10195, 10607, 77, 50, 44, 289, 290, 298, 9806, 9807, 9808, 9809, 42, 73, 10216, 141, 209, 134, 186, 133, 149, 278, 180, 9067]);
 export const hasCup = (fm) => CUP_FM.has(Number(fm));
@@ -74,38 +75,6 @@ function decide(t, det, old) {
   if (last.out) t.win = last.out === t.a ? 'b' : last.out === t.b ? 'a' : null;
 }
 
-// ordina le sfide come in un albero: ogni sfida e' tra le due da cui provengono le squadre
-function order(rounds) {
-  const out = rounds.map((r) => r.ties.slice());
-  for (let i = out.length - 2; i >= 0; i -= 1) {
-    const placed = [];
-    const left = out[i].slice();
-    out[i + 1].forEach((p) => {
-      [p.a, p.b].forEach((tid) => {
-        const k = left.findIndex((t) => t.a === tid || t.b === tid);
-        if (k >= 0) placed.push(left.splice(k, 1)[0]);
-      });
-    });
-    out[i] = placed.concat(left.sort((x, y) => String(x.date).localeCompare(String(y.date))));
-  }
-  out[out.length - 1].sort((x, y) => String(x.date).localeCompare(String(y.date)));
-  return rounds.map((r, i) => ({ ...r, ties: out[i] }));
-}
-
-// posizioni in "slot": il primo turno e' in fila, i turni dopo stanno al centro delle sfide da cui arrivano
-function layout(rounds) {
-  const n0 = rounds[0].ties.length;
-  rounds.forEach((r, ri) => {
-    r.ties.forEach((t, i) => {
-      if (ri === 0) { t.cy = i + 0.5; return; }
-      const kids = rounds[ri - 1].ties.filter((k) => k.a === t.a || k.b === t.a || k.a === t.b || k.b === t.b);
-      t.kids = kids;
-      t.cy = kids.length ? kids.reduce((s, k) => s + k.cy, 0) / kids.length : (i + 0.5) * (n0 / r.ties.length);
-    });
-  });
-  return n0;
-}
-
 // i tabelloni gia' caricati restano in memoria: tornando da una partita si ridisegnano subito, senza "Carico..." e senza animazioni
 const MEM = new Map();
 export const peekBracket = (fm, sk) => MEM.get(`${fm}-${sk}`);
@@ -137,7 +106,7 @@ const loadBracketRaw = async (fm, sk) => {
   if (rounds.some((r) => r.ties.some((t) => t.played && t.sa === t.sb))) det = await loadSeasonMatches(fm, sk);
   const old = Number(String(sk).slice(0, 4)) < 2021;
   rounds.forEach((r) => r.ties.forEach((t) => decide(t, det, old)));
-  const ordered = order(rounds);
-  const slots = layout(ordered);
-  return { rounds: ordered, slots, names: s.teams || {} };
+  // albero: ogni sfida a meta' tra le due da cui arrivano le squadre (bracketLayout.js)
+  const { rounds: ordered, slots, gaps } = layoutBracket(rounds, s.teams || {});
+  return { rounds: ordered, slots, gaps, names: s.teams || {} };
 };
