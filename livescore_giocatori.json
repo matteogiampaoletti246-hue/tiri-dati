@@ -5,45 +5,12 @@
    "giocatori": 0,
    "da_fare": 1
   },
-  "Coupe de France 2026-2027": {
-   "partite_completate": 0,
-   "giocatori": 0,
-   "da_fare": 11
-  },
-  "National Division 2026-2027": {
-   "partite_completate": 0,
-   "giocatori": 0,
-   "da_fare": 2
-  },
   "1. CFL 2026-2027": {
-   "partite_completate": 2,
-   "giocatori": 34,
-   "da_fare": 2
-  },
-  "FNL 2026-2027": {
-   "partite_completate": 1,
-   "giocatori": 28,
-   "da_fare": 1
-  },
-  "Kategoria Superiore 2026-2027": {
    "partite_completate": 0,
    "giocatori": 0,
-   "da_fare": 1
-  },
-  "First Professional League 2026-2027": {
-   "partite_completate": 1,
-   "giocatori": 29,
    "da_fare": 1
   }
  },
- "codici_it_visti": {
-  "4": 99,
-  "5": 99,
-  "36": 40,
-  "37": 3,
-  "39": 1,
-  "43": 55,
-  "63": 5
- },
- "partite_completate_in_questo_giro": 22
+ "codici_it_visti": {},
+ "partite_completate_in_questo_giro": 1
 }
