@@ -1515,10 +1515,10 @@
    "country": "ENG",
    "label": "Premier League",
    "league_avg": {
-    "sotAgainst": 4.371,
-    "sotFor": 4.371,
-    "totalAgainst": 13.717,
-    "totalFor": 13.717
+    "sotAgainst": 4.37,
+    "sotFor": 4.381,
+    "totalAgainst": 13.719,
+    "totalFor": 13.763
    },
    "logo": "https://cdn.pitchapi.dev/images/leagues/91b2d9475023f0a6197af3d0d9295809f8a2ba871e9a8dc538da6a3d5604bb3e.webp",
    "logos": {
@@ -1543,7 +1543,7 @@
     "Sunderland": "https://cdn.pitchapi.dev/images/teams/c7480c6686f3054f22a90d172989397e9e1716ac05bd71149b2853a7fb86c28c.webp",
     "Tottenham Hotspur": "https://cdn.pitchapi.dev/images/teams/00b0e0e6c36a26b40a6526b0a180ff5b136c5a6b6510bd3d73e2e17d38c9aa9d.webp"
    },
-   "matches": 120,
+   "matches": 121,
    "matches_without_stats": 0,
    "name": "Premier League",
    "restricted": false,
@@ -1593,11 +1593,11 @@
      "totalFor": 13.25
     },
     "Coventry City": {
-     "games": 12,
-     "sotAgainst": 4.667,
-     "sotFor": 3.583,
-     "totalAgainst": 16.917,
-     "totalFor": 10.917
+     "games": 13,
+     "sotAgainst": 4.462,
+     "sotFor": 3.923,
+     "totalAgainst": 16.615,
+     "totalFor": 11.692
     },
     "Crystal Palace": {
      "games": 12,
@@ -1628,11 +1628,11 @@
      "totalFor": 10.333
     },
     "Ipswich Town": {
-     "games": 12,
-     "sotAgainst": 5.667,
-     "sotFor": 3.917,
-     "totalAgainst": 16.5,
-     "totalFor": 11.167
+     "games": 13,
+     "sotAgainst": 5.846,
+     "sotFor": 3.769,
+     "totalAgainst": 16.846,
+     "totalFor": 11.308
     },
     "Leeds United": {
      "games": 12,
@@ -2027,5 +2027,5 @@
   }
  },
  "season_start": "2026",
- "updated_at": "2026-12-01T11:39:21+00:00"
+ "updated_at": "2026-12-01T23:37:03+00:00"
 }
