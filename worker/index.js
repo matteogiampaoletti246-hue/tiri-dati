@@ -840,6 +840,7 @@ export default {
       if (u.pathname === "/fx") {
         const id = u.searchParams.get("id");
         if (!/^(\d{5,10}|dl[A-Za-z0-9]{4,12}_\d{9,11})$/.test(id || "")) return new Response("{}", { status: 400, headers: cors(req) });
+        if (u.searchParams.get("dbg") === "1") { const g = await giorniFind(id).catch((e) => "ERR " + e); return new Response(JSON.stringify({ g, mem: [...GIORNI_MEM.entries()].map(([k, v]) => [k, v.m.length]) }), { headers: cors(req) }); }
         const altQ = { h: u.searchParams.get("h"), a: u.searchParams.get("a"), k: u.searchParams.get("k"), hi: u.searchParams.get("hi"), ai: u.searchParams.get("ai") };
         const altGo = async () => { const o = await fxAlt(id, altQ); if (!o) return null; const b = JSON.stringify(o); return new Response(b, { headers: cors(req, { "Cache-Control": "no-store", "X-Fx-Cache": "alt" }) }); };
         if (/^dl/.test(id)) { const x = await altGo().catch(() => null); if (x) return x; if (/^dl/.test(id)) return new Response('{"errore":"nessuna fonte"}', { status: 502, headers: cors(req) }); }
