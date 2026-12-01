@@ -865,20 +865,6 @@ export default {
         const v = await env.ROSE.get(k);
         return new Response(v || "null", { status: v ? 200 : 404, headers: cors(req, { "Cache-Control": "public, max-age=300" }) });
       }
-      if (u.pathname === "/ofdbg") { // esplorazione OneFootball (solo lettura): ?p=<percorso>&k=<chiavi a cui scendere, separate da .>
-        const pth = u.searchParams.get("p") || "/en/competition/premier-league-9/fixtures";
-        if (!/^\/[A-Za-z0-9\/_.-]+$/.test(pth)) return new Response("{}", { status: 400, headers: cors(req) });
-        const r = await fetch("https://onefootball.com" + pth, { headers: { "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X)", "Accept-Language": "en" } });
-        const tx = await r.text(), m = tx.match(/<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/);
-        if (!m) return new Response(JSON.stringify({ st: r.status, len: tx.length, nodata: 1 }), { headers: cors(req) });
-        let j = JSON.parse(m[1]);
-        const ks = (u.searchParams.get("k") || "").split(".").filter(Boolean);
-        for (const k of ks) j = j && j[k];
-        const qq = u.searchParams.get("q");
-        if (qq) { const js = JSON.stringify(j), re = new RegExp(qq, "g"), o = []; let mm; while ((mm = re.exec(js)) && o.length < 25) o.push(js.slice(Math.max(0, mm.index - (+u.searchParams.get("c") || 60)), mm.index + mm[0].length + (+u.searchParams.get("c") || 60))); return new Response(JSON.stringify({ st: r.status, n: o.length, o }), { headers: cors(req) }); }
-        const sh = (x, d) => (d > 3 || x == null || typeof x !== "object" ? (typeof x === "string" ? x.slice(0, 60) : x) : Array.isArray(x) ? [x.length, x[0] === undefined ? null : sh(x[0], d + 1)] : Object.fromEntries(Object.keys(x).slice(0, 40).map((k) => [k, sh(x[k], d + 1)])));
-        return new Response(JSON.stringify({ st: r.status, shape: sh(j, 0) }), { headers: cors(req) });
-      }
       if (u.pathname === "/s") {
         const all = await Promise.all(LEGHE.map((lg) => espn("/" + lg + "/scoreboard").then((j) => scoreboard(j, lg)).catch(() => [])));
         return new Response(JSON.stringify({ t: Date.now(), ev: all.flat() }), { headers: cors(req) });
