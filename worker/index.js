@@ -629,6 +629,7 @@ function summary(j) {
 // ================= RIPIEGO SENZA FOTMOB (1/12/2026) =================
 // FotMob rifiuta con 401 le richieste del worker: elenco del giorno e dettaglio partita arrivano da diretta.it (stato, punteggio, minuto, eventi) e ESPN
 // (punteggio, stato, eventi e statistiche), LiveScore dove ha gli id delle squadre. Appena FotMob risponde di nuovo si usa solo lui (FM_DOWN scade dopo 40 s).
+const ALTMEM = new Map(); // risposte di ripiego di /fx (al massimo 120)
 let FM_DOWN = 0;
 const fmDown = () => Date.now() - FM_DOWN < 40000;
 const fmFail = () => { FM_DOWN = Date.now(); };
@@ -642,32 +643,50 @@ const fbLeague = (lg) => {
 };
 async function fbDayList(dt) {
   const L = await dlDay(dt);
+  const day = dt.slice(0, 4) + "-" + dt.slice(4, 6) + "-" + dt.slice(6, 8);
+  let G = [];
+  try { G = await giorniDay(day); } catch (e) { G = []; }
+  const used = new Set();
   return L.map((x) => {
     const live = x.ab === "2", fin = x.ab === "3";
     const sc = (live || fin) && x.sh !== "" && x.sa !== "" ? x.sh + " - " + x.sa : null;
-    return { id: "dl" + x.mid + "_" + x.ts, l: fbLeague(x.lg), h: x.h, a: x.a, hi: null, ai: null, t: new Date(x.ts * 1000).toISOString(), f: fin, s: live || fin, sc, lt: live ? dlMinute(x) : null, fb: 1, lgn: x.lg };
+    // stessa partita nel feed FotMob di ieri/oggi/domani (giorni/<data>.json): si usa il suo id, gli id delle squadre e il campionato, cosi' tutto resta come con FotMob
+    let g = null, bs = 0;
+    G.forEach((r) => {
+      if (used.has(r[0])) return;
+      const t1 = Date.parse(r[2]);
+      if (!Number.isFinite(t1) || Math.abs(t1 - x.ts * 1000) > 5400000) return;
+      const a = dlSim(x.h, r[5]), b = dlSim(x.a, r[6]);
+      if (a >= 0.6 && b >= 0.6 && a + b > bs) { bs = a + b; g = r; }
+    });
+    if (g) used.add(g[0]);
+    return { id: g ? String(g[0]) : "dl" + x.mid + "_" + x.ts, l: g ? g[1] : fbLeague(x.lg), h: x.h, a: x.a, hi: g ? g[3] : null, ai: g ? g[4] : null, t: new Date(x.ts * 1000).toISOString(), f: fin, s: live || fin, sc, lt: live ? dlMinute(x) : null, fb: 1, lgn: x.lg };
   });
 }
 // id FotMob -> squadre e orario, dai file giorni/<data>.json del sito (feed FotMob di ieri/oggi/domani, scritti da risultati.py): serve quando l'app non manda i nomi
 const GIORNI_MEM = new Map();
-async function giorniFind(id) {
-  const now = Date.now(), out = [];
-  for (const dd of [-1, 0, 1, 2]) {
-    const day = new Date(now + dd * 86400000 + 3600000).toISOString().slice(0, 10);
-    let e = GIORNI_MEM.get(day);
-    if (!e || now - e.t > 300000) {
-      let m = e ? e.m : [];
-      try { const r = await fetch(ORIGIN + "/tiri-dati/giorni/" + day + ".json", { cf: { cacheTtl: 300, cacheEverything: true } }); if (r.ok) m = (await r.json()).m || []; } catch (x) { /* si tiene il vecchio */ }
-      e = { t: now, m }; GIORNI_MEM.delete(day); GIORNI_MEM.set(day, e);
-      while (GIORNI_MEM.size > 8) GIORNI_MEM.delete(GIORNI_MEM.keys().next().value);
-    }
-    out.push(e.m);
+async function giorniDay(day) {
+  const now = Date.now();
+  let e = GIORNI_MEM.get(day);
+  if (!e || now - e.t > 300000) {
+    let m = e ? e.m : [];
+    try { const r = await fetch(ORIGIN + "/tiri-dati/giorni/" + day + ".json", { cf: { cacheTtl: 300, cacheEverything: true } }); if (r.ok) m = (await r.json()).m || []; } catch (x) { /* si tiene il vecchio */ }
+    e = { t: now, m }; GIORNI_MEM.delete(day); GIORNI_MEM.set(day, e);
+    while (GIORNI_MEM.size > 8) GIORNI_MEM.delete(GIORNI_MEM.keys().next().value);
   }
-  for (const m of out) { const r = m.find((x) => String(x[0]) === String(id)); if (r) return { k: r[2], h: r[5], a: r[6], hi: r[3], ai: r[4] }; }
+  return e.m;
+}
+async function giorniFind(id) {
+  const now = Date.now();
+  for (const dd of [-1, 0, 1, 2]) {
+    const m = await giorniDay(new Date(now + dd * 86400000 + 3600000).toISOString().slice(0, 10));
+    const r = m.find((x) => String(x[0]) === String(id));
+    if (r) return { k: r[2], h: r[5], a: r[6], hi: r[3], ai: r[4], fm: r[1] };
+  }
   return null;
 }
 // dettaglio partita senza FotMob: stesso formato di /fx (stato, risultato, minuto, eventi, statistiche), senza formazioni
-async function fxAlt(id, q) {
+async function fxAlt(id, q, env) {
   if (!/^dl/.test(String(id)) && !(q.h && q.a && q.k)) { const g = await giorniFind(id).catch(() => null); if (g) q = { ...q, h: q.h || g.h, a: q.a || g.a, k: q.k || g.k, hi: q.hi || g.hi, ai: q.ai || g.ai }; }
   let hn = q.h || "", an = q.a || "", ts = Number(q.ts) || (q.k ? Math.floor(Date.parse(q.k) / 1000) : 0), rec = null;
   const dm = String(id).match(/^dl([A-Za-z0-9]+)_(\d{9,11})$/);
@@ -744,6 +763,35 @@ async function fxAlt(id, q) {
       }
     }
   } catch (e) { /* eventi ESPN facoltativi */ }
+  // FORMAZIONI (come con FotMob: la prima fonte che ha i due undici): diretta.it ufficiale, poi ESPN, PitchAPI (KV), LiveScore, poi diretta.it probabile;
+  // gli id e le foto dei giocatori si ricollegano ai profili FotMob dalle rose del sito (dlFill/linkMissing). Le formazioni gia' salvate non si perdono.
+  try {
+    const noXY = (t) => !t || (t.s || []).some((p) => p[2] == null);
+    const full = (t) => !!(t && (t.s || []).length >= 11);
+    const dl = await dlLineups(g2, stt, String(id), env).catch(() => null);
+    if (dl && dl.official && full(dl.h) && full(dl.a)) {
+      [out.h, out.a] = await Promise.all([dlFill(dl.h, null, out.hi), dlFill(dl.a, null, out.ai)]);
+      out.luSrc = "diretta"; out.ty = "standard";
+    }
+    if (!(full(out.h) && full(out.a)) || noXY(out.h) || noXY(out.a)) {
+      const [aE, aP, aL] = [{ hi: out.hi, ai: out.ai }, { hi: out.hi, ai: out.ai }, { hi: out.hi, ai: out.ai }];
+      await Promise.all([espnLineups(aE, g2), pitchLineups(aP, id, env), lsLineups(aL, iso, !!(g2.started || g2.finished))]);
+      const alt = aE.h ? aE : aP.h ? aP : aL.h ? aL : null;
+      if (alt && alt.h && alt.a) {
+        const keepNames = full(out.h) && full(out.a) && noXY(out.h);
+        if (!keepNames) { out.h = alt.h; out.a = alt.a; out.luSrc = alt.luSrc; out.ty = alt.ty || "standard"; }
+      }
+    }
+    if (!(full(out.h) && full(out.a)) && dl && !dl.official && full(dl.h) && full(dl.a) && !g2.started) {
+      [out.h, out.a] = await Promise.all([dlFill(dl.h, null, out.hi), dlFill(dl.a, null, out.ai)]);
+      out.luSrc = "diretta"; out.ty = "predicted";
+    }
+    if (!(full(out.h) && full(out.a))) { // ultima formazione completa salvata (memoria o KV): mai "nessuna formazione"
+      const pre0 = await fxPreGet(String(id), env).catch(() => null);
+      if (pre0 && pre0.lu && fxFull(pre0.lu.h) && fxFull(pre0.lu.a)) { out.h = pre0.lu.h; out.a = pre0.lu.a; out.ty = pre0.lu.ty; out.luSrc = pre0.lu.luSrc; out.luKeep = 1; }
+    }
+    if (out.h || out.a) [out.h, out.a] = await Promise.all([out.h && out.hi ? linkMissing(out.h, out.hi) : out.h, out.a && out.ai ? linkMissing(out.a, out.ai) : out.a]);
+  } catch (e) { /* formazioni facoltative: si resta su quanto gia' preso */ }
   try { if (out.st || out.fin) await espnStats(out, g2); } catch (e) { /* statistiche facoltative */ }
   try { if (out.hi && out.ai) await lsMerge(out, iso); } catch (e) { /* LiveScore facoltativo */ }
   { const rr = [0, 0]; (out.ev || []).forEach((e) => { if (e.ty === "Card" && (e.cd === "Red" || e.cd === "YellowRed")) rr[e.h ? 0 : 1] += 1; }); if (rr[0] || rr[1]) out.rc = rr; }
@@ -842,7 +890,7 @@ export default {
         if (!/^(\d{5,10}|dl[A-Za-z0-9]{4,12}_\d{9,11})$/.test(id || "")) return new Response("{}", { status: 400, headers: cors(req) });
         if (u.searchParams.get("dbg") === "1") { const g = await giorniFind(id).catch((e) => "ERR " + e); return new Response(JSON.stringify({ g, mem: [...GIORNI_MEM.entries()].map(([k, v]) => [k, v.m.length]) }), { headers: cors(req) }); }
         const altQ = { h: u.searchParams.get("h"), a: u.searchParams.get("a"), k: u.searchParams.get("k"), hi: u.searchParams.get("hi"), ai: u.searchParams.get("ai") };
-        const altGo = async () => { let o; try { o = await fxAlt(id, altQ); } catch (e) { return new Response(JSON.stringify({ errore: "alt " + e }), { status: 502, headers: cors(req) }); } if (!o) return null; const b = JSON.stringify(o); return new Response(b, { headers: cors(req, { "Cache-Control": "no-store", "X-Fx-Cache": "alt" }) }); };
+        const altGo = async () => { const hitA = ALTMEM.get(id); if (hitA && Date.now() - hitA.t < hitA.ttl) return new Response(hitA.b, { headers: cors(req, { "Cache-Control": "no-store", "X-Fx-Cache": "alt-mem" }) }); let o; try { o = await fxAlt(id, altQ, env); } catch (e) { return new Response(JSON.stringify({ errore: "alt " + e }), { status: 502, headers: cors(req) }); } if (!o) return null; const b = JSON.stringify(o); ALTMEM.delete(id); ALTMEM.set(id, { t: Date.now(), b, ttl: o.st && !o.fin ? 1500 : 20000 }); while (ALTMEM.size > 120) ALTMEM.delete(ALTMEM.keys().next().value); return new Response(b, { headers: cors(req, { "Cache-Control": "no-store", "X-Fx-Cache": "alt" }) }); };
         if (/^dl/.test(id)) { const x = await altGo().catch(() => null); if (x) return x; if (/^dl/.test(id)) return new Response('{"errore":"nessuna fonte"}', { status: 502, headers: cors(req) }); }
         // partite lontane dal fischio (oltre 1h26): risposta tenuta 5 minuti nella cache di Cloudflare (18/11/2026: con molte partite aperte insieme
         // il worker andava oltre i 10 s e le formazioni sparivano). Dentro la finestra, live e partite finite: sempre fresca.
