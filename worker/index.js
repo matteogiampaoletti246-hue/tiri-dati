@@ -865,6 +865,15 @@ export default {
         const v = await env.ROSE.get(k);
         return new Response(v || "null", { status: v ? 200 : 404, headers: cors(req, { "Cache-Control": "public, max-age=300" }) });
       }
+      if (u.pathname === "/ofget") { // esplorazione temporanea
+        const tu = u.searchParams.get("u") || "";
+        if (!/^https:\/\/([a-z0-9-]+\.)?onefootball\.com\//.test(tu)) return new Response("{}", { status: 400, headers: cors(req) });
+        const r = await fetch(tu, { headers: { "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X)", "Accept-Language": "en", ...(u.searchParams.get("j") ? { Accept: "application/json" } : {}) } });
+        const tx = await r.text(), q = u.searchParams.get("q");
+        let out = tx.slice(0, +u.searchParams.get("n") || 600);
+        if (q) { const re = new RegExp(q, "g"), o = []; let m; while ((m = re.exec(tx)) && o.length < 30) o.push(tx.slice(Math.max(0, m.index - 80), m.index + m[0].length + 120)); out = o; }
+        return new Response(JSON.stringify({ st: r.status, len: tx.length, out }), { headers: cors(req) });
+      }
       if (u.pathname === "/ofdbg") { // esplorazione OneFootball (solo lettura): ?p=<percorso>&k=<chiavi a cui scendere, separate da .>
         const pth = u.searchParams.get("p") || "/en/competition/premier-league-9/fixtures";
         if (!/^\/[A-Za-z0-9\/_.-]+$/.test(pth)) return new Response("{}", { status: 400, headers: cors(req) });
