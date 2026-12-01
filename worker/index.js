@@ -1,5 +1,5 @@
 // ScalperLab - ponte Live (Cloudflare Worker). Legge ESPN e lo restituisce al sito con una cache di pochi secondi.
-import { dlLineups, dlClock, dlEvents } from "./diretta.js";
+import { dlLineups, dlClock, dlEvents, dlDay, dlMinute, dlFind, sim as dlSim } from "./diretta.js";
 const ORIGIN = "https://matteogiampaoletti246-hue.github.io";
 const BASE = "https://site.api.espn.com/apis/site/v2/sports/soccer";
 const DOM = ["ita.1", "eng.1", "esp.1", "ger.1", "fra.1"];
@@ -625,6 +625,119 @@ function summary(j) {
   };
 }
 
+
+// ================= RIPIEGO SENZA FOTMOB (1/12/2026) =================
+// FotMob rifiuta con 401 le richieste del worker: elenco del giorno e dettaglio partita arrivano da diretta.it (stato, punteggio, minuto, eventi) e ESPN
+// (punteggio, stato, eventi e statistiche), LiveScore dove ha gli id delle squadre. Appena FotMob risponde di nuovo si usa solo lui (FM_DOWN scade dopo 40 s).
+let FM_DOWN = 0;
+const fmDown = () => Date.now() - FM_DOWN < 40000;
+const fmFail = () => { FM_DOWN = Date.now(); };
+const FM_LG = { "serie a": 55, "premier league": 47, "laliga": 87, "bundesliga": 54, "ligue 1": 53, "champions league": 42, "europa league": 73, "conference league": 10216 };
+const fbLeague = (lg) => {
+  const m = String(lg || "").split(":");
+  const name = (m.length > 1 ? m.slice(1).join(":") : m[0]).split(" - ")[0].trim().toLowerCase();
+  if (m.length > 1 && /^europa$/i.test(m[0].trim()) && FM_LG[name] && /champions|europa|conference/.test(name)) return FM_LG[name];
+  if (m.length > 1 && /^(italia|inghilterra|spagna|germania|francia)$/i.test(m[0].trim()) && FM_LG[name] && !/champions|europa|conference/.test(name)) return FM_LG[name];
+  return 0;
+};
+async function fbDayList(dt) {
+  const L = await dlDay(dt);
+  return L.map((x) => {
+    const live = x.ab === "2", fin = x.ab === "3";
+    const sc = (live || fin) && x.sh !== "" && x.sa !== "" ? x.sh + " - " + x.sa : null;
+    return { id: "dl" + x.mid + "_" + x.ts, l: fbLeague(x.lg), h: x.h, a: x.a, hi: null, ai: null, t: new Date(x.ts * 1000).toISOString(), f: fin, s: live || fin, sc, lt: live ? dlMinute(x) : null, fb: 1, lgn: x.lg };
+  });
+}
+// dettaglio partita senza FotMob: stesso formato di /fx (stato, risultato, minuto, eventi, statistiche), senza formazioni
+async function fxAlt(id, q) {
+  let hn = q.h || "", an = q.a || "", ts = Number(q.ts) || (q.k ? Math.floor(Date.parse(q.k) / 1000) : 0), rec = null;
+  const dm = String(id).match(/^dl([A-Za-z0-9]+)_(\d{9,11})$/);
+  if (dm) { ts = Number(dm[2]); rec = await dlFind(dm[1], ts); if (rec) { hn = rec.h; an = rec.a; } }
+  if (!ts || !hn || !an) return null;
+  const iso = new Date(ts * 1000).toISOString();
+  const g2 = { matchId: String(id), matchTimeUTCDate: iso, homeTeam: { name: hn }, awayTeam: { name: an }, started: false, finished: false };
+  const stt = { utcTime: iso };
+  if (!rec) { // abbinamento per orario e nomi nel feed del giorno
+    const list = await dlDay(new Date(ts * 1000 + 3600000).toISOString().slice(0, 10).replace(/-/g, ""));
+    const c = list.filter((x) => Math.abs(x.ts - ts) <= 3600).map((x) => ({ x, v: (dlSim(hn, x.h) + dlSim(an, x.a)) / 2, a: dlSim(hn, x.h), b: dlSim(an, x.a) })).sort((p, r) => r.v - p.v);
+    if (c[0] && c[0].a >= 0.4 && c[0].b >= 0.4 && c[0].v >= 0.55 && !(c[1] && c[0].v - c[1].v < 0.08)) rec = c[0].x;
+  }
+  const out = { t: Date.now(), hi: q.hi || null, ai: q.ai || null, h: null, a: null, ty: "unavailable", sh: [], mo: null, alt: 1 };
+  if (rec) {
+    const live = rec.ab === "2", fin = rec.ab === "3";
+    out.st = live || fin; out.fin = fin; out.started = out.st;
+    if (out.st && rec.sh !== "" && rec.sa !== "") out.sc = [parseInt(rec.sh, 10) || 0, parseInt(rec.sa, 10) || 0];
+    if (live) {
+      const mn = dlMinute(rec);
+      if (mn === "HT") { out.ht = true; out.clk = "HT"; } else if (mn) out.clk = mn.replace("'", "’");
+      g2.started = true;
+    }
+    if (fin) { g2.started = true; g2.finished = true; out.clk = "FT"; }
+    out.src = "diretta";
+  }
+  // ESPN: punteggio, stato e minuto dove diretta non c'e' o e' piu' indietro; statistiche e eventi (seconda fonte)
+  let em = null;
+  try { em = await espnMatch(g2); } catch (e) { em = null; }
+  if (em && em.ev) {
+    const c = ((em.ev.competitions || [])[0] || {}).competitors || [], H = c.find((x) => x.homeAway === "home"), A = c.find((x) => x.homeAway === "away");
+    const ty = (em.ev.status && em.ev.status.type) || {};
+    const live = ty.state === "in", fin = ty.state === "post" && ty.completed !== false, h = parseInt(H && H.score, 10), a = parseInt(A && A.score, 10);
+    if (live || fin) {
+      if (!out.st) { out.st = true; out.started = true; out.src = "espn"; }
+      if (fin && !out.fin) { out.fin = true; out.clk = "FT"; }
+      if (live && !out.clk) { const dc = String((em.ev.status || {}).displayClock || ""); const mm = dc.match(/^(\d+)(?:\+(\d+))?/); if (/half/i.test(String(ty.description || ""))) { out.ht = true; out.clk = "HT"; } else if (mm) out.clk = (mm[2] ? mm[1] + "+" + mm[2] : mm[1]) + "’"; }
+      if (Number.isFinite(h) && Number.isFinite(a)) { const cur = out.sc || [0, 0]; out.sc = [Math.max(cur[0], h), Math.max(cur[1], a)]; }
+    }
+  }
+  if (!out.st && !out.fin && !em && !rec) return null;
+  g2.started = !!out.st; g2.finished = !!out.fin;
+  // eventi: diretta.it (gol, assist, cartellini, cambi), poi ESPN per cio' che manca
+  try {
+    if (out.st) {
+      const D = await dlEvents(g2, stt);
+      if (D) {
+        if (D.sc && (D.live || out.fin)) { const cur = out.sc || [0, 0]; out.sc = [Math.max(cur[0], D.sc[0]), Math.max(cur[1], D.sc[1])]; }
+        if (D.ev && D.ev.length) { out.ev = D.ev.slice().sort((x, y) => x.ts - y.ts); out.dlEv = D.ev.length; }
+      }
+    }
+  } catch (e) { /* si resta su quanto gia' preso */ }
+  try {
+    if (out.st && em && (!(out.ev || []).length || (out.ev || []).filter((e) => e.ty === "Goal").length < ((out.sc || [0, 0])[0] + (out.sc || [0, 0])[1]))) {
+      const sm = await em.get(em.E + "summary?event=" + em.ev.id, 8);
+      const comp = (((sm || {}).header || {}).competitions || [{}])[0] || {};
+      const hid = String(((comp.competitors || []).find((x) => x.homeAway === "home") || {}).id || "");
+      const evs = [];
+      ((sm || {}).keyEvents || []).forEach((e) => {
+        const tp = String((e.type && e.type.type) || ""), mn = e.clock && e.clock.displayValue ? parseInt(String(e.clock.displayValue), 10) : null, ad = e.clock && e.clock.displayValue && /\+/.test(e.clock.displayValue) ? parseInt(String(e.clock.displayValue).split("+")[1], 10) || 0 : 0;
+        if (!Number.isFinite(mn)) return;
+        const pl = (e.participants || []).map((x) => x.athlete && x.athlete.displayName).filter(Boolean), isH = String(e.team && e.team.id) === hid, base = { t: mn, a: ad, h: isH, ts: mn * 100 + ad };
+        if (e.scoringPlay || /^goal|^own-goal|^penalty---scored/.test(tp)) evs.push({ ...base, ty: "Goal", n: pl[0] || "", id: null, as: pl[1] || null, aid: null, og: /own/.test(tp), pen: /penalty/.test(tp), sc: null });
+        else if (/yellow-card|red-card/.test(tp)) evs.push({ ...base, ty: "Card", n: pl[0] || "", id: null, cd: /red/.test(tp) ? "Red" : "Yellow" });
+        else if (/substitution/.test(tp)) evs.push({ ...base, ty: "Substitution", n: pl[0] || "", id: null, o: pl[1] || "", oid: null });
+      });
+      if (evs.length) {
+        const have = out.ev || [], used = new Set(), add = [];
+        evs.forEach((d) => { const k = have.findIndex((e, i) => !used.has(i) && e.ty === d.ty && !!e.h === !!d.h && Math.abs(e.t - d.t) <= 1 && (d.ty !== "Card" || e.cd === d.cd)); if (k >= 0) used.add(k); else add.push(d); });
+        const lim = out.sc || [99, 99], cnt = [0, 0];
+        have.forEach((e) => { if (e.ty === "Goal") cnt[e.h ? 0 : 1] += 1; });
+        for (let i = add.length - 1; i >= 0; i--) { const d = add[i]; if (d.ty !== "Goal") continue; const s2 = d.h ? 0 : 1; if (cnt[s2] + 1 > (+lim[s2] || 0)) add.splice(i, 1); else cnt[s2] += 1; }
+        if (add.length) { out.ev = have.concat(add).sort((x, y) => x.ts - y.ts); out.espnEv = add.length; }
+      }
+    }
+  } catch (e) { /* eventi ESPN facoltativi */ }
+  try { if (out.st || out.fin) await espnStats(out, g2); } catch (e) { /* statistiche facoltative */ }
+  try { if (out.hi && out.ai) await lsMerge(out, iso); } catch (e) { /* LiveScore facoltativo */ }
+  { const rr = [0, 0]; (out.ev || []).forEach((e) => { if (e.ty === "Card" && (e.cd === "Red" || e.cd === "YellowRed")) rr[e.h ? 0 : 1] += 1; }); if (rr[0] || rr[1]) out.rc = rr; }
+  if (out.st && !out.fin) {
+    const dk = await dlClock(g2, stt).catch(() => null);
+    const pEnd = (dk && dk.s != null && dk.s >= 45 * 60) || /^(4[6-9]|[5-9]\d|\d{3})/.test(String(out.clk || "")) ? 90 : 45;
+    if (dk && dk.ht) out.ht = true;
+    const cs = dk && dk.s != null ? dk.s : null;
+    if (cs != null || out.ht) out.lc = { s: cs, mx: pEnd, ad: 0, ht: out.ht ? 1 : 0, src: "dl" };
+  }
+  return out;
+}
+
 export default {
   async fetch(req, env, ctx) {
     if (req.method === "OPTIONS") return new Response(null, { headers: { ...cors(req), "Access-Control-Allow-Methods": "GET", "Access-Control-Max-Age": "86400" } });
@@ -707,7 +820,10 @@ export default {
       }
       if (u.pathname === "/fx") {
         const id = u.searchParams.get("id");
-        if (!/^\d{5,10}$/.test(id || "")) return new Response("{}", { status: 400, headers: cors(req) });
+        if (!/^(\d{5,10}|dl[A-Za-z0-9]{4,12}_\d{9,11})$/.test(id || "")) return new Response("{}", { status: 400, headers: cors(req) });
+        const altQ = { h: u.searchParams.get("h"), a: u.searchParams.get("a"), k: u.searchParams.get("k"), hi: u.searchParams.get("hi"), ai: u.searchParams.get("ai") };
+        const altGo = async () => { const o = await fxAlt(id, altQ); if (!o) return null; const b = JSON.stringify(o); return new Response(b, { headers: cors(req, { "Cache-Control": "no-store", "X-Fx-Cache": "alt" }) }); };
+        if (/^dl/.test(id)) { const x = await altGo().catch(() => null); if (x) return x; if (/^dl/.test(id)) return new Response('{"errore":"nessuna fonte"}', { status: 502, headers: cors(req) }); }
         // partite lontane dal fischio (oltre 1h26): risposta tenuta 5 minuti nella cache di Cloudflare (18/11/2026: con molte partite aperte insieme
         // il worker andava oltre i 10 s e le formazioni sparivano). Dentro la finestra, live e partite finite: sempre fresca.
         const fxKey = new Request("https://fx-cache.scalperlab/fx?id=" + id);
@@ -718,7 +834,7 @@ export default {
         // "exceededResources": 22/11/2026 894 interruzioni in 5 minuti), e una richiesta interrotta = nessuna formazione.
         const fxRun = async () => {
           const r = await fetch("https://www.fotmob.com/api/data/matchDetails?matchId=" + id, { headers: FMH, cf: { cacheTtl: 3, cacheEverything: true } });
-          if (!r.ok) throw new Error("FotMob " + r.status);
+          if (!r.ok) { if (r.status === 401 || r.status === 403) fmFail(); throw new Error("FotMob " + r.status); }
           const j = await r.json(), c = j.content || {}, lu = c.lineup || {}, rf = c.matchFacts && c.matchFacts.infoBox && c.matchFacts.infoBox.Referee;
           const ph = (pid) => pid ? "https://images.fotmob.com/image_resources/playerimages/" + pid + ".png" : null;
           const team = (t) => {
@@ -1003,8 +1119,10 @@ export default {
           return new Response(pre.body, { headers: cors(req, { "Cache-Control": "no-store", "X-Fx-Cache": "pre" }) });
         }
         try { return await fxRun(); } catch (e) {
+
           // FotMob non risponde: partita non ancora iniziata con una risposta salvata = si usa quella (mai "nessuna formazione")
           if (pre && pre.body && pre.ko - now0 > -15 * 60000) return new Response(pre.body, { headers: cors(req, { "Cache-Control": "no-store", "X-Fx-Cache": "pre-err" }) });
+          if (/FotMob 40[13]/.test(String(e))) { const x = await altGo().catch(() => null); if (x) return x; }
           throw e;
         }
       }
@@ -1017,9 +1135,18 @@ export default {
       if (u.pathname === "/f") {
         const dt = u.searchParams.get("date");
         if (!/^\d{8}$/.test(dt || "")) return new Response("{}", { status: 400, headers: cors(req) });
-        const r = await fetch("https://www.fotmob.com/api/data/matches?date=" + dt + "&timezone=Europe%2FRome&ccode3=ITA", { headers: FMH, cf: { cacheTtl: 3, cacheEverything: true } });
-        if (!r.ok) throw new Error("FotMob " + r.status);
-        const j = await r.json(), OK = [47, 54, 87, 53, 55, 42, 73, 10216];
+        let j = null; const OK = [47, 54, 87, 53, 55, 42, 73, 10216];
+        if (!fmDown()) {
+          try {
+            const r = await fetch("https://www.fotmob.com/api/data/matches?date=" + dt + "&timezone=Europe%2FRome&ccode3=ITA", { headers: FMH, cf: { cacheTtl: 3, cacheEverything: true } });
+            if (r.ok) j = await r.json(); else fmFail();
+          } catch (e) { fmFail(); }
+        }
+        if (!j) { // FotMob non risponde (1/12/2026: 401): elenco del giorno da diretta.it, stesso formato; torna FotMob appena risponde
+          const all = u.searchParams.get("all") === "1";
+          const fb = (await fbDayList(dt)).filter((x) => all || OK.includes(x.l));
+          return new Response(JSON.stringify({ t: Date.now(), m: fb, fb: 1 }), { headers: cors(req, { "Cache-Control": "public, max-age=3" }) });
+        }
         const m = [];
         // ?all=1 (22/11/2026): tutte le competizioni del giorno in una risposta sola. La Home nativa lo usa al posto di una richiesta /fx per partita
         // (fino a 36 ogni 3 s: il worker superava il limite di CPU e le richieste delle formazioni venivano interrotte)

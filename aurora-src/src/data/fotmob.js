@@ -40,6 +40,12 @@ const jget = async (url) => {
 
 const dayFly = {};
 // una sola richiesta per giorno anche se partono insieme (la preparazione della partita la avvia in anticipo)
+// /fx con nomi e orario della partita: se FotMob non risponde (401 del 1/12/2026) il worker trova la partita su diretta.it / ESPN; con FotMob attivo i dati sono i suoi
+export function fxUrl(id, m) {
+  const h = m && teamById(m.homeId), a = m && teamById(m.awayId);
+  if (!h || !a || !m.ts) return `${WORKER}/fx?id=${id}`;
+  return `${WORKER}/fx?id=${id}&h=${encodeURIComponent(h.name)}&a=${encodeURIComponent(a.name)}&k=${encodeURIComponent(new Date(m.ts).toISOString())}`;
+}
 export async function fmDay(iso) {
   const key = iso.replace(/-/g, '');
   if (dayCache[key] && Date.now() - dayCache[key].at < 25000) return dayCache[key].list;
@@ -387,7 +393,7 @@ export async function loadFm(m, playerLookup, force = false) {
       const lu = wantUefa
         ? jget(`${WORKER}/lu?lg=${UEFA_LG[m.leagueId]}&h=${encodeURIComponent(home.name)}&a=${encodeURIComponent(away.name)}&ko=${encodeURIComponent(new Date(m.ts).toISOString())}&id=${id}`).catch(() => null)
         : null;
-      d = await jget(`${WORKER}/fx?id=${id}`);
+      d = await jget(fxUrl(id, m));
       if (lu && !lineupIsOfficial({ lineupType: d.ty })) {
         const u = await lu;
         if (u && u.ok && u.h && u.a) d = { ...d, h: u.h, a: u.a, ty: 'standard' };
@@ -434,7 +440,7 @@ export async function syncDayTimes(iso, force = false) {
     if (!hit || !hit.t) return;
     const ts = new Date(hit.t).getTime();
     if (!Number.isFinite(ts)) return;
-    m.fmId = hit.id;
+    if (!hit.fb || !m.fmId) m.fmId = hit.id; // id di ripiego (diretta.it) mai al posto di un id FotMob gia' noto
     if (m.ts !== ts || m.timeKnown === false) {
       m.ts = ts;
       m.kickoff = romeTime(ts);
@@ -504,7 +510,7 @@ export function refreshStatus() {
           const fid = m.fmId || await findFmId(m);
           if (!fid) continue;
           const c = fxCache[fid];
-          const d = c && Date.now() - c.at < 3000 ? c.d : await jget(`${WORKER}/fx?id=${fid}`);
+          const d = c && Date.now() - c.at < 3000 ? c.d : await jget(fxUrl(fid, m));
           fxCache[fid] = { at: Date.now(), d };
           fxKeep(fid);
           if (applyStatus(m, { fin: d.fin, st: d.st, sc: fxScore(d), clk: d.clk, ht: d.ht })) changed += 1;

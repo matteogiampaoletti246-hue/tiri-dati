@@ -347,3 +347,44 @@ export async function dlEvents(g2, stt) {
   return { live, sc, ev };
 }
 
+
+// ---- RIPIEGO quando FotMob non risponde (1/12/2026: FotMob ha cominciato a rifiutare con 401 tutte le richieste del worker e di GitHub).
+// Elenco del giorno di diretta.it con stato, punteggio e minuto: stesso formato dell'elenco FotMob di `/f`, id `dl<id diretta>_<unix del fischio>`.
+export function parseDay(txt) {
+  const out = [];
+  let lg = "";
+  String(txt || "").split("~").forEach((seg) => {
+    if (seg.startsWith("ZA÷")) { lg = seg.slice(3, seg.indexOf("¬") < 0 ? undefined : seg.indexOf("¬")); return; }
+    if (!seg.startsWith("AA÷")) return;
+    const g = (k) => { const m = seg.match(new RegExp("¬" + k + "÷([^¬]*)")); return m ? m[1] : ""; };
+    const ts = Number(g("AD"));
+    const h = g("CX") || g("AE"), a = g("AF");
+    if (!ts || !h || !a) return;
+    out.push({ mid: seg.slice(4, seg.indexOf("¬")), lg, ts, h, a, ab: g("AB"), ac: g("AC"), ao: Number(g("AO")), sh: g("AG"), sa: g("AH") });
+  });
+  return out;
+}
+// giorno (AAAAMMGG) -> partite di diretta.it; solo i 6 giorni prima/dopo oggi (limite del feed)
+export async function dlDay(dt) {
+  try {
+    const y = +dt.slice(0, 4), mo = +dt.slice(4, 6), d = +dt.slice(6, 8);
+    const { off, tz } = dayKey(Date.UTC(y, mo - 1, d, 10, 0, 0), Date.now());
+    if (Math.abs(off) > 6) return [];
+    const r = await fetch(FEED + "f_1_" + off + "_" + tz + "_it_1", { headers: FEED_H, cf: { cacheTtl: 5, cacheEverything: true } });
+    return r.ok ? parseDay(await r.text()) : [];
+  } catch (e) { return []; }
+}
+// minuto di una partita live dal record: "HT", oppure "N'" (inizio fase + secondi passati)
+export function dlMinute(r) {
+  if (!r || r.ab !== "2") return null;
+  if (r.ac === "38") return "HT";
+  if ((r.ac !== "12" && r.ac !== "13") || !r.ao) return null;
+  const s = (r.ac === "13" ? 45 * 60 : 0) + (Date.now() / 1000 - r.ao);
+  return s >= 0 ? Math.floor(s / 60) + 1 + "'" : null;
+}
+// partita di diretta.it dal suo id e dall'orario del fischio (unix secondi)
+export async function dlFind(mid, ts) {
+  const day = new Date(ts * 1000 + 3600000).toISOString().slice(0, 10).replace(/-/g, "");
+  const list = await dlDay(day);
+  return list.find((x) => x.mid === mid) || null;
+}

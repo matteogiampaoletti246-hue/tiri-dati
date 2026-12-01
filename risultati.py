@@ -66,6 +66,56 @@ def days():
     return [today + datetime.timedelta(days=i) for i in range(int(a), int(b) + 1)]
 
 
+WORKER = "https://scalperlab-live.matteo-giampaoletti04.workers.dev"
+
+
+def _norm(t):
+    import unicodedata
+    t = unicodedata.normalize("NFD", str(t or "")).encode("ascii", "ignore").decode().lower()
+    return "".join(c for c in t if c.isalnum())
+
+
+def _sim(a, b):
+    import difflib
+    a, b = _norm(a), _norm(b)
+    if not a or not b:
+        return 0.0
+    if len(min(a, b, key=len)) >= 4 and (a in b or b in a):
+        return 0.95
+    return difflib.SequenceMatcher(None, a, b).ratio()
+
+
+def fallback_day(d, old):
+    """FotMob non risponde (401 dal 1/12/2026): le righe gia' note del giorno (giorni/<data>.json, con id e campionato FotMob) prendono stato e
+    risultato da diretta.it, passando dal worker (`/f?...&all=1`, la stessa fonte di ripiego dell'app). Ritorna le righe aggiornate o None."""
+    if not old:
+        return None
+    j = get("%s/f?date=%s&all=1" % (WORKER, d.strftime("%Y%m%d")))
+    fb = (j or {}).get("m") or []
+    if not fb:
+        return None
+    rows = []
+    for r in old:
+        r = list(r)
+        best = None
+        t0 = iso_ts(r[2])
+        for x in fb:
+            t1 = iso_ts(x.get("t"))
+            if t0 is None or t1 is None or abs(t0 - t1) > 5400:
+                continue
+            a, b = _sim(r[5], x.get("h")), _sim(r[6], x.get("a"))
+            if a >= 0.6 and b >= 0.6 and (best is None or a + b > best[0]):
+                best = (a + b, x)
+        if best and r[8] in ("n", "l"):
+            x = best[1]
+            if x.get("f") and x.get("sc"):
+                r[8], r[7] = "f", x["sc"]
+            elif x.get("s") and not x.get("f"):
+                r[8] = "l"
+        rows.append(r)
+    return rows
+
+
 def main():
     idx = json.load(open("arch/index.json", encoding="utf-8"))
     cur = {fm: sorted(e["s"])[-1] for fm, e in idx.items() if isinstance(e, dict) and e.get("s")}
@@ -73,7 +123,24 @@ def main():
     ok = 0
     for d in days():
         j = get("https://www.fotmob.com/api/data/matches?date=%s&timezone=Europe%%2FRome&ccode3=ITA" % d.strftime("%Y%m%d"))
+        p = "giorni/%s.json" % d.isoformat()
         if not j:
+            # ripiego (diretta.it): aggiorna stato e risultato delle righe del giorno gia' note; appena FotMob risponde torna lui
+            try:
+                old0 = json.load(open(p, encoding="utf-8")).get("m") if os.path.exists(p) else None
+            except Exception:
+                old0 = None
+            rows = fallback_day(d, old0)
+            if rows is None:
+                continue
+            ok += 1
+            for r in rows:
+                if r[1] is None or str(r[1]) not in cur:
+                    continue
+                s = {"utcTime": r[2], "scoreStr": r[7], "finished": r[8] == "f", "started": r[8] in ("f", "l"), "cancelled": r[8] == "c"}
+                seen.setdefault(str(r[1]), {})[r[0]] = (r, s)
+            if old0 != rows:
+                dump(p, {"t": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), "m": rows})
             continue
         ok += 1
         rows = []
