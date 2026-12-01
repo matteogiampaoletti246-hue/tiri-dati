@@ -729,6 +729,8 @@ async function fxAlt(id, q, env) {
   }
   if (!out.st && !out.fin && !em && !rec) return null;
   g2.started = !!out.st; g2.finished = !!out.fin;
+  let smMemo;
+  const getSm = async () => { if (smMemo === undefined) smMemo = em && em.ev ? await em.get(em.E + "summary?event=" + em.ev.id, 8).catch(() => null) : null; return smMemo; };
   // eventi: diretta.it (gol, assist, cartellini, cambi), poi ESPN per cio' che manca
   try {
     if (out.st) {
@@ -741,7 +743,7 @@ async function fxAlt(id, q, env) {
   } catch (e) { /* si resta su quanto gia' preso */ }
   try {
     if (out.st && em && (!(out.ev || []).length || (out.ev || []).filter((e) => e.ty === "Goal").length < ((out.sc || [0, 0])[0] + (out.sc || [0, 0])[1]))) {
-      const sm = await em.get(em.E + "summary?event=" + em.ev.id, 8);
+      const sm = await getSm();
       const comp = (((sm || {}).header || {}).competitions || [{}])[0] || {};
       const hid = String(((comp.competitors || []).find((x) => x.homeAway === "home") || {}).id || "");
       const evs = [];
@@ -793,6 +795,35 @@ async function fxAlt(id, q, env) {
     if (out.h || out.a) [out.h, out.a] = await Promise.all([out.h && out.hi ? linkMissing(out.h, out.hi) : out.h, out.a && out.ai ? linkMissing(out.a, out.ai) : out.a]);
   } catch (e) { /* formazioni facoltative: si resta su quanto gia' preso */ }
   try { if (out.st || out.fin) await espnStats(out, g2); } catch (e) { /* statistiche facoltative */ }
+  // STATISTICHE DEI SINGOLI GIOCATORI (stesso formato di FotMob `pl`, chiave = id FotMob del giocatore): dalle rose di ESPN (gol, assist, tiri, tiri in porta,
+  // falli commessi e subiti, fuorigioco, parate...). I voti esistono solo su FotMob: senza di lui la scheda giocatore non mostra il voto.
+  try {
+    const sm = out.st || out.fin ? await getSm() : null;
+    if (sm && sm.rosters && (out.h || out.a)) {
+      const pl = {};
+      const ours = [[out.h, out.hi, "home"], [out.a, out.ai, "away"]];
+      ours.forEach(([t, tid, ha]) => {
+        const ro = ((sm.rosters || []).find((r) => r.homeAway === ha) || {}).roster || [];
+        if (!t) return;
+        [...(t.s || []), ...(t.b || [])].forEach((p) => {
+          if (!p || !p[7]) return;
+          const e = ro.find((q) => q.athlete && samePerson(q.athlete.displayName || q.athlete.fullName, p[0]));
+          if (!e) return;
+          const S = {}; (e.stats || []).forEach((x) => { S[x.name] = Number(x.value != null ? x.value : x.displayValue); });
+          const g = (k) => (Number.isFinite(S[k]) ? S[k] : null);
+          const row = (key, label, v) => (v == null ? null : [key, label, v, null, "integer"]);
+          const gk = (e.position && e.position.abbreviation) === "G" || p[8] === 0;
+          const top = [row("goals", "Goals", g("totalGoals")), row("assists", "Assists", g("goalAssists")), row("total_shots", "Total shots", g("totalShots")), row("ShotsOnTarget", "Shots on target", g("shotsOnTarget"))].filter(Boolean);
+          const def = [row("fouls", "Fouls committed", g("foulsCommitted")), row("was_fouled", "Was fouled", g("foulsSuffered")), row("Offsides", "Offsides", g("offsides")), gk ? row("saves", "Saves", g("saves")) : null, gk ? row("goals_conceded", "Goals conceded", g("goalsConceded")) : null].filter(Boolean);
+          const groups = [];
+          if (top.length) groups.push(["top_stats", "Top stats", top]);
+          if (def.length) groups.push(["defense", "Defence", def]);
+          if (groups.length) pl[p[7]] = [p[0], tid, gk ? 1 : 0, groups];
+        });
+      });
+      if (Object.keys(pl).length) { out.pl = pl; out.plSrc = "espn"; }
+    }
+  } catch (e) { /* statistiche giocatore facoltative */ }
   try { if (out.hi && out.ai) await lsMerge(out, iso); } catch (e) { /* LiveScore facoltativo */ }
   { const rr = [0, 0]; (out.ev || []).forEach((e) => { if (e.ty === "Card" && (e.cd === "Red" || e.cd === "YellowRed")) rr[e.h ? 0 : 1] += 1; }); if (rr[0] || rr[1]) out.rc = rr; }
   if (out.st && !out.fin) {
