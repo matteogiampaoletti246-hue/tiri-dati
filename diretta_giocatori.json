@@ -1,33 +1,7 @@
 {
- "competizioni": {
-  "Ligue 1 2026-2027": {
-   "partite_completate": 0,
-   "giocatori": 0,
-   "da_fare": 3
-  },
-  "Premier League 2026-2027": {
-   "partite_completate": 1,
-   "giocatori": 25,
-   "da_fare": 1
-  },
-  "Liga Portugal 2 2026-2027": {
-   "partite_completate": 1,
-   "giocatori": 24,
-   "da_fare": 1
-  },
-  "1. Division 2026-2027": {
-   "partite_completate": 0,
-   "giocatori": 0,
-   "da_fare": 1
-  },
-  "Erovnuli Liga 2026": {
-   "partite_completate": 2,
-   "giocatori": 40,
-   "da_fare": 2
-  }
- },
- "partite_completate": 4,
- "giocatori": 89,
+ "competizioni": {},
+ "partite_completate": 0,
+ "giocatori": 0,
  "senza_abbinamento": 0,
- "senza_formazioni_diretta": 5
+ "senza_formazioni_diretta": 0
 }
