@@ -874,6 +874,8 @@ export default {
         let j = JSON.parse(m[1]);
         const ks = (u.searchParams.get("k") || "").split(".").filter(Boolean);
         for (const k of ks) j = j && j[k];
+        const qq = u.searchParams.get("q");
+        if (qq) { const js = JSON.stringify(j), re = new RegExp(qq, "g"), o = []; let mm; while ((mm = re.exec(js)) && o.length < 25) o.push(js.slice(Math.max(0, mm.index - (+u.searchParams.get("c") || 60)), mm.index + mm[0].length + (+u.searchParams.get("c") || 60))); return new Response(JSON.stringify({ st: r.status, n: o.length, o }), { headers: cors(req) }); }
         const sh = (x, d) => (d > 3 || x == null || typeof x !== "object" ? (typeof x === "string" ? x.slice(0, 60) : x) : Array.isArray(x) ? [x.length, x[0] === undefined ? null : sh(x[0], d + 1)] : Object.fromEntries(Object.keys(x).slice(0, 40).map((k) => [k, sh(x[k], d + 1)])));
         return new Response(JSON.stringify({ st: r.status, shape: sh(j, 0) }), { headers: cors(req) });
       }
