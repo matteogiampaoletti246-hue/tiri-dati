@@ -648,8 +648,27 @@ async function fbDayList(dt) {
     return { id: "dl" + x.mid + "_" + x.ts, l: fbLeague(x.lg), h: x.h, a: x.a, hi: null, ai: null, t: new Date(x.ts * 1000).toISOString(), f: fin, s: live || fin, sc, lt: live ? dlMinute(x) : null, fb: 1, lgn: x.lg };
   });
 }
+// id FotMob -> squadre e orario, dai file giorni/<data>.json del sito (feed FotMob di ieri/oggi/domani, scritti da risultati.py): serve quando l'app non manda i nomi
+const GIORNI_MEM = new Map();
+async function giorniFind(id) {
+  const now = Date.now(), out = [];
+  for (const dd of [-1, 0, 1, 2]) {
+    const day = new Date(now + dd * 86400000 + 3600000).toISOString().slice(0, 10);
+    let e = GIORNI_MEM.get(day);
+    if (!e || now - e.t > 300000) {
+      let m = e ? e.m : [];
+      try { const r = await fetch(ORIGIN + "/tiri-dati/giorni/" + day + ".json", { cf: { cacheTtl: 300, cacheEverything: true } }); if (r.ok) m = (await r.json()).m || []; } catch (x) { /* si tiene il vecchio */ }
+      e = { t: now, m }; GIORNI_MEM.delete(day); GIORNI_MEM.set(day, e);
+      while (GIORNI_MEM.size > 8) GIORNI_MEM.delete(GIORNI_MEM.keys().next().value);
+    }
+    out.push(e.m);
+  }
+  for (const m of out) { const r = m.find((x) => String(x[0]) === String(id)); if (r) return { k: r[2], h: r[5], a: r[6], hi: r[3], ai: r[4] }; }
+  return null;
+}
 // dettaglio partita senza FotMob: stesso formato di /fx (stato, risultato, minuto, eventi, statistiche), senza formazioni
 async function fxAlt(id, q) {
+  if (!/^dl/.test(String(id)) && !(q.h && q.a && q.k)) { const g = await giorniFind(id).catch(() => null); if (g) q = { ...q, h: q.h || g.h, a: q.a || g.a, k: q.k || g.k, hi: q.hi || g.hi, ai: q.ai || g.ai }; }
   let hn = q.h || "", an = q.a || "", ts = Number(q.ts) || (q.k ? Math.floor(Date.parse(q.k) / 1000) : 0), rec = null;
   const dm = String(id).match(/^dl([A-Za-z0-9]+)_(\d{9,11})$/);
   if (dm) { ts = Number(dm[2]); rec = await dlFind(dm[1], ts); if (rec) { hn = rec.h; an = rec.a; } }
