@@ -1150,9 +1150,21 @@ async function dlPlayerStats(out, g2, stt, id) {
   const pl = {};
   [[out.h, out.hi, "home"], [out.a, out.ai, "away"]].forEach(([t, tid, side]) => {
     const rows = D.pl.filter((q) => q.side === side);
-    [...(t.s || []), ...(t.b || [])].forEach((p) => {
-      if (!p || !p[7]) return;
-      const q = rows.find((x) => samePerson(x.n, p[0]) || samePerson(x.sn, p[0]));
+    // 1) stessa persona per nome; 2) i rimasti: stesso cognome/nome "forte" (4+ lettere) in comune, solo se unico; 3) un solo titolare e una sola riga titolare rimasti
+    // (caso Fatawu 02/12/2026: diretta lo scrive con altro ordine/cognome e restava senza voto ne' scheda)
+    const mine = [...(t.s || []), ...(t.b || [])].filter((p) => p && p[7]);
+    const pick = new Map(), used = new Set();
+    mine.forEach((p) => { const q = rows.find((x) => !used.has(x) && (samePerson(x.n, p[0]) || samePerson(x.sn, p[0]))); if (q) { pick.set(p, q); used.add(q); } });
+    const left = mine.filter((p) => !pick.has(p));
+    left.forEach((p) => {
+      const tk = new Set(nKey(p[0]).filter((w) => w.length >= 4));
+      const c = rows.filter((x) => !used.has(x) && [...nKey(x.n), ...nKey(x.sn)].some((w) => tk.has(w)));
+      if (c.length === 1 && !left.some((o) => o !== p && nKey(o[0]).some((w) => tk.has(w)))) { pick.set(p, c[0]); used.add(c[0]); }
+    });
+    const ls2 = (t.s || []).filter((p) => p && p[7] && !pick.has(p)), lr2 = rows.filter((x) => x.base && !used.has(x));
+    if (ls2.length === 1 && lr2.length === 1) { pick.set(ls2[0], lr2[0]); used.add(lr2[0]); }
+    mine.forEach((p) => {
+      const q = pick.get(p);
       if (!q) return;
       const by = {};
       DLK.forEach(([k, ty, tot, fm]) => {

@@ -80,5 +80,8 @@ try {
   });
 } catch (e) { console.log('nomi: saltati', e.message); }
 console.log('nomi squadra diversi da FotMob:', Object.keys(names).length);
-fs.writeFileSync(OUT, JSON.stringify({ comps: byFm, cur, names }));
+// id FotMob delle squadre dei top 5 campionati (stagione in corso): servono a fissare in alto le coppe nazionali solo se ne hanno almeno una
+const top = [];
+[55, 47, 87, 54, 53].forEach((fm) => { try { top.push(...Object.keys(JSON.parse(fs.readFileSync(path.resolve(SRC, `../../arch/${fm}/${cur[fm]}.json`), 'utf8')).teams || {})); } catch (e) { console.log('top: saltato', fm); } });
+fs.writeFileSync(OUT, JSON.stringify({ comps: byFm, cur, names, top }));
 console.log('competizioni', Object.keys(byFm).length, 'bytes', fs.statSync(OUT).size);

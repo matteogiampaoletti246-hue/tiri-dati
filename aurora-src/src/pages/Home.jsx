@@ -19,7 +19,8 @@ import useTicker from '@/hooks/useTicker';
 import { syncDayTimes, refreshStatus } from '@/data/fotmob';
 import { loadDayFeed } from '@/data/dayFeed';
 import { DATES, TODAY_INDEX, isoDate, matchesByDate, MATCHES } from '@/data/matches';
-import { LEAGUES, leagueById } from '@/data/leagues';
+import { LEAGUES, TOP5, leagueById } from '@/data/leagues';
+import { teamById } from '@/data/teams';
 import { countryCode, importance, isWomenYouth } from '@/data/countries';
 
 // giorno scelto: resta in memoria mentre si naviga, cosi' tornando indietro si ritrova lo stesso giorno
@@ -50,10 +51,21 @@ const PROMO_N = 3;
 // la coppa sale in cima, aperta (id FotMob campionato -> coppe: Serie A -> Coppa Italia, Premier -> EFL Cup e FA Cup, LaLiga -> Copa del Rey, Bundesliga -> DFB Pokal)
 const PIN_CUPS = { 55: [141], 47: [133, 132], 87: [138], 54: [209] };
 const fmOfId = (id) => { const L = leagueById(id); return (L && L.fm) || FM_ID[id] || null; };
-const pinnedCups = (ids) => {
+// Coppa Italia sempre; le altre (FA Cup, EFL Cup, Copa del Rey, DFB Pokal) solo se quel giorno hanno almeno una squadra di un top campionato
+// (richiesta 02/12/2026: una coppa inglese con sole squadre di serie minori non sale in cima)
+const ALWAYS_PIN = new Set([141]);
+const topTeam = (id) => { const t = teamById(id); return !!(t && TOP5.includes(t.leagueId)); };
+const pinnedCups = (ids, dm) => {
   const by = new Map(ids.map((id) => [fmOfId(id), id]));
   const out = new Set();
-  Object.entries(PIN_CUPS).forEach(([lg, cups]) => { if (!by.has(Number(lg))) cups.forEach((c) => { if (by.has(c)) out.add(by.get(c)); }); });
+  Object.entries(PIN_CUPS).forEach(([lg, cups]) => {
+    if (by.has(Number(lg))) return;
+    cups.forEach((c) => {
+      if (!by.has(c)) return;
+      const id = by.get(c);
+      if (ALWAYS_PIN.has(c) || dm.some((m) => m.leagueId === id && (topTeam(m.homeId) || topTeam(m.awayId)))) out.add(id);
+    });
+  });
   return out;
 };
 const FRIENDLY = /friendl|amichevol/i;
@@ -87,7 +99,7 @@ function groupsOf(iso, filter, ver) {
   const ids = [...new Set(dm.map((m) => m.leagueId))].filter((id) => leagueById(id));
   // amichevoli (nazionali e di club) mai promosse: si passa alla successiva del ranking
   const promo = ids.some((id) => OPEN_AT_START.has(id)) ? null : new Set(ids.filter((id) => !FRIENDLY.test(leagueById(id).name || '')).sort((a, b) => pr.get(a) - pr.get(b)).slice(0, PROMO_N));
-  const pin = pinnedCups(ids);
+  const pin = pinnedCups(ids, dm);
   const up = [];
   const sh = filter === 'live' ? dm.filter((m) => m.status === 'live') : dm;
   const by = new Map();

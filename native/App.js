@@ -121,10 +121,15 @@ function promoOf(rows) {
 // Coppe nazionali dei top campionati (esclusa la Francia, regola fissa 30/11/2026): se il campionato non gioca ma la coppa si', la coppa sale in cima, aperta
 // (id FotMob campionato -> coppe: Serie A -> Coppa Italia, Premier -> EFL Cup e FA Cup, LaLiga -> Copa del Rey, Bundesliga -> DFB Pokal)
 const PIN_CUPS = { 55: [141], 47: [133, 132], 87: [138], 54: [209] };
+const TOPT = new Set((META.top || []).map(String));   // id FotMob delle squadre dei top campionati (meta.json)
 function pinnedCups(rows) {
   const seen = new Set(rows.map((m) => Number(m[1])));
   const out = new Set();
-  Object.entries(PIN_CUPS).forEach(([lg, cups]) => { if (!seen.has(Number(lg))) cups.forEach((c) => { if (seen.has(c)) out.add(c); }); });
+  Object.entries(PIN_CUPS).forEach(([lg, cups]) => {
+    if (seen.has(Number(lg))) return;
+    // Coppa Italia sempre; le altre solo con almeno una squadra di un top campionato quel giorno (02/12/2026)
+    cups.forEach((c) => { if (seen.has(c) && (c === 141 || rows.some((m) => Number(m[1]) === c && (TOPT.has(String(m[3])) || TOPT.has(String(m[4])))))) out.add(c); });
+  });
   return out;
 }
 function groupsOf(rows, filter) {

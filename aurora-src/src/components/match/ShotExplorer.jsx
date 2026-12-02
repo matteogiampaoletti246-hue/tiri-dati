@@ -56,7 +56,7 @@ function Half({ list, sel, onSel, h = 190, line = true, color }) {
       <polyline points="105,13.84 88.5,13.84 88.5,54.16 105,54.16" fill="none" stroke={LINE} strokeWidth="0.5" />
       <polyline points="105,24.84 99.5,24.84 99.5,43.16 105,43.16" fill="none" stroke={LINE} strokeWidth="0.5" />
       <circle cx="94" cy="34" r="0.5" fill={LINE} />
-      {line && cur && cur.px != null ? (isBlocked(cur) ? (cur.bx != null ? <BlockTrace x1={px(cur.px)} y1={py(cur.py)} x2={px(cur.bx)} y2={py(cur.by)} /> : null) : <line x1={px(cur.px)} y1={py(cur.py)} x2="105" y2="34" stroke={SHOT_TRACE} strokeWidth="0.45" strokeDasharray="1.3 1.1" />) : null}
+      {line && cur && cur.px != null ? (isBlocked(cur) ? (cur.bx != null ? <BlockTrace x1={px(cur.px)} y1={py(cur.py)} x2={px(cur.bx)} y2={py(cur.by)} /> : null) : (cur.gy != null ? <line x1={px(cur.px)} y1={py(cur.py)} x2="105" y2={cur.gy} stroke={SHOT_TRACE} strokeWidth="0.45" strokeDasharray="1.3 1.1" /> : null)) : null}
       {list.map((s, i) => {
         if (s.px == null) return null;
         const on = sel === i;
