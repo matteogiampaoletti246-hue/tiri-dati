@@ -888,6 +888,33 @@ function fxArchMerge(o, A) {
 }
 
 // dettaglio partita senza FotMob: stesso formato di /fx (stato, risultato, minuto, eventi, statistiche), senza formazioni
+// posti in campo per formazioni ufficiali senza coordinate (copia di pos/near del percorso FotMob, usata dal percorso senza FotMob)
+const xyNo = (t) => !t || (t.s || []).some((p) => p[2] == null);
+function xyPos(t, src) {
+                if (!t || !src || xyNo(src)) return null;
+                const rows = (t.s || []).map((p) => { const q = (src.s || []).find((x) => x[2] != null && samePerson(x[0], p[0])); return q ? [p[0], p[1] != null ? p[1] : q[1], q[2], q[3], p[4] || q[4], p[5] || q[5], p[6] || q[6], p[7] || q[7], p[8] != null ? p[8] : q[8]] : null; });
+                return rows.length === 11 && rows.every(Boolean) ? { ...t, f: t.f || src.f, s: rows } : null;
+}
+              // 27/11/2026: se nessuna fonte ha gli STESSI 11, si usa il modulo della fonte piu' vicina (almeno 7 giocatori uguali): chi coincide prende
+              // il suo posto, gli altri ufficiali prendono i posti rimasti liberi (di chi non gioca), nell'ordine del ruolo (portiere per primo).
+              function xyNear(t, src) {
+                if (!t || !src || xyNo(src) || (src.s || []).length !== 11) return null;
+                const free = (src.s || []).filter((x) => !(t.s || []).some((p) => samePerson(x[0], p[0])));
+                const same = (t.s || []).filter((p) => (src.s || []).some((x) => samePerson(x[0], p[0])));
+                if (same.length < 7) return null;
+                const gkFree = free.filter((x) => x[8] === 0 || x[2] === 0), outF = free.filter((x) => !(x[8] === 0 || x[2] === 0)).sort((a, b) => (a[2] - b[2]) || (a[3] - b[3]));
+                const rest = (t.s || []).filter((p) => !same.includes(p));
+                const restGk = rest.filter((p) => p[8] === 0), restO = rest.filter((p) => p[8] !== 0);
+                const slots = [...gkFree, ...outF];
+                const order = [...restGk, ...restO];
+                if (slots.length !== order.length) return null;
+                const rows = (t.s || []).map((p) => {
+                  const q = (src.s || []).find((x) => samePerson(x[0], p[0])) || slots[order.indexOf(p)];
+                  return q ? [p[0], p[1] != null ? p[1] : q[1], q[2], q[3], p[4], p[5] || ((src.s || []).find((x) => samePerson(x[0], p[0])) || [])[5], p[6], p[7] || ((src.s || []).find((x) => samePerson(x[0], p[0])) || [])[7], p[8] != null ? p[8] : q[8]] : null;
+                });
+                return rows.every(Boolean) ? { ...t, f: src.f, s: rows } : null;
+}
+              
 async function fxAlt(id, q, env) {
   // anche con i nomi in mano si cercano gli id FotMob delle squadre: servono per collegare giocatori e foto
   if (!/^dl/.test(String(id)) && (!(q.h && q.a && q.k) || !q.hi || !q.ai)) { const g = await giorniFind(id).catch(() => null); if (g) q = { ...q, h: q.h || g.h, a: q.a || g.a, k: q.k || g.k, hi: q.hi || g.hi, ai: q.ai || g.ai }; }
@@ -1009,6 +1036,16 @@ async function fxAlt(id, q, env) {
       if (lh) out.h = lh;
       if (la) out.a = la;
       if ((lh || la) && full(out.h) && full(out.a) && (!out.ty || out.ty === "unavailable")) { out.ty = "lastStarting11"; out.luSrc = "ultima"; }
+    }
+    // 2/12/2026 (Brentford-Arsenal: formazioni sparite): diretta da' l'ufficiale SENZA posti in campo (modulo e coordinate nulli) e l'app non la mostrava.
+    // Come nel percorso FotMob: posti dalla probabile di diretta o dall'ultima formazione dell'archivio (stessi 11, o almeno 7 uguali); altrimenti elenco (l:1).
+    if (full(out.h) && full(out.a) && (xyNo(out.h) || xyNo(out.a)) && !g2.started && !g2.finished) {
+      const fmId2 = q.fm || ((await giorniFind(id).catch(() => null)) || {}).fm;
+      const [lh, la] = await Promise.all([archLastXI(fmId2, out.hi, iso, env).catch(() => null), archLastXI(fmId2, out.ai, iso, env).catch(() => null)]);
+      const H = xyPos(out.h, dl && dl.ph) || xyPos(out.h, lh) || xyNear(out.h, dl && dl.ph) || xyNear(out.h, lh);
+      const A = xyPos(out.a, dl && dl.pa) || xyPos(out.a, la) || xyNear(out.a, dl && dl.pa) || xyNear(out.a, la);
+      if (H && A) { out.h = H; out.a = A; }
+      else { [out.h, out.a] = await Promise.all([rosaMark(out.h, out.hi), rosaMark(out.a, out.ai)]); out.luList = 1; out.h = { ...out.h, l: 1 }; out.a = { ...out.a, l: 1 }; }
     }
     if (out.h || out.a) [out.h, out.a] = await Promise.all([out.h && out.hi ? linkMissing(out.h, out.hi) : out.h, out.a && out.ai ? linkMissing(out.a, out.ai) : out.a]);
   } catch (e) { /* formazioni facoltative: si resta su quanto gia' preso */ }
