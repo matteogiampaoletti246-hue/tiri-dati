@@ -1,45 +1,5 @@
 {
- "competizioni": {
-  "Copa del Rey 2026-2027": {
-   "partite_completate": 1,
-   "giocatori": 27,
-   "da_fare": 1
-  },
-  "Premier League 2026-2027": {
-   "partite_completate": 0,
-   "giocatori": 0,
-   "da_fare": 2
-  },
-  "Slovak Cup 2026-2027": {
-   "partite_completate": 0,
-   "giocatori": 0,
-   "da_fare": 1
-  },
-  "Cupa României 2026-2027": {
-   "partite_completate": 6,
-   "giocatori": 148,
-   "da_fare": 6
-  },
-  "KNVB Cup 2026-2027": {
-   "partite_completate": 1,
-   "giocatori": 19,
-   "da_fare": 1
-  },
-  "Ligue 1 2026-2027": {
-   "partite_completate": 0,
-   "giocatori": 0,
-   "da_fare": 6
-  }
- },
- "codici_it_visti": {
-  "4": 82,
-  "5": 82,
-  "36": 37,
-  "37": 1,
-  "40": 5,
-  "41": 15,
-  "43": 31,
-  "63": 5
- },
- "partite_completate_in_questo_giro": 17
+ "competizioni": {},
+ "codici_it_visti": {},
+ "partite_completate_in_questo_giro": 0
 }
