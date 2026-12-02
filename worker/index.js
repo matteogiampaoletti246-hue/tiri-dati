@@ -423,7 +423,7 @@ async function lsLineups(out, startIso, started) {
     const lk = out.hi + "|" + out.ai + "|" + ymd;
     const lh = LS_MEMO.get(lk);
     let eid = null;
-    if (lh && Date.now() - lh.t < 1800000) eid = lh.v;
+    if (lh && lh.v && Date.now() - lh.t < 1800000) eid = lh.v;
     else {
       const day = await lsGet(LSB + "date/soccer/" + ymd + "/1?countryCode=GB&locale=en&MD=1", 60);
       for (const st of (day && day.Stages) || []) {
@@ -432,7 +432,7 @@ async function lsLineups(out, startIso, started) {
         }
         if (eid) break;
       }
-      if (day) { LS_MEMO.delete(lk); LS_MEMO.set(lk, { t: Date.now(), v: eid }); while (LS_MEMO.size > 400) LS_MEMO.delete(LS_MEMO.keys().next().value); }
+      if (day && eid) { LS_MEMO.delete(lk); LS_MEMO.set(lk, { t: Date.now(), v: eid }); while (LS_MEMO.size > 400) LS_MEMO.delete(LS_MEMO.keys().next().value); }
     }
     if (!eid) return;
     const ln = await lsGet(LSB + "lineups/soccer/" + eid + "?locale=en", 30);
@@ -1123,7 +1123,7 @@ async function lsShots(out, startIso, getSm, hn, an) {
   const lk = out.hi + "|" + out.ai + "|" + ymd;
   const lh = LS_MEMO.get(lk);
   let eid = null;
-  if (lh && Date.now() - lh.t < 1800000) eid = lh.v;
+  if (lh && lh.v && Date.now() - lh.t < 1800000) eid = lh.v;
   else {
     const day = await lsGet(LSB + "date/soccer/" + ymd + "/1?countryCode=GB&locale=en&MD=1", 60);
     for (const st of (day && day.Stages) || []) {
@@ -1143,7 +1143,7 @@ async function lsShots(out, startIso, getSm, hn, an) {
       }
       if (best < 0.5) eid = null;
     }
-    if (day) { LS_MEMO.delete(lk); LS_MEMO.set(lk, { t: Date.now(), v: eid }); while (LS_MEMO.size > 400) LS_MEMO.delete(LS_MEMO.keys().next().value); }
+    if (day && eid) { LS_MEMO.delete(lk); LS_MEMO.set(lk, { t: Date.now(), v: eid }); while (LS_MEMO.size > 400) LS_MEMO.delete(LS_MEMO.keys().next().value); }
   }
   if (!eid) { out.shDbg = "noeid " + ymd; return null; }
   const [st, inc, ln] = await Promise.all([lsGet(LSB + "statistics/soccer/" + eid + "?locale=en", 8), lsGet(LSB + "incidents/soccer/" + eid + "?locale=en", 8), lsGet(LSB + "lineups/soccer/" + eid + "?locale=en", 30)]);
