@@ -1092,7 +1092,7 @@ async function fxAlt(id, q, env) {
   } catch (e) { /* statistiche giocatore facoltative */ }
   try { if (out.hi && out.ai) await lsMerge(out, iso); } catch (e) { /* LiveScore facoltativo */ }
   try { if ((out.st || out.fin) && !(out.sh || []).length) { const sm = await getSm(); const sh = sm ? espnShots(sm, out) : null; if (sh) { out.sh = sh; out.shSrc = "espn"; } } } catch (e) { /* mappa tiri facoltativa */ }
-  try { if ((out.st || out.fin) && !(out.sh || []).length) { const sh = await lsShots(out, iso, getSm); if (sh) { out.sh = sh; out.shSrc = "livescore"; } else out.shDbg = "ls0"; } } catch (e) { out.shDbg = "lsE " + String(e && e.message || e).slice(0, 80); /* mappa tiri LiveScore facoltativa */ }
+  try { if ((out.st || out.fin) && !(out.sh || []).length) { const sh = await lsShots(out, iso, getSm); if (sh) { out.sh = sh; out.shSrc = "livescore"; } else if (!out.shDbg) out.shDbg = "ls0"; } } catch (e) { out.shDbg = "lsE " + String(e && e.message || e).slice(0, 80); /* mappa tiri LiveScore facoltativa */ }
   { const rr = [0, 0]; (out.ev || []).forEach((e) => { if (e.ty === "Card" && (e.cd === "Red" || e.cd === "YellowRed")) rr[e.h ? 0 : 1] += 1; }); if (rr[0] || rr[1]) out.rc = rr; }
   if (out.st && !out.fin) {
     const dk = await dlClock(g2, stt).catch(() => null);
