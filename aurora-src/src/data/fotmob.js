@@ -233,7 +233,7 @@ export function applyFm(m, d, playerLookup) {
 
   // stato e risultato
   if (d.sc && d.sc[0] != null) {
-    if (d.st) {
+    if (d.st && !d.fin) { // finita = mai "in corso" (il ripiego senza FotMob manda st anche a partita finita)
       m.liveScore = fxScore(d);
       const mm = parseInt(String(d.clk), 10);
       if (Number.isFinite(mm)) m.liveMinute = mm;

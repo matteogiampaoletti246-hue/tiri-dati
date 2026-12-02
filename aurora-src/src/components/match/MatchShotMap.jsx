@@ -150,8 +150,8 @@ export default function MatchShotMap({ shots = [], home, away, match = null, lin
           </div>
           <div className="mt-3 grid grid-cols-3 gap-y-3 text-center">
             {[
-              ['xG', comma(cur.xg, 2)],
-              ['xGOT', cur.onTarget || cur.outcome === 'Gol' ? comma(cur.xgot, 2) : '—'],
+              ...(cur.xg ? [['xG', comma(cur.xg, 2)]] : []),
+              ...(cur.xgot && (cur.onTarget || cur.outcome === 'Gol') ? [['xGOT', comma(cur.xgot, 2)]] : []),
               ['Esito', outcomeOf(cur)],
               ['Situazione', situationOf(cur.situation)],
               ['Tipo di tiro', cur.body === 'Testa' ? 'Colpo di testa' : cur.body === 'Destro' ? 'Piede destro' : cur.body === 'Sinistro' ? 'Piede sinistro' : 'Altro'],

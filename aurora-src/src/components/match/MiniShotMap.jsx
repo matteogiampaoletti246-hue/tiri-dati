@@ -20,8 +20,8 @@ export default function MiniShotMap({ shots, colors }) {
   const W = 11;
   return (
     <div className="rounded-[20px] p-3" style={{ background: 'var(--hair-2)' }}>
-      <div className="mb-2.5 grid grid-cols-4 text-center">
-        {[['Tiri', list.length], ['In porta', on], ['Gol', goals], ['xG', comma(xg, 2)]].map(([k, v]) => (
+      <div className={`mb-2.5 grid ${xg > 0 ? 'grid-cols-4' : 'grid-cols-3'} text-center`}>
+        {[['Tiri', list.length], ['In porta', on], ['Gol', goals], ...(xg > 0 ? [['xG', comma(xg, 2)]] : [])].map(([k, v]) => (
           <div key={k}>
             <p className="tnum text-[17px] font-semibold leading-none">{v}</p>
             <p className="mt-1 text-[10px]" style={{ color: 'var(--ink-3)' }}>{k}</p>
@@ -56,7 +56,7 @@ export default function MiniShotMap({ shots, colors }) {
       </div>
       {cur ? (
         <p className="mt-2 text-center text-[11.5px]" style={{ color: 'var(--ink-2)' }}>
-          {cur.minute}&apos; · {cur.outcome} · xG {comma(cur.xg, 2)}{cur.onTarget || cur.outcome === 'Gol' ? ` · xGOT ${comma(cur.xgot, 2)}` : ''}
+          {cur.minute}&apos; · {cur.outcome}{cur.xg ? ` · xG ${comma(cur.xg, 2)}` : ''}{cur.xgot && (cur.onTarget || cur.outcome === 'Gol') ? ` · xGOT ${comma(cur.xgot, 2)}` : ''}
         </p>
       ) : <p className="mt-2 text-center text-[10.5px]" style={{ color: 'var(--ink-3)' }}>Tocca un tiro per i dettagli</p>}
     </div>

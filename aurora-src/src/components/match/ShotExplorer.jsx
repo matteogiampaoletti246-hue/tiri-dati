@@ -74,8 +74,8 @@ function Half({ list, sel, onSel, h = 190, line = true, color }) {
 function Details({ s, cols = 2 }) {
   const rows = s
     ? [
-        ['xG', comma(s.xg, 2)],
-        ['xGOT', s.onTarget || s.outcome === 'Gol' ? comma(s.xgot, 2) : '—'],
+        ...(s.xg ? [['xG', comma(s.xg, 2)]] : []),
+        ...(s.xgot && (s.onTarget || s.outcome === 'Gol') ? [['xGOT', comma(s.xgot, 2)]] : []),
         ['Esito', outcomeOf(s)],
         ['Situazione', situationOf(s.situation)],
         ['Tipo di tiro', bodyOf(s.body)],
@@ -145,8 +145,8 @@ export default function ShotExplorer({ shots, concept, team, colors }) {
   const goals = list.filter((s) => s.outcome === 'Gol').length;
   const xg = list.reduce((a, s) => a + (s.xg || 0), 0);
   const sum = (
-    <div className="grid grid-cols-4 text-center">
-      {[['Tiri', list.length], ['In porta', on], ['Gol', goals], ['xG', comma(xg, 2)]].map(([k, v]) => (
+    <div className={`grid ${xg > 0 ? 'grid-cols-4' : 'grid-cols-3'} text-center`}>
+      {[['Tiri', list.length], ['In porta', on], ['Gol', goals], ...(xg > 0 ? [['xG', comma(xg, 2)]] : [])].map(([k, v]) => (
         <div key={k}><p className="tnum text-[17px] font-semibold leading-none">{v}</p><p className="mt-1 text-[10px]" style={{ color: 'var(--ink-3)' }}>{k}</p></div>
       ))}
     </div>
