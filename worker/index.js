@@ -922,17 +922,6 @@ export default {
         const v = await env.ROSE.get(k);
         return new Response(v || "null", { status: v ? 200 : 404, headers: cors(req, { "Cache-Control": "public, max-age=300" }) });
       }
-      if (u.pathname === "/ddbg") { // esplorazione temporanea diretta.it
-        const pth = u.searchParams.get("f") || "", gg = u.searchParams.get("g"), uu = u.searchParams.get("u");
-        if (!uu && !/^[A-Za-z0-9_.\/-]+$/.test(pth) && !gg) return new Response("{}", { status: 400, headers: cors(req) });
-        if (uu && !/^https:\/\/([a-z0-9-]+\.)*(diretta\.it|lsapp\.eu|flashscore\.[a-z]+|livesport\.[a-z]+)\//.test(uu)) return new Response("{}", { status: 400, headers: cors(req) });
-        const r = await fetch(uu || (gg ? "https://400.ds.lsapp.eu/pq_graphql?projectId=400&_hash=" + gg : "https://www.diretta.it/x/feed/" + pth), { headers: { "x-fsign": "SW9D1eZo", "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X)", Referer: "https://www.diretta.it/", Origin: "https://www.diretta.it", Accept: "*/*" } });
-        const tx = await r.text(), q = u.searchParams.get("q");
-        let out = tx.slice(0, +u.searchParams.get("n") || 400);
-        if (q && u.searchParams.get("uniq")) { out = [...new Set(tx.match(new RegExp(q, "g")) || [])].slice(0, 300); }
-        else if (q) { const re = new RegExp(q, "g"), o = []; let m; while ((m = re.exec(tx)) && o.length < 8) o.push(tx.slice(Math.max(0, m.index - 150), m.index + m[0].length + (+u.searchParams.get("c") || 300))); out = o; }
-        return new Response(JSON.stringify({ st: r.status, len: tx.length, out }), { headers: cors(req) });
-      }
       if (u.pathname === "/s") {
         const all = await Promise.all(LEGHE.map((lg) => espn("/" + lg + "/scoreboard").then((j) => scoreboard(j, lg)).catch(() => [])));
         return new Response(JSON.stringify({ t: Date.now(), ev: all.flat() }), { headers: cors(req) });
