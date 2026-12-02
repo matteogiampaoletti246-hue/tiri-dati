@@ -871,7 +871,8 @@ function fxArchMerge(o, A) {
   const out = { ...o };
   const hasRatings = (t) => !!(t && (t.s || []).some((p) => p && p[6] != null));
   if (A.h && A.a && (!fxFull(o.h) || !fxFull(o.a) || !hasRatings(o.h) || !out.pl)) { out.h = A.h; out.a = A.a; out.luSrc = "archivio"; out.ty = "standard"; if (A.luList) out.luList = 1; if (A.pl) { out.pl = A.pl; out.plSrc = "archivio"; } }
-  if (A.stats && !(o.stats && o.stats.All && o.stats.All.length)) { out.stats = A.stats; out.stSrc = "archivio"; }
+  const nRows = (x) => (x && x.All ? x.All.reduce((n, g) => n + g[2].length, 0) : 0);
+  if (A.stats && nRows(A.stats) > nRows(o.stats)) { out.stats = A.stats; out.stSrc = "archivio"; }
   if ((A.sh || []).length && !(o.sh || []).length) { out.sh = A.sh; out.shSrc = "archivio"; }
   if ((A.ev || []).length && !(o.ev || []).length) out.ev = A.ev;
   if (A.ref && !o.ref) out.ref = A.ref;
