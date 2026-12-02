@@ -110,3 +110,6 @@ Testo completo delle regole fisse di quest'area (indice in CLAUDE.md). Valgono p
 - Le voci giocatore escono con le STESSE chiavi di FotMob (`DLK` in `worker/index.js`), cosi' `PlayerSheet.jsx` non cambia struttura: Principali, Passaggi, Attacco, **Dribbling** (dribbling riusciti, subiti, **falli subiti**), **Difesa** (con i **falli commessi**), Duelli, Disciplina (gialli/rossi). Voci da portiere solo ai portieri.
 - `/fx` cerca sempre gli id FotMob delle squadre (`giorniFind`) anche quando l'app manda i nomi: servono per collegare id e foto dei giocatori.
 - Dove OneFootball NON serve: la sua pagina web non ha statistiche per giocatore (solo formazioni, eventi, 4 dati di squadra).
+
+## Controllo FotMob ogni 3 ore
+- `fotmob_controllo.py` + workflow `fotmob_controllo.yml` (cron ogni 3 ore): prova la stessa richiesta normale dell'app e scrive `fotmob_stato.json` (`su`, `da` quando e' cambiato lo stato). Nessun aggiramento dei blocchi. Appena FotMob risponde il worker lo riusa da solo (`FM_DOWN` scade dopo 40 s).
