@@ -46,7 +46,7 @@ const COUNTRY = {
 };
 const CLUB = [[/\bmunich\b/g, "monaco"], [/\b(cologne|koln)\b/g, "colonia"], [/\bmarseille\b/g, "marsiglia"], [/\bseville\b/g, "siviglia"], [/\blisbon\b/g, "lisbona"], [/\bturin\b/g, "torino"],
   [/\bnuremberg\b/g, "norimberga"], [/\bstuttgart\b/g, "stoccarda"], [/\bdresden\b/g, "dresda"], [/\bbrunswick\b/g, "braunschweig"], [/\bmoenchengladbach\b/g, "monchengladbach"], [/\bglasgow\b/g, "glasgow"],
-  [/\bunited\b/g, "utd"], [/\batletico\b/g, "atl"], [/\bathletic club\b/g, "athletic bilbao"], [/\bparis saint germain\b/g, "psg"], [/\bparis sg\b/g, "psg"]];
+  [/\baugsburg\b/g, "augusta"], [/\bfrankfurt\b/g, "francoforte"], [/\bhamburg(er)?\b/g, "amburgo"], [/\bmainz\b/g, "magonza"], [/\bfreiburg\b/g, "friburgo"], [/\bleipzig\b/g, "lipsia"], [/\bbremen\b/g, "brema"], [/\bunited\b/g, "utd"], [/\batletico\b/g, "atl"], [/\bathletic club\b/g, "athletic bilbao"], [/\bparis saint germain\b/g, "psg"], [/\bparis sg\b/g, "psg"]];
 const NOISE = new Set(["fc", "cf", "afc", "sc", "ac", "sv", "fk", "sk", "bk", "if", "ik", "ssc", "us", "ss", "cd", "ud", "rc", "vfl", "vfb", "tsg", "bsc", "1", "de", "the"]);
 export function canon(name) {
   let s = norm(name);
