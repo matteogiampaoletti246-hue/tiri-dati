@@ -36,7 +36,24 @@ const legsText = (t) => {
 };
 
 // Concept B: il lato passato e' luminoso con una barretta dorata, quello eliminato e' piu' piccolo, spento e quasi senza colore
-function Side({ id, name, state }) {
+// slot ancora da decidere (concept C): stemma diviso a meta' (sinistra di una squadra, destra dell'altra), "Da definire" e le due sigle
+function SideTbd({ ids, names }) {
+  const z = 30;
+  return (
+    <div className="flex w-[52px] flex-col items-center gap-[2px]">
+      <span className="relative block" style={{ width: z, height: z }}>
+        <img src={teamLogo(ids[0])} alt="" width={z} height={z} decoding="async" className="absolute inset-0 object-contain" style={{ width: z, height: z, clipPath: 'inset(0 50% 0 0)' }} />
+        <img src={teamLogo(ids[1])} alt="" width={z} height={z} decoding="async" className="absolute inset-0 object-contain" style={{ width: z, height: z, clipPath: 'inset(0 0 0 50%)' }} />
+        <i className="absolute bottom-0 left-1/2 top-0 w-px -translate-x-1/2" style={{ background: 'var(--ink-2)', opacity: 0.7 }} />
+      </span>
+      <b className="text-[7.5px] uppercase tracking-[.06em]" style={{ color: 'var(--ink-2)' }}>Da definire</b>
+      <span className="flex gap-[2px]">{ids.map((i) => <em key={i} className="rounded-full px-[4px] text-[7px] font-bold not-italic" style={{ background: 'var(--hair)' }}>{sigla(names[i])}</em>)}</span>
+    </div>
+  );
+}
+
+function Side({ id, name, state, cand, names }) {
+  if (cand) return <SideTbd ids={cand} names={names} />;
   const win = state === 'win'; const lose = state === 'lose';
   const z = win ? 30 : lose ? 24 : 28;
   return (
@@ -60,7 +77,7 @@ function Tie({ t, names, col, w }) {
       className="flex h-full items-center justify-between rounded-[22px] px-2"
       style={{ width: w, background: `radial-gradient(90px 60px at 0% 50%, ${ca}${ga}, transparent), radial-gradient(90px 60px at 100% 50%, ${cb}${gb}, transparent), var(--panel-solid, #0b1426)`, border: '1px solid var(--hair)', color: 'var(--ink)' }}
     >
-      <Side id={t.a} name={na} state={sa} />
+      <Side id={t.a} name={na} state={sa} cand={t.ca} names={names} />
       <div className="min-w-0 text-center">
         {done || t.legs.some((l) => l.score) ? (
           <div className="tnum text-[19px] font-extrabold tracking-[.02em]">
@@ -73,7 +90,7 @@ function Tie({ t, names, col, w }) {
         )}
         <div className="tnum truncate text-[9.5px] font-bold" style={{ color: 'var(--ink-2)', maxWidth: 'calc(var(--cw) - 100px)' }}>{legsText(t)}</div>
       </div>
-      <Side id={t.b} name={nb} state={sb} />
+      <Side id={t.b} name={nb} state={sb} cand={t.cb} names={names} />
     </div>
   );
 }

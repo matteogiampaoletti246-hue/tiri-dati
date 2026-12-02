@@ -191,3 +191,7 @@ Il riquadro "Infortunati" (nativo `PartitaLineups.js`, sito `MatchLineupsPanel.j
 
 ## Statistiche previste: mai sparite per il campionato della squadra (regola fissa, 26/11/2026)
 - Le medie di squadra (`squadre_ex.json`) ci sono per i top campionati e le coppe europee. Una squadra con un campionato senza medie (Olympiacos: Super League greca, aggiunta con l'Affidabilita') faceva sparire la scheda Statistiche delle sue partite di coppa. Ora `compOf` (`data/standings.js`): il campionato della squadra se ha le medie, altrimenti la competizione dove compare (prima i campionati, poi le coppe). Lo usano `hasMetrics`/`metricOf` e le posizioni delle tabelle (`PartitaPre.js`, `PreMatchStats.jsx`). I campionati aggiunti usano le partite archiviate (`archiveMetrics`).
+
+## Tabellone: squadre passate e slot da decidere (concept C, regola fissa)
+- Nel turno dopo la squadra gia' passata entra con nome e stemma (`bracketLayout.js` sostituisce il segnasegnaposto con il vincitore della sfida).
+- Slot ancora da decidere: stemma diviso a meta' (sinistra di una squadra, destra dell'altra), scritta "Da definire" e le due sigle (`SideTbd` in `Bracket.jsx`). Vale per ogni coppa.

@@ -46,6 +46,11 @@ export function layoutBracket(rounds, names = {}) {
       const kk = [ka && !parent.has(ka) ? ka : null, kb && !parent.has(kb) ? kb : null];
       kk.forEach((k) => { if (k) parent.set(k, t); });
       links.set(t, kk);
+      // squadra gia' passata: entra nel turno dopo con nome e stemma; slot ancora da decidere: le due candidate (stemma diviso a meta')
+      [[ka, 'a'], [kb, 'b']].forEach(([k, side]) => {
+        if (!k) return;
+        if (k.win) { t[side] = k[k.win]; t['c' + side] = null; } else if (k.a && k.b && ![k.a, k.b].some((i) => /\/|^winner/i.test(String((names && names[i]) || '')))) t['c' + side] = [k.a, k.b];
+      });
     });
   });
 
