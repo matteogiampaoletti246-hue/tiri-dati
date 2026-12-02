@@ -396,7 +396,7 @@ export async function dlFind(mid, ts) {
 const PSMEM = new Map(); // mid -> { t, d }
 const PSET = new Map(); // mid -> { t, d } (impostazioni: cambiano di rado)
 async function gqlJson(q, ms) {
-  const r = await jget(GQL + q, GQL_H, ms || 9000);
+  const r = await jget("https://400.ds.lsapp.eu/pq_graphql?_hash=" + q, GQL_H, ms || 9000); // epmsd rifiuta projectId (400): lo vuole solo epmsse
   if (!r) return null;
   try { const j = await r.json(); return j && j.data && j.data.findEventPMSById ? j.data.findEventPMSById : null; } catch (e) { return null; }
 }
