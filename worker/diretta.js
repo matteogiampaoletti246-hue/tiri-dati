@@ -472,3 +472,30 @@ export async function dlTeamStats(g2, stt, fmId) {
     return All ? { All, FirstHalf: clean(parts.FirstHalf), SecondHalf: clean(parts.SecondHalf) } : null;
   } catch (e) { return null; }
 }
+
+// Diagnosi (2/12/2026): cosa vede il worker per una partita: giorno/feed, candidati e somiglianza dei nomi, id scelto, risposta di dlie2/dplie.
+export async function dlDebug(koIso, hn, an, midForce) {
+  const koMs = Date.parse(koIso), out = {};
+  const { off, tz } = dayKey(koMs, Date.now());
+  out.feed = { off, tz };
+  let txt = "";
+  try { const r = await fetch(FEED + "f_1_" + off + "_" + tz + "_it_1", { headers: FEED_H }); out.feedStatus = r.status; txt = r.ok ? await r.text() : ""; } catch (e) { out.feedErr = String(e).slice(0, 120); }
+  out.feedBytes = txt.length;
+  const c = findCands(txt, Math.floor(koMs / 1000));
+  out.cands = c.map((x) => ({ mid: x.mid, h: x.h, a: x.a, dt: x.dt, sh: +sim(hn, x.h).toFixed(2), sa: +sim(an, x.a).toFixed(2) })).slice(0, 12);
+  out.mid = midForce || pick(c, hn, an);
+  if (out.mid) {
+    for (const [k, key] of [["dlie2", "lineup"], ["dplie", "predictedLineup"]]) {
+      const o = await jget(GQL + k + "&eventId=" + out.mid, GQL_H, 6000);
+      out[k] = { ok: !!o };
+      if (!o) continue;
+      const j = await o.json().catch(() => null);
+      const eps = (((j || {}).data || {}).findEventById || {}).eventParticipants || [];
+      out[k].sides = eps.map((e) => { const L = e && e[key]; return { side: e.type && e.type.side, has: !!L, players: L && L.players ? L.players.length : 0, formation: L && L.formation ? L.formation.name : null }; });
+      out[k].parsed = !!parseTeams(j, key);
+      const p = parseTeams(j, key);
+      if (p) out[k].home = p.h.s.map((x) => x[0]);
+    }
+  }
+  return out;
+}

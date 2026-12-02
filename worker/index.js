@@ -1,5 +1,5 @@
 // ScalperLab - ponte Live (Cloudflare Worker). Legge ESPN e lo restituisce al sito con una cache di pochi secondi.
-import { dlLineups, dlClock, dlEvents, dlDay, dlMinute, dlFind, dlPlayers, dlTeamStats, sim as dlSim } from "./diretta.js";
+import { dlDebug, dlLineups, dlClock, dlEvents, dlDay, dlMinute, dlFind, dlPlayers, dlTeamStats, sim as dlSim } from "./diretta.js";
 const ORIGIN = "https://matteogiampaoletti246-hue.github.io";
 const BASE = "https://site.api.espn.com/apis/site/v2/sports/soccer";
 const DOM = ["ita.1", "eng.1", "esp.1", "ger.1", "fra.1"];
@@ -1617,6 +1617,10 @@ export default {
           }
         } catch (e) { out.errore = String(e).slice(0, 150); }
         return new Response(JSON.stringify(out, null, 1), { headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" } });
+      }
+      if (u.pathname === "/dldbg") { // diagnosi diretta.it: ?ko=<ISO>&h=<casa FotMob>&a=<ospite FotMob>[&mid=<id diretta>]
+        const o = await dlDebug(u.searchParams.get("ko") || "", u.searchParams.get("h") || "", u.searchParams.get("a") || "", u.searchParams.get("mid") || null);
+        return new Response(JSON.stringify(o, null, 1), { headers: cors(req, { "Cache-Control": "no-store" }) });
       }
       if (u.pathname === "/diag") {
         const out = {};
