@@ -1136,10 +1136,12 @@ async function lsShots(out, startIso, getSm, hn, an) {
     if (!eid && hn && an) {
       let best = 0;
       for (const st of (day && day.Stages) || []) for (const x of st.Events || []) {
-        const v = Math.min(dlSim(hn, String(((x.T1 || [{}])[0] || {}).Nm || "")), dlSim(an, String(((x.T2 || [{}])[0] || {}).Nm || "")));
+        const s1 = lsIds(x.T1).includes(+out.hi) ? 1 : dlSim(hn, String(((x.T1 || [{}])[0] || {}).Nm || ""));
+        const s2 = lsIds(x.T2).includes(+out.ai) ? 1 : dlSim(an, String(((x.T2 || [{}])[0] || {}).Nm || ""));
+        const v = (s1 === 1 || s2 === 1) ? Math.max(s1, s2) * 0.6 + Math.min(s1, s2) * 0.4 : Math.min(s1, s2);
         if (v > best) { best = v; eid = x.Eid; }
       }
-      if (best < 0.55) eid = null;
+      if (best < 0.5) eid = null;
     }
     if (day) { LS_MEMO.delete(lk); LS_MEMO.set(lk, { t: Date.now(), v: eid }); while (LS_MEMO.size > 400) LS_MEMO.delete(LS_MEMO.keys().next().value); }
   }
