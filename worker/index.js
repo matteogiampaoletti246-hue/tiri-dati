@@ -687,7 +687,8 @@ async function giorniFind(id) {
 }
 // dettaglio partita senza FotMob: stesso formato di /fx (stato, risultato, minuto, eventi, statistiche), senza formazioni
 async function fxAlt(id, q, env) {
-  if (!/^dl/.test(String(id)) && (!(q.h && q.a && q.k) || !q.hi || !q.ai)) { // anche con i nomi in mano: gli id FotMob delle squadre servono per collegare giocatori e foto const g = await giorniFind(id).catch(() => null); if (g) q = { ...q, h: q.h || g.h, a: q.a || g.a, k: q.k || g.k, hi: q.hi || g.hi, ai: q.ai || g.ai }; }
+  // anche con i nomi in mano si cercano gli id FotMob delle squadre: servono per collegare giocatori e foto
+  if (!/^dl/.test(String(id)) && (!(q.h && q.a && q.k) || !q.hi || !q.ai)) { const g = await giorniFind(id).catch(() => null); if (g) q = { ...q, h: q.h || g.h, a: q.a || g.a, k: q.k || g.k, hi: q.hi || g.hi, ai: q.ai || g.ai }; }
   let hn = q.h || "", an = q.a || "", ts = Number(q.ts) || (q.k ? Math.floor(Date.parse(q.k) / 1000) : 0), rec = null;
   const dm = String(id).match(/^dl([A-Za-z0-9]+)_(\d{9,11})$/);
   if (dm) { ts = Number(dm[2]); rec = await dlFind(dm[1], ts); if (rec) { hn = rec.h; an = rec.a; } }
