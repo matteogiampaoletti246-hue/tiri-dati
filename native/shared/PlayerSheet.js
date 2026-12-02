@@ -10,7 +10,7 @@ import { Ionicons } from '@expo/vector-icons';
 import Svg, { G, Rect, Line, Circle, Polyline, Path } from 'react-native-svg';
 import './shim';
 import { goalFrame } from './goalFrame';
-import { closePlayer, openPlayer, findInMatch, matchOf, ourPlayerId, usePlayerSheet } from '@/data/playerSheet';
+import { closePlayer, openPlayer, findInMatch, matchOf, ourPlayerId, usePlayerSheet, subPartner } from '@/data/playerSheet';
 import { norm } from '@/data/util';
 import { teamById } from '@/data/teams';
 import { playerFouls, useMatchFouls } from './foulsMatch';
@@ -94,7 +94,8 @@ function useCard(sheet) {
         liveMins = Math.max(0, end - start);
       }
     }
-    return { liveMins, match, f, fmId, groups, flat, shots, evs, rating, photo, roster, idx, team: f && f.team, side: f && f.side, ourId: ourPlayerId(match, sheet.name, fmId), name: sheet.name };
+    const swap = subPartner(match, roster, sheet.name);
+    return { swap, liveMins, match, f, fmId, groups, flat, shots, evs, rating, photo, roster, idx, team: f && f.team, side: f && f.side, ourId: ourPlayerId(match, sheet.name, fmId), name: sheet.name };
   }, [sheet]);
 }
 
@@ -517,6 +518,7 @@ export default function PlayerSheetHost({ C, bottom = 0, openRoute }) {
           <LinearGradient pointerEvents="none" colors={['rgba(0,0,0,0)', C.sheet]} locations={[0, 0.3]} style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0 }} />
           <Pressable onPress={() => closePlayer()} style={{ width: 48, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center', backgroundColor: C.chip, borderWidth: 1, borderColor: C.border }}><Ionicons name="close" size={20} color={C.ink} /></Pressable>
           <View style={{ flex: 1 }} />
+          {c.swap ? <Pressable onPress={() => switchTo({ name: c.swap.name, fmId: c.swap.fmId }, c.swap.kind === 'in' ? 1 : -1)} style={{ flexDirection: 'row', alignItems: 'center', gap: 6, borderRadius: 999, paddingHorizontal: 14, paddingVertical: 12, backgroundColor: C.chip, borderWidth: 1, borderColor: C.border }}><Ionicons name="swap-horizontal" size={16} color={C.ink} /><Text style={{ color: C.ink, fontSize: 13, fontWeight: '700' }}>{c.swap.kind === 'in' ? 'Subentrato: ' : 'Sostituito: '}{c.swap.name.split(' ').slice(-1)[0]}</Text></Pressable> : null}
           {toProfile ? <Pressable onPress={toProfile} style={{ borderRadius: 999, paddingHorizontal: 24, paddingVertical: 12, backgroundColor: C.accent }}><Text style={{ color: '#fff', fontSize: 14, fontWeight: '800' }}>Profilo</Text></Pressable> : null}
         </Animated.View>
       </Animated.View>

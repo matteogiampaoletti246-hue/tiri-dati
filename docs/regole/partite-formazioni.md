@@ -241,3 +241,6 @@ Il riquadro "Infortunati" (nativo `PartitaLineups.js`, sito `MatchLineupsPanel.j
 
 ## Formazioni: frecce dei cambi (02/12/2026)
 - Gli eventi (diretta/ESPN) scrivono "S. Pontisso", la formazione "Simone Pontisso": `buildLineup` abbina per iniziale + cognome senza accenti (`byName`, `data/matches.js`), non solo per nome identico.
+
+## Tendina giocatore: tasto del cambio (03/12/2026)
+- Se il giocatore e' stato sostituito o e' subentrato, nel fondo della tendina (sito e nativo) c'e' il tasto "Subentrato: X" / "Sostituito: X" che apre l'altro giocatore del cambio (`subPartner`, `data/playerSheet.js`; abbinamento iniziale + cognome come per le frecce).

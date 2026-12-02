@@ -73,3 +73,24 @@ export function ourPlayerId(match, name, fmId) {
 }
 
 export const matchOf = (id) => MATCH_BY_ID[id] || null;
+
+// Cambio del giocatore: chi ha preso il suo posto (o chi ha sostituito). Gli eventi hanno il nome abbreviato ("S. Pontisso"), la formazione quello completo.
+const nk2 = (x) => String(x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+export function sameAbbr(ev, full) {
+  const a = nk2(ev), b = nk2(full);
+  if (!a || !b) return false;
+  if (a === b) return true;
+  const m = a.match(/^([a-z]) (.+)$/);
+  if (m) return (' ' + b).endsWith(' ' + m[2]) && b[0] === m[1];
+  return (' ' + b).endsWith(' ' + a);
+}
+export function subPartner(match, roster, name) {
+  const evs = (match && match.events) || [];
+  let other = null, kind = null;
+  const out = evs.find((e) => e.type === 'sub' && e.inName && sameAbbr(e.name, name));
+  if (out) { other = out.inName; kind = 'in'; }
+  else { const inn = evs.find((e) => e.type === 'sub' && e.name && sameAbbr(e.inName, name)); if (inn) { other = inn.name; kind = 'out'; } }
+  if (!other) return null;
+  const p = (roster || []).find((x) => x && x.name && (sameAbbr(other, x.name) || (x.rawName && sameAbbr(other, x.rawName))));
+  return p ? { name: p.name, fmId: p.fmId, kind } : null;
+}

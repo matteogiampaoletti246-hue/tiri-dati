@@ -3,13 +3,13 @@ import PlayerPhoto from '@/components/PlayerPhoto';
 import { useMemo, useRef } from 'react';
 import Drawer from '@/components/ui/Drawer';
 import { useNavigate } from 'react-router-dom';
-import { X, ChevronRight } from 'lucide-react';
+import { X, ChevronRight, ArrowLeftRight } from 'lucide-react';
 import Crest from '@/components/Crest';
 import TextFilter from '@/components/TextFilter';
 import ShotExplorer from './ShotExplorer';
 import StatTabs from './StatTabs';
 import { CardIcon, SubIcon, BallIcon } from './EventIcons';
-import { closePlayer, openPlayer, findInMatch, matchOf, ourPlayerId, usePlayerSheet } from '@/data/playerSheet';
+import { closePlayer, openPlayer, findInMatch, matchOf, ourPlayerId, usePlayerSheet, subPartner } from '@/data/playerSheet';
 import { comma } from '@/lib/format';
 import { shortName } from './Riassunto';
 import { carousel, finishCarousel } from '@/lib/carousel';
@@ -86,7 +86,8 @@ function useCard(sheet) {
         liveMins = Math.max(0, end - start);
       }
     }
-    return { liveMins, match, f, fmId, groups, flat, shots, evs, rating, photo, roster, idx, team: f && f.team, side: f && f.side, ourId: ourPlayerId(match, sheet.name, fmId), name: sheet.name };
+    const swap = subPartner(match, roster, sheet.name);
+    return { swap, liveMins, match, f, fmId, groups, flat, shots, evs, rating, photo, roster, idx, team: f && f.team, side: f && f.side, ourId: ourPlayerId(match, sheet.name, fmId), name: sheet.name };
   }, [sheet]);
 }
 
@@ -331,6 +332,11 @@ export default function PlayerSheetHost() {
         <div className="flex items-center gap-3 px-5 pb-[max(14px,env(safe-area-inset-bottom))] pt-3" style={{ background: 'linear-gradient(to top, var(--sky-2) 70%, transparent)' }}>
           <button type="button" onClick={close} aria-label="Chiudi" className="press flex h-12 w-12 items-center justify-center rounded-full" style={{ background: 'var(--pill-bg)', border: '1px solid var(--glass-border)' }}><X size={20} /></button>
           <span className="flex-1" />
+          {c.swap ? (
+            <button type="button" className="press flex items-center gap-1.5 rounded-full px-4 py-3 text-[13px] font-bold" style={{ background: 'var(--pill-bg)', border: '1px solid var(--glass-border)', color: 'var(--ink)' }} onClick={() => switchTo({ name: c.swap.name, fmId: c.swap.fmId }, c.swap.kind === 'in' ? 1 : -1)}>
+              <ArrowLeftRight size={15} />{c.swap.kind === 'in' ? 'Subentrato: ' : 'Sostituito: '}{c.swap.name.split(' ').slice(-1)[0]}
+            </button>
+          ) : null}
           {toProfile ? (
             <button type="button" className="press rounded-full px-6 py-3 text-[14px] font-extrabold" style={{ background: 'var(--accent)', color: '#fff' }} onClick={toProfile}>Profilo</button>
           ) : null}
