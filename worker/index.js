@@ -2051,28 +2051,6 @@ export default {
         }
         return new Response(JSON.stringify(out, null, 1), { headers: cors(req, { "Cache-Control": "no-store" }) });
       }
-      if (u.pathname === "/lsraw") { // diagnosi LiveScore: ?p=statistics/soccer/<Eid>
-        const pp = String(u.searchParams.get("p") || "");
-        if (!/^(statistics|incidents|lineups)\/soccer\/\d+$/.test(pp)) return new Response("{}", { status: 400, headers: cors(req) });
-        const o = await lsGet(LSB + pp + "?locale=en", 5);
-        return new Response(JSON.stringify(o), { headers: cors(req, { "Cache-Control": "no-store" }) });
-      }
-      if (u.pathname === "/x365") { // diagnosi 365Scores (temporaneo): ?d=dd/mm/yyyy&q=Bochum | ?g=<gameId>
-        const H = { "User-Agent": "Mozilla/5.0", "Accept": "application/json" };
-        const B = "https://webws.365scores.com/web/";
-        const g = u.searchParams.get("g");
-        let url, o = {};
-        if (g) url = B + "game/?appTypeId=5&langId=1&timezoneName=Europe/Rome&userCountryId=1&gameId=" + encodeURIComponent(g) + "&topBookmaker=0";
-        else { const d = u.searchParams.get("d") || ""; url = B + "games/allscores/?appTypeId=5&langId=1&timezoneName=Europe/Rome&userCountryId=1&startDate=" + d + "&endDate=" + d + "&sports=1"; }
-        const r = await fetch(url, { headers: H }); const t = await r.text();
-        o.status = r.status; o.bytes = t.length;
-        try {
-          const j = JSON.parse(t);
-          if (g) { const gm = j.game || {}; o.keys = Object.keys(gm); o.chart = JSON.stringify(gm.chartEvents || gm.shotChart || null).slice(0, 14000); o.mem = JSON.stringify([(gm.homeCompetitor||{}).id, (gm.awayCompetitor||{}).id, ((gm.members||[])[0])]).slice(0, 700); o.hasChart = !!gm.chartEvents; o.evs = JSON.stringify((gm.events || []).slice(0, 3)).slice(0, 600); }
-          else { const q = (u.searchParams.get("q") || "").toLowerCase(); o.games = (j.games || []).filter((x) => (x.homeCompetitor.name + x.awayCompetitor.name).toLowerCase().includes(q)).map((x) => [x.id, x.homeCompetitor.name, x.awayCompetitor.name, x.startTime]); }
-        } catch (e) { o.head = t.slice(0, 200); }
-        return new Response(JSON.stringify(o), { headers: cors(req, { "Cache-Control": "no-store" }) });
-      }
       if (u.pathname === "/dldbg") { // diagnosi diretta.it: ?ko=<ISO>&h=<casa FotMob>&a=<ospite FotMob>[&mid=<id diretta>]
         const o = await dlDebug(u.searchParams.get("ko") || "", u.searchParams.get("h") || "", u.searchParams.get("a") || "", u.searchParams.get("mid") || null);
         return new Response(JSON.stringify(o, null, 1), { headers: cors(req, { "Cache-Control": "no-store" }) });
