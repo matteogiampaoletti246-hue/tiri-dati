@@ -955,7 +955,7 @@ async function fxAlt(id, q, env) {
     if (live || fin) {
       if (!out.st) { out.st = true; out.started = true; out.src = "espn"; }
       if (fin && !out.fin) { out.fin = true; out.clk = "FT"; }
-      if (live && !out.clk) { const dc = String((em.ev.status || {}).displayClock || ""); const mm = dc.match(/^(\d+)(?:\+(\d+))?/); if (/half/i.test(String(ty.description || ""))) { out.ht = true; out.clk = "HT"; } else if (mm) out.clk = (mm[2] ? mm[1] + "+" + mm[2] : mm[1]) + "’"; }
+      if (live && !out.clk) { const dc = String((em.ev.status || {}).displayClock || ""); const mm = dc.match(/^(\d+)(?:\+(\d+))?/); if (/half\s*-?\s*time/i.test(String(ty.description || ""))) { out.ht = true; out.clk = "HT"; } else if (mm) out.clk = (mm[2] ? mm[1] + "+" + mm[2] : mm[1]) + "’"; }
       if (Number.isFinite(h) && Number.isFinite(a)) { const cur = out.sc || [0, 0]; out.sc = [Math.max(cur[0], h), Math.max(cur[1], a)]; }
     }
   }
