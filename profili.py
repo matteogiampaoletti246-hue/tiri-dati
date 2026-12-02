@@ -492,6 +492,21 @@ def main():
                 nm_new, nm_old = fteam_name.get(nT) or "", str(base.get("t") or "")
                 if nT != pT and lastf[0] > last_pr and len(newer) >= 2 and not RISERVE.search(nm_new) and (_nt(nm_new) != _nt(nm_old) or _nt(nm_new) != _nt(fteam_name.get(pT) or '')):
                     tr = nT
+        # TRASFERITO / PRESTITO nei profili d'archivio (calc_extra/calc_tutte, senza id PitchAPI; 2/12/2026, Ličina: Juventus Next Gen -> Cremonese in prestito):
+        # il profilo tiene la squadra della prima partita giocata (una sola con la Next Gen), mentre tutte le altre sono col nuovo club. Si cambia solo se la squadra
+        # dell'ultima partita di club non ha parole in comune col vecchio nome, e' piu' recente di TUTTE le partite col vecchio club (che esistono),
+        # ha almeno 2 partite dopo, e non e' una squadra B/riserve.
+        if not tr and not pid and fid:
+            frc2 = [x for x in frows_of(fid) if x[2]]
+            tk_old = team_toks(str(base.get("t") or ""))
+            if frc2 and tk_old:
+                lastf2 = max(frc2, key=lambda x: x[0])
+                nT2 = str(lastf2[2])
+                nm_new2 = fteam_name.get(nT2) or ""
+                if nm_new2 and not (team_toks(nm_new2) & tk_old) and not RISERVE.search(nm_new2):
+                    old_f2 = [x[0] for x in frc2 if team_toks(fteam_name.get(str(x[2])) or "") & tk_old]
+                    if old_f2 and lastf2[0] > max(old_f2) and len([x for x in frc2 if str(x[2]) == nT2 and x[0] > max(old_f2)]) >= 2:
+                        tr = nT2
         dl = dom_league(fid, tr or tmap.get(ptid)) if fid else None
         cut = cutoff(dl)
         for x in pr:
@@ -564,11 +579,13 @@ def main():
         if dl:
             out["dl"] = int(dl)
         if tr:
-            dup = CX_BY_FM.get(str(fid))
+            dup = None if not pid else CX_BY_FM.get(str(fid))
             out["t"] = (dup or {}).get("t") or fteam_name.get(tr) or out.get("t")
             out["tr"], out["tf"] = 1, int(tr)
             if dup and dup.get("lg"):
                 out["lg"] = dup["lg"]
+            elif not pid:
+                out.pop("lg", None)     # il campionato lo dice la squadra nuova (Serie B), non la competizione della prima partita (Serie C)
             stato["trasferiti"] += 1
             TRASF.append([out.get("n"), base.get("t"), out["t"]])
         stato["con_stagione_passata"] += 1 if hp else 0
