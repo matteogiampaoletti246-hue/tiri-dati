@@ -175,18 +175,18 @@ export default function ShotMap({ C, shots = [], home, away, match = null, openR
                   {match && openRoute ? <PlayerLinkN match={match} name={cur.playerName} fmId={found && found.fmId} openRoute={openRoute}>{cur.playerName}</PlayerLinkN> : cur.playerName}{cur.og ? ' (autogol)' : ''}
                 </Text>
               </View>
-              <Text style={{ color: C.ink3, fontSize: 11.5 }}>{team ? team.name : ''} · {cur.minute}'</Text>
+              <Text style={{ color: C.ink3, fontSize: 11.5 }}>{team ? team.name : ''}{cur.minute === '' ? '' : ` · ${cur.minute}'`}</Text>
             </View>
             <Pressable onPress={() => step(1)} hitSlop={10}><Ionicons name="chevron-forward" size={20} color={C.accent} /></Pressable>
           </View>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginTop: 12, rowGap: 12 }}>
             {[
-              ['xG', comma(cur.xg, 2)],
-              ['xGOT', cur.onTarget || cur.outcome === 'Gol' ? comma(cur.xgot, 2) : '—'],
+              ...(cur.xg ? [['xG', comma(cur.xg, 2)]] : []),
+              ...(cur.xgot && (cur.onTarget || cur.outcome === 'Gol') ? [['xGOT', comma(cur.xgot, 2)]] : []),
               ['Esito', outcomeOf(cur)],
-              ['Situazione', situationOf(cur.situation)],
-              ['Tipo di tiro', cur.body === 'Testa' ? 'Colpo di testa' : cur.body === 'Destro' ? 'Piede destro' : cur.body === 'Sinistro' ? 'Piede sinistro' : 'Altro'],
-              ['Zona gol', zoneOf(cur)],
+              ...(cur.situation ? [['Situazione', situationOf(cur.situation)]] : []),
+              ...(cur.body ? [['Tipo di tiro', cur.body === 'Testa' ? 'Colpo di testa' : cur.body === 'Destro' ? 'Piede destro' : cur.body === 'Sinistro' ? 'Piede sinistro' : 'Altro']] : []),
+              ...(zoneOf(cur) !== '—' ? [['Zona gol', zoneOf(cur)]] : []),
             ].map(([k, v]) => (
               <View key={k} style={{ width: '33.33%', alignItems: 'center' }}>
                 <Text style={{ color: C.ink3, fontSize: 10.5 }}>{k}</Text>

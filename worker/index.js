@@ -1094,6 +1094,12 @@ async function fxAlt(id, q, env) {
   } catch (e) { /* statistiche giocatore facoltative */ }
   try { if (out.hi && out.ai) await lsMerge(out, iso); } catch (e) { /* LiveScore facoltativo */ }
   try { if ((out.st || out.fin) && !(out.sh || []).length) { const sm = await getSm(); const sh = sm ? espnShots(sm, out) : null; if (sh) { out.sh = sh; out.shSrc = "espn"; } } } catch (e) { /* mappa tiri facoltativa */ }
+  try { if ((out.st || out.fin) && !(out.sh || []).length) { const sh = await s365Shots(out, iso, hn, an);
+    if (sh) {
+      // tiri che 365Scores non ha (LiveScore li ha): si aggiungono, mai doppioni (stessa squadra e stesso punto)
+      try { const ls = await lsShots(out, iso, getSm, hn, an); (ls || []).forEach((r) => { if (!sh.some((q) => q[2] === r[2] && Math.abs(q[4] - r[4]) <= 0.4 && Math.abs(q[5] - r[5]) <= 0.4)) sh.push(r); }); } catch (e) { /* LiveScore facoltativo */ }
+      out.sh = sh; out.shSrc = "365scores";
+    } } } catch (e) { out.shDbg = "365E " + String(e && e.message || e).slice(0, 80); /* mappa tiri 365Scores facoltativa */ }
   try { if ((out.st || out.fin) && !(out.sh || []).length) { const sh = await lsShots(out, iso, getSm, hn, an); if (sh) { out.sh = sh; out.shSrc = "livescore"; } else if (!out.shDbg) out.shDbg = "ls0"; } } catch (e) { out.shDbg = "lsE " + String(e && e.message || e).slice(0, 80); /* mappa tiri LiveScore facoltativa */ }
   { const rr = [0, 0]; (out.ev || []).forEach((e) => { if (e.ty === "Card" && (e.cd === "Red" || e.cd === "YellowRed")) rr[e.h ? 0 : 1] += 1; }); if (rr[0] || rr[1]) out.rc = rr; }
   if (out.st && !out.fin) {
@@ -1115,6 +1121,73 @@ const ESPN_TIRO = { "shot-off-target": ["Miss", 0], "shot-on-target": ["AttemptS
 // Mappa tiri da LiveScore (statistics/<Eid>.shotsMap: x/y 0-100, tipo 1 parato / 2 fuori o murato / 3 gol, giocatore Aid, tempo; senza minuto).
 // Verificato il 02/12/2026 su Arsenal-Man City: x*1.05 e y*0.68 coincidono con le posizioni FotMob. Il minuto vero: gol dagli eventi LiveScore,
 // gli altri tiri dallo stesso giocatore in ESPN solo se il numero dei tiri coincide; altrimenti nessun minuto (mai inventato).
+// ---- Mappa tiri da 365Scores (02/12/2026): minuto, piede, xG/xGOT, tipo, tiro murato e punto in porta. Stesse coordinate di LiveScore (x lungo il campo 0-100, y 0-100).
+const S365B = "https://webws.365scores.com/web/";
+const S365_MEMO = new Map();
+async function s365Get(url, ttl) {
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), 3500);
+  try {
+    const r = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0", "Accept": "application/json" }, signal: ctl.signal, cf: { cacheTtl: ttl, cacheEverything: true } });
+    return r.ok ? await r.json() : null;
+  } catch (e) { return null; } finally { clearTimeout(t); }
+}
+async function s365Shots(out, startIso, hn, an) {
+  if (!out.hi || !out.ai || !hn || !an) return null;
+  const d = startIso ? new Date(startIso) : null;
+  if (!d || isNaN(d.getTime())) return null;
+  const rome = new Date(d.getTime() + 3600000 * 2); // data italiana (anche a cavallo di mezzanotte basta +-1 giorno: si prova quella UTC e la successiva)
+  const days = [...new Set([d, rome].map((x) => String(x.getUTCDate()).padStart(2, "0") + "/" + String(x.getUTCMonth() + 1).padStart(2, "0") + "/" + x.getUTCFullYear()))];
+  const lk = out.hi + "|" + out.ai + "|" + d.toISOString().slice(0, 10);
+  const mm = S365_MEMO.get(lk);
+  let gid = mm && Date.now() - mm.t < 1800000 ? mm.v : null;
+  if (!gid) {
+    for (const ds of days) {
+      const day = await s365Get(S365B + "games/allscores/?appTypeId=5&langId=1&timezoneName=Europe/Rome&userCountryId=1&startDate=" + ds + "&endDate=" + ds + "&sports=1", 60);
+      const c = ((day && day.games) || []).filter((g) => g.homeCompetitor && g.awayCompetitor && Math.abs(Date.parse(g.startTime) - d.getTime()) <= 3 * 3600000)
+        .map((g) => ({ g, a: dlSim(hn, g.homeCompetitor.name), b: dlSim(an, g.awayCompetitor.name) })).filter((q) => Math.max(q.a, q.b) >= 0.45 && q.a + q.b >= 0.9).sort((p, q) => q.a + q.b - (p.a + p.b));
+      if (c.length) { gid = c[0].g.id; break; }
+    }
+    if (gid) { S365_MEMO.delete(lk); S365_MEMO.set(lk, { t: Date.now(), v: gid }); while (S365_MEMO.size > 400) S365_MEMO.delete(S365_MEMO.keys().next().value); }
+  }
+  if (!gid) return null;
+  const j = await s365Get(S365B + "game/?appTypeId=5&langId=1&timezoneName=Europe/Rome&userCountryId=1&gameId=" + gid + "&topBookmaker=0", 8);
+  const gm = j && j.game;
+  const evs = gm && gm.chartEvents && gm.chartEvents.events;
+  if (!Array.isArray(evs) || !evs.length) return null;
+  const hc = gm.homeCompetitor || {}, flip = dlSim(hn, (gm.awayCompetitor || {}).name || "") > dlSim(hn, hc.name || "");
+  const names = {};
+  (gm.members || []).forEach((m) => { if (m.name) { names[String(m.id)] = m.name; if (m.athleteId != null && names[String(m.athleteId)] == null) names[String(m.athleteId)] = m.name; } });
+  const seen = new Set(), rows = [];
+  evs.forEach((e) => {
+    const raw = names[String(e.playerId)];
+    if (!raw || typeof e.side !== "number" || typeof e.line !== "number") return;
+    const home = (e.competitorNum === 1) !== flip;
+    const team = home ? out.h : out.a;
+    const lp = team ? [...(team.s || []), ...(team.b || [])].find((q) => q && samePerson(raw, q[0])) : null;
+    const mt = String(e.time || "").match(/(\d+)'?(?:\s*\+\s*(\d+))?/);
+    const k = [e.playerId, e.time, e.competitorNum, e.line, e.side].join("|");
+    if (seen.has(k)) return; seen.add(k);
+    const oc = e.outcome || {}, on = String(oc.name || "").toLowerCase();
+    const tipo = oc.id === 0 || on === "goal" ? "Goal" : on.includes("block") ? "Blocked" : on.includes("post") || on.includes("woodwork") || on.includes("bar") ? "Post" : on.includes("sav") || on.includes("target") && !on.includes("off") ? "AttemptSaved" : "Miss";
+    const inP = tipo === "Goal" || tipo === "AttemptSaved" || tipo === "Post" ? 1 : 0;
+    const bp = String(e.bodyPart || "").toLowerCase();
+    const body = bp.includes("head") ? "Header" : bp.includes("right") ? "RightFoot" : bp.includes("left") ? "LeftFoot" : bp ? "OtherBodyParts" : null;
+    const f = (v) => { const n = parseFloat(v); return isFinite(n) ? n : null; };
+    const r1 = (v) => Math.round(v * 10) / 10;
+    let bx = null, by = null, gy = null, gz = null;
+    if (tipo === "Blocked") { if (typeof oc.x === "number" && typeof oc.y === "number") { bx = r1(Math.min(105, oc.x * 1.05)); by = r1(oc.y * 0.68); } }
+    else if (typeof oc.y === "number") { gy = Math.round(oc.y * 0.68 * 100) / 100; gz = typeof oc.z === "number" ? oc.z : null; if (gz == null) gy = null; }
+    rows.push({ e, row: [mt ? +mt[1] : null, mt && mt[2] ? +mt[2] : null, home ? out.hi : out.ai, lp ? lp[0] : raw, r1(Math.min(105, e.side * 1.05)), r1(e.line * 0.68), tipo, tipo === "Blocked" ? 1 : 0, inP, bx, by, gy, gz, f(e.xg), f(e.xgot), body, null, 0, null] });
+  });
+  if (!rows.length) return null;
+  // situazione dai tipi dell'evento (Regular Play, From Corner, Fast Break...)
+  const subs = {}; ((gm.chartEvents.eventSubTypes) || []).forEach((q) => { subs[q.value] = q.name; });
+  const SIT = { "regular play": "RegularPlay", "from corner": "FromCorner", "fast break": "FastBreak", "free kick": "FreeKick", "penalty": "Penalty", "set piece": "SetPiece", "throw in": "ThrowInSetPiece" };
+  rows.forEach(({ e, row }) => { const nm = String(subs[e.subType] || "").toLowerCase(); row[16] = SIT[nm] || null; row[18] = e.status === 6 ? "FirstHalf" : e.status === 7 ? "SecondHalf" : null; });
+  return rows.map((r) => r.row);
+}
+
 async function lsShots(out, startIso, getSm, hn, an) {
   if (!out.hi || !out.ai) return null;
   const d = startIso ? new Date(startIso) : null;

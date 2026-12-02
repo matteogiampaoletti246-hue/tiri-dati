@@ -153,9 +153,9 @@ export default function MatchShotMap({ shots = [], home, away, match = null, lin
               ...(cur.xg ? [['xG', comma(cur.xg, 2)]] : []),
               ...(cur.xgot && (cur.onTarget || cur.outcome === 'Gol') ? [['xGOT', comma(cur.xgot, 2)]] : []),
               ['Esito', outcomeOf(cur)],
-              ['Situazione', situationOf(cur.situation)],
-              ['Tipo di tiro', cur.body === 'Testa' ? 'Colpo di testa' : cur.body === 'Destro' ? 'Piede destro' : cur.body === 'Sinistro' ? 'Piede sinistro' : 'Altro'],
-              ['Zona gol', zoneOf(cur)],
+              ...(cur.situation ? [['Situazione', situationOf(cur.situation)]] : []),
+              ...(cur.body ? [['Tipo di tiro', cur.body === 'Testa' ? 'Colpo di testa' : cur.body === 'Destro' ? 'Piede destro' : cur.body === 'Sinistro' ? 'Piede sinistro' : 'Altro']] : []),
+              ...(zoneOf(cur) !== '—' ? [['Zona gol', zoneOf(cur)]] : []),
             ].map(([k, v]) => (
               <div key={k}>
                 <p className="text-[10.5px]" style={{ color: 'var(--ink-3)' }}>{k}</p>
