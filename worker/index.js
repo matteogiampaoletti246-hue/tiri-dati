@@ -849,9 +849,16 @@ async function fxAlt(id, q, env) {
         if (!keepNames) { out.h = alt.h; out.a = alt.a; out.luSrc = alt.luSrc; out.ty = alt.ty || "standard"; }
       }
     }
-    if (!(full(out.h) && full(out.a)) && dl && !dl.official && full(dl.h) && full(dl.a) && !g2.started) {
-      [out.h, out.a] = await Promise.all([dlFill(dl.h, null, out.hi), dlFill(dl.a, null, out.ai)]);
-      out.luSrc = "diretta"; out.ty = "predicted";
+    // formazione PROBABILE di diretta.it davanti a ogni altra probabile (ESPN/PitchAPI/LiveScore/ultima), come nel percorso FotMob; cede solo a una
+    // formazione ufficiale di un'altra fonte (oltre 75 minuti dal fischio nessuna fonte vale ufficiale: 2/12/2026)
+    {
+      const koA = Date.parse(g2.matchTimeUTCDate || (stt && stt.utcTime) || "");
+      const early = !!koA && koA - Date.now() > 75 * 60000;
+      const curOff = full(out.h) && full(out.a) && /^(standard|official|confirm)/i.test(String(out.ty || "")) && out.luSrc !== "diretta" && !early;
+      if (dl && !dl.official && full(dl.h) && full(dl.a) && !g2.started && !curOff) {
+        [out.h, out.a] = await Promise.all([dlFill(dl.h, null, out.hi), dlFill(dl.a, null, out.ai)]);
+        out.luSrc = "diretta"; out.ty = "predicted";
+      }
     }
     if (!(full(out.h) && full(out.a))) { // ultima formazione completa salvata (memoria o KV): mai "nessuna formazione"
       const pre0 = await fxPreGet(String(id), env).catch(() => null);
@@ -1413,9 +1420,13 @@ export default {
         }
         try { return await fxRun(); } catch (e) {
 
-          // FotMob non risponde: partita non ancora iniziata con una risposta salvata = si usa quella (mai "nessuna formazione")
-          if (pre && pre.body && pre.ko - now0 > -15 * 60000) return new Response(pre.body, { headers: cors(req, { "Cache-Control": "no-store", "X-Fx-Cache": "pre-err" }) });
-          if (/FotMob 40[13]/.test(String(e))) { const x = await altGo().catch(() => null); if (x) return x; }
+          // FotMob non risponde: partita non ancora iniziata con una risposta salvata RECENTE (meno di 30 minuti) = si usa quella (mai "nessuna formazione").
+          // 2/12/2026: la copia salvata 40 ore prima (formazione FotMob vecchia) passava davanti a diretta.it e alle altre fonti: ora una copia piu' vecchia
+          // cede alle altre fonti (altGo: diretta, ESPN, PitchAPI, LiveScore) e resta solo come ultima risorsa.
+          const preOk = pre && pre.body && pre.ko - now0 > -15 * 60000;
+          if (preOk && now0 - pre.t < 30 * 60000) return new Response(pre.body, { headers: cors(req, { "Cache-Control": "no-store", "X-Fx-Cache": "pre-err" }) });
+          if (/FotMob 40[13]/.test(String(e)) || preOk) { const x = await altGo().catch(() => null); if (x) return x; }
+          if (preOk) return new Response(pre.body, { headers: cors(req, { "Cache-Control": "no-store", "X-Fx-Cache": "pre-err" }) });
           throw e;
         }
       }
