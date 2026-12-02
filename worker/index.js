@@ -1095,10 +1095,10 @@ async function lsShots(out, startIso, getSm) {
     }
     if (day) { LS_MEMO.delete(lk); LS_MEMO.set(lk, { t: Date.now(), v: eid }); while (LS_MEMO.size > 400) LS_MEMO.delete(LS_MEMO.keys().next().value); }
   }
-  if (!eid) return null;
+  if (!eid) { out.shDbg = "noeid " + ymd; return null; }
   const [st, inc, ln] = await Promise.all([lsGet(LSB + "statistics/soccer/" + eid + "?locale=en", 8), lsGet(LSB + "incidents/soccer/" + eid + "?locale=en", 8), lsGet(LSB + "lineups/soccer/" + eid + "?locale=en", 30)]);
   const smap = st && st.shotsMap;
-  if (!smap) return null;
+  if (!smap) { out.shDbg = "nosmap " + eid + " " + (st ? Object.keys(st).join(",") : "stNull"); return null; }
   const full = (p) => ((p.Fn || "") + " " + (p.Ln || "")).trim() || p.Snm || p.Pn || "";
   const names = {};
   ((ln && ln.Lu) || []).forEach((t) => (t.Ps || []).forEach((p) => { if (p.Aid && full(p)) names[String(p.Aid)] = full(p); }));
@@ -1136,7 +1136,7 @@ async function lsShots(out, startIso, getSm) {
       });
     });
   });
-  if (!rows.length) return null;
+  if (!rows.length) { out.shDbg = "norows " + Object.keys(names).length; return null; }
   // minuti: gol dagli eventi, altri tiri da ESPN quando il conteggio per giocatore coincide
   const byP = {};
   rows.forEach((r) => { (byP[r.aid] = byP[r.aid] || []).push(r); });
