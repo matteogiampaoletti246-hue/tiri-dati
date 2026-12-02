@@ -2,7 +2,7 @@ name: Statistiche e mappa tiri delle partite finite da PitchAPI (KV)
 on:
   workflow_dispatch:
   schedule:
-    - cron: "12 */3 * * *"
+    - cron: "12 * * * *"
 concurrency:
   group: partite-main
   cancel-in-progress: false

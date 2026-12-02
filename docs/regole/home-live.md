@@ -116,3 +116,8 @@ Testo completo delle regole fisse di quest'area (indice in CLAUDE.md). Valgono p
 
 ## Colore della pagina competizione = colore della finestra in Home (regola fissa, 02/12/2026)
 - `bannerColors` (`data/matchTint.js`): il banner della pagina competizione usa la stessa tinta della finestra in Home (`matchTint`: top campionati e coppe europee col colore scelto, tutte le altre, coppe nazionali comprese, col colore della bandiera del paese). Coppa Italia = rossa. Una competizione nuova segue da sola.
+
+## Senza FotMob: classifica e statistiche da altre fonti (02/12/2026, solo stagione in corso)
+- FotMob risponde 401 dal 1/12 (solo `www.fotmob.com`; `data.fotmob.com` risponde ancora). Le stagioni passate restano com'erano; si cambiano solo i NUMERI della stagione in corso, mai struttura ed estetica.
+- `/lt`: se FotMob non risponde, `ltFallback` (worker) ricalcola totale/casa/trasferta dai risultati finiti di `arch/<fm>/<stagione>.json` (stesse righe, zone, colori); risposta con `src: "archivio"`. Mancano ancora le partite live dentro la classifica.
+- Statistiche di squadra: dalle partite (`partite/` FotMob, poi KV PitchAPI, stesso formato di chiavi); `stats_pitch.yml` ora ogni ora. 1/12: copertura da 0 a 31 partite su 80; restano le leghe che PitchAPI non ha (138, 151, 190, 235, 209, 516...): da coprire con ESPN/Diretta/LiveScore, una fonte fissa per statistica.
