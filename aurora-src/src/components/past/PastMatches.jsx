@@ -1,6 +1,9 @@
 import { BallIcon, BootIcon } from '@/components/match/EventIcons';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { MATCHES } from '@/data/matches';
+import { teamById } from '@/data/teams';
+import { livePlayerRow } from '@/data/fotmob';
 import { TeamLogo } from '@/components/FmImg';
 import { loadSeason, loadSeasonStats, loadSeasonMatches, seasonLabel } from '@/data/archive';
 import { ArchRow, fmtDate, dayKey } from '@/components/archive/parts';
@@ -14,7 +17,7 @@ import LeagueBadge from '@/components/LeagueBadge';
 import { PanelSkeleton } from '@/components/PageSkeletons';
 
 // Carica a una a una le stagioni precedenti quando si scorre in fondo all'elenco delle partite.
-function useOlder(seasons, build) {
+function useOlder(seasons, build, first = false) {
   const [parts, setParts] = useState([]);
   const [busy, setBusy] = useState(false);
   const next = useRef(0);
@@ -30,6 +33,8 @@ function useOlder(seasons, build) {
     setParts((p) => [...p, { sk, res }]);
     setBusy(false);
   };
+  // lista del giocatore: il primo gruppo di stagioni parte subito (niente righe che arrivano dopo)
+  useEffect(() => { if (first) more(); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, []);
   useEffect(() => {
     const el = box.current;
     if (!el || typeof IntersectionObserver === 'undefined') return undefined;
@@ -119,17 +124,35 @@ export const ownFirst = (score, home) => {
   if (!m) return score || '';
   return home ? `${m[1]} - ${m[2]}${m[3]}` : `${m[2]} - ${m[1]}${m[3]}`;
 };
-export function PlayerAllMatches({ items, fmPid, playerName, recent = [] }) {
+export function PlayerAllMatches({ items, fmPid, playerName, recent = [], teamId = null }) {
   const years = [...new Set((items || []).map(([, sk]) => yearOf(sk)))].sort((a, b) => b - a);
   const { parts, busy, done, box } = useOlder(years, async (y) => {
     const lists = await Promise.all(items.filter(([, sk]) => yearOf(sk) === y).map(([fm, sk]) => seasonRows(fm, sk, fmPid).catch(() => [])));
     return lists.flat();
-  });
+  }, true);
+  // partite finite da poco che l'archivio non ha ancora (ieri sera): minuti, gol e voto dalla partita stessa; tutto compare insieme alle altre righe
+  const [liveRows, setLiveRows] = useState(null);
+  useEffect(() => {
+    let on = true;
+    const now = Date.now();
+    const cand = teamId && fmPid ? MATCHES.filter((m) => m.status === 'finished' && m.ts && now - m.ts < 6 * 86400000 && (m.homeId === teamId || m.awayId === teamId)).slice(0, 4) : [];
+    if (!cand.length) { setLiveRows([]); return undefined; }
+    Promise.all(cand.map((m) => livePlayerRow(m, fmPid).then((r) => {
+      if (!r) return null;
+      const home = m.homeId === teamId;
+      const opp = teamById(home ? m.awayId : m.homeId);
+      return { key: `l-${m.id}`, to: `/match/${m.id}`, day: romeDayOf(new Date(m.ts).toISOString()), date: new Date(m.ts).toISOString(), league: leagueById(m.leagueId), score: m.score ? ownFirst(`${m.score[0]} - ${m.score[1]}`, home) : '', oppTeam: opp, oppName: opp ? opp.name : '', ...r };
+    }).catch(() => null))).then((rs) => { if (on) setLiveRows(rs.filter(Boolean)); });
+    return () => { on = false; };
+  }, [teamId, fmPid]);
+  const ready = liveRows !== null && (!(items && items.length) || parts.length > 0 || done);
   const recentDays = new Set(recent.map((r) => r.day).filter(Boolean));
+  const archRows = parts.flatMap((p) => p.res || []).filter((r) => !recentDays.has(r.day));
+  const haveDays = new Set([...recentDays, ...archRows.map((r) => r.day)]);
   const seen = new Set();
-  const all = [...recent, ...parts.flatMap((p) => p.res || []).filter((r) => !recentDays.has(r.day))]
+  const all = ready ? [...recent, ...archRows, ...(liveRows || []).filter((r) => !haveDays.has(r.day))]
     .filter((r) => (seen.has(r.key) ? false : (seen.add(r.key), true)))
-    .sort((a, b) => b.day.localeCompare(a.day) || String(b.date).localeCompare(String(a.date)));
+    .sort((a, b) => b.day.localeCompare(a.day) || String(b.date).localeCompare(String(a.date))) : [];
   return (
     <div className="px-5 pt-5">
       <div className="flex flex-col gap-2.5">
@@ -154,7 +177,7 @@ export function PlayerAllMatches({ items, fmPid, playerName, recent = [] }) {
           );
         })}
       </div>
-      {items && items.length ? <Foot box={box} busy={busy} done={done} empty={!all.length} /> : null}
+      {items && items.length ? <Foot box={box} busy={busy || !ready} done={done && ready} empty={!all.length} /> : null}
     </div>
   );
 }

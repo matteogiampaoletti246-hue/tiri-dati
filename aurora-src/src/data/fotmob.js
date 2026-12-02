@@ -163,6 +163,20 @@ const BODY = { RightFoot: 'Destro', LeftFoot: 'Sinistro', Header: 'Testa', Other
 
 // Risultato dal dettaglio FotMob. Nelle partite live l'intestazione (header.teams) arriva a volte DOPO gli eventi e la mappa tiri:
 // il punteggio e' il piu' alto tra intestazione, ultimo evento gol (`sc` cumulativo) e gol della mappa tiri (autogol all'altra squadra).
+// riga "partita giocata" di un giocatore dalla partita appena finita (/fx): serve alla lista Partite finche' l'archivio non ha ancora la partita
+export async function livePlayerRow(m, fmPid) {
+  const id = m.fmId || await findFmId(m);
+  if (!id) return null;
+  const d = await jget(fxUrl(id, m));
+  const r = d && d.pl && d.pl[fmPid];
+  if (!r || !d.fin) return null;
+  const v = {};
+  (r[3] || []).forEach((g) => (g[2] || []).forEach((q) => { v[q[0]] = q[2]; }));
+  const mins = Math.round(v.minutes_played || 0);
+  if (!(mins > 0)) return null;
+  return { minutes: mins, goals: v.goals || 0, assists: v.assists || 0, rating: v.rating_title || null };
+}
+
 export function fxScore(d) {
   if (!d || !d.sc || d.sc[0] == null) return null;
   let h = Number(d.sc[0]) || 0;

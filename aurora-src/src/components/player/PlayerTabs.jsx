@@ -270,7 +270,7 @@ export function PartitePanel({ player }) {
   if (!recent.length && !(fmPid && items.length)) return null;
   return (
     <div className="pb-8">
-      <PlayerAllMatches key={fmPid || player.id} items={fmPid ? items : []} fmPid={fmPid} playerName={player.name} recent={recent} />
+      <PlayerAllMatches key={fmPid || player.id} items={fmPid ? items : []} fmPid={fmPid} playerName={player.name} recent={recent} teamId={player.teamId} />
     </div>
   );
 }
