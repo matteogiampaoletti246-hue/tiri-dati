@@ -56,6 +56,7 @@ jobs:
         run: |
           python calc_extra.py
           python matchup_nazionali.py
+          python matchup_coppe.py
           python profili.py --calc
       - name: Indici
         continue-on-error: true
@@ -69,7 +70,7 @@ jobs:
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add arch tidx partite partf partite_extra.json giocatori.json report/profili_uniti.json report/profili_stato.json cache_giocatori.json calc_extra.json matchup_nazionali.json pidx aurora_indice.json ali.json 2>/dev/null || true
+          git add arch tidx partite partf partite_extra.json giocatori.json report/profili_uniti.json report/profili_stato.json cache_giocatori.json calc_extra.json matchup_nazionali.json matchup_coppe.json pidx aurora_indice.json ali.json 2>/dev/null || true
           git diff --staged --quiet && exit 0
           git commit -m "Dopo partita: aggiornamento completo (${IDS:-tutte})"
           for i in 1 2 3 4 5 6; do git pull --rebase -X theirs --autostash && git push && break; sleep $((i*5)); done

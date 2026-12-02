@@ -42,10 +42,11 @@ const NAT_HIDDEN = /nations league [cd]\b/i;
 export const matchupList = (dateStr) => {
   const day = RAW.angoli && RAW.angoli.days && RAW.angoli.days[dateStr];
   const nat = RAW.matchNaz && RAW.matchNaz.days && RAW.matchNaz.days[dateStr];
+  const cup = RAW.matchCup && RAW.matchCup.days && RAW.matchCup.days[dateStr]; // coppe nazionali (matchup_coppe.py)
   // Nations League C e D non si mostrano (solo A e B), anche se il file le contenesse ancora
-  return [...((day && day.tutte) || []), ...(nat || []).filter((m) => !NAT_HIDDEN.test(m.league || ''))];
+  return [...((day && day.tutte) || []), ...(cup || []), ...(nat || []).filter((m) => !NAT_HIDDEN.test(m.league || ''))];
 };
-export const matchupDays = () => [...new Set([...Object.keys((RAW.angoli && RAW.angoli.days) || {}), ...Object.keys((RAW.matchNaz && RAW.matchNaz.days) || {})])].sort();
+export const matchupDays = () => [...new Set([...Object.keys((RAW.angoli && RAW.angoli.days) || {}), ...Object.keys((RAW.matchNaz && RAW.matchNaz.days) || {}), ...Object.keys((RAW.matchCup && RAW.matchCup.days) || {})])].sort();
 
 const r1 = (x) => Math.round(x * 10) / 10;
 
@@ -53,7 +54,7 @@ const r1 = (x) => Math.round(x * 10) / 10;
 const MEMO = new Map();
 let MEMO_SRC = null;
 export function matchupRows(dateStr, typeKey, modeKey) {
-  const src = `${RAW.angoli && RAW.angoli.updated_at}|${RAW.matchNaz && RAW.matchNaz.updated_at}`;
+  const src = `${RAW.angoli && RAW.angoli.updated_at}|${RAW.matchNaz && RAW.matchNaz.updated_at}|${RAW.matchCup && RAW.matchCup.updated_at}`;
   if (MEMO_SRC !== src) { MEMO.clear(); MEMO_SRC = src; }
   const type = typeOf(typeKey);
   if (type.referee) return [];

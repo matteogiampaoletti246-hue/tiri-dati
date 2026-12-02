@@ -287,3 +287,8 @@ Testo completo delle regole fisse di quest'area (indice in CLAUDE.md). Valgono p
 - La scheda risultato (`ResultCard.js`) anima anello e barre con un valore condiviso Reanimated (thread UI); dal JS si aggiorna solo il numero (~20 fps). Mai `setState` a ogni fotogramma.
 - Banner giocatore (`bannerFx.js`): altezza 420 ms senza rimbalzo, resto 300-650 ms; niente molle lunghe.
 - Tendine (`Dropdown.js`): cascata delle voci max 6 x 16 ms; scelta della voce ~310 ms prima del cambio.
+
+## Coppe nazionali in Migliori Giocatori e Migliori Matchup (02/12/2026, regola fissa)
+- Entrano Coppa Italia, DFB Pokal, EFL Cup (Carabao) e FA Cup (`NAT_CUP_KEYS` in `calcData.js`); **Copa del Rey fuori** per ora (turni con squadre di serie bassissime senza statistiche). Aggiungerne un'altra = una chiave in `NAT_CUP_KEYS` e un id in `CUPS` di `matchup_coppe.py`.
+- **Migliori Giocatori**: medie e affidabilita' calcolate su quella partita come nel Calcolatore, nessun handicap sui giocatori.
+- **Migliori Matchup** (`matchup_coppe.py` -> `matchup_coppe.json`, unito in `matchups.js`): ogni squadra = (media in coppa + media nel suo campionato) / 2; handicap del campionato (`handicap_campionati.py`: Serie B 0,65, 2. Bundesliga 0,50...) solo su angoli, tiri, tiri in porta e divario (fatti x h, subiti / h) + fattore casa 1,15 / 0,85; falli, fuorigiochi e cartellini senza handicap ne' fattore casa. Squadre con meno di 3 partite di campionato coperte: la partita non entra.

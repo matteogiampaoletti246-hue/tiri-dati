@@ -3,7 +3,7 @@ import { FALLI_KEYS, ROLE_KEYS, autoDuel, falliKeysFor, indexRoles, loadFalli } 
 import { RAW } from './load';
 import { PLAYERS } from './players';
 import { teamById, teamByName } from './teams';
-import { blendTeam, cupPref, domesticKey, pickLeagueKey, CUPS, DOMESTIC_KEYS, NATIONS_KEYS } from './calcData';
+import { blendTeam, cupPref, domesticKey, pickLeagueKey, CUPS, DOMESTIC_KEYS, NATIONS_KEYS, NAT_CUP_KEYS } from './calcData';
 import { romeDay } from './util';
 import { calcReliability, fillFrom, hitFromValues, hitRows, initialForm, resultFromFouls } from './calcPlayer';
 import { fmTeamIn, foulKeysFor, foulSeasonOf, loadFouls, playerFoulsOf, teamFoulStats } from './calcFouls';
@@ -34,7 +34,7 @@ const MIN_VOTE = 7.75;
 const MAX_PER_DAY = 80;
 // Nations League C e D (fm-9808, fm-9809) restano fuori da Migliori Giocatori (solo A e B)
 const NAT_HIDDEN = ['fm-9808', 'fm-9809', 'fm-114']; // Nations League C e D e amichevoli: mai in Migliori Giocatori (l'Affidabilita' delle amichevoli resta solo dentro la partita)
-const DOMESTIC = [...DOMESTIC_KEYS, ...CUPS].filter((k) => !NAT_HIDDEN.includes(k)); // top 5 + campionati aggiunti con Affidabilita' + Champions ed Europa League
+const DOMESTIC = [...DOMESTIC_KEYS, ...CUPS, ...NAT_CUP_KEYS].filter((k) => !NAT_HIDDEN.includes(k)); // top 5 + campionati aggiunti con Affidabilita' + Champions ed Europa League
 // Falli commessi/subiti: solo top 5 campionati, coppe europee, coppe nazionali e competizioni delle nazionali (= le competizioni coi dati dei falli, `FALLI_KEYS`);
 // niente campionati minori (Eredivisie, Pro League, Super Lig...). Le coppe e le nazionali entrano quando le loro partite sono nelle prossime partite (`fix` di giocatori.json).
 const FOUL_COMPS = FALLI_KEYS.filter((k) => !NAT_HIDDEN.includes(k));

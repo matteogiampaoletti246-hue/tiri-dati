@@ -41,6 +41,7 @@ const FILES = {
   stadi: 'stadi.json',
   angoli: 'angoli.json',
   matchNaz: 'matchup_nazionali.json',
+  matchCup: 'matchup_coppe.json',
   foto: 'foto.json',
   fotoFm: 'foto_fm.json',
   refcc: 'refcc.json',
