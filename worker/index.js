@@ -1838,7 +1838,7 @@ export default {
         if (pth) {
           const r = await fetch(LSB + pth, { headers: H });
           const x = await r.text();
-          out.p = { status: r.status, bytes: x.length, head: x.slice(0, 500), shot: (x.match(/.{80}(shotmap|shot_map|ShotMap|"xG"|xGot|shotLocation|Shots?Location|coordinates?).{160}/i) || [""])[0] };
+          out.p = { status: r.status, bytes: x.length, head: x.slice(0, Math.min(9000, +u.searchParams.get("n") || 500)), shot: (x.match(/.{80}(shotmap|shot_map|ShotMap|"xG"|xGot|shotLocation|Shots?Location|coordinates?).{160}/i) || [""])[0] };
         }
         return new Response(JSON.stringify(out, null, 1), { headers: cors(req, { "Cache-Control": "no-store" }) });
       }
