@@ -1004,7 +1004,7 @@ async function fxAlt(id, q, env) {
     const noXY = (t) => !t || (t.s || []).some((p) => p[2] == null);
     const full = (t) => !!(t && (t.s || []).length >= 11);
     if (q.t365) { await s365Lineups(out, iso, hn, an, false); }
-    const dl = await dlLineups(g2, stt, String(id), env).catch(() => null);
+    const dl = q.t365 ? null : await dlLineups(g2, stt, String(id), env).catch(() => null);
     if (dl && dl.official && full(dl.h) && full(dl.a)) {
       [out.h, out.a] = await Promise.all([dlFill(dl.h, null, out.hi), dlFill(dl.a, null, out.ai)]);
       out.luSrc = "diretta"; out.ty = "standard";
