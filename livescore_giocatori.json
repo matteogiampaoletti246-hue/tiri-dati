@@ -1,5 +1,21 @@
 {
- "competizioni": {},
- "codici_it_visti": {},
- "partite_completate_in_questo_giro": 0
+ "competizioni": {
+  "1. Division 2026-2027": {
+   "partite_completate": 1,
+   "giocatori": 31,
+   "da_fare": 1
+  },
+  "Prva Liga 2026-2027": {
+   "partite_completate": 0,
+   "giocatori": 0,
+   "da_fare": 2
+  }
+ },
+ "codici_it_visti": {
+  "4": 10,
+  "5": 10,
+  "36": 2,
+  "43": 6
+ },
+ "partite_completate_in_questo_giro": 3
 }
