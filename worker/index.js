@@ -1824,6 +1824,24 @@ export default {
         } catch (e) { out.errore = String(e).slice(0, 150); }
         return new Response(JSON.stringify(out, null, 1), { headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" } });
       }
+      if (u.pathname === "/lsdbg") { // diagnosi LiveScore: ?p=<percorso dopo /v1/api/app/> oppure ?day=YYYYMMDD&team=<nome> (trova l'Eid)
+        const H = { "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15", "Accept": "application/json" };
+        const out = {};
+        const day = u.searchParams.get("day"), team = (u.searchParams.get("team") || "").toLowerCase();
+        if (day) {
+          const r = await fetch(LSB + "date/soccer/" + day + "/1?countryCode=GB&locale=en&MD=1", { headers: H });
+          const j = await r.json().catch(() => ({}));
+          out.eventi = [];
+          (j.Stages || []).forEach((st) => (st.Events || []).forEach((e) => { const t = ((e.T1 || [{}])[0].Nm || "") + " - " + ((e.T2 || [{}])[0].Nm || ""); if (!team || t.toLowerCase().includes(team)) out.eventi.push({ Eid: e.Eid, t, lega: st.Snm || st.Cnm, Esd: e.Esd, Eps: e.Eps }); }));
+        }
+        const pth = u.searchParams.get("p");
+        if (pth) {
+          const r = await fetch(LSB + pth, { headers: H });
+          const x = await r.text();
+          out.p = { status: r.status, bytes: x.length, head: x.slice(0, 500), shot: (x.match(/.{80}(shotmap|shot_map|ShotMap|"xG"|xGot|shotLocation|Shots?Location|coordinates?).{160}/i) || [""])[0] };
+        }
+        return new Response(JSON.stringify(out, null, 1), { headers: cors(req, { "Cache-Control": "no-store" }) });
+      }
       if (u.pathname === "/dldbg") { // diagnosi diretta.it: ?ko=<ISO>&h=<casa FotMob>&a=<ospite FotMob>[&mid=<id diretta>]
         const o = await dlDebug(u.searchParams.get("ko") || "", u.searchParams.get("h") || "", u.searchParams.get("a") || "", u.searchParams.get("mid") || null);
         return new Response(JSON.stringify(o, null, 1), { headers: cors(req, { "Cache-Control": "no-store" }) });
