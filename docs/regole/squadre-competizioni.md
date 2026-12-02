@@ -16,6 +16,10 @@ Testo completo delle regole fisse di quest'area (indice in CLAUDE.md). Valgono p
 - Nomi squadra tra fonti diverse: `teamIdByName` (alias, sigla, mai due squadre simili).
 - Stagioni passate: stesse pillole della stagione attuale (Totale/Casa/Trasferta, Tutte/Attacco/Difesa/Disciplina/Gioco).
 
+## Tendina stagioni e "Tutte le stagioni" (02/12/2026, regola fissa)
+- Tendina stagioni (`CompSeasonBar.jsx`, nativo `CompBarN.js`, elenco in `data/seasonOpts.js`): solo stagioni scritte 2025/26, 2024/25... (chiavi `AAAA-AAAA`; mai "2025" da solo ne' varianti con suffisso); la stagione in corso si chiama con l'anno (`curSeasonLabel`, es. 2026/27), mai "Stagione attuale".
+- Scheda **Partite** di ogni squadra: prima voce "Tutte le stagioni" (`useTeamView`, slot `mt`), ed e' la scelta di partenza ogni volta che si apre da zero. Parte come la stagione in corso (ultime due giocate + prossime); sopra, "Partite precedenti" e poi un tasto "Stagione 2025/26", "2024/25"... che aggiunge una stagione passata alla volta (dalla piu' recente), cosi' si scende indietro nel tempo fino alla prima. Il banner della squadra tratta "Tutte" come stagione in corso.
+
 ## Partite squadra
 - Competizione e stagione sono sulla stessa riga. Stagione attuale, "Tutte": parte dalle ultime due partite giocate con le prossime sotto (le precedenti dietro il tasto). Stagioni passate: dalla più recente alla più vecchia, a blocchi colorati per competizione.
 

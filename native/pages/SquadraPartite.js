@@ -22,6 +22,8 @@ import PaneN from '../shared/PaneN';
 import { PanelSkN } from '../shared/TabsN';
 import { MatchRowN, ArchRowN } from '../shared/MatchRowsN';
 import { fmtDate, dayKey } from '../shared/fmt';
+import { plainSeasons } from '@/data/seasonOpts';
+import { seasonLabel } from '@/data/archive';
 import { logoFm } from '@/data/util';
 
 const CUP_FMS = [42, 73, 10216];
@@ -74,7 +76,7 @@ function Pills({ C, items, row, dayHead }) {
 
 const Msg = ({ C, children }) => <Text style={{ color: C.ink3, fontSize: 13, textAlign: 'center', paddingVertical: 56, paddingHorizontal: 20 }}>{children}</Text>;
 
-function PastSeason({ C, team, comp, sk, filter, openRoute }) {
+function PastSeason({ C, team, comp, sk, filter, openRoute, asc = false }) {
   const { data, loading } = useAsync(async () => {
     const out = [];
     for (const fm of fmsFor(team, comp)) {
@@ -98,8 +100,8 @@ function PastSeason({ C, team, comp, sk, filter, openRoute }) {
       return m === it.m ? it : { ...it, m, played: !!m[6] };
     };
     const l = (data || []).map(now).filter((it) => (filter === 'all' ? true : filter === 'results' ? it.played : !it.played));
-    return l.sort((a, b) => (filter === 'upcoming' ? a.date.localeCompare(b.date) : b.date.localeCompare(a.date)));
-  }, [data, filter, ver]);
+    return l.sort((a, b) => ((filter === 'upcoming') !== asc ? a.date.localeCompare(b.date) : b.date.localeCompare(a.date)));
+  }, [data, filter, ver, asc]);
   if (loading) return <PanelSkN C={C} />;
   if (!list.length) return <Msg C={C}>Nessuna partita</Msg>;
   return <Pills C={C} items={list} dayHead={(d) => fmtDate(d)} row={(it) => <ArchRowN C={C} m={it.m} names={it.names} fm={it.fm} sk={sk} tid={it.tid} openRoute={openRoute} />} />;
@@ -133,11 +135,13 @@ async function archCurrent(team, comp) {
 }
 const doneOf = (it) => (it.a ? !!it.a.m[6] : it.m.status === 'finished');
 
-function CurrentSeason({ C, teamId, comp, filter, openRoute, anchor }) {
+function CurrentSeason({ C, teamId, comp, filter, openRoute, anchor, pasts = [] }) {
   const team = teamById(teamId);
   const { data: arch } = useAsync(() => archCurrent(team, comp).catch(() => []), [teamId, comp]);
   const ver = useArchAny();
   const [more, setMore] = useSel(teamId, `more-${comp}`, false);
+  // "Tutte le stagioni": sopra le partite di quest'anno, una stagione passata alla volta (dalla piu' recente)
+  const [nOld, setNOld] = useSel(teamId, `old-${comp}`, 0);
   const { list, hidden } = useMemo(() => {
     const mem = allTeamMatches(teamId).filter((m) => comp === 'all' || m.leagueId === comp);
     const days = new Set(mem.map((m) => m.date));
@@ -159,8 +163,20 @@ function CurrentSeason({ C, teamId, comp, filter, openRoute, anchor }) {
   if (!list.length && !arch) return <PanelSkN C={C} />;
   if (!list.length) return <Msg C={C}>Nessuna partita</Msg>;
   const shown = filter === 'all' && !more ? list.slice(hidden) : list;
+  const canOlder = pasts.length > nOld && filter !== 'upcoming' && (filter !== 'all' || more || hidden === 0);
   return (
     <View>
+      {canOlder ? (
+        <Pressable onPress={() => { anchor.on = true; setNOld(nOld + 1); }} style={({ pressed }) => [{ alignSelf: 'center', flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 16, paddingHorizontal: 16, paddingVertical: 8 }, pressed && { opacity: 0.6 }]}>
+          <Ionicons name="chevron-up" size={15} color={C.accent} /><Text style={{ color: C.accent, fontSize: 12.5, fontWeight: '800' }}>Stagione {seasonLabel(pasts[nOld])}</Text>
+        </Pressable>
+      ) : null}
+      {pasts.slice(0, nOld).reverse().map((psk) => (
+        <View key={psk}>
+          <Text style={{ color: C.ink3, fontSize: 11, fontWeight: '800', letterSpacing: 1, textTransform: 'uppercase', paddingHorizontal: 20, paddingTop: 20 }}>Stagione {seasonLabel(psk)}</Text>
+          <PastSeason C={C} team={team} comp={comp} sk={psk} filter={filter} openRoute={openRoute} asc />
+        </View>
+      ))}
       {filter === 'all' && hidden > 0 && !more ? (
         <Pressable onPress={() => { anchor.on = true; setMore(true); }} style={({ pressed }) => [{ alignSelf: 'center', flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 16, paddingHorizontal: 16, paddingVertical: 8 }, pressed && { opacity: 0.6 }]}>
           <Ionicons name="chevron-up" size={15} color={C.accent} /><Text style={{ color: C.accent, fontSize: 12.5, fontWeight: '800' }}>Partite precedenti ({hidden})</Text>
@@ -181,10 +197,10 @@ export default function SquadraPartite({ C, teamId, openRoute, bottom }) {
   const key = `${comp}|${sk}|${filter}`;
   return (
     <PaneN bottom={bottom} anchor={anchor}>
-      <CompBarN C={C} comps={comps} comp={comp} allLabel="Tutte le competizioni" onComp={tap(setComp)} seasons={seasons} season={sk} onSeason={tap(setSeason)} noCur={noCur} />
+      <CompBarN C={C} comps={comps} comp={comp} allLabel="Tutte le competizioni" onComp={tap(setComp)} seasons={seasons} season={sk} onSeason={tap(setSeason)} noCur={noCur} allSeasons />
       <View style={{ paddingHorizontal: 20, paddingTop: 8 }}><Segmented C={C} options={FILTERS} value={filter} onChange={setFilter} /></View>
       <Animated.View key={key} entering={first.current !== key ? FadeIn.duration(220) : undefined}>
-        {sk === 'cur' ? <CurrentSeason C={C} teamId={teamId} comp={comp} filter={filter} openRoute={openRoute} anchor={anchor} /> : <PastSeason C={C} team={team} comp={comp} sk={sk} filter={filter} openRoute={openRoute} />}
+        {sk === 'cur' || sk === 'all' ? <CurrentSeason C={C} teamId={teamId} comp={comp} filter={filter} openRoute={openRoute} anchor={anchor} pasts={sk === 'all' ? plainSeasons(seasons) : []} /> : <PastSeason C={C} team={team} comp={comp} sk={sk} filter={filter} openRoute={openRoute} />}
       </Animated.View>
     </PaneN>
   );

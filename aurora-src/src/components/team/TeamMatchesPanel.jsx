@@ -2,6 +2,7 @@ import { useLayoutEffect, useMemo, useRef } from 'react';
 import { ChevronUp } from 'lucide-react';
 import TextFilter from '@/components/TextFilter';
 import CompSeasonBar from '@/components/CompSeasonBar';
+import { plainSeasons } from '@/data/seasonOpts';
 import LeagueBadge from '@/components/LeagueBadge';
 import MatchRow from '@/components/MatchRow';
 import useAsync from '@/hooks/useAsync';
@@ -11,7 +12,7 @@ import { teamCompetitions } from '@/data/competitions';
 import { useAnnounceComp, useTeamView, useSel, useCompIn, curSkOf } from '@/components/past/PastBits';
 import { teamHistory, teamFmId } from '@/data/teamIndex';
 import { ArchRow, fmtDate, dayKey } from '@/components/archive/parts';
-import { FM_ID, loadSeason, teamIdByName, teamSeasons, sortSeasons, archIndex } from '@/data/archive';
+import { FM_ID, loadSeason, teamIdByName, teamSeasons, sortSeasons, archIndex, seasonLabel } from '@/data/archive';
 import { leagueById, leagueTint } from '@/data/leagues';
 import { teamById } from '@/data/teams';
 import { DATES, TODAY_INDEX, isoDate } from '@/data/matches';
@@ -65,7 +66,7 @@ function Pills({ items, row, dayHead }) {
 }
 
 // partite di una stagione passata: campionato e coppe europee dall'archivio, in ordine cronologico discendente
-function PastSeason({ team, comp, sk, filter }) {
+function PastSeason({ team, comp, sk, filter, asc = false }) {
   const { data, loading } = useAsync(async () => {
     const out = [];
     for (const fm of fmsFor(team, comp)) {
@@ -90,8 +91,8 @@ function PastSeason({ team, comp, sk, filter }) {
       return m === it.m ? it : { ...it, m, played: !!m[6] };
     };
     const l = (data || []).map(now).filter((it) => (filter === 'all' ? true : filter === 'results' ? it.played : !it.played));
-    return l.sort((a, b) => (filter === 'upcoming' ? a.date.localeCompare(b.date) : b.date.localeCompare(a.date)));
-  }, [data, filter, ver]);
+    return l.sort((a, b) => ((filter === 'upcoming') !== asc ? a.date.localeCompare(b.date) : b.date.localeCompare(a.date)));
+  }, [data, filter, ver, asc]);
   if (loading) return <PanelSkeleton rowH={64} />;
   if (!list.length) return <p className="px-5 py-14 text-center text-[13px]" style={{ color: 'var(--ink-3)' }}>Nessuna partita</p>;
   return <Pills items={list} dayHead={(d) => fmtDate(d)} row={(it) => <ArchRow m={it.m} names={it.names} fm={it.fm} sk={sk} tid={it.tid} />} />;
@@ -128,12 +129,14 @@ async function archCurrent(team, comp) {
 const doneOf = (it) => (it.a ? !!it.a.m[6] : it.m.status === 'finished');
 
 // stagione in corso: "Tutte" parte dalle ultime due partite giocate (le precedenti si aprono col tasto) e prosegue con le prossime
-function CurrentSeason({ teamId, comp, filter }) {
+function CurrentSeason({ teamId, comp, filter, pasts = [] }) {
   const team = teamById(teamId);
   const { data: arch } = useAsync(() => archCurrent(team, comp).catch(() => []), [teamId, comp]);
   const ver = useArchAny();
   // "Partite precedenti" aperte: si ricordano finche' la scheda resta nella pila (apro una partita e torno: la lista e' ancora aperta)
   const [more, setMore] = useSel(teamId, `more-${comp}`, false);
+  // "Tutte le stagioni": sopra le partite di quest'anno si aggiungono, una stagione alla volta, quelle delle stagioni passate (dalla piu' recente)
+  const [nOld, setNOld] = useSel(teamId, `old-${comp}`, 0);
   const box = useRef(null);
   const anchor = useRef(null);
   const { list, hidden } = useMemo(() => {
@@ -162,7 +165,7 @@ function CurrentSeason({ teamId, comp, filter }) {
     anchor.current = null;
     const el = box.current && box.current.querySelector(`[data-key="${a.key}"]`);
     if (el) { const d = el.getBoundingClientRect().top - a.top; if (Math.abs(d) > 0.5) window.scrollBy(0, d); }
-  }, [more]);
+  }, [more, nOld]);
   // partite d'archivio ancora in arrivo: mai "Nessuna partita" prima del tempo
   if (!list.length && !arch) return <PanelSkeleton rowH={64} />;
   if (!list.length) return <p className="px-5 py-14 text-center text-[13px]" style={{ color: 'var(--ink-3)' }}>Nessuna partita</p>;
@@ -173,8 +176,25 @@ function CurrentSeason({ teamId, comp, filter }) {
     anchor.current = el ? { key: first.key, top: el.getBoundingClientRect().top } : null;
     setMore(true);
   };
+  const canOlder = pasts.length > nOld && filter !== 'upcoming' && (filter !== 'all' || more || hidden === 0);
+  const older = () => {
+    const first = box.current && box.current.querySelector('[data-key]');
+    anchor.current = first ? { key: first.getAttribute('data-key'), top: first.getBoundingClientRect().top } : null;
+    setNOld(nOld + 1);
+  };
   return (
     <div ref={box}>
+      {canOlder ? (
+        <button type="button" onClick={older} className="press mx-auto mt-4 flex items-center gap-1.5 px-4 py-2 text-[12.5px] font-bold" style={{ color: 'var(--accent)' }}>
+          <ChevronUp size={15} />Stagione {seasonLabel(pasts[nOld])}
+        </button>
+      ) : null}
+      {pasts.slice(0, nOld).reverse().map((sk) => (
+        <div key={sk}>
+          <div className="px-5 pt-5 text-[11px] font-extrabold uppercase tracking-wider" style={{ color: 'var(--ink-3)' }}>Stagione {seasonLabel(sk)}</div>
+          <PastSeason team={team} comp={comp} sk={sk} filter={filter} asc />
+        </div>
+      ))}
       {filter === 'all' && hidden > 0 && !more ? (
         <button type="button" onClick={open} className="press mx-auto mt-4 flex items-center gap-1.5 px-4 py-2 text-[12.5px] font-bold" style={{ color: 'var(--accent)' }}>
           <ChevronUp size={15} />Partite precedenti ({hidden})
@@ -203,6 +223,7 @@ export default function TeamMatchesPanel({ teamId }) {
         season={sk}
         onSeason={tap(setSeason)}
         noCur={noCur}
+        allSeasons
       />
       <div className="px-5 pt-2">
         <TextFilter
@@ -216,7 +237,7 @@ export default function TeamMatchesPanel({ teamId }) {
         />
       </div>
       <div key={`${comp}|${sk}|${filter}`} className={anim}>
-        {sk === 'cur' ? <CurrentSeason teamId={teamId} comp={comp} filter={filter} /> : <PastSeason team={team} comp={comp} sk={sk} filter={filter} />}
+        {sk === 'cur' || sk === 'all' ? <CurrentSeason teamId={teamId} comp={comp} filter={filter} pasts={sk === 'all' ? plainSeasons(seasons) : []} /> : <PastSeason team={team} comp={comp} sk={sk} filter={filter} />}
       </div>
     </div>
   );

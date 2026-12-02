@@ -42,7 +42,8 @@ export const curSkOf = (lid) => {
 // competizione + stagione collegate. allowAll: "Tutte le competizioni". players: solo competizioni/stagioni con statistiche giocatori.
 export function useTeamView(team, slot, baseComps, defComp, allowAll = false, players = null) {
   const [comp, setComp0] = useSel(team.id, `${slot}-c`, defComp);
-  const [season, setSeason] = useSel(team.id, `${slot}-s`, () => initSeason(FM_ID[defComp === 'all' ? team.leagueId : defComp]));
+  const ALLS = slot === 'mt'; // Partite: "Tutte le stagioni" come scelta di partenza (02/12/2026)
+  const [season, setSeason] = useSel(team.id, `${slot}-s`, () => { const v = initSeason(FM_ID[defComp === 'all' ? team.leagueId : defComp]); return ALLS && v === 'cur' ? 'all' : v; });
   const { data: hist0 } = useAsync(async () => {
     await archIndex();
     if (!players) return teamHistory(team);
@@ -72,15 +73,15 @@ export function useTeamView(team, slot, baseComps, defComp, allowAll = false, pl
   const curEmpty = !!players && !!hist0 && compEff !== 'all' && !(players.hasApp && compEff === team.leagueId) && (hist0.no[compEff] || []).includes(curSkOf(compEff));
   const noCur = compEff !== 'all' && (!base.has(compEff) || curEmpty) && seasons.length > 0;
   const known = !!fromHist || !!data;
-  let sk = season === 'cur' || !known || seasons.includes(season) ? season : 'cur';
+  let sk = season === 'cur' || (ALLS && season === 'all') || !known || seasons.includes(season) ? season : 'cur';
   if (noCur && sk === 'cur') sk = seasons[0];
   const lg = compEff !== 'all' ? leagueById(compEff) : null;
   const arch = lg && lg.extra ? ((RAW.extra && RAW.extra.sk && RAW.extra.sk[String(lg.fm)]) || (lg.arch ? curSeasonSync(lg.fm) : null)) : null;
   const eff = sk === 'cur' && arch ? arch : sk;
   const setComp = (c) => {
     setComp0(c);
-    if (c !== 'all' && season !== 'cur' && hist && hist[c] && !hist[c].includes(season)) setSeason('cur');
-    else if (c !== 'all' && season !== 'cur' && !hist) setSeason('cur');
+    if (c !== 'all' && season !== 'cur' && !(ALLS && season === 'all') && hist && hist[c] && !hist[c].includes(season)) setSeason('cur');
+    else if (c !== 'all' && season !== 'cur' && !(ALLS && season === 'all') && !hist) setSeason('cur');
   };
   return { comp: compEff, setComp, season: sk, eff, setSeason, comps, seasons, fm: FM_ID[compEff], noCur, noSplit: players && hist0 ? (hist0.noSplit[compEff] || []) : [] };
 }
@@ -90,7 +91,7 @@ const LISTEN = new Set();
 export const announceComp = (teamId, comp, sk) => LISTEN.forEach((f) => f({ teamId, comp, sk }));
 export function useAnnounceComp(teamId, comp, season) {
   const touched = useRef(false);
-  useEffect(() => { if (touched.current) announceComp(teamId, comp, season); }, [teamId, comp, season]);
+  useEffect(() => { if (touched.current) announceComp(teamId, comp, season === 'all' ? 'cur' : season); }, [teamId, comp, season]);
   return (fn) => (v) => { touched.current = true; fn(v); };
 }
 export function useBannerSel(team) {
