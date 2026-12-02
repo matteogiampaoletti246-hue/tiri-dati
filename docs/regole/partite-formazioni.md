@@ -247,3 +247,8 @@ Il riquadro "Infortunati" (nativo `PartitaLineups.js`, sito `MatchLineupsPanel.j
 
 ## Scheda Formazioni sempre presente (03/12/2026, regola fissa)
 - Il tasto/scheda Formazioni non si nasconde mai (`hasPanel` nativo, `has.lineups` sito). Senza formazione da nessuna fonte: "Formazioni non ancora disponibili"; il ricontrollo ogni 30 s (`lineupBeat`) la riempie appena una fonte la da'.
+
+## Formazioni sparite in tutte le partite: /f in errore 1102 (03/12/2026)
+- Causa: con FotMob giu' (401) `/f?date=` passa da diretta.it (`fbDayList`), costoso in CPU: una richiesta su due moriva con "error code: 1102" (503). Le partite del calendario (id PitchAPI `m_...`) hanno l'id FotMob solo da `/f`: senza, `findFmId` falliva e l'app non chiedeva mai `/fx` -> nessuna formazione, per tutte le partite insieme.
+- Cura: risposta di `/f` in fallback condivisa 10 s (memoria + cache del colo, `FBDAY`), `canon()`/bigrammi memorizzati in `diretta.js`, `jget` con 4 tentativi. Controllo: `curl "$W/f?date=AAAAMMGG"` ripetuto deve dare sempre 200.
+- Se le formazioni spariscono ancora: provare `/f` e `/fx` con curl PRIMA di toccare l'app.
