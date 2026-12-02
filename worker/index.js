@@ -687,7 +687,7 @@ async function giorniFind(id) {
 }
 // dettaglio partita senza FotMob: stesso formato di /fx (stato, risultato, minuto, eventi, statistiche), senza formazioni
 async function fxAlt(id, q, env) {
-  if (!/^dl/.test(String(id)) && !(q.h && q.a && q.k)) { const g = await giorniFind(id).catch(() => null); if (g) q = { ...q, h: q.h || g.h, a: q.a || g.a, k: q.k || g.k, hi: q.hi || g.hi, ai: q.ai || g.ai }; }
+  if (!/^dl/.test(String(id)) && (!(q.h && q.a && q.k) || !q.hi || !q.ai)) { // anche con i nomi in mano: gli id FotMob delle squadre servono per collegare giocatori e foto const g = await giorniFind(id).catch(() => null); if (g) q = { ...q, h: q.h || g.h, a: q.a || g.a, k: q.k || g.k, hi: q.hi || g.hi, ai: q.ai || g.ai }; }
   let hn = q.h || "", an = q.a || "", ts = Number(q.ts) || (q.k ? Math.floor(Date.parse(q.k) / 1000) : 0), rec = null;
   const dm = String(id).match(/^dl([A-Za-z0-9]+)_(\d{9,11})$/);
   if (dm) { ts = Number(dm[2]); rec = await dlFind(dm[1], ts); if (rec) { hn = rec.h; an = rec.a; } }
@@ -864,19 +864,16 @@ const DLG = { top_stats: ["rating_title", "minutes_played", "goals", "assists", 
   duels: ["duel_won", "ground_duels_won", "aerials_won"] };
 const DLT = { top_stats: "Top stats", attack: "Attack", passes: "Passes", dribbling: "Dribbling", defense: "Defence", duels: "Duels" };
 async function dlPlayerStats(out, g2, stt, id) {
-  out.plDbg = [!!(out.h && out.a), !!(out.st || out.fin)];
   if (!(out.h && out.a) || !(out.st || out.fin)) return;
   const D = await dlPlayers(g2, stt, id);
-  out.plDbg.push(D ? D.pl.length : 0, globalThis.__pd);
   if (!D) return;
   const pl = {};
   [[out.h, out.hi, "home"], [out.a, out.ai, "away"]].forEach(([t, tid, side]) => {
     const rows = D.pl.filter((q) => q.side === side);
     [...(t.s || []), ...(t.b || [])].forEach((p) => {
-      out.plDbg.push(p && p[7] ? 1 : 0);
       if (!p || !p[7]) return;
       const q = rows.find((x) => samePerson(x.n, p[0]) || samePerson(x.sn, p[0]));
-      if (!q) { out.plDbg.push("no:" + p[0] + "|" + rows.length); return; }
+      if (!q) return;
       const by = {};
       DLK.forEach(([k, ty, tot, fm]) => {
         const v = ty === "@R" ? q.r : q.v[ty];
