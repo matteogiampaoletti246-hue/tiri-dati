@@ -6521,7 +6521,7 @@
  "rose": {
   "squadre": 3174,
   "senza_rosa_prima": 2276,
-  "senza_rosa_dopo": 343,
+  "senza_rosa_dopo": 345,
   "senza_rosa": [
    {
     "squadra": "1A",
@@ -7596,6 +7596,14 @@
     "motivo": "partite giocate ma l'archivio non ha formazioni, minuti, classifiche giocatori ne' marcatori della squadra"
    },
    {
+    "squadra": "ES Villerupt",
+    "id": "591232",
+    "competizioni": [
+     "Coupe de France 2026-2027"
+    ],
+    "motivo": "partite giocate ma l'archivio non ha formazioni, minuti, classifiche giocatori ne' marcatori della squadra"
+   },
+   {
     "squadra": "ESAP Metz",
     "id": "1688157",
     "competizioni": [
@@ -8334,6 +8342,14 @@
    {
     "squadra": "Nueillaubiers",
     "id": "1103481",
+    "competizioni": [
+     "Coupe de France 2026-2027"
+    ],
+    "motivo": "partite giocate ma l'archivio non ha formazioni, minuti, classifiche giocatori ne' marcatori della squadra"
+   },
+   {
+    "squadra": "Nîmes",
+    "id": "6394",
     "competizioni": [
      "Coupe de France 2026-2027"
     ],
@@ -9280,9 +9296,9 @@
  },
  "rose_per_ruolo": {
   "squadre": 3174,
-  "prima": 2365,
-  "dopo": 623,
-  "giocate_dopo": 543,
+  "prima": 2364,
+  "dopo": 631,
+  "giocate_dopo": 550,
   "elenco": [
    {
     "squadra": "1. BFK Frýdlant nad Ostravici",
@@ -10568,19 +10584,6 @@
     ]
    },
    {
-    "squadra": "Colombia",
-    "id": "8258",
-    "giocatori": 0,
-    "competizioni": [
-     "Copa America 2024",
-     "World Cup 2026",
-     "World Cup Qualification CONMEBOL 2023-2025"
-    ],
-    "motivo": [
-     "0 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 0"
-    ]
-   },
-   {
     "squadra": "Colombier Satolas",
     "id": "1688084",
     "giocatori": 0,
@@ -10847,6 +10850,17 @@
    {
     "squadra": "ES Vigneux",
     "id": "1199965",
+    "giocatori": 0,
+    "competizioni": [
+     "Coupe de France 2026-2027"
+    ],
+    "motivo": [
+     "0 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 0"
+    ]
+   },
+   {
+    "squadra": "ES Villerupt",
+    "id": "591232",
     "giocatori": 0,
     "competizioni": [
      "Coupe de France 2026-2027"
@@ -12080,6 +12094,17 @@
     ]
    },
    {
+    "squadra": "Nîmes",
+    "id": "6394",
+    "giocatori": 0,
+    "competizioni": [
+     "Coupe de France 2026-2027"
+    ],
+    "motivo": [
+     "0 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 0"
+    ]
+   },
+   {
     "squadra": "OC Cesson",
     "id": "238958",
     "giocatori": 0,
@@ -13106,19 +13131,6 @@
     ]
    },
    {
-    "squadra": "Uzbekistan",
-    "id": "8700",
-    "giocatori": 0,
-    "competizioni": [
-     "World Cup 2026",
-     "World Cup Qualification AFC 2023-2025",
-     "Friendlies 2026"
-    ],
-    "motivo": [
-     "0 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 0"
-    ]
-   },
-   {
     "squadra": "Val de l'Orne",
     "id": "2389502",
     "giocatori": 0,
@@ -13590,6 +13602,17 @@
     ]
    },
    {
+    "squadra": "Bethune",
+    "id": "592192",
+    "giocatori": 1,
+    "competizioni": [
+     "Coupe de France 2026-2027"
+    ],
+    "motivo": [
+     "1 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 1"
+    ]
+   },
+   {
     "squadra": "Bootle",
     "id": "1186093",
     "giocatori": 1,
@@ -13606,19 +13629,6 @@
     "giocatori": 1,
     "competizioni": [
      "Slovak Cup 2026-2027"
-    ],
-    "motivo": [
-     "1 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 1"
-    ]
-   },
-   {
-    "squadra": "Burkina Faso",
-    "id": "6323",
-    "giocatori": 1,
-    "competizioni": [
-     "Africa Cup of Nations 2025",
-     "African Nations Championship 2024",
-     "World Cup Qualification CAF 2023-2025"
     ],
     "motivo": [
      "1 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 1"
@@ -13801,6 +13811,17 @@
     ]
    },
    {
+    "squadra": "Korona Kielce ll",
+    "id": "585631",
+    "giocatori": 1,
+    "competizioni": [
+     "Puchar Polski 2026-2027"
+    ],
+    "motivo": [
+     "1 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 1"
+    ]
+   },
+   {
     "squadra": "Les Ulis",
     "id": "292031",
     "giocatori": 1,
@@ -13955,6 +13976,17 @@
     ]
    },
    {
+    "squadra": "Sokół Ostroda",
+    "id": "585498",
+    "giocatori": 1,
+    "competizioni": [
+     "Puchar Polski 2026-2027"
+    ],
+    "motivo": [
+     "1 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 1"
+    ]
+   },
+   {
     "squadra": "Soporna",
     "id": "2167948",
     "giocatori": 1,
@@ -14054,6 +14086,17 @@
     ]
    },
    {
+    "squadra": "Épinal",
+    "id": "6378",
+    "giocatori": 1,
+    "competizioni": [
+     "Coupe de France 2026-2027"
+    ],
+    "motivo": [
+     "1 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 1"
+    ]
+   },
+   {
     "squadra": "AS Panazol",
     "id": "687338",
     "giocatori": 2,
@@ -14092,17 +14135,6 @@
     "giocatori": 2,
     "competizioni": [
      "FAI Cup 2026"
-    ],
-    "motivo": [
-     "2 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 2"
-    ]
-   },
-   {
-    "squadra": "Bethune",
-    "id": "592192",
-    "giocatori": 2,
-    "competizioni": [
-     "Coupe de France 2026-2027"
     ],
     "motivo": [
      "2 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 2"
@@ -14158,17 +14190,6 @@
     "giocatori": 2,
     "competizioni": [
      "Slovak Cup 2026-2027"
-    ],
-    "motivo": [
-     "2 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 2"
-    ]
-   },
-   {
-    "squadra": "ES Villerupt",
-    "id": "591232",
-    "giocatori": 2,
-    "competizioni": [
-     "Coupe de France 2026-2027"
     ],
     "motivo": [
      "2 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 2"
@@ -14672,6 +14693,17 @@
     ]
    },
    {
+    "squadra": "Slavoj Boleraz",
+    "id": "611441",
+    "giocatori": 3,
+    "competizioni": [
+     "Slovak Cup 2026-2027"
+    ],
+    "motivo": [
+     "3 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 3"
+    ]
+   },
+   {
     "squadra": "Sporting de Alcazar",
     "id": "190128",
     "giocatori": 3,
@@ -14685,6 +14717,17 @@
    {
     "squadra": "Svaty Jur",
     "id": "559150",
+    "giocatori": 3,
+    "competizioni": [
+     "Slovak Cup 2026-2027"
+    ],
+    "motivo": [
+     "3 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 3"
+    ]
+   },
+   {
+    "squadra": "TJ Tatran Krásno nad Kysucou",
+    "id": "581047",
     "giocatori": 3,
     "competizioni": [
      "Slovak Cup 2026-2027"
@@ -14947,11 +14990,33 @@
     ]
    },
    {
+    "squadra": "Liffey Wanderers",
+    "id": "630259",
+    "giocatori": 4,
+    "competizioni": [
+     "FAI Cup 2026"
+    ],
+    "motivo": [
+     "4 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 4"
+    ]
+   },
+   {
     "squadra": "MFK Havířov",
     "id": "1154908",
     "giocatori": 4,
     "competizioni": [
      "Czech Cup 2026-2027"
+    ],
+    "motivo": [
+     "4 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 4"
+    ]
+   },
+   {
+    "squadra": "MŠK Fomat Martin",
+    "id": "580295",
+    "giocatori": 4,
+    "competizioni": [
+     "Slovak Cup 2026-2027"
     ],
     "motivo": [
      "4 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 4"
@@ -15036,22 +15101,11 @@
     ]
    },
    {
-    "squadra": "Slavoj Boleraz",
-    "id": "611441",
+    "squadra": "St-Pryve St-Hilaire",
+    "id": "6253",
     "giocatori": 4,
     "competizioni": [
-     "Slovak Cup 2026-2027"
-    ],
-    "motivo": [
-     "4 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 4"
-    ]
-   },
-   {
-    "squadra": "TJ Tatran Krásno nad Kysucou",
-    "id": "581047",
-    "giocatori": 4,
-    "competizioni": [
-     "Slovak Cup 2026-2027"
+     "Coupe de France 2026-2027"
     ],
     "motivo": [
      "4 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 4"
@@ -15169,6 +15223,17 @@
     ]
    },
    {
+    "squadra": "FCM Traiskirchen",
+    "id": "601761",
+    "giocatori": 5,
+    "competizioni": [
+     "Austrian Cup 2026-2027"
+    ],
+    "motivo": [
+     "5 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 5"
+    ]
+   },
+   {
     "squadra": "FK Rača Bratislava",
     "id": "561598",
     "giocatori": 5,
@@ -15202,28 +15267,6 @@
     ]
    },
    {
-    "squadra": "Korona Kielce ll",
-    "id": "585631",
-    "giocatori": 5,
-    "competizioni": [
-     "Puchar Polski 2026-2027"
-    ],
-    "motivo": [
-     "5 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 5"
-    ]
-   },
-   {
-    "squadra": "Liffey Wanderers",
-    "id": "630259",
-    "giocatori": 5,
-    "competizioni": [
-     "FAI Cup 2026"
-    ],
-    "motivo": [
-     "5 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 5"
-    ]
-   },
-   {
     "squadra": "Limavady",
     "id": "2205",
     "giocatori": 5,
@@ -15248,17 +15291,6 @@
    {
     "squadra": "MFK Bytca",
     "id": "1678933",
-    "giocatori": 5,
-    "competizioni": [
-     "Slovak Cup 2026-2027"
-    ],
-    "motivo": [
-     "5 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 5"
-    ]
-   },
-   {
-    "squadra": "MŠK Fomat Martin",
-    "id": "580295",
     "giocatori": 5,
     "competizioni": [
      "Slovak Cup 2026-2027"
@@ -15389,11 +15421,44 @@
     ]
    },
    {
+    "squadra": "Beyoğlu Yeni Çarşı Futbol Kulubu",
+    "id": "551694",
+    "giocatori": 6,
+    "competizioni": [
+     "Turkish Cup 2026-2027"
+    ],
+    "motivo": [
+     "6 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 6"
+    ]
+   },
+   {
+    "squadra": "Drancy",
+    "id": "6086",
+    "giocatori": 6,
+    "competizioni": [
+     "Coupe de France 2026-2027"
+    ],
+    "motivo": [
+     "6 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 6"
+    ]
+   },
+   {
     "squadra": "FC Altai Oskemen",
     "id": "732295",
     "giocatori": 6,
     "competizioni": [
      "Premier League 2026"
+    ],
+    "motivo": [
+     "6 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 6"
+    ]
+   },
+   {
+    "squadra": "FKM Nové Zámky",
+    "id": "580278",
+    "giocatori": 6,
+    "competizioni": [
+     "Slovak Cup 2026-2027"
     ],
     "motivo": [
      "6 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 6"
@@ -15493,17 +15558,6 @@
     "giocatori": 7,
     "competizioni": [
      "Swiss Cup 2026-2027"
-    ],
-    "motivo": [
-     "7 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 7"
-    ]
-   },
-   {
-    "squadra": "FKM Nové Zámky",
-    "id": "580278",
-    "giocatori": 7,
-    "competizioni": [
-     "Slovak Cup 2026-2027"
     ],
     "motivo": [
      "7 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 7"
@@ -15644,17 +15698,6 @@
     ]
    },
    {
-    "squadra": "Beyoğlu Yeni Çarşı Futbol Kulubu",
-    "id": "551694",
-    "giocatori": 8,
-    "competizioni": [
-     "Turkish Cup 2026-2027"
-    ],
-    "motivo": [
-     "8 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 8"
-    ]
-   },
-   {
     "squadra": "CR Temouchent",
     "id": "319205",
     "giocatori": 8,
@@ -15682,17 +15725,6 @@
     "giocatori": 8,
     "competizioni": [
      "Turkish Cup 2026-2027"
-    ],
-    "motivo": [
-     "8 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 8"
-    ]
-   },
-   {
-    "squadra": "FCM Traiskirchen",
-    "id": "601761",
-    "giocatori": 8,
-    "competizioni": [
-     "Austrian Cup 2026-2027"
     ],
     "motivo": [
      "8 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 8"
@@ -15732,6 +15764,17 @@
     ]
    },
    {
+    "squadra": "Laredo Heat",
+    "id": "540893",
+    "giocatori": 8,
+    "competizioni": [
+     "Open Cup 2026"
+    ],
+    "motivo": [
+     "8 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 8"
+    ]
+   },
+   {
     "squadra": "Oliveira Hospital",
     "id": "2502",
     "giocatori": 8,
@@ -15759,6 +15802,28 @@
     "giocatori": 8,
     "competizioni": [
      "National Division 2026-2027"
+    ],
+    "motivo": [
+     "8 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 8"
+    ]
+   },
+   {
+    "squadra": "Riteriai",
+    "id": "257518",
+    "giocatori": 8,
+    "competizioni": [
+     "Toplyga 2026"
+    ],
+    "motivo": [
+     "8 giocatori: FotMob non ha la rosa e nessuna partita giocata nella stagione in corso"
+    ]
+   },
+   {
+    "squadra": "St Mochta's",
+    "id": "532490",
+    "giocatori": 8,
+    "competizioni": [
+     "FAI Cup 2026"
     ],
     "motivo": [
      "8 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 8"
@@ -15820,6 +15885,28 @@
     ]
    },
    {
+    "squadra": "Alfreton Town",
+    "id": "6258",
+    "giocatori": 9,
+    "competizioni": [
+     "FA Trophy 2026-2027"
+    ],
+    "motivo": [
+     "9 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 9"
+    ]
+   },
+   {
+    "squadra": "Aliağa",
+    "id": "1559147",
+    "giocatori": 9,
+    "competizioni": [
+     "Turkish Cup 2026-2027"
+    ],
+    "motivo": [
+     "9 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 9"
+    ]
+   },
+   {
     "squadra": "Cardiff Met FC",
     "id": "560953",
     "giocatori": 9,
@@ -15858,6 +15945,28 @@
     "giocatori": 9,
     "competizioni": [
      "Austrian Cup 2026-2027"
+    ],
+    "motivo": [
+     "9 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 9"
+    ]
+   },
+   {
+    "squadra": "FK Loko Praha",
+    "id": "279098",
+    "giocatori": 9,
+    "competizioni": [
+     "Czech Cup 2026-2027"
+    ],
+    "motivo": [
+     "9 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 9"
+    ]
+   },
+   {
+    "squadra": "Flint City Bucks",
+    "id": "540881",
+    "giocatori": 9,
+    "competizioni": [
+     "Open Cup 2026"
     ],
     "motivo": [
      "9 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 9"
@@ -15919,6 +16028,17 @@
     ]
    },
    {
+    "squadra": "Slovan Galanta",
+    "id": "613153",
+    "giocatori": 9,
+    "competizioni": [
+     "Slovak Cup 2026-2027"
+    ],
+    "motivo": [
+     "9 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 9"
+    ]
+   },
+   {
     "squadra": "Three Bridges",
     "id": "338317",
     "giocatori": 9,
@@ -15935,6 +16055,17 @@
     "giocatori": 9,
     "competizioni": [
      "Cymru Premier 2026-2027"
+    ],
+    "motivo": [
+     "9 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 9"
+    ]
+   },
+   {
+    "squadra": "Ventura County Fusion",
+    "id": "540863",
+    "giocatori": 9,
+    "competizioni": [
+     "Open Cup 2026"
     ],
     "motivo": [
      "9 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 9"
@@ -15960,6 +16091,17 @@
     ],
     "motivo": [
      "9 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 9"
+    ]
+   },
+   {
+    "squadra": "Adana 01 FK",
+    "id": "1559141",
+    "giocatori": 10,
+    "competizioni": [
+     "Turkish Cup 2026-2027"
+    ],
+    "motivo": [
+     "10 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 10"
     ]
    },
    {
@@ -16051,44 +16193,11 @@
     ]
    },
    {
-    "squadra": "FK Loko Praha",
-    "id": "279098",
-    "giocatori": 10,
-    "competizioni": [
-     "Czech Cup 2026-2027"
-    ],
-    "motivo": [
-     "10 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 10"
-    ]
-   },
-   {
-    "squadra": "Flint City Bucks",
-    "id": "540881",
-    "giocatori": 10,
-    "competizioni": [
-     "Open Cup 2026"
-    ],
-    "motivo": [
-     "10 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 10"
-    ]
-   },
-   {
     "squadra": "Irtysh Pavlodar",
     "id": "2539",
     "giocatori": 10,
     "competizioni": [
      "Premier League 2026"
-    ],
-    "motivo": [
-     "10 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 10"
-    ]
-   },
-   {
-    "squadra": "Laredo Heat",
-    "id": "540893",
-    "giocatori": 10,
-    "competizioni": [
-     "Open Cup 2026"
     ],
     "motivo": [
      "10 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 10"
@@ -16144,17 +16253,6 @@
     "giocatori": 10,
     "competizioni": [
      "Premier League 2026-2027"
-    ],
-    "motivo": [
-     "10 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 10"
-    ]
-   },
-   {
-    "squadra": "Ventura County Fusion",
-    "id": "540863",
-    "giocatori": 10,
-    "competizioni": [
-     "Open Cup 2026"
     ],
     "motivo": [
      "10 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 10"
@@ -17392,7 +17490,7 @@
  },
  "forma": {
   "squadre_senza_forma_prima": 1973,
-  "squadre_senza_forma_dopo": 94,
+  "squadre_senza_forma_dopo": 93,
   "motivo_dopo": "nessuna partita giocata nella stagione in corso: niente riquadro"
  }
 }
