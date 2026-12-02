@@ -1,6 +1,6 @@
 // Riepilogo della partita (nativo): Momentum, cronologia (Riassunto), scheda stadio, arbitro, forma. Stessi dati del sito.
-import React, { useRef, useState } from 'react';
-import { View, Text, PanResponder } from 'react-native';
+import React, { useEffect, useRef, useState } from 'react';
+import { View, Text, PanResponder, LayoutAnimation } from 'react-native';
 import Svg, { Defs, ClipPath, Rect, Path, Line, Circle, LinearGradient, Stop } from 'react-native-svg';
 import { Panel } from '../shared/ui';
 import { BallIcon, BootIcon, MissedPenIcon } from '../shared/Icons';
@@ -166,9 +166,16 @@ function Riassunto({ C, match, events, finished, home, away, openRoute }) {
 export default function Riepilogo({ C, match, view, home, away, openRoute }) {
   const events = view.events || [];
   const hasMomentum = !!(view.momentum && view.momentum.length);
+  // partita in corso senza eventi: il Riassunto c'e' lo stesso (riquadro vuoto) e si espande man mano che arrivano gli eventi (richiesta 2/12/2026)
+  const liveEmpty = !events.length && match.status === 'live';
+  const n = useRef(events.length);
+  useEffect(() => {
+    if (events.length !== n.current) { LayoutAnimation.configureNext(LayoutAnimation.create(320, 'easeInEaseOut', 'opacity')); n.current = events.length; }
+  }, [events.length]);
   return (
     <View style={{ gap: 16, paddingTop: 12, paddingBottom: 24 }}>
       {hasMomentum ? <Card C={C} title="Momentum"><Momentum C={C} values={view.momentum} events={events} home={home} away={away} /></Card> : null}
+      {liveEmpty ? <Card C={C} title="Riassunto" noPad><View style={{ height: 52 }}><View style={{ position: 'absolute', top: 8, bottom: 12, left: '50%', marginLeft: -1, width: 2, borderRadius: 1, backgroundColor: C.hair }} /></View></Card> : null}
       {events.length ? <Card C={C} title="Riassunto" noPad><Riassunto C={C} match={match} events={events} finished={match.status === 'finished'} home={home} away={away} openRoute={openRoute} /></Card> : null}
       <StadioCard C={C} match={match} openRoute={openRoute} />
       <RefereeCard C={C} match={match} openRoute={openRoute} />

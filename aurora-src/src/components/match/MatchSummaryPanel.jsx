@@ -29,6 +29,11 @@ export default function MatchSummaryPanel({ match, view, home, away }) {
           <Momentum values={view.momentum} events={events} home={home} away={away} concept={cm} />
         </Card>
       ) : null}
+      {!events.length && match.status === 'live' ? (
+        <Card title="Riassunto" noPad>
+          <div className="relative" style={{ height: 52 }}><span className="absolute rounded" style={{ top: 8, bottom: 12, left: '50%', width: 2, marginLeft: -1, background: 'var(--hair, rgba(255,255,255,.14))' }} /></div>
+        </Card>
+      ) : null}
       {events.length ? (
         <Card title="Riassunto" noPad>
           <Riassunto match={match} events={events} finished={match.status === 'finished'} concept={cr} home={home} away={away} />

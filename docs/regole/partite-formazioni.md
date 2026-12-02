@@ -220,3 +220,7 @@ Il riquadro "Infortunati" (nativo `PartitaLineups.js`, sito `MatchLineupsPanel.j
 - Fonte fissa per la mappa tiri: archivio/FotMob, poi ESPN (se ha le coordinate), poi LiveScore (`statistics/soccer/<Eid>` -> `shotsMap`, `lsShots` nel worker).
 - Conversione verificata su Arsenal-Man City: x*1.05 e y*0.68 (come FotMob); tipo 3 gol, 1 parato, 2 fuori o murato (non distinguibili). Squadra = `Tnb` (1 casa).
 - LiveScore non da' il minuto dei tiri: i gol lo prendono dagli eventi, gli altri da ESPN solo se i tiri dello stesso giocatore coincidono; altrimenti minuto vuoto (mai inventato) e le schede nascondono Minuto, Situazione, Tipo di tiro, Zona gol, Distanza se mancano.
+
+## Intervallo mai prima di 35' dal fischio; Riassunto in diretta anche vuoto (2/12/2026, regola fissa)
+- Worker: `htEarly()` in `worker/index.js`: nessuna fonte (diretta.it, FotMob, LiveScore) puo' dire "Intervallo" se sono passati meno di 35 minuti dall'orario d'inizio (Bochum-Augsburg a 12' risultava all'intervallo).
+- Riepilogo: in una partita in corso senza eventi il riquadro "Riassunto" compare lo stesso, vuoto (solo la linea centrale, nessun testo), e si espande man mano che arrivano gli eventi (nativo: `LayoutAnimation`). Eccezione voluta alla regola "riquadro senza dati non si mostra": vale solo per il Riassunto in diretta.

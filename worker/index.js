@@ -1,5 +1,7 @@
 // ScalperLab - ponte Live (Cloudflare Worker). Legge ESPN e lo restituisce al sito con una cache di pochi secondi.
 import { dlDebug, dlLineups, dlClock, dlEvents, dlDay, dlMinute, dlFind, dlPlayers, dlTeamStats, sim as dlSim } from "./diretta.js";
+// l'intervallo non puo' arrivare prima di ~35 minuti dal fischio: una fonte in ritardo o un record sbagliato non lo fa comparire (2/12/2026: Bochum-Augsburg a 12' segnata "Intervallo")
+const htEarly = (ms) => Number.isFinite(ms) && Date.now() - ms < 35 * 60000;
 const ORIGIN = "https://matteogiampaoletti246-hue.github.io";
 const BASE = "https://site.api.espn.com/apis/site/v2/sports/soccer";
 const DOM = ["ita.1", "eng.1", "esp.1", "ger.1", "fra.1"];
@@ -54,7 +56,7 @@ async function lsMerge(out, startIso) {
     const hasSc = Number.isFinite(h) && Number.isFinite(a2);
     if (lsLive && !out.fin) {
       if (!out.st) { out.st = true; out.started = true; }
-      if (/^HT$/i.test(eps)) { out.ht = true; out.clk = "HT"; }
+      if (/^HT$/i.test(eps) && !htEarly(d.getTime())) { out.ht = true; out.clk = "HT"; }
       else if (mm && !out.clk) out.clk = (mm[2] ? mm[1] + "+" + mm[2] : mm[1]) + "'";
     }
     if (hasSc && (lsLive || out.st) && !out.fin) {
@@ -1097,7 +1099,7 @@ async function fxAlt(id, q, env) {
   if (out.st && !out.fin) {
     const dk = await dlClock(g2, stt).catch(() => null);
     const pEnd = (dk && dk.s != null && dk.s >= 45 * 60) || /^(4[6-9]|[5-9]\d|\d{3})/.test(String(out.clk || "")) ? 90 : 45;
-    if (dk && dk.ht) out.ht = true;
+    if (dk && dk.ht && !htEarly(Date.parse(iso))) out.ht = true;
     const cs = dk && dk.s != null ? dk.s : null;
     if (cs != null || out.ht) out.lc = { s: cs, mx: pEnd, ad: 0, ht: out.ht ? 1 : 0, src: "dl" };
   }
@@ -1707,6 +1709,7 @@ export default {
           const pre0 = !out.st && !out.fin && !g2.started ? await fxPreGet(id, env) : null;
           if (pre0 && pre0.lu && !(fxFull(out.h) && fxFull(out.a))) { out.h = pre0.lu.h; out.a = pre0.lu.a; out.ty = pre0.lu.ty; out.luSrc = pre0.lu.luSrc; out.luKeep = 1; }
           if (out.luList && out.h && out.a) { out.h = { ...out.h, l: 1 }; out.a = { ...out.a, l: 1 }; } // elenco senza posti in campo: l'app lo mostra in colonna (mai scheda sparita)
+        { const ko0 = Date.parse(g2.matchTimeUTCDate || stt.utcTime || ""); if (out.ht && htEarly(ko0)) { out.ht = false; if (out.clk === "HT") out.clk = null; if (out.lc) out.lc = { ...out.lc, ht: 0 }; } }
         const body = JSON.stringify(out);
           fxPreSave(id, env, ctx, out, g2, stt, body);
           const ko = Date.parse(g2.matchTimeUTCDate || stt.utcTime || "");
