@@ -2061,6 +2061,13 @@ export default {
         }
         return new Response(JSON.stringify(out, null, 1), { headers: cors(req, { "Cache-Control": "no-store" }) });
       }
+      if (u.pathname === "/x365") { // TEMP
+        const B = "https://webws.365scores.com/web/", H = { "User-Agent": "Mozilla/5.0" };
+        const g = u.searchParams.get("g"); let o = {};
+        if (g) { const j = await (await fetch(B + "game/?appTypeId=5&langId=1&timezoneName=Europe/Rome&userCountryId=1&gameId=" + g + "&topBookmaker=0", { headers: H })).json(); const gm = j.game || {}; const L = (gm.homeCompetitor || {}).lineups; o.hasL = gm.hasLineups; o.home = JSON.stringify(L || null).slice(0, 2500); o.mem = JSON.stringify((gm.members || []).slice(0, 2)); o.hc = Object.keys(gm.homeCompetitor || {}); }
+        else { const d = u.searchParams.get("d"); const j = await (await fetch(B + "games/allscores/?appTypeId=5&langId=1&timezoneName=Europe/Rome&userCountryId=1&startDate=" + d + "&endDate=" + d + "&sports=1", { headers: H })).json(); const q = (u.searchParams.get("q") || "").toLowerCase(); o.games = (j.games || []).filter((x) => (x.homeCompetitor.name + x.awayCompetitor.name).toLowerCase().includes(q)).map((x) => [x.id, x.homeCompetitor.name, x.awayCompetitor.name, x.hasLineups]); }
+        return new Response(JSON.stringify(o), { headers: cors(req, { "Cache-Control": "no-store" }) });
+      }
       if (u.pathname === "/dldbg") { // diagnosi diretta.it: ?ko=<ISO>&h=<casa FotMob>&a=<ospite FotMob>[&mid=<id diretta>]
         const o = await dlDebug(u.searchParams.get("ko") || "", u.searchParams.get("h") || "", u.searchParams.get("a") || "", u.searchParams.get("mid") || null);
         return new Response(JSON.stringify(o, null, 1), { headers: cors(req, { "Cache-Control": "no-store" }) });
