@@ -77,11 +77,11 @@ function Details({ s, cols = 2 }) {
         ...(s.xg ? [['xG', comma(s.xg, 2)]] : []),
         ...(s.xgot && (s.onTarget || s.outcome === 'Gol') ? [['xGOT', comma(s.xgot, 2)]] : []),
         ['Esito', outcomeOf(s)],
-        ['Situazione', situationOf(s.situation)],
-        ['Tipo di tiro', bodyOf(s.body)],
-        ['Zona gol', zoneOf(s)],
-        ['Distanza', dist(s) != null ? `${dist(s)} m` : '—'],
-        ['Minuto', `${s.minute}'`],
+        ...(s.situation ? [['Situazione', situationOf(s.situation)]] : []),
+        ...(s.body ? [['Tipo di tiro', bodyOf(s.body)]] : []),
+        ...(zoneOf(s) !== '—' ? [['Zona gol', zoneOf(s)]] : []),
+        ...(dist(s) != null ? [['Distanza', `${dist(s)} m`]] : []),
+        ...(s.minute !== '' ? [['Minuto', `${s.minute}'`]] : []),
       ]
     : [];
   if (!s) return <p className="py-3 text-center text-[12px]" style={{ color: 'var(--ink-3)' }}>Scegli un minuto per vedere posizione e coordinate verso la porta</p>;
@@ -105,7 +105,7 @@ function Chips({ list, sel, onSel, variant, team }) {
     const el = ref.current && ref.current.querySelector('[data-on="1"]');
     if (el && ref.current) ref.current.scrollTo({ left: Math.max(0, el.offsetLeft - 60), behavior: 'smooth' });
   }, [sel]);
-  const items = [{ label: 'Tutti', i: null }, ...list.map((s, i) => ({ label: `${s.minute}'`, i, s }))];
+  const items = [{ label: 'Tutti', i: null }, ...list.map((s, i) => ({ label: s.minute === '' ? `${i + 1}` : `${s.minute}'`, i, s }))];
   return (
     <div ref={ref} data-no-swipe className="hide-sb -mx-1 flex gap-2.5 overflow-x-auto px-2 py-2" style={{ touchAction: 'pan-x' }}>
       {items.map((it) => {

@@ -144,7 +144,7 @@ export default function MatchShotMap({ shots = [], home, away, match = null, lin
                   <p className="truncate text-[14px] font-extrabold" style={{ color: shotText(color(cur), team) }}>{cur.playerName}{cur.og ? ' (autogol)' : ''}</p>
                 )}
               </div>
-              <p className="text-[11.5px]" style={{ color: 'var(--ink-3)' }}>{team ? team.name : ''} · {cur.minute}&apos;</p>
+              <p className="text-[11.5px]" style={{ color: 'var(--ink-3)' }}>{team ? team.name : ''}{cur.minute === '' ? '' : ` · ${cur.minute}'`}</p>
             </div>
             <button type="button" className="press p-1" onClick={() => step(1)} aria-label="Tiro successivo"><ChevronRight size={20} style={{ color: 'var(--accent)' }} /></button>
           </div>

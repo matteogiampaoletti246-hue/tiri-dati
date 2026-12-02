@@ -56,7 +56,7 @@ export default function MiniShotMap({ shots, colors }) {
       </div>
       {cur ? (
         <p className="mt-2 text-center text-[11.5px]" style={{ color: 'var(--ink-2)' }}>
-          {cur.minute}&apos; · {cur.outcome}{cur.xg ? ` · xG ${comma(cur.xg, 2)}` : ''}{cur.xgot && (cur.onTarget || cur.outcome === 'Gol') ? ` · xGOT ${comma(cur.xgot, 2)}` : ''}
+          {cur.minute === '' ? '' : `${cur.minute}' · `}{cur.outcome}{cur.xg ? ` · xG ${comma(cur.xg, 2)}` : ''}{cur.xgot && (cur.onTarget || cur.outcome === 'Gol') ? ` · xGOT ${comma(cur.xgot, 2)}` : ''}
         </p>
       ) : <p className="mt-2 text-center text-[10.5px]" style={{ color: 'var(--ink-3)' }}>Tocca un tiro per i dettagli</p>}
     </div>

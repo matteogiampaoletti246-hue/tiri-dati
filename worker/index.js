@@ -1055,6 +1055,7 @@ async function fxAlt(id, q, env) {
   } catch (e) { /* statistiche giocatore facoltative */ }
   try { if (out.hi && out.ai) await lsMerge(out, iso); } catch (e) { /* LiveScore facoltativo */ }
   try { if ((out.st || out.fin) && !(out.sh || []).length) { const sm = await getSm(); const sh = sm ? espnShots(sm, out) : null; if (sh) { out.sh = sh; out.shSrc = "espn"; } } } catch (e) { /* mappa tiri facoltativa */ }
+  try { if ((out.st || out.fin) && !(out.sh || []).length) { const sh = await lsShots(out, iso, getSm); if (sh) { out.sh = sh; out.shSrc = "livescore"; } } } catch (e) { /* mappa tiri LiveScore facoltativa */ }
   { const rr = [0, 0]; (out.ev || []).forEach((e) => { if (e.ty === "Card" && (e.cd === "Red" || e.cd === "YellowRed")) rr[e.h ? 0 : 1] += 1; }); if (rr[0] || rr[1]) out.rc = rr; }
   if (out.st && !out.fin) {
     const dk = await dlClock(g2, stt).catch(() => null);
@@ -1072,6 +1073,85 @@ async function fxAlt(id, q, env) {
 // "troppo alto", "traversa"); senza indicazione resta a meta' altezza. Stesso formato delle righe `sh` di FotMob (x 0-105 verso la porta di destra, y = 68 - posizione dall'alto).
 const ESPN_TIRO = { "shot-off-target": ["Miss", 0], "shot-on-target": ["AttemptSaved", 1], "shot-blocked": ["Blocked", 0], "shot-hit-woodwork": ["Post", 1], "goal": ["Goal", 1], "goal---header": ["Goal", 1],
   "goal---volley": ["Goal", 1], "goal---free-kick": ["Goal", 1], "penalty---scored": ["Goal", 1], "penalty---missed": ["Miss", 0], "penalty---saved": ["AttemptSaved", 1] };
+// Mappa tiri da LiveScore (statistics/<Eid>.shotsMap: x/y 0-100, tipo 1 parato / 2 fuori o murato / 3 gol, giocatore Aid, tempo; senza minuto).
+// Verificato il 02/12/2026 su Arsenal-Man City: x*1.05 e y*0.68 coincidono con le posizioni FotMob. Il minuto vero: gol dagli eventi LiveScore,
+// gli altri tiri dallo stesso giocatore in ESPN solo se il numero dei tiri coincide; altrimenti nessun minuto (mai inventato).
+async function lsShots(out, startIso, getSm) {
+  if (!out.hi || !out.ai) return null;
+  const d = startIso ? new Date(startIso) : null;
+  if (!d || isNaN(d.getTime())) return null;
+  const ymd = d.toISOString().slice(0, 10).replace(/-/g, "");
+  const lk = out.hi + "|" + out.ai + "|" + ymd;
+  const lh = LS_MEMO.get(lk);
+  let eid = null;
+  if (lh && Date.now() - lh.t < 1800000) eid = lh.v;
+  else {
+    const day = await lsGet(LSB + "date/soccer/" + ymd + "/1?countryCode=GB&locale=en&MD=1", 60);
+    for (const st of (day && day.Stages) || []) {
+      for (const x of st.Events || []) {
+        const a = ((x.T1 || [{}])[0].Img || "").match(/enet\/(\d+)\.png/), b = ((x.T2 || [{}])[0].Img || "").match(/enet\/(\d+)\.png/);
+        if (a && b && +a[1] === +out.hi && +b[1] === +out.ai) { eid = x.Eid; break; }
+      }
+      if (eid) break;
+    }
+    if (day) { LS_MEMO.delete(lk); LS_MEMO.set(lk, { t: Date.now(), v: eid }); while (LS_MEMO.size > 400) LS_MEMO.delete(LS_MEMO.keys().next().value); }
+  }
+  if (!eid) return null;
+  const [st, inc, ln] = await Promise.all([lsGet(LSB + "statistics/soccer/" + eid + "?locale=en", 8), lsGet(LSB + "incidents/soccer/" + eid + "?locale=en", 8), lsGet(LSB + "lineups/soccer/" + eid + "?locale=en", 30)]);
+  const smap = st && st.shotsMap;
+  if (!smap) return null;
+  const full = (p) => ((p.Fn || "") + " " + (p.Ln || "")).trim() || p.Snm || p.Pn || "";
+  const names = {};
+  ((ln && ln.Lu) || []).forEach((t) => (t.Ps || []).forEach((p) => { if (p.Aid && full(p)) names[String(p.Aid)] = full(p); }));
+  const incs = lsFlat((inc && inc.Incs) || [], []);
+  incs.forEach((x) => { if (x.Aid && !names[String(x.Aid)] && full(x)) names[String(x.Aid)] = full(x); });
+  const goalMin = {};
+  incs.forEach((x) => { if ((x.IT === 36 || x.IT === 37) && x.Aid && typeof x.Min === "number") (goalMin[String(x.Aid)] = goalMin[String(x.Aid)] || []).push([x.Min, x.MinEx || null, x.Min * 100 + (x.MinEx || 0)]); });
+  Object.values(goalMin).forEach((l) => l.sort((a, b) => a[2] - b[2]));
+  // tiri di ESPN (minuto e giocatore) per abbinare i minuti dei tiri non gol
+  const espn = [];
+  try {
+    const sm = getSm ? await getSm() : null;
+    ((sm && sm.commentary) || []).forEach((c) => {
+      const pl = c.play || {}, t = pl.type && pl.type.type;
+      if (!ESPN_TIRO[t]) return;
+      const who = ((pl.participants || [])[0] || {}).athlete;
+      const raw = who && (who.displayName || who.fullName);
+      const mn = String(((c.time || pl.clock || {}).displayValue) || "").match(/(\d+)'?(?:\s*\+\s*(\d+))?/);
+      if (raw && mn) espn.push({ raw, m: +mn[1], a: mn[2] ? +mn[2] : null, t });
+    });
+  } catch (e) { /* ESPN facoltativo */ }
+  const rows = [];
+  ["1", "2"].forEach((per) => {
+    ((smap[per]) || []).forEach((tm) => {
+      const home = String(tm.Tnb) === "1";
+      (tm.shots || []).forEach((q) => {
+        const X = parseFloat(q.x), Y = parseFloat(q.y);
+        if (!isFinite(X) || !isFinite(Y)) return;
+        const nm0 = names[String(q.Aid)] || "";
+        if (!nm0) return;
+        const team = home ? out.h : out.a;
+        const lp = team ? [...(team.s || []), ...(team.b || [])].find((p) => p && samePerson(nm0, p[0])) : null;
+        const tipo = q.ST === 3 ? "Goal" : q.ST === 1 ? "AttemptSaved" : "Miss";
+        rows.push({ aid: String(q.Aid), home, nm: lp ? lp[0] : nm0, per, ST: q.ST, row: [null, null, home ? out.hi : out.ai, lp ? lp[0] : nm0, Math.round(Math.min(105, X * 1.05) * 10) / 10, Math.round(Math.min(68, Y * 0.68) * 10) / 10, tipo, 0, q.ST === 3 || q.ST === 1 ? 1 : 0, null, null, null, null, null, null, null, null, 0, per === "1" ? "FirstHalf" : "SecondHalf"] });
+      });
+    });
+  });
+  if (!rows.length) return null;
+  // minuti: gol dagli eventi, altri tiri da ESPN quando il conteggio per giocatore coincide
+  const byP = {};
+  rows.forEach((r) => { (byP[r.aid] = byP[r.aid] || []).push(r); });
+  Object.keys(byP).forEach((aid) => {
+    const l = byP[aid];
+    const gl = (goalMin[aid] || []).slice();
+    const goals = l.filter((r) => r.ST === 3);
+    goals.forEach((r) => { const g = gl.shift(); if (g) { r.row[0] = g[0]; r.row[1] = g[1]; } });
+    const ep = espn.filter((e) => samePerson(e.raw, l[0].nm)).sort((a, b) => (a.m * 100 + (a.a || 0)) - (b.m * 100 + (b.a || 0)));
+    if (ep.length === l.length) l.forEach((r, i) => { if (r.row[0] == null) { r.row[0] = ep[i].m; r.row[1] = ep[i].a; } });
+  });
+  return rows.map((r) => r.row);
+}
+
 function espnShots(sm, out) {
   const com = (sm && sm.commentary) || [];
   const comp = (((sm || {}).header || {}).competitions || [{}])[0] || {};

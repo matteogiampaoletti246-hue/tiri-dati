@@ -207,9 +207,10 @@ export function mapShots(sh, hi) {
     bx: s[9] == null ? null : s[9],
     by: s[10] == null ? null : 68 - s[10],
     playerName: s[3],
-    minute: s[1] ? `${s[0]}+${s[1]}` : s[0],
-    min: s[0],
-    body: BODY[s[15]] || 'Altro',
+    // LiveScore non da' il minuto dei tiri non gol: vuoto (mai inventato)
+    minute: s[0] == null ? '' : s[1] ? `${s[0]}+${s[1]}` : s[0],
+    min: s[0] == null ? 0 : s[0],
+    body: s[15] ? BODY[s[15]] || 'Altro' : null,
     situation: s[16],
     xg: s[13] || 0,
     xgot: s[14] || 0,

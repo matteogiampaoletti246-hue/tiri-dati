@@ -114,7 +114,7 @@ export default function ShotMap({ shots = [], home, away, concept = 'a' }) {
       <div>
         {shots.map((s, i) => (
           <div key={`${s.minute}-row-${i}`} className="grid items-center gap-3 py-2" style={{ borderTop: '1px solid var(--hair-2)', gridTemplateColumns: '38px 1fr 62px 34px' }}>
-            <span className="tnum text-[11.5px]" style={{ color: 'var(--ink-3)' }}>{s.minute}&apos;</span>
+            <span className="tnum text-[11.5px]" style={{ color: 'var(--ink-3)' }}>{s.minute === '' ? '' : `${s.minute}'`}</span>
             <span className="truncate text-[13px] font-semibold" style={{ color: s.side === 'home' ? HC : AC }}>{s.playerName}</span>
             <span className="text-[11.5px]" style={{ color: 'var(--ink-2)' }}>{s.outcome === 'Fuori' && s.onTarget ? 'In porta' : s.outcome}</span>
             <span className="tnum text-right text-[12px]" style={{ color: 'var(--ink-3)' }}>{comma(s.xg, 2)}</span>

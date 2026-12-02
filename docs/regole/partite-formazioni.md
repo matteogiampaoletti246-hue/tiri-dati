@@ -215,3 +215,8 @@ Il riquadro "Infortunati" (nativo `PartitaLineups.js`, sito `MatchLineupsPanel.j
 
 ## Formazioni: prima richiesta a freddo (02/12/2026, regola fissa)
 - Il telefono aspetta 10 s per `/fx` (poi un secondo tentativo): una partita mai calcolata (Chelsea-Crystal Palace: 30 s a freddo) restava senza scheda Formazioni. Rimedi: (1) con FotMob giu' (401/403) il rinnovo dietro le quinte della copia in KV `idx:fxpre/<id>` passa dalle altre fonti (`altGo` salva con `fxPreSave`, prima restava la copia vecchia fino a 6 ore); (2) `prewarm_fx.py` (step di `formazioni.yml`, ogni 5 minuti) chiede `/fx` con nomi e orario per le partite delle prossime 4 ore, cosi' il telefono trova gia' la risposta. Partite senza formazione in nessuna fonte (es. Benfica B, 502 "nessuna fonte"): niente scheda, compare da sola.
+
+## Mappa tiri live: LiveScore dopo ESPN (02/12/2026)
+- Fonte fissa per la mappa tiri: archivio/FotMob, poi ESPN (se ha le coordinate), poi LiveScore (`statistics/soccer/<Eid>` -> `shotsMap`, `lsShots` nel worker).
+- Conversione verificata su Arsenal-Man City: x*1.05 e y*0.68 (come FotMob); tipo 3 gol, 1 parato, 2 fuori o murato (non distinguibili). Squadra = `Tnb` (1 casa).
+- LiveScore non da' il minuto dei tiri: i gol lo prendono dagli eventi, gli altri da ESPN solo se i tiri dello stesso giocatore coincidono; altrimenti minuto vuoto (mai inventato) e le schede nascondono Minuto, Situazione, Tipo di tiro, Zona gol, Distanza se mancano.
