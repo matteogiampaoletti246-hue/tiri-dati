@@ -1092,7 +1092,7 @@ async function fxAlt(id, q, env) {
   } catch (e) { /* statistiche giocatore facoltative */ }
   try { if (out.hi && out.ai) await lsMerge(out, iso); } catch (e) { /* LiveScore facoltativo */ }
   try { if ((out.st || out.fin) && !(out.sh || []).length) { const sm = await getSm(); const sh = sm ? espnShots(sm, out) : null; if (sh) { out.sh = sh; out.shSrc = "espn"; } } } catch (e) { /* mappa tiri facoltativa */ }
-  try { if ((out.st || out.fin) && !(out.sh || []).length) { const sh = await lsShots(out, iso, getSm); if (sh) { out.sh = sh; out.shSrc = "livescore"; } else if (!out.shDbg) out.shDbg = "ls0"; } } catch (e) { out.shDbg = "lsE " + String(e && e.message || e).slice(0, 80); /* mappa tiri LiveScore facoltativa */ }
+  try { if ((out.st || out.fin) && !(out.sh || []).length) { const sh = await lsShots(out, iso, getSm, hn, an); if (sh) { out.sh = sh; out.shSrc = "livescore"; } else if (!out.shDbg) out.shDbg = "ls0"; } } catch (e) { out.shDbg = "lsE " + String(e && e.message || e).slice(0, 80); /* mappa tiri LiveScore facoltativa */ }
   { const rr = [0, 0]; (out.ev || []).forEach((e) => { if (e.ty === "Card" && (e.cd === "Red" || e.cd === "YellowRed")) rr[e.h ? 0 : 1] += 1; }); if (rr[0] || rr[1]) out.rc = rr; }
   if (out.st && !out.fin) {
     const dk = await dlClock(g2, stt).catch(() => null);
@@ -1113,7 +1113,7 @@ const ESPN_TIRO = { "shot-off-target": ["Miss", 0], "shot-on-target": ["AttemptS
 // Mappa tiri da LiveScore (statistics/<Eid>.shotsMap: x/y 0-100, tipo 1 parato / 2 fuori o murato / 3 gol, giocatore Aid, tempo; senza minuto).
 // Verificato il 02/12/2026 su Arsenal-Man City: x*1.05 e y*0.68 coincidono con le posizioni FotMob. Il minuto vero: gol dagli eventi LiveScore,
 // gli altri tiri dallo stesso giocatore in ESPN solo se il numero dei tiri coincide; altrimenti nessun minuto (mai inventato).
-async function lsShots(out, startIso, getSm) {
+async function lsShots(out, startIso, getSm, hn, an) {
   if (!out.hi || !out.ai) return null;
   const d = startIso ? new Date(startIso) : null;
   if (!d || isNaN(d.getTime())) return null;
@@ -1129,6 +1129,15 @@ async function lsShots(out, startIso, getSm) {
         if (lsIds(x.T1).includes(+out.hi) && lsIds(x.T2).includes(+out.ai)) { eid = x.Eid; break; }
       }
       if (eid) break;
+    }
+    // badge senza id FotMob e giorno senza Pids: si abbina per nome delle squadre (entrambe simili)
+    if (!eid && hn && an) {
+      let best = 0;
+      for (const st of (day && day.Stages) || []) for (const x of st.Events || []) {
+        const v = Math.min(dlSim(hn, String(((x.T1 || [{}])[0] || {}).Nm || "")), dlSim(an, String(((x.T2 || [{}])[0] || {}).Nm || "")));
+        if (v > best) { best = v; eid = x.Eid; }
+      }
+      if (best < 0.55) eid = null;
     }
     if (day) { LS_MEMO.delete(lk); LS_MEMO.set(lk, { t: Date.now(), v: eid }); while (LS_MEMO.size > 400) LS_MEMO.delete(LS_MEMO.keys().next().value); }
   }
