@@ -1,5 +1,5 @@
 // ScalperLab - ponte Live (Cloudflare Worker). Legge ESPN e lo restituisce al sito con una cache di pochi secondi.
-import { dlLineups, dlClock, dlEvents, dlDay, dlMinute, dlFind, dlPlayers, sim as dlSim } from "./diretta.js";
+import { dlLineups, dlClock, dlEvents, dlDay, dlMinute, dlFind, dlPlayers, dlTeamStats, sim as dlSim } from "./diretta.js";
 const ORIGIN = "https://matteogiampaoletti246-hue.github.io";
 const BASE = "https://site.api.espn.com/apis/site/v2/sports/soccer";
 const DOM = ["ita.1", "eng.1", "esp.1", "ger.1", "fra.1"];
@@ -795,7 +795,8 @@ async function fxAlt(id, q, env) {
     }
     if (out.h || out.a) [out.h, out.a] = await Promise.all([out.h && out.hi ? linkMissing(out.h, out.hi) : out.h, out.a && out.ai ? linkMissing(out.a, out.ai) : out.a]);
   } catch (e) { /* formazioni facoltative: si resta su quanto gia' preso */ }
-  try { if (out.st || out.fin) await espnStats(out, g2); } catch (e) { /* statistiche facoltative */ }
+  try { if (out.st || out.fin) { const ts = await dlTeamStats(g2, stt, String(id)); if (ts) { out.stats = ts; out.stSrc = "diretta"; } } } catch (e) { /* diretta facoltativa */ }
+  try { if ((out.st || out.fin) && !out.stats) await espnStats(out, g2); } catch (e) { /* statistiche facoltative */ }
   // STATISTICHE DEI SINGOLI GIOCATORI (stesso formato di FotMob `pl`, chiave = id FotMob del giocatore): dalle rose di ESPN (gol, assist, tiri, tiri in porta,
   // falli commessi e subiti, fuorigioco, parate...). I voti esistono solo su FotMob: senza di lui la scheda giocatore non mostra il voto.
   try { await dlPlayerStats(out, g2, stt, String(id)); } catch (e) { /* diretta facoltativa: si resta su ESPN */ }

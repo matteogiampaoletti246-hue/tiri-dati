@@ -400,13 +400,16 @@ async function gqlJson(q, ms) {
   if (!r) return null;
   try { const j = await r.json(); return j && j.data && j.data.findEventPMSById ? j.data.findEventPMSById : null; } catch (e) { return null; }
 }
+async function dlMidOf(g2, stt, fmId) {
+  const koMs = Date.parse(g2.matchTimeUTCDate || (stt && stt.utcTime) || "");
+  const seg = await dlSegment(g2, stt);
+  if (seg) return seg.slice(4, seg.indexOf("¬"));
+  const mm = MAP.get(String(fmId));
+  return (mm && mm.mid) || (koMs ? await midOf(String(fmId), koMs, g2.homeTeam && g2.homeTeam.name, g2.awayTeam && g2.awayTeam.name) : null);
+}
 export async function dlPlayers(g2, stt, fmId) {
   try {
-    const koMs = Date.parse(g2.matchTimeUTCDate || (stt && stt.utcTime) || "");
-    let mid = null;
-    const seg = await dlSegment(g2, stt);
-    if (seg) mid = seg.slice(4, seg.indexOf("¬"));
-    if (!mid) { const mm = MAP.get(String(fmId)); mid = (mm && mm.mid) || (koMs ? await midOf(String(fmId), koMs, g2.homeTeam && g2.homeTeam.name, g2.awayTeam && g2.awayTeam.name) : null); }
+    const mid = await dlMidOf(g2, stt, fmId);
     if (!mid) return null;
     const now = Date.now(), ttl = g2.finished ? 600000 : 8000;
     const memo = PSMEM.get(mid);
@@ -429,5 +432,43 @@ export async function dlPlayers(g2, stt, fmId) {
     const d = pl.length ? { mid, pl, lab } : null;
     memSet(PSMEM, mid, { t: now, d });
     return d;
+  } catch (e) { return null; }
+}
+
+// ---- Statistiche di squadra da diretta.it (feed `df_st_1_<mid>`, 2/12/2026): partita intera, primo e secondo tempo, nello stesso formato di /fx `stats`.
+// SD = codice voce -> [chiave app, formato]; i titoli restano quelli italiani di diretta. Voci non in tabella: chiave "dl<codice>".
+const STK = { 432: ["expected_goals", "double"], 12: ["BallPossesion", "integer"], 34: ["total_shots"], 13: ["ShotsOnTarget"], 459: ["big_chance"], 16: ["corners"], 342: ["accurate_passes", "frac"], 23: ["yellow_cards"], 499: ["expected_goals_on_target_variant", "double"],
+  14: ["ShotsOffTarget"], 158: ["blocked_shots"], 461: ["shots_inside_box"], 463: ["shots_outside_box"], 457: ["shots_woodwork"], 471: ["touches_opp_box"], 521: ["through_balls"], 17: ["Offsides"], 517: ["long_balls_accurate", "frac"],
+  467: ["passes_into_final_third", "frac"], 433: ["accurate_crosses", "frac"], 503: ["expected_assists", "double"], 21: ["fouls"], 475: ["matchstats.headers.tackles", "frac"], 513: ["duel_won"], 479: ["clearances"], 434: ["interceptions"],
+  19: ["keeper_saves"], 501: ["expected_goals_on_target_faced", "double"], 511: ["goals_prevented", "double"], 507: ["errors_led_to_shot"], 509: ["errors_led_to_goal"] };
+const STG = { "Statistiche Top": "top_stats", "Tiri": "shots", "Attacco": "attack", "Passaggi": "passes", "Difesa": "defense", "Portiere": "keeper", "Disciplina": "discipline" };
+function stVal(x) {
+  const m = String(x).match(/^(-?[\d.]+)%?(?:\s*\((\d+)\/(\d+)\))?$/);
+  if (!m) return null;
+  return m[2] != null ? { v: Number(m[2]), t: Number(m[3]) } : { v: Number(m[1]) };
+}
+export async function dlTeamStats(g2, stt, fmId) {
+  try {
+    const mid = await dlMidOf(g2, stt, fmId);
+    if (!mid) return null;
+    const r = await jget(FEED + "df_st_1_" + mid, FEED_H, 6000);
+    if (!r) return null;
+    const txt = await r.text();
+    const parts = { All: [], FirstHalf: [], SecondHalf: [] };
+    let cur = null, grp = null;
+    txt.split("~").forEach((seg) => {
+      const f = {}; seg.split("¬").forEach((kv) => { const i = kv.indexOf("÷"); if (i > 0) f[kv.slice(0, i)] = kv.slice(i + 1); });
+      if (f.SE != null) { cur = f.SE === "Partita" ? "All" : /^1/.test(f.SE) ? "FirstHalf" : /^2/.test(f.SE) ? "SecondHalf" : null; grp = null; return; }
+      if (!cur) return;
+      if (f.SF != null) { const key = STG[f.SF] || "dl_" + f.SF; grp = [key, f.SF, []]; parts[cur].push(grp); return; }
+      if (f.SD == null || !grp) return;
+      const a = stVal(f.SH), b = stVal(f.SI), def = STK[f.SD] || ["dl" + f.SD];
+      if (!a || !b) return;
+      if (def[1] === "frac" && a.t != null && b.t != null) grp[2].push([def[0], f.SG, a.v, b.v, a.t, b.t, "integerWithPercentage"]);
+      else grp[2].push([def[0], f.SG, a.v, b.v, null, null, def[1] === "double" ? "double" : "integer"]);
+    });
+    const clean = (g) => { const o = g.filter((x) => x[2].length); return o.length ? o : null; };
+    const All = clean(parts.All);
+    return All ? { All, FirstHalf: clean(parts.FirstHalf), SecondHalf: clean(parts.SecondHalf) } : null;
   } catch (e) { return null; }
 }
