@@ -156,7 +156,8 @@ function CurrentSeason({ C, teamId, comp, filter, openRoute, anchor, pasts = [] 
     const items = all.filter((it) => (filter === 'all' ? true : filter === 'results' ? doneOf(it) : !doneOf(it)));
     if (filter !== 'all') return { list: items.sort((a, b) => (filter === 'upcoming' ? a.ts - b.ts : b.ts - a.ts)), hidden: 0 };
     items.sort((a, b) => a.ts - b.ts);
-    const fi = items.findIndex((it) => !doneOf(it));
+    // la prima da giocare: una partita vecchia annullata/rinviata non conta (altrimenti "Partite precedenti" spariva e si apriva tutto)
+    const fi = items.findIndex((it) => !doneOf(it) && it.ts >= Date.now() - 4 * 3600000);
     const start = Math.max(0, (fi < 0 ? items.length : fi) - 2);
     return { list: items, hidden: start };
   }, [teamId, comp, filter, arch, ver]);
