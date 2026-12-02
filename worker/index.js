@@ -1003,15 +1003,16 @@ async function fxAlt(id, q, env) {
   try {
     const noXY = (t) => !t || (t.s || []).some((p) => p[2] == null);
     const full = (t) => !!(t && (t.s || []).length >= 11);
+    if (q.t365) { await s365Lineups(out, iso, hn, an, false); }
     const dl = await dlLineups(g2, stt, String(id), env).catch(() => null);
     if (dl && dl.official && full(dl.h) && full(dl.a)) {
       [out.h, out.a] = await Promise.all([dlFill(dl.h, null, out.hi), dlFill(dl.a, null, out.ai)]);
       out.luSrc = "diretta"; out.ty = "standard";
     }
     if (!(full(out.h) && full(out.a)) || noXY(out.h) || noXY(out.a)) {
-      const [aE, aP, aL] = [{ hi: out.hi, ai: out.ai }, { hi: out.hi, ai: out.ai }, { hi: out.hi, ai: out.ai }];
-      await Promise.all([espnLineups(aE, g2), pitchLineups(aP, id, env), lsLineups(aL, iso, !!(g2.started || g2.finished))]);
-      const alt = aE.h ? aE : aP.h ? aP : aL.h ? aL : null;
+      const [aE, aP, aL, a3] = [{ hi: out.hi, ai: out.ai }, { hi: out.hi, ai: out.ai }, { hi: out.hi, ai: out.ai }, { hi: out.hi, ai: out.ai }];
+      await Promise.all([espnLineups(aE, g2), pitchLineups(aP, id, env), lsLineups(aL, iso, !!(g2.started || g2.finished)), s365Lineups(a3, iso, hn, an, !!(g2.started || g2.finished))]);
+      const alt = aE.h ? aE : aP.h ? aP : aL.h ? aL : a3.h ? a3 : null;
       if (alt && alt.h && alt.a) {
         const keepNames = full(out.h) && full(out.a) && noXY(out.h);
         if (!keepNames) { out.h = alt.h; out.a = alt.a; out.luSrc = alt.luSrc; out.ty = alt.ty || "standard"; }
@@ -1133,11 +1134,11 @@ async function s365Get(url, ttl) {
     return r.ok ? await r.json() : null;
   } catch (e) { return null; } finally { clearTimeout(t); }
 }
-async function s365Shots(out, startIso, hn, an) {
+async function s365Game(out, startIso, hn, an) {
   if (!out.hi || !out.ai || !hn || !an) return null;
   const d = startIso ? new Date(startIso) : null;
   if (!d || isNaN(d.getTime())) return null;
-  const rome = new Date(d.getTime() + 3600000 * 2); // data italiana (anche a cavallo di mezzanotte basta +-1 giorno: si prova quella UTC e la successiva)
+  const rome = new Date(d.getTime() + 3600000 * 2);
   const days = [...new Set([d, rome].map((x) => String(x.getUTCDate()).padStart(2, "0") + "/" + String(x.getUTCMonth() + 1).padStart(2, "0") + "/" + x.getUTCFullYear()))];
   const lk = out.hi + "|" + out.ai + "|" + d.toISOString().slice(0, 10);
   const mm = S365_MEMO.get(lk);
@@ -1151,7 +1152,41 @@ async function s365Shots(out, startIso, hn, an) {
     }
     if (gid) { S365_MEMO.delete(lk); S365_MEMO.set(lk, { t: Date.now(), v: gid }); while (S365_MEMO.size > 400) S365_MEMO.delete(S365_MEMO.keys().next().value); }
   }
-  if (!gid) return null;
+  return gid;
+}
+// Formazioni da 365Scores (3/12/2026): titolari con posti in campo (fieldLine/fieldSide 0-100), panchina, probabile o confermata.
+async function s365Lineups(out, startIso, hn, an, started) {
+  try {
+    const gid = await s365Game(out, startIso, hn, an);
+    if (!gid) return;
+    const j = await s365Get(S365B + "game/?appTypeId=5&langId=1&timezoneName=Europe/Rome&userCountryId=1&gameId=" + gid + "&topBookmaker=0", 20);
+    const gm = j && j.game;
+    if (!gm || !gm.homeCompetitor || !gm.awayCompetitor) return;
+    const flip = dlSim(hn, gm.awayCompetitor.name || "") > dlSim(hn, gm.homeCompetitor.name || "");
+    const mem = {};
+    (gm.members || []).forEach((m) => { mem[String(m.id)] = m; });
+    const side = (c) => {
+      const L = c && c.lineups;
+      if (!L || !Array.isArray(L.members)) return null;
+      const st = L.members.filter((m) => m.status === 1 && mem[String(m.id)] && mem[String(m.id)].name);
+      if (st.length !== 11) return null;
+      const mk = (m, xy) => { const o = mem[String(m.id)]; return [o.name, o.jerseyNumber || null, xy ? xy[0] : null, xy ? xy[1] : null, false, null, null, null, null]; };
+      const pos = (m) => { const y = m.yardFormation; return y && typeof y.fieldLine === "number" && typeof y.fieldSide === "number" ? [Math.round((0.05 + y.fieldLine / 100 * 0.8) * 1000) / 1000, Math.round((0.9 - y.fieldSide / 100 * 0.8) * 1000) / 1000] : null; };
+      const xy = st.map(pos);
+      const withXY = L.hasFieldPositions !== false && xy.every(Boolean) && new Set(xy.map((q) => q.join(","))).size === 11;
+      const bench = L.members.filter((m) => m.status === 2 && mem[String(m.id)] && mem[String(m.id)].name).map((m) => mk(m, null));
+      const o = { f: withXY && /^\d(-\d)+$/.test(String(L.formation || "")) ? L.formation : null, s: st.map((m, i) => mk(m, withXY ? xy[i] : null)), b: bench, co: null };
+      if (!withXY) o.l = 1;
+      return o;
+    };
+    const h = side(flip ? gm.awayCompetitor : gm.homeCompetitor), a = side(flip ? gm.homeCompetitor : gm.awayCompetitor);
+    if (!h || !a) return;
+    const conf = [gm.homeCompetitor, gm.awayCompetitor].every((c) => c.lineups && c.lineups.status === "Confirmed");
+    out.h = h; out.a = a; out.luSrc = "365scores"; out.ty = conf || started ? "standard" : "predicted";
+    if (!h.f || !a.f) out.luList = 1;
+  } catch (e) { /* mai rompere /fx */ }
+}
+async function s365Shots(out, startIso, hn, an) {
   const j = await s365Get(S365B + "game/?appTypeId=5&langId=1&timezoneName=Europe/Rome&userCountryId=1&gameId=" + gid + "&topBookmaker=0", 8);
   const gm = j && j.game;
   const evs = gm && gm.chartEvents && gm.chartEvents.events;
@@ -1520,7 +1555,7 @@ export default {
         const id = u.searchParams.get("id");
         if (!/^(\d{5,10}|dl[A-Za-z0-9]{4,12}_\d{9,11})$/.test(id || "")) return new Response("{}", { status: 400, headers: cors(req) });
         if (u.searchParams.get("dbg") === "1") { const g = await giorniFind(id).catch((e) => "ERR " + e); return new Response(JSON.stringify({ g, mem: [...GIORNI_MEM.entries()].map(([k, v]) => [k, v.m.length]) }), { headers: cors(req) }); }
-        const altQ = { l: u.searchParams.get("l"), s: u.searchParams.get("s"), h: u.searchParams.get("h"), a: u.searchParams.get("a"), k: u.searchParams.get("k"), hi: u.searchParams.get("hi"), ai: u.searchParams.get("ai") };
+        const altQ = { l: u.searchParams.get("l"), s: u.searchParams.get("s"), h: u.searchParams.get("h"), a: u.searchParams.get("a"), k: u.searchParams.get("k"), hi: u.searchParams.get("hi"), ai: u.searchParams.get("ai"), t365: u.searchParams.get("t365") };
         const altGo = async () => { const hitA = ALTMEM.get(id); if (hitA && Date.now() - hitA.t < hitA.ttl) return new Response(hitA.b, { headers: cors(req, { "Cache-Control": "no-store", "X-Fx-Cache": "alt-mem" }) }); let o; try { o = await fxAlt(id, altQ, env); } catch (e) { if (!altQ.l) return new Response(JSON.stringify({ errore: "alt " + e }), { status: 502, headers: cors(req) }); o = null; } if (altQ.l) { const AR = await fxArch(id, altQ).catch(() => null); if (AR) o = fxArchMerge(o, AR); } if (!o) return null; if (o.ht && htEarly(Date.parse(altQ.k || ""))) { o.ht = false; if (o.clk === "HT") o.clk = null; if (o.lc) o.lc = { ...o.lc, ht: 0 }; } const b = JSON.stringify(o); fxPreSave(id, env, ctx, o, { matchTimeUTCDate: altQ.k || "" }, null, b); ALTMEM.delete(id); ALTMEM.set(id, { t: Date.now(), b, ttl: o.st && !o.fin ? 1500 : 20000 }); while (ALTMEM.size > 120) ALTMEM.delete(ALTMEM.keys().next().value); return new Response(b, { headers: cors(req, { "Cache-Control": "no-store", "X-Fx-Cache": "alt" }) }); };
         if (/^dl/.test(id)) { const x = await altGo().catch(() => null); if (x) return x; if (/^dl/.test(id)) return new Response('{"errore":"nessuna fonte"}', { status: 502, headers: cors(req) }); }
         // partite lontane dal fischio (oltre 1h26): risposta tenuta 5 minuti nella cache di Cloudflare (18/11/2026: con molte partite aperte insieme
@@ -2060,13 +2095,6 @@ export default {
           out.p = { status: r.status, bytes: x.length, head: x.slice(0, Math.min(9000, +u.searchParams.get("n") || 500)), shot: (x.match(/.{80}(shotmap|shot_map|ShotMap|"xG"|xGot|shotLocation|Shots?Location|coordinates?).{160}/i) || [""])[0] };
         }
         return new Response(JSON.stringify(out, null, 1), { headers: cors(req, { "Cache-Control": "no-store" }) });
-      }
-      if (u.pathname === "/x365") { // TEMP
-        const B = "https://webws.365scores.com/web/", H = { "User-Agent": "Mozilla/5.0" };
-        const g = u.searchParams.get("g"); let o = {};
-        if (g) { const j = await (await fetch(B + "game/?appTypeId=5&langId=1&timezoneName=Europe/Rome&userCountryId=1&gameId=" + g + "&topBookmaker=0", { headers: H })).json(); const gm = j.game || {}; const L = (gm.homeCompetitor || {}).lineups; o.hasL = gm.hasLineups; o.home = JSON.stringify(L || null).slice(0, 2500); o.mem = JSON.stringify((gm.members || []).slice(0, 2)); o.hc = Object.keys(gm.homeCompetitor || {}); }
-        else { const d = u.searchParams.get("d"); const j = await (await fetch(B + "games/allscores/?appTypeId=5&langId=1&timezoneName=Europe/Rome&userCountryId=1&startDate=" + d + "&endDate=" + d + "&sports=1", { headers: H })).json(); const q = (u.searchParams.get("q") || "").toLowerCase(); o.games = (j.games || []).filter((x) => (x.homeCompetitor.name + x.awayCompetitor.name).toLowerCase().includes(q)).map((x) => [x.id, x.homeCompetitor.name, x.awayCompetitor.name, x.hasLineups]); }
-        return new Response(JSON.stringify(o), { headers: cors(req, { "Cache-Control": "no-store" }) });
       }
       if (u.pathname === "/dldbg") { // diagnosi diretta.it: ?ko=<ISO>&h=<casa FotMob>&a=<ospite FotMob>[&mid=<id diretta>]
         const o = await dlDebug(u.searchParams.get("ko") || "", u.searchParams.get("h") || "", u.searchParams.get("a") || "", u.searchParams.get("mid") || null);
