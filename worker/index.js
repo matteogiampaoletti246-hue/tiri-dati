@@ -1,5 +1,5 @@
 // ScalperLab - ponte Live (Cloudflare Worker). Legge ESPN e lo restituisce al sito con una cache di pochi secondi.
-import { dlLineups, dlClock, dlEvents, dlDay, dlMinute, dlFind, sim as dlSim } from "./diretta.js";
+import { dlLineups, dlClock, dlEvents, dlDay, dlMinute, dlFind, dlPlayers, sim as dlSim } from "./diretta.js";
 const ORIGIN = "https://matteogiampaoletti246-hue.github.io";
 const BASE = "https://site.api.espn.com/apis/site/v2/sports/soccer";
 const DOM = ["ita.1", "eng.1", "esp.1", "ger.1", "fra.1"];
@@ -797,8 +797,9 @@ async function fxAlt(id, q, env) {
   try { if (out.st || out.fin) await espnStats(out, g2); } catch (e) { /* statistiche facoltative */ }
   // STATISTICHE DEI SINGOLI GIOCATORI (stesso formato di FotMob `pl`, chiave = id FotMob del giocatore): dalle rose di ESPN (gol, assist, tiri, tiri in porta,
   // falli commessi e subiti, fuorigioco, parate...). I voti esistono solo su FotMob: senza di lui la scheda giocatore non mostra il voto.
+  try { await dlPlayerStats(out, g2, stt, String(id)); } catch (e) { /* diretta facoltativa: si resta su ESPN */ }
   try {
-    const sm = out.st || out.fin ? await getSm() : null;
+    const sm = !out.pl && (out.st || out.fin) ? await getSm() : null;
     if (sm && sm.rosters && (out.h || out.a)) {
       const pl = {};
       const ours = [[out.h, out.hi, "home"], [out.a, out.ai, "away"]];
@@ -834,6 +835,57 @@ async function fxAlt(id, q, env) {
     if (cs != null || out.ht) out.lc = { s: cs, mx: pEnd, ad: 0, ht: out.ht ? 1 : 0, src: "dl" };
   }
   return out;
+}
+
+
+// ---- Statistiche giocatore da diretta.it (prima fonte, 2/12/2026), nello STESSO formato di FotMob `pl` con le stesse chiavi: la scheda giocatore dell'app resta quella di sempre.
+// [chiave app, tipo diretta, tipo del totale (frazione) | null, formato]; i nomi delle voci sono quelli italiani di diretta.
+const DLK = [
+  ["rating_title", "@R", null, "double"], ["minutes_played", "MATCH_MINUTES_PLAYED"], ["goals", "GOALS"], ["assists", "ASSISTS_GOAL"],
+  ["expected_goals", "EXPECTED_GOALS", null, "double"], ["expected_assists", "EXPECTED_ASSISTS", null, "double"], ["expected_goals_on_target_variant", "EXPECTED_GOALS_ON_TARGET", null, "double"],
+  ["total_shots", "SHOTS_TOTAL"], ["ShotsOnTarget", "SHOTS_ON_TARGET"], ["ShotsOffTarget", "SHOTS_OFF_TARGET"], ["blocked_shots", "SHOTS_BLOCKED"], ["shots_box_in", "SHOTS_BOX_IN"], ["shots_box_out", "SHOTS_BOX_OUT"], ["shots_head", "SHOTS_HEAD"], ["shots_woodwork", "HIT_WOODWORK"],
+  ["chances_created", "KEY_PASSES"], ["big_chance_created_team_title", "BIG_CHANCES_CREATED"], ["big_chance_missed_title", "BIG_CHANCES_MISSED"],
+  ["accurate_passes", "PASSES_ACCURATE", "PASSES_TOTAL", "fractionWithPercentage"], ["passes_into_final_third", "PASSES_FINAL_THIRD_ACCURATE", "PASSES_FINAL_THIRD_TOTAL", "fractionWithPercentage"],
+  ["accurate_crosses", "CROSSES_ACCURATE", "CROSSES_TOTAL", "fractionWithPercentage"], ["long_balls_accurate", "LONG_BALLS_ACCURATE", "LONG_BALLS_TOTAL", "fractionWithPercentage"],
+  ["box_entries", "BOX_ENTRIES_ACCURATE", "BOX_ENTRIES_TOTAL", "fractionWithPercentage"], ["progressive_passes", "PROGRESSIVE_PASSES_ACCURATE", "PROGRESSIVE_PASSES_TOTAL", "fractionWithPercentage"],
+  ["layoffs", "LAYOFFS_ACCURATE", "LAYOFFS_TOTAL", "fractionWithPercentage"], ["through_balls", "THROUGH_BALLS"], ["touches", "TOUCHES_TOTAL"], ["touches_opp_box", "TOUCHES_BOX_OPPOSITE"], ["progressive_carries", "PROGRESSIVE_CARRIES"],
+  ["dribbles_succeeded", "DRIBBLES_WON", "DRIBBLES_TOTAL", "fractionWithPercentage"], ["dribbled_past", "CHALLENGE_LOST"], ["was_fouled", "FOULS_SUFFERED"], ["Offsides", "OFFSIDES"],
+  ["matchstats.headers.tackles", "TACKLES_WON", "TACKLES_TOTAL", "fractionWithPercentage"], ["shot_blocks", "OUTFIELDER_BLOCKS"], ["clearances", "CLEARANCES"], ["interceptions", "INTERCEPTIONS"], ["recoveries", "BALL_RECOVERIES"],
+  ["fouls", "FOULS_COMMITTED"], ["errors_led_to_goal", "ERRORS_LEAD_TO_GOAL"], ["errors_led_to_shot", "ERRORS_LEAD_TO_SHOT"],
+  ["duel_won", "DUELS_WON", "DUELS_TOTAL", "fractionWithPercentage"], ["ground_duels_won", "DUELS_GROUND_WON", "DUELS_GROUND_TOTAL", "fractionWithPercentage"], ["aerials_won", "DUELS_AERIAL_WON", "DUELS_AERIAL_TOTAL", "fractionWithPercentage"],
+  ["saves", "SAVES_TOTAL"], ["goals_conceded", "GOALS_CONCEDED"], ["goals_prevented", "GOALS_PREVENTED", null, "double"], ["expected_goals_on_target_faced", "EXPECTED_GOALS_ON_TARGET_FACED", null, "double"],
+  ["punches", "PUNCHES_TOTAL"], ["player_throws", "KEEPER_THROWS_TOTAL"], ["keeper_sweeper", "KEEPER_SWEEPER_TOTAL"],
+];
+const DLG = { top_stats: ["rating_title", "minutes_played", "goals", "assists", "expected_goals", "expected_assists", "expected_goals_on_target_variant"],
+  attack: ["total_shots", "ShotsOnTarget", "ShotsOffTarget", "blocked_shots", "shots_box_in", "shots_box_out", "shots_head", "shots_woodwork", "big_chance_missed_title", "touches", "touches_opp_box", "progressive_carries", "Offsides"],
+  passes: ["accurate_passes", "passes_into_final_third", "accurate_crosses", "long_balls_accurate", "box_entries", "progressive_passes", "layoffs", "through_balls", "chances_created", "big_chance_created_team_title"],
+  dribbling: ["dribbles_succeeded", "dribbled_past", "was_fouled"],
+  defense: ["matchstats.headers.tackles", "shot_blocks", "clearances", "interceptions", "recoveries", "fouls", "errors_led_to_goal", "errors_led_to_shot", "saves", "goals_conceded", "goals_prevented", "expected_goals_on_target_faced", "punches", "player_throws", "keeper_sweeper"],
+  duels: ["duel_won", "ground_duels_won", "aerials_won"] };
+const DLT = { top_stats: "Top stats", attack: "Attack", passes: "Passes", dribbling: "Dribbling", defense: "Defence", duels: "Duels" };
+async function dlPlayerStats(out, g2, stt, id) {
+  if (!(out.h && out.a) || !(out.st || out.fin)) return;
+  const D = await dlPlayers(g2, stt, id);
+  if (!D) return;
+  const pl = {};
+  [[out.h, out.hi, "home"], [out.a, out.ai, "away"]].forEach(([t, tid, side]) => {
+    const rows = D.pl.filter((q) => q.side === side);
+    [...(t.s || []), ...(t.b || [])].forEach((p) => {
+      if (!p || !p[7]) return;
+      const q = rows.find((x) => samePerson(x.n, p[0]) || samePerson(x.sn, p[0]));
+      if (!q) return;
+      const by = {};
+      DLK.forEach(([k, ty, tot, fm]) => {
+        const v = ty === "@R" ? q.r : q.v[ty];
+        if (v == null) return;
+        const label = ty === "@R" ? "Rating" : (D.lab[ty] || k);
+        by[k] = [k, label, v, tot && q.v[tot] != null ? q.v[tot] : null, tot && q.v[tot] != null ? fm : fm === "fractionWithPercentage" ? "integer" : fm || "integer"];
+      });
+      const groups = Object.keys(DLG).map((g) => [g, DLT[g], DLG[g].map((k) => by[k]).filter(Boolean)]).filter((g) => g[2].length);
+      if (groups.length) pl[p[7]] = [p[0], tid, q.gk || p[8] === 0 ? 1 : 0, groups];
+    });
+  });
+  if (Object.keys(pl).length) { out.pl = pl; out.plSrc = "diretta"; }
 }
 
 export default {

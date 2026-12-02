@@ -388,3 +388,46 @@ export async function dlFind(mid, ts) {
   const list = await dlDay(day);
   return list.find((x) => x.mid === mid) || null;
 }
+
+
+// ---- Statistiche dei singoli giocatori in partita (2/12/2026: richiesta utente, "da diretta.it sia le statistiche delle partite che quelle dei giocatori").
+// GraphQL persistito `epmsse` (giocatori, squadre, nomi italiani delle voci) + `epmsd` (tutte le voci di tutti i giocatori e i voti) con providerId letto da `epmsse`.
+// Una sola lettura per partita (circa 1 MB): dati letti al volo, mai salvati. Ritorna { mid, pl: [{ n, side, gk, base, v: { TIPO: numero }, r }], lab: { TIPO: etichetta } } o null.
+const PSMEM = new Map(); // mid -> { t, d }
+const PSET = new Map(); // mid -> { t, d } (impostazioni: cambiano di rado)
+async function gqlJson(q, ms) {
+  const r = await jget(GQL + q, GQL_H, ms || 9000);
+  if (!r) return null;
+  try { const j = await r.json(); return j && j.data && j.data.findEventPMSById ? j.data.findEventPMSById : null; } catch (e) { return null; }
+}
+export async function dlPlayers(g2, stt, fmId) {
+  try {
+    const koMs = Date.parse(g2.matchTimeUTCDate || (stt && stt.utcTime) || "");
+    let mid = null;
+    const seg = await dlSegment(g2, stt);
+    if (seg) mid = seg.slice(4, seg.indexOf("¬"));
+    if (!mid) { const mm = MAP.get(String(fmId)); mid = (mm && mm.mid) || (koMs ? await midOf(String(fmId), koMs, g2.homeTeam && g2.homeTeam.name, g2.awayTeam && g2.awayTeam.name) : null); }
+    if (!mid) return null;
+    const now = Date.now(), ttl = g2.finished ? 600000 : 8000;
+    const memo = PSMEM.get(mid);
+    if (memo && now - memo.t < ttl) return memo.d;
+    let set = PSET.get(mid);
+    if (!set || now - set.t > 3600000) { const d = await gqlJson("epmsse&eventId=" + mid + "&projectId=400"); set = d ? { t: now, d } : set; if (set) memSet(PSET, mid, set); }
+    if (!set) return memo ? memo.d : null;
+    const S = set.d, prov = S.updateFeedProviderId && S.updateFeedProviderId.id != null ? S.updateFeedProviderId.id : 7;
+    const D = await gqlJson("epmsd&eventId=" + mid + "&providerId=" + prov);
+    if (!D || !D.stats || !D.stats.entries || !D.stats.entries.length) return memo ? memo.d : null;
+    const side = {}; (S.teams || []).forEach((t) => { side[t.id] = t.side === "HOME" ? "home" : "away"; });
+    const by = {};
+    D.stats.entries.forEach((e) => { const n = Number(e.rawValue != null ? e.rawValue : e.value); if (Number.isFinite(n)) (by[e.playerId] || (by[e.playerId] = {}))[e.typeId] = n; });
+    const rt = {}; (D.ratings || []).forEach((r) => { const n = Number(r.value); if (Number.isFinite(n)) rt[r.participantId] = n; });
+    const pl = (S.players || []).map((q) => {
+      const id = q.participant && q.participant.id;
+      return { n: q.participant && q.participant.name, sn: q.participant && q.participant.shortDisplayName, side: side[q.teamId] || null, gk: !!(q.position && q.position.isGoalkeeper), base: !!q.inBaseLineup, v: by[id] || {}, r: rt[id] != null ? rt[id] : null };
+    }).filter((x) => x.n && x.side && (Object.keys(x.v).length || x.r != null));
+    const lab = {}; ((S.stats && S.stats.types) || []).forEach((t) => { if (t.label) lab[t.id] = t.label; });
+    const d = pl.length ? { mid, pl, lab } : null;
+    memSet(PSMEM, mid, { t: now, d });
+    return d;
+  } catch (e) { return null; }
+}
