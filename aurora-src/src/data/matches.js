@@ -432,6 +432,20 @@ export function buildLineup(side, raw, detail, team, playerLookup) {
     }
   });
 
+  // Nome della formazione ("Simone Pontisso") e nome dell'evento ("S. Pontisso", senza accenti) possono differire: abbinamento per iniziale + cognome (02/12/2026)
+  const nk = (x) => String(x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+  const byName = (map, name) => {
+    if (map[name] != null) return map[name];
+    const full = ' ' + nk(name);
+    const fi = full.trim()[0];
+    for (const k of Object.keys(map)) {
+      const kk = nk(k), m = kk.match(/^([a-z])( |$)(.*)$/);
+      const rest = m && kk.length > 1 && /^[a-z] /.test(kk) ? m[3] : kk;
+      if (rest && full.endsWith(' ' + rest) && (rest === kk || kk[0] === fi)) return map[k];
+    }
+    return null;
+  };
+
   const toEntry = (p, position) => {
     const found = p.pid ? playerLookup.byId(p.pid) : playerLookup.byName(p.name, team);
     const rating = ratingOf[p.name];
@@ -450,8 +464,8 @@ export function buildLineup(side, raw, detail, team, playerLookup) {
       card: cardOf[p.name] || null,
       goals: goalsOf[p.name] || 0,
       assists: assistsOf[p.name] || 0,
-      subOut: subOut[p.name] || null,
-      subIn: subIn[p.name] || null,
+      subOut: byName(subOut, p.name) || null,
+      subIn: byName(subIn, p.name) || null,
     };
   };
 

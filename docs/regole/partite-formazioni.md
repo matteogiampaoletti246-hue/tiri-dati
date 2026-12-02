@@ -238,3 +238,6 @@ Il riquadro "Infortunati" (nativo `PartitaLineups.js`, sito `MatchLineupsPanel.j
 
 ## Mappa tiri: filtro 1° / 2° tempo (02/12/2026)
 - Il filtro usa `period` del tiro (FotMob: "FirstHalf"/"SecondHalf"; ESPN/365Scores: 1/2, convertito); le fonti di riserva non lo danno, quindi in `data/fotmob.js` si ricava dal minuto (<=45 = 1T, 46-90 = 2T). Senza minuto il tiro resta solo in "Totale".
+
+## Formazioni: frecce dei cambi (02/12/2026)
+- Gli eventi (diretta/ESPN) scrivono "S. Pontisso", la formazione "Simone Pontisso": `buildLineup` abbina per iniziale + cognome senza accenti (`byName`, `data/matches.js`), non solo per nome identico.
