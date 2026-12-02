@@ -863,6 +863,8 @@ const DLG = { top_stats: ["rating_title", "minutes_played", "goals", "assists", 
   dribbling: ["dribbles_succeeded", "dribbled_past", "was_fouled"],
   defense: ["matchstats.headers.tackles", "shot_blocks", "clearances", "interceptions", "recoveries", "fouls", "errors_led_to_goal", "errors_led_to_shot", "saves", "goals_conceded", "goals_prevented", "expected_goals_on_target_faced", "punches", "player_throws", "keeper_sweeper"],
   duels: ["duel_won", "ground_duels_won", "aerials_won"] };
+const DLGK = new Set(["saves", "goals_conceded", "goals_prevented", "expected_goals_on_target_faced", "punches", "player_throws", "keeper_sweeper"]);
+const DLF = { layoffs: "Appoggi riusciti", through_balls: "Passaggi filtranti", recoveries: "Palle recuperate", shot_blocks: "Blocchi difensivi", shots_woodwork: "Pali e traverse" };
 const DLT = { top_stats: "Top stats", attack: "Attack", passes: "Passes", dribbling: "Dribbling", defense: "Defence", duels: "Duels" };
 async function dlPlayerStats(out, g2, stt, id) {
   if (!(out.h && out.a) || !(out.st || out.fin)) return;
@@ -879,7 +881,8 @@ async function dlPlayerStats(out, g2, stt, id) {
       DLK.forEach(([k, ty, tot, fm]) => {
         const v = ty === "@R" ? q.r : q.v[ty];
         if (v == null) return;
-        const label = ty === "@R" ? "Rating" : (D.lab[ty] || k);
+        if (!q.gk && DLGK.has(k)) return; // voci da portiere solo ai portieri
+        const label = ty === "@R" ? "Rating" : (D.lab[ty] || DLF[k] || k);
         by[k] = [k, label, v, tot && q.v[tot] != null ? q.v[tot] : null, tot && q.v[tot] != null ? fm : fm === "fractionWithPercentage" ? "integer" : fm || "integer"];
       });
       const groups = Object.keys(DLG).map((g) => [g, DLT[g], DLG[g].map((k) => by[k]).filter(Boolean)]).filter((g) => g[2].length);
