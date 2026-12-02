@@ -2,10 +2,10 @@ import { useState } from 'react';
 import { norm } from '@/data/util';
 
 const TABS = [
-  ['Tiri', ['goals', 'total_shots', 'ShotsOnTarget', 'ShotsOffTarget', 'blocked_shots', 'shot_accuracy', 'expected_goals', 'expected_goals_on_target_variant', 'expected_goals_non_penalty', 'big_chance_missed_title', 'shots_woodwork']],
-  ['Passaggi', ['assists', 'expected_assists', 'xg_and_xa', 'accurate_passes', 'passes_into_final_third', 'accurate_crosses', 'long_balls_accurate', 'line_breaking_passes', 'chances_created', 'big_chance_created_team_title', 'touches', 'touches_opp_box', 'corners']],
+  ['Tiri', ['goals', 'total_shots', 'ShotsOnTarget', 'ShotsOffTarget', 'blocked_shots', 'shot_accuracy', 'expected_goals', 'expected_goals_on_target_variant', 'expected_goals_non_penalty', 'big_chance_missed_title', 'shots_woodwork', 'shots_box_in', 'shots_box_out', 'shots_head']],
+  ['Passaggi', ['assists', 'expected_assists', 'xg_and_xa', 'accurate_passes', 'passes_into_final_third', 'accurate_crosses', 'long_balls_accurate', 'line_breaking_passes', 'chances_created', 'big_chance_created_team_title', 'touches', 'touches_opp_box', 'corners', 'box_entries', 'progressive_passes', 'layoffs', 'through_balls', 'progressive_carries']],
   ['Dribbling', ['dribbles_succeeded', 'was_fouled', 'dispossessed']],
-  ['Difesa', ['Offsides', 'yellow', 'red', 'fouls', 'defensive_actions', 'matchstats.headers.tackles', 'shot_blocks', 'clearances', 'headed_clearance', 'interceptions', 'recoveries', 'dribbled_past', 'duel_won', 'duel_lost', 'ground_duels_won', 'aerials_won']],
+  ['Difesa', ['Offsides', 'yellow', 'red', 'fouls', 'defensive_actions', 'matchstats.headers.tackles', 'shot_blocks', 'clearances', 'headed_clearance', 'interceptions', 'recoveries', 'dribbled_past', 'duel_won', 'duel_lost', 'ground_duels_won', 'aerials_won', 'errors_led_to_goal', 'errors_led_to_shot']],
 ];
 const DEF = {
   goals: 'Gol', total_shots: 'Tiri totali', ShotsOnTarget: 'Tiri in porta', ShotsOffTarget: 'Tiri fuori', blocked_shots: 'Tiri murati', shot_accuracy: 'Precisione di tiro',

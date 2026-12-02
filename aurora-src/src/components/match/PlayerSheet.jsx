@@ -161,13 +161,12 @@ const Lists = ({ groups, skip = [] }) => (
 
 
 const CATS = [
-  ['Principali', ['total_shots', 'ShotsOnTarget', 'ShotsOffTarget', 'blocked_shots', 'shot_accuracy', 'shots_box_in', 'shots_box_out', 'shots_head', 'shots_woodwork', 'big_chance_created_team_title', 'expected_goals_non_penalty']],
-  ['Passaggi', ['accurate_passes', 'passes_into_final_third', 'accurate_crosses', 'long_balls_accurate', 'line_breaking_passes', 'chances_created', 'box_entries', 'progressive_passes', 'layoffs', 'through_balls']],
-  ['Attacco', ['big_chance_missed_title', 'touches', 'touches_opp_box', 'progressive_carries', 'dispossessed', 'Offsides', 'corners']],
-  ['Dribbling', ['dribbles_succeeded', 'dribbled_past', 'was_fouled']],
-  ['Difesa', ['defensive_actions', 'matchstats.headers.tackles', 'shot_blocks', 'clearances', 'headed_clearance', 'interceptions', 'recoveries', 'fouls', 'errors_led_to_goal', 'errors_led_to_shot', 'saves', 'goals_conceded', 'goals_prevented', 'expected_goals_on_target_faced', 'keeper_diving_save', 'saves_inside_box', 'keeper_sweeper', 'punches', 'player_throws', 'keeper_high_claim', 'clearance_off_the_line', 'conceded_penalties']],
+  ['Principali', ['total_shots', 'ShotsOnTarget', 'ShotsOffTarget', 'blocked_shots', 'shot_accuracy', 'chances_created', 'big_chance_created_team_title', 'expected_goals_non_penalty']],
+  ['Passaggi', ['accurate_passes', 'passes_into_final_third', 'accurate_crosses', 'long_balls_accurate', 'line_breaking_passes']],
+  ['Attacco', ['big_chance_missed_title', 'touches', 'touches_opp_box', 'dribbles_succeeded', 'dispossessed', 'Offsides', 'corners', 'shots_woodwork']],
+  ['Difesa', ['defensive_actions', 'matchstats.headers.tackles', 'shot_blocks', 'clearances', 'headed_clearance', 'interceptions', 'recoveries', 'dribbled_past', 'saves', 'goals_conceded', 'goals_prevented', 'keeper_diving_save', 'saves_inside_box', 'keeper_sweeper', 'keeper_high_claim', 'punches', 'expected_goals_on_target_faced']],
   ['Duelli', ['duel_won', 'duel_lost', 'ground_duels_won', 'aerials_won']],
-  ['Disciplina', []],
+  ['Disciplina', ['fouls', 'was_fouled']],
 ];
 const KPI_KEYS = ['minutes_played', 'goals', 'assists', 'expected_goals'];
 const KPI_FALLBACK = { minutes_played: 'Minuti giocati', goals: 'Gol', assists: 'Assist', expected_goals: 'xG' };
