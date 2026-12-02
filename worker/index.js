@@ -1163,6 +1163,7 @@ async function dlPlayerStats(out, g2, stt, id) {
     });
     const ls2 = (t.s || []).filter((p) => p && p[7] && !pick.has(p)), lr2 = rows.filter((x) => x.base && !used.has(x));
     if (ls2.length === 1 && lr2.length === 1) { pick.set(ls2[0], lr2[0]); used.add(lr2[0]); }
+    { const lost = (t.s || []).filter((p) => p && p[7] && !pick.has(p)).map((p) => p[0]); const free = rows.filter((x) => !used.has(x)).map((x) => [x.n, x.sn, x.base ? 1 : 0]); if (lost.length) (out.plDbg = out.plDbg || []).push({ side, lost, free }); }
     mine.forEach((p) => {
       const q = pick.get(p);
       if (!q) return;
