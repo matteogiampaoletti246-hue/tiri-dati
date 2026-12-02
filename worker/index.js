@@ -864,8 +864,10 @@ const DLG = { top_stats: ["rating_title", "minutes_played", "goals", "assists", 
   duels: ["duel_won", "ground_duels_won", "aerials_won"] };
 const DLT = { top_stats: "Top stats", attack: "Attack", passes: "Passes", dribbling: "Dribbling", defense: "Defence", duels: "Duels" };
 async function dlPlayerStats(out, g2, stt, id) {
+  out.plDbg = [!!(out.h && out.a), !!(out.st || out.fin)];
   if (!(out.h && out.a) || !(out.st || out.fin)) return;
   const D = await dlPlayers(g2, stt, id);
+  out.plDbg.push(D ? D.pl.length : 0);
   if (!D) return;
   const pl = {};
   [[out.h, out.hi, "home"], [out.a, out.ai, "away"]].forEach(([t, tid, side]) => {
