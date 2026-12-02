@@ -70,6 +70,7 @@ export default function StatListsN({ C, sections, header = null, limit = 8, podi
   const ys = useRef({});
   const [open, setOpen] = useState({});
   const [rev, setRev] = useState({});
+  const [vsOn, setVsOn] = useState({});
   const [lim, setLim] = useState(4);
   const [menu, setMenu] = useState(false);
   useEffect(() => {
@@ -93,7 +94,9 @@ export default function StatListsN({ C, sections, header = null, limit = 8, podi
       <ScrollView ref={sc} scrollEventThrottle={120} onScroll={(e) => { const { contentOffset: o, contentSize: c, layoutMeasurement: l } = e.nativeEvent; if (o.y + l.height > c.height - 600) emitNearEnd(); }} contentContainerStyle={{ paddingBottom: bottom + 70 }}>
         {header}
         <RNA.View style={{ opacity: fade }} onLayout={(e) => { base.current = e.nativeEvent.layout.y; }}>
-          {sections.slice(0, lim).map((s) => {
+          {sections.slice(0, lim).map((s0) => {
+            const vsHere = !!(s0.vs && vsOn[s0.id]); // interruttore VS (concept C): la stessa statistica vista dal lato opposto
+            const s = vsHere ? { ...s0, title: s0.vs.title, rows: s0.vs.rows } : s0;
             const all = !!open[s.id];
             const r0 = !!rev[s.id];
             const ordered = r0 ? [...s.rows].reverse() : s.rows;
@@ -106,6 +109,14 @@ export default function StatListsN({ C, sections, header = null, limit = 8, podi
               <View key={s.id} onLayout={(e) => { ys.current[s.id] = e.nativeEvent.layout.y; }} style={{ marginHorizontal: 16, marginTop: 16, borderRadius: 24, overflow: 'hidden', backgroundColor: C.card2, borderWidth: 1, borderColor: C.border }}>
                 <View style={{ flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', paddingHorizontal: 16, paddingTop: 14, paddingBottom: 8 }}>
                   <Text style={{ color: C.ink, fontSize: 12.5, fontWeight: '800', letterSpacing: 1, textTransform: 'uppercase', flexShrink: 1 }}>{s.title}</Text>
+                  {s0.vs ? (
+                    <Pressable onPress={() => setVsOn({ ...vsOn, [s0.id]: !vsHere })} hitSlop={8} style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginHorizontal: 8, paddingHorizontal: 9, height: 26, borderRadius: 99, backgroundColor: C.chip, borderWidth: 1, borderColor: C.border, alignSelf: 'center' }}>
+                      <Text style={{ color: vsHere ? C.accent : C.ink2, fontSize: 11.5, fontWeight: '900', letterSpacing: 1 }}>VS</Text>
+                      <View style={{ width: 34, height: 18, borderRadius: 9, backgroundColor: vsHere ? C.accent : C.border, justifyContent: 'center' }}>
+                        <View style={{ width: 14, height: 14, borderRadius: 7, backgroundColor: '#fff', marginLeft: vsHere ? 18 : 2 }} />
+                      </View>
+                    </Pressable>
+                  ) : null}
                   <Pressable onPress={() => setRev({ ...rev, [s.id]: !r0 })} hitSlop={8}><Text style={{ color: C.accent, fontSize: 10.5, fontWeight: '700' }}>{r0 ? 'Dal peggiore' : 'Dal migliore'} {arrow}</Text></Pressable>
                 </View>
                 {pod ? <Podium C={C} rows={ordered} rev={r0} total={s.rows.length} openRoute={openRoute} tick={tick} /> : null}

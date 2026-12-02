@@ -82,6 +82,8 @@ function teamAverages(season, det) {
         const n = Number(Array.isArray(v) ? v[i] : NaN);
         if (!Number.isFinite(n)) return;
         bump(tid, 0, k, n); bump(tid, part, k, n);
+        const o = Number(Array.isArray(v) ? v[1 - i] : NaN); // VS: lo stesso dato visto dal lato opposto
+        if (Number.isFinite(o)) { bump(tid, 0, 'vs:' + k, o); bump(tid, part, 'vs:' + k, o); }
       });
       const fs = Number(Array.isArray(d.s.fouls) ? d.s.fouls[1 - i] : NaN);
       if (Number.isFinite(fs)) { bump(tid, 0, 'fouls_suffered', fs); bump(tid, part, 'fouls_suffered', fs); }
@@ -114,9 +116,14 @@ function ArchTeamsN({ C, season, det, stats, names, col, fm, sk, openRoute, bott
     [...keys].filter((k) => TS_LABEL[k] || STAT_IT[k] || TS_EXTRA.includes(k)).forEach((k) => {
       const rows = Object.entries(acc).map(([tid, t]) => ({ tid, x: t[part][k] })).filter((r) => r.x && r.x.n).map((r) => ({ tid: r.tid, v: r.x.s / r.x.n })).sort((a, b) => b.v - a.v);
       if (rows.length < 2 || rows.every((r) => !r.v)) return;
+      const mk = (list) => list.map((r, i) => ({ id: `${r.tid}-${i}`, to: `/storico/${fm}/${sk}/squadra/${r.tid}`, left: <TeamLogoN id={r.tid} name={names[r.tid]} size={24} C={C} />, name: names[r.tid] || '', bg: true, tc: hex6(col(r.tid, names[r.tid]).colors[0]), value: fmtVal(k === 'BallPossesion' ? 'percentage' : 'expected', r.v) }));
+      const NO_VS = ['goals_against', 'BallPossesion', 'fouls_suffered'];
+      const vsRows = NO_VS.includes(k) ? [] : Object.entries(acc).map(([tid, t]) => ({ tid, x: t[part][k === 'goals_for' ? 'goals_against' : 'vs:' + k] })).filter((r) => r.x && r.x.n).map((r) => ({ tid: r.tid, v: r.x.s / r.x.n })).sort((a, b) => a.v - b.v);
+      const ttl = TS_LABEL[k] || STAT_IT[k] || prettyKey(k);
       out.push({
-        id: k, group: TS_LABEL[k] ? 'Principali' : groupOfKey(k), title: TS_LABEL[k] || STAT_IT[k] || prettyKey(k),
-        rows: rows.map((r, i) => ({ id: `${r.tid}-${i}`, to: `/storico/${fm}/${sk}/squadra/${r.tid}`, left: <TeamLogoN id={r.tid} name={names[r.tid]} size={24} C={C} />, name: names[r.tid] || '', bg: true, tc: hex6(col(r.tid, names[r.tid]).colors[0]), value: fmtVal(k === 'BallPossesion' ? 'percentage' : 'expected', r.v) })),
+        id: k, group: TS_LABEL[k] ? 'Principali' : groupOfKey(k), title: ttl,
+        vs: vsRows.length >= 2 && !vsRows.every((r) => !r.v) ? { title: k === 'goals_for' ? 'Gol subiti' : `${ttl} (subite)`, rows: mk(vsRows) } : null,
+        rows: mk(rows),
       });
     });
     const order = ['Principali', ...STAT_GROUPS.map((g) => g[0]).filter((g) => g !== 'Principali'), 'Altro'];

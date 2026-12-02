@@ -139,3 +139,6 @@ Testo completo delle regole fisse di quest'area (indice in CLAUDE.md). Valgono p
 
 ## Stat. squadre dei campionati: Tutte / Casa / Trasferta (concept B, regola fissa, 18/11/2026)
 - In cima a Stat. squadre (nativo, `Campionato.js` stagione in corso e `CampionatoArch.js` archivio) tre caselle come Casa/Neutro/Trasferta del Calcolatore (`SedeButtonsN` con `SEDE_STATS`): Tutte (elenco), Casa (casetta), Trasferta (aereo). Valgono per tutte le statistiche della pagina. Dati: stagione in corso `squadre_ex.json` ([totale, casa, trasferta]); archivio calcolato partita per partita (`teamAverages`). In Casa/Trasferta le statistiche ufficiali FotMob che hanno solo il totale non compaiono.
+
+## Stat. squadre: interruttore VS in ogni classifica (02/12/2026, concept C scelto)
+- Nelle Stat. squadre delle competizioni (`ArchTeamStatPanel` sito, `ArchTeamsN` nativo) ogni classifica con il dato dell'avversaria ha l'interruttore VS accanto al titolo (`vs: { title, rows }` nella sezione, gestito da `StatLists`/`StatListsN`): acceso = la stessa statistica subita (cio' che le avversarie fanno contro ogni squadra), ordinata da chi ne concede meno. Segue Totale/Casa/Trasferta. Senza dato dell'avversaria niente interruttore. Come nella scheda squadra.

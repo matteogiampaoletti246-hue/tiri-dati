@@ -246,6 +246,9 @@ function teamAverages(season, det) {
         const n = Number(Array.isArray(v) ? v[i] : NaN);
         if (!Number.isFinite(n)) return;
         bump(tid, 0, k, n); bump(tid, part, k, n);
+        // VS: lo stesso dato visto dal lato opposto (cio' che l'avversaria ha fatto contro questa squadra)
+        const o = Number(Array.isArray(v) ? v[1 - i] : NaN);
+        if (Number.isFinite(o)) { bump(tid, 0, 'vs:' + k, o); bump(tid, part, 'vs:' + k, o); }
       });
       // falli subiti: i falli commessi dall'avversario (stesso dato della scheda squadra)
       const fs = Number(Array.isArray(d.s.fouls) ? d.s.fouls[1 - i] : NaN);
@@ -268,17 +271,33 @@ function ArchTeamStatPanel({ season, det, stats, names, col, fm, sk }) {
   const keys = new Set(['goals_for', 'goals_against']);
   Object.values(acc).forEach((t) => Object.keys(t[0]).forEach((k) => keys.add(k)));
   const wanted = [...keys].filter((k) => TS_LABEL[k] || STAT_IT[k] || TS_EXTRA.includes(k));
+  const NO_VS = ['goals_against', 'BallPossesion', 'fouls_suffered'];
   wanted.forEach((k) => {
+    const vsRows = NO_VS.includes(k) ? [] : Object.entries(acc)
+      .map(([tid, t]) => ({ tid, x: t[part][k === 'goals_for' ? 'goals_against' : 'vs:' + k] }))
+      .filter((r) => r.x && r.x.n)
+      .map((r) => ({ tid: r.tid, v: r.x.s / r.x.n }))
+      .sort((a, b) => a.v - b.v);
     const rows = Object.entries(acc)
       .map(([tid, t]) => ({ tid, x: t[part][k] }))
       .filter((r) => r.x && r.x.n)
       .map((r) => ({ tid: r.tid, v: r.x.s / r.x.n }))
       .sort((a, b) => b.v - a.v);
     if (rows.length < 2 || rows.every((r) => !r.v)) return;
+    const mk = (list) => list.map((r, i) => ({
+        id: `${r.tid}-${i}`,
+        to: `/storico/${fm}/${sk}/squadra/${r.tid}`,
+        left: <TeamLogo id={r.tid} name={names[r.tid]} size={24} />,
+        name: names[r.tid] || '—',
+        bg: rowBg(col, r.tid, names[r.tid], 0x55),
+        value: fmtVal(k === 'BallPossesion' ? 'percentage' : 'expected', r.v),
+      }));
+    const ttl = TS_LABEL[k] || STAT_IT[k] || prettyKey(k);
     sections.push({
       id: k,
       group: TS_LABEL[k] ? 'Principali' : groupOfKey(k),
-      title: TS_LABEL[k] || STAT_IT[k] || prettyKey(k),
+      title: ttl,
+      vs: vsRows.length >= 2 && !vsRows.every((r) => !r.v) ? { title: k === 'goals_for' ? 'Gol subiti' : `${ttl} (subite)`, rows: mk(vsRows) } : null,
       rows: rows.map((r, i) => ({
         id: `${r.tid}-${i}`,
         to: `/storico/${fm}/${sk}/squadra/${r.tid}`,

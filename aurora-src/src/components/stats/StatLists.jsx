@@ -39,6 +39,7 @@ export default function StatLists({ sections, controls = null, limit = 8, wide =
   useModalLock(sheet);
   const [open, setOpen] = useState({});
   const [rev, setRev] = useState({});
+  const [vsOn, setVsOn] = useState({});
   const concept = 'b';
   // "Vai a" e' fisso sullo schermo (non appiccicoso): non puo' quindi muoversi mentre si scorre. Si vede solo se questo elenco e' sullo schermo.
   const rootRef = useRef(null);
@@ -116,7 +117,10 @@ export default function StatLists({ sections, controls = null, limit = 8, wide =
         {wide ? null : <span aria-hidden="true" className="h-[38px] w-[78px] shrink-0" />}
       </div>
 
-      {sections.slice(0, lim).map((s) => {
+      {sections.slice(0, lim).map((s0) => {
+        // interruttore VS (concept C): la stessa statistica vista dal lato opposto, cio' che le avversarie fanno contro ogni squadra
+        const vsHere = !!(s0.vs && vsOn[s0.id]);
+        const s = vsHere ? { ...s0, title: s0.vs.title, rows: s0.vs.rows } : s0;
         const all = !!open[s.id];
         const r0 = !!rev[s.id];
         const flip = () => setRev({ ...rev, [s.id]: !r0 });
@@ -131,6 +135,14 @@ export default function StatLists({ sections, controls = null, limit = 8, wide =
               {concept === 'a' ? (
                 <button type="button" onClick={flip} className="press text-left text-[12.5px] font-extrabold uppercase tracking-wider"><h3 className="inline">{s.title}</h3> <span style={{ color: 'var(--accent)' }}>{arrow}</span></button>
               ) : <h3 className="text-[12.5px] font-extrabold uppercase tracking-wider">{s.title}</h3>}
+              {s0.vs ? (
+                <button type="button" role="switch" aria-checked={vsHere} onClick={() => setVsOn({ ...vsOn, [s0.id]: !vsHere })} className="press mx-2 flex shrink-0 items-center gap-2 self-center rounded-full px-2.5 py-[3px] text-[11.5px] font-black tracking-wider" style={{ background: 'var(--chip, rgba(255,255,255,.06))', border: '1px solid var(--hair)', color: vsHere ? 'var(--accent)' : 'var(--ink-2)' }}>
+                  VS
+                  <span className="relative block h-[18px] w-[34px] rounded-full" style={{ background: vsHere ? 'var(--accent)' : 'var(--hair)', transition: 'background .25s' }}>
+                    <span className="absolute top-[2px] block h-[14px] w-[14px] rounded-full bg-white" style={{ left: 2, transform: `translateX(${vsHere ? 16 : 0}px)`, transition: 'transform .25s cubic-bezier(.22,.8,.24,1)' }} />
+                  </span>
+                </button>
+              ) : null}
               {concept === 'b' ? (
                 <button type="button" onClick={flip} className="press text-[10.5px] font-bold" style={{ color: 'var(--accent)' }}>{r0 ? 'Dal peggiore' : 'Dal migliore'} {arrow}</button>
               ) : <span className="text-[10.5px]" style={{ color: 'var(--ink-3)' }}>{s.group}</span>}
