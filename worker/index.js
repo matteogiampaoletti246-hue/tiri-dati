@@ -1989,7 +1989,7 @@ export default {
         o.status = r.status; o.bytes = t.length;
         try {
           const j = JSON.parse(t);
-          if (g) { const gm = j.game || {}; o.keys = Object.keys(gm); o.chart = JSON.stringify(gm.chartEvents || gm.shotChart || null).slice(0, 2500); o.hasChart = !!gm.chartEvents; o.evs = JSON.stringify((gm.events || []).slice(0, 3)).slice(0, 600); }
+          if (g) { const gm = j.game || {}; o.keys = Object.keys(gm); o.chart = JSON.stringify(gm.chartEvents || gm.shotChart || null).slice(0, 14000); o.mem = JSON.stringify([(gm.homeCompetitor||{}).id, (gm.awayCompetitor||{}).id, ((gm.members||[])[0])]).slice(0, 700); o.hasChart = !!gm.chartEvents; o.evs = JSON.stringify((gm.events || []).slice(0, 3)).slice(0, 600); }
           else { const q = (u.searchParams.get("q") || "").toLowerCase(); o.games = (j.games || []).filter((x) => (x.homeCompetitor.name + x.awayCompetitor.name).toLowerCase().includes(q)).map((x) => [x.id, x.homeCompetitor.name, x.awayCompetitor.name, x.startTime]); }
         } catch (e) { o.head = t.slice(0, 200); }
         return new Response(JSON.stringify(o), { headers: cors(req, { "Cache-Control": "no-store" }) });
