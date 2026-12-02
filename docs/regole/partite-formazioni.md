@@ -252,3 +252,8 @@ Il riquadro "Infortunati" (nativo `PartitaLineups.js`, sito `MatchLineupsPanel.j
 - Causa: con FotMob giu' (401) `/f?date=` passa da diretta.it (`fbDayList`), costoso in CPU: una richiesta su due moriva con "error code: 1102" (503). Le partite del calendario (id PitchAPI `m_...`) hanno l'id FotMob solo da `/f`: senza, `findFmId` falliva e l'app non chiedeva mai `/fx` -> nessuna formazione, per tutte le partite insieme.
 - Cura: risposta di `/f` in fallback condivisa 10 s (memoria + cache del colo, `FBDAY`), `canon()`/bigrammi memorizzati in `diretta.js`, `jget` con 4 tentativi. Controllo: `curl "$W/f?date=AAAAMMGG"` ripetuto deve dare sempre 200.
 - Se le formazioni spariscono ancora: provare `/f` e `/fx` con curl PRIMA di toccare l'app.
+
+## Formazioni: 365Scores tra le fonti (03/12/2026, regola fissa)
+- Ordine in `fxAlt` (e quindi anche quando FotMob non risponde): diretta ufficiale -> (ESPN, PitchAPI, LiveScore, **365Scores**: la prima che ha i due undici) -> diretta probabile -> copia salvata -> ultima formazione dell'archivio. Appena diretta pubblica l'ufficiale, vince lei (il blocco "diretta ufficiale" e' il primo e sovrascrive).
+- 365Scores (`s365Lineups`, partita trovata come per i tiri): `game` -> `homeCompetitor.lineups` {status Confirmed|NotConfirmed, formation, members[{status 1 titolare, 2 panchina, yardFormation{fieldLine,fieldSide 0-100}}]}; nomi/numeri da `members` del gioco. Posti: x = 0.05 + fieldLine*0.008, y = 0.1 + fieldSide*0.008 (verificato su Bayern-Paderborn contro diretta: terzino destro y alto). Senza posti = elenco (`l:1`). Probabile finche' non e' Confirmed o la partita non e' iniziata.
+
