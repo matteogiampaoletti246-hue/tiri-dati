@@ -31,9 +31,14 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CF_ACCOUNT: 344b4f68fd540269085abbf16851253c
           CF_NAMESPACE: 02759a8a953d423dbd19c58fb8241c34
+      - run: python stats_diretta.py
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT: 344b4f68fd540269085abbf16851253c
+          CF_NAMESPACE: 02759a8a953d423dbd19c58fb8241c34
       - run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add stats_pitch.json stats_pitch_stato.json stats_espn.json stats_espn_stato.json
+          git add stats_diretta.json stats_diretta_stato.json stats_pitch.json stats_pitch_stato.json stats_espn.json stats_espn_stato.json
           git diff --staged --quiet || git commit -m "Statistiche partite da PitchAPI"
           for i in 1 2 3 4 5; do git pull --rebase -X theirs && git push && break; sleep $((i*4)); done
