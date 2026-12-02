@@ -113,3 +113,6 @@ Testo completo delle regole fisse di quest'area (indice in CLAUDE.md). Valgono p
 
 ## Controllo FotMob ogni 3 ore
 - `fotmob_controllo.py` + workflow `fotmob_controllo.yml` (cron ogni 3 ore): prova la stessa richiesta normale dell'app e scrive `fotmob_stato.json` (`su`, `da` quando e' cambiato lo stato). Nessun aggiramento dei blocchi. Appena FotMob risponde il worker lo riusa da solo (`FM_DOWN` scade dopo 40 s).
+
+## Colore della pagina competizione = colore della finestra in Home (regola fissa, 02/12/2026)
+- `bannerColors` (`data/matchTint.js`): il banner della pagina competizione usa la stessa tinta della finestra in Home (`matchTint`: top campionati e coppe europee col colore scelto, tutte le altre, coppe nazionali comprese, col colore della bandiera del paese). Coppa Italia = rossa. Una competizione nuova segue da sola.

@@ -195,3 +195,7 @@ Il riquadro "Infortunati" (nativo `PartitaLineups.js`, sito `MatchLineupsPanel.j
 ## Tabellone: squadre passate e slot da decidere (concept C, regola fissa)
 - Nel turno dopo la squadra gia' passata entra con nome e stemma (`bracketLayout.js` sostituisce il segnasegnaposto con il vincitore della sfida).
 - Slot ancora da decidere: stemma diviso a meta' (sinistra di una squadra, destra dell'altra), scritta "Da definire" e le due sigle (`SideTbd` in `Bracket.jsx`). Vale per ogni coppa.
+
+## Formazioni per tutte le partite e foto allenatore (02/12/2026, regola fissa)
+- Con FotMob giu' e nessuna fonte con la formazione (coppe e campionati non coperti da diretta/LiveScore/ESPN: Coppa di Grecia, Albania, Copa del Rey...), il worker (`archLastXI` in `worker/index.js`) costruisce la formazione PROBABILE dall'ultima formazione di ogni squadra nel nostro archivio (`arch/` + `partite/`, stessa competizione, ultima partita finita): modulo e posti dalla posizione FotMob salvata, nessun voto, `ty: lastStarting11`, `luSrc: ultima`. Ogni squadra a parte. Mai inventata.
+- Foto allenatore: le fonti di riserva danno solo il nome ("T. Lieberknecht"): `coachIdOf` (`data/rose.js`) trova l'id FotMob dalla rosa della squadra (rose.json, rosa/) o per cognome+iniziale in tutte le rose; usato da `CoachPill` (sito e nativo).

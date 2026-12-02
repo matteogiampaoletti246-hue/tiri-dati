@@ -696,6 +696,59 @@ async function giorniFind(id) {
   }
   return null;
 }
+// Ultima formazione di una squadra dal NOSTRO archivio (arch/ + partite/, scritti da risultati.py): serve quando nessuna fonte ha la formazione (FotMob 401, coppe e
+// campionati minori non coperti da diretta/LiveScore/ESPN). Dati veri della sua ultima partita finita nella stessa competizione; nessun voto, mai inventata.
+// Posti in campo: ordine dei posizionamenti FotMob (`st`: id, nome, maglia, posizione, voto) e modulo della partita; lato destro = y alto (stessa convenzione di LiveScore).
+const ARCH_MEM = new Map();
+async function archJson(path, gz) {
+  const h = ARCH_MEM.get(path);
+  if (h && Date.now() - h.t < 1800000) return h.p;
+  const p = (async () => {
+    try {
+      const r = await fetch(SITE + path, { cf: { cacheTtl: 1800, cacheEverything: true } });
+      if (!r.ok) return null;
+      return gz ? await new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).json() : await r.json();
+    } catch (e) { return null; }
+  })();
+  ARCH_MEM.delete(path); ARCH_MEM.set(path, { t: Date.now(), p });
+  while (ARCH_MEM.size > 6) ARCH_MEM.delete(ARCH_MEM.keys().next().value);
+  return p;
+}
+async function archLastXI(fm, tid, kickIso) {
+  if (!fm || !tid) return null;
+  const y = new Date(kickIso).getUTCFullYear();
+  const sks = [y + "-" + (y + 1), (y - 1) + "-" + y, String(y), String(y - 1)];
+  for (const sk of sks) {
+    const a = await archJson("arch/" + fm + "/" + sk + ".json", false);
+    if (!a || !Array.isArray(a.fix)) continue;
+    const mine = a.fix.filter((x) => x[6] && (String(x[2]) === String(tid) || String(x[3]) === String(tid)) && String(x[4]) < kickIso).sort((p, q) => String(q[4]).localeCompare(String(p[4])));
+    if (!mine.length) continue;
+    const P = await archJson("partite/" + fm + "/" + sk + ".json.gz", true);
+    if (!P || !P.m) continue;
+    for (const f of mine.slice(0, 4)) {
+      const rec = P.m[String(f[0])];
+      const side = String(f[2]) === String(tid) ? "h" : "a";
+      const L = rec && rec[side];
+      const st = L && L.st;
+      if (!st || st.length !== 11) continue;
+      const gk = st.filter((q) => Number(q[3]) === 11);
+      const rest = st.filter((q) => Number(q[3]) !== 11).sort((p, q) => Number(p[3]) - Number(q[3]));
+      const parts = String(L.f || "").split("-").map(Number);
+      if (gk.length !== 1 || !parts.length || parts.some((n) => !(n > 0)) || parts.reduce((u, v) => u + v, 0) !== 10) continue;
+      const ph2 = (id) => (id ? "https://images.fotmob.com/image_resources/playerimages/" + id + ".png" : null);
+      const row = (q, x, y2) => [q[1], q[2] != null && q[2] !== "" ? (+q[2] || q[2]) : null, x, y2, false, ph2(q[0]), null, q[0], null];
+      const s = [row(gk[0], 0.05, 0.5)];
+      let i = 0;
+      parts.forEach((n, r) => {
+        const x = parts.length === 1 ? 0.5 : 0.25 + r * (0.6 / (parts.length - 1));
+        rest.slice(i, i + n).forEach((q, k) => s.push(row(q, x, 1 - (k + 1) / (n + 1))));
+        i += n;
+      });
+      return { f: L.f, s, b: [], co: null };
+    }
+  }
+  return null;
+}
 // dettaglio partita senza FotMob: stesso formato di /fx (stato, risultato, minuto, eventi, statistiche), senza formazioni
 async function fxAlt(id, q, env) {
   // anche con i nomi in mano si cercano gli id FotMob delle squadre: servono per collegare giocatori e foto
@@ -803,6 +856,14 @@ async function fxAlt(id, q, env) {
     if (!(full(out.h) && full(out.a))) { // ultima formazione completa salvata (memoria o KV): mai "nessuna formazione"
       const pre0 = await fxPreGet(String(id), env).catch(() => null);
       if (pre0 && pre0.lu && fxFull(pre0.lu.h) && fxFull(pre0.lu.a)) { out.h = pre0.lu.h; out.a = pre0.lu.a; out.ty = pre0.lu.ty; out.luSrc = pre0.lu.luSrc; out.luKeep = 1; }
+    }
+    // nessuna fonte ha la formazione (partita non iniziata): formazione PROBABILE = ultima formazione di ogni squadra dal nostro archivio (ogni squadra a parte)
+    if (!g2.started && !g2.finished && !(full(out.h) && full(out.a))) {
+      const fmId = q.fm || ((await giorniFind(id).catch(() => null)) || {}).fm;
+      const [lh, la] = await Promise.all([full(out.h) ? null : archLastXI(fmId, out.hi, iso).catch(() => null), full(out.a) ? null : archLastXI(fmId, out.ai, iso).catch(() => null)]);
+      if (lh) out.h = lh;
+      if (la) out.a = la;
+      if ((lh || la) && full(out.h) && full(out.a) && (!out.ty || out.ty === "unavailable")) { out.ty = "lastStarting11"; out.luSrc = "ultima"; }
     }
     if (out.h || out.a) [out.h, out.a] = await Promise.all([out.h && out.hi ? linkMissing(out.h, out.hi) : out.h, out.a && out.ai ? linkMissing(out.a, out.ai) : out.a]);
   } catch (e) { /* formazioni facoltative: si resta su quanto gia' preso */ }

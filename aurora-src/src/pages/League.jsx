@@ -19,6 +19,7 @@ import { FM_ID, archIndex, seasonLabel, sortSeasons, firstSeasonWithData } from 
 import useDark from '@/hooks/useDark';
 import { RAW } from '@/data/load';
 import { leagueById, initialsOf, leagueTint } from '@/data/leagues';
+import { bannerColors } from '@/data/matchTint';
 import { teamsOf } from '@/data/teams';
 import { matchesForLeague } from '@/data/matches';
 import { EntitySkeleton } from '@/components/PageSkeletons';
@@ -113,7 +114,7 @@ export default function League() {
             {seasonBtn}
           </span>
         }
-        colors={league.colors}
+        colors={bannerColors(league)}
         logoUrl={dark && league.logoDark ? league.logoDark : league.logo}
         logoFilter={dark && !league.logoDark && ['premier-league', 'champions-league', 'ligue-1'].includes(league.id) ? 'brightness(0) invert(1)' : undefined}
         initials={initials}

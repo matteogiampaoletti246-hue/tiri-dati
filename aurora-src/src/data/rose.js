@@ -36,6 +36,22 @@ export const roseOf = (team) => {
   }
   return null;
 };
+// Foto dell'allenatore: l'id FotMob dell'allenatore serve per la foto; le fonti di riserva (diretta.it, ESPN, LiveScore) danno solo il nome ("T. Lieberknecht").
+// Si cerca nella rosa della squadra (rose.json, poi rosa/) e, se la squadra non c'e', per nome in tutte le rose. Cognome uguale e, se c'e', stessa iniziale.
+const coachKey = (n) => { const w = nrm(n).split(' ').filter(Boolean); return { sur: w[w.length - 1] || '', ini: w.length > 1 ? w[0][0] : '' }; };
+const sameCoach = (a, b) => { const x = coachKey(a); const y = coachKey(b); return !!x.sur && x.sur === y.sur && (!x.ini || !y.ini || x.ini === y.ini); };
+let COACHES = null;
+export const coachIdOf = async (team, name) => {
+  if (!name) return null;
+  await loadRose();
+  const r = team ? roseOf(team) : null;
+  if (r && r.ci && sameCoach(r.co, name)) return r.ci;
+  const R = team ? await rosaOf(team).catch(() => null) : null;
+  if (R && R.ci && sameCoach(R.co, name)) return R.ci;
+  if (!COACHES) { COACHES = []; Object.values(DATA || {}).forEach((v) => { if (v && v.ci && v.co) COACHES.push([v.co, v.ci]); }); }
+  const hit = COACHES.filter(([n]) => sameCoach(n, name));
+  return hit.length && new Set(hit.map((h) => h[1])).size === 1 ? hit[0][1] : null;
+};
 // giocatore di una rosa dall'id FotMob
 export const rosePlayer = (fid) => {
   if (!DATA) return null;

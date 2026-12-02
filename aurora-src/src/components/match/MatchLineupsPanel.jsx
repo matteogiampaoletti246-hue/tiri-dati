@@ -18,6 +18,7 @@ import LinePicker from './LinePicker';
 import VoteBadge from './VoteBadge';
 import FlagDot from '@/components/FlagDot';
 import { flagCodeOf } from '@/data/referees';
+import { coachIdOf } from '@/data/rose';
 import { comma } from '@/lib/format';
 import usePullRefresh from '@/hooks/usePullRefresh';
 import { prepareMatch } from '@/data/prepare';
@@ -146,7 +147,17 @@ const tcol = (t) => { const c = t && t.colors && t.colors[0]; return c ? `color-
 
 // Pillola dell'allenatore nei colori della squadra scelta
 function CoachPill({ lineup, team }) {
+  const [cid, setCid] = useState(null);
+  const cname = lineup && lineup.coach;
+  const own = lineup && lineup.coachId;
+  useEffect(() => {
+    let off = false;
+    setCid(null);
+    if (!own && cname) coachIdOf(team, cname).then((i) => { if (!off) setCid(i); }).catch(() => {});
+    return () => { off = true; };
+  }, [own, cname, team && team.id]);
   if (!lineup || !lineup.coach) return null;
+  lineup = own ? lineup : { ...lineup, coachId: cid };
   const c = (team && team.colors) || ['#1B2C4E', '#0E1830'];
   return (
     <div className="flex items-center gap-3 rounded-full py-1.5 pl-1.5 pr-5" style={{ background: `linear-gradient(110deg, ${c[0]}, color-mix(in srgb, ${c[1] || c[0]} 70%, #000))`, boxShadow: '0 6px 18px -10px rgba(0,0,0,.7)' }}>

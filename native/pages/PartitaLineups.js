@@ -17,6 +17,7 @@ import { playerFace } from '@/data/archive';
 import { injuryOf, isOutOn, matchOuts } from '@/data/injuries';
 import { playerReliability, loadPlayerFouls, warmFouls, TOP_STATS } from '@/data/topPlayers';
 import { flagCodeOf } from '@/data/referees';
+import { coachIdOf } from '@/data/rose';
 import { scoreColorSmooth } from '@/lib/calc';
 import { comma } from '@/lib/format';
 import { teamColor } from '@/lib/tint';
@@ -180,7 +181,17 @@ function DualPitch({ C, lh, la, home, away, valOf, match, mvpId, pre, openRoute 
 }
 
 function CoachPill({ C, lineup, team }) {
+  const [cid, setCid] = useState(null);
+  const cname = lineup && lineup.coach;
+  const own = lineup && lineup.coachId;
+  useEffect(() => {
+    let off = false;
+    setCid(null);
+    if (!own && cname) coachIdOf(team, cname).then((i) => { if (!off) setCid(i); }).catch(() => {});
+    return () => { off = true; };
+  }, [own, cname, team && team.id]);
   if (!lineup || !lineup.coach) return null;
+  lineup = own ? lineup : { ...lineup, coachId: cid };
   const c = (team && team.colors) || ['#1B2C4E', '#0E1830'];
   const cc = lineup.coachCc ? flagCodeOf(lineup.coachCc) : '';
   return (
