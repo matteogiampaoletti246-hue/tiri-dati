@@ -232,3 +232,6 @@ Il riquadro "Infortunati" (nativo `PartitaLineups.js`, sito `MatchLineupsPanel.j
 - Altezza in porta: la scala numerica di `outcome.z` NON e' in metri (gol "Low Left" = 1.9, fuori "High Right" = 66.7): si usa `goalDescription` (High/Mid/Low). Larghezza: `outcome.y*0.68`.
 - Scheda del tiro (web `MatchShotMap.jsx`, nativo `native/shared/ShotMap.js`): Esito, Situazione, Tipo di tiro, Zona gol, xG, xGOT e minuto compaiono solo se hanno un dato (mai "Altro", "—", "0,00" o "· '").
 
+
+## Voti in formazione: nomi dei club in diretta.it (02/12/2026)
+- diretta.it scrive i club in italiano (es. "Augusta", "Francoforte"). Senza alias in `CLUB` (`worker/diretta.js`) la partita non si abbina e mancano voti, statistiche giocatori e orologio. Quando una partita ESPN non ha voti, controllare prima `/dldbg?ko=&h=&a=` e aggiungere l'alias del club.
