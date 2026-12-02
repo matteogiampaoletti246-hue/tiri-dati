@@ -2,37 +2,45 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
+import Animated, { useSharedValue, useAnimatedStyle, useAnimatedProps, useAnimatedReaction, withTiming, interpolateColor, runOnJS, Easing } from 'react-native-reanimated';
 import { comma, num } from '@/lib/format';
 import { fmtLine, fmtPct, scoreColorSmooth } from '@/lib/calc';
 
 const R = 46; const CIRC = 2 * Math.PI * R;
 
+const ACirc = Animated.createAnimatedComponent(Circle);
+// Anello e barre girano sul thread dell'interfaccia (un solo valore condiviso); solo il numero si aggiorna dal JS, a ~20 fotogrammi al secondo,
+// cosi' la pagina non si blocca mentre la scheda si riempie (02/12/2026).
 function Gauge({ C, score, bars, verdict }) {
   const has = score !== null && score !== undefined && !Number.isNaN(score);
   const target = has ? Math.max(0, Math.min(10, score)) : 0;
+  const p = useSharedValue(0);
   const [shown, setShown] = useState(0);
-  const cur = useRef(0); const raf = useRef(0); const seen = useRef(false);
+  const seen = useRef(false);
+  const lastT = useRef(0);
+  const colFrom = useRef(scoreColorSmooth(0));
+  const col = useSharedValue(0);
+  const [cols, setCols] = useState([scoreColorSmooth(0), scoreColorSmooth(0)]);
   useEffect(() => {
-    cancelAnimationFrame(raf.current);
-    const from = cur.current; const dur = seen.current ? 450 : 1500; seen.current = true;
-    const t0 = Date.now();
-    const step = () => {
-      const k = Math.min(1, (Date.now() - t0) / dur); const e = 1 - Math.pow(1 - k, 3);
-      cur.current = from + (target - from) * e; setShown(cur.current);
-      if (k < 1) raf.current = requestAnimationFrame(step);
-    };
-    raf.current = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(raf.current);
-  }, [target]);
+    const dur = seen.current ? 350 : 800; seen.current = true;
+    setCols([colFrom.current, scoreColorSmooth(target)]);
+    colFrom.current = scoreColorSmooth(target);
+    col.value = 0; col.value = withTiming(1, { duration: dur, easing: Easing.out(Easing.cubic) });
+    p.value = withTiming(target, { duration: dur, easing: Easing.out(Easing.cubic) });
+  }, [target]); // eslint-disable-line react-hooks/exhaustive-deps
+  useAnimatedReaction(() => p.value, (v) => {
+    const k = Math.round(v * 100);
+    if (k !== lastT.current) { lastT.current = k; runOnJS(setShown)(v); }
+  });
+  const ringProps = useAnimatedProps(() => ({ strokeDashoffset: CIRC * (1 - Math.max(0, Math.min(1, p.value / 10))), stroke: interpolateColor(col.value, [0, 1], cols) }), [cols]);
   const color = has ? scoreColorSmooth(shown) : C.ink3;
-  const prog = target > 0 ? Math.min(1, shown / target) : 0;
   return (
     <View>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 20 }}>
         <View style={{ width: 132, height: 132 }}>
           <Svg width={132} height={132} viewBox="0 0 120 120" style={{ transform: [{ rotate: '-90deg' }] }}>
             <Circle cx="60" cy="60" r={R} fill="none" stroke={C.hair} strokeWidth="9" />
-            <Circle cx="60" cy="60" r={R} fill="none" stroke={color} strokeWidth="9" strokeLinecap="round" strokeDasharray={`${CIRC}`} strokeDashoffset={CIRC * (1 - Math.max(0, Math.min(1, shown / 10)))} />
+            <ACirc cx="60" cy="60" r={R} fill="none" strokeWidth="9" strokeLinecap="round" strokeDasharray={`${CIRC}`} animatedProps={ringProps} />
           </Svg>
           <View style={[StyleSheet.absoluteFill, { alignItems: 'center', justifyContent: 'center' }]}>
             <Text style={{ color, fontSize: 34, fontWeight: '800', fontVariant: ['tabular-nums'] }}>{has ? comma(shown, 2) : '—'}</Text>
@@ -41,12 +49,7 @@ function Gauge({ C, score, bars, verdict }) {
         </View>
         <View style={{ flex: 1, gap: 12 }}>
           {bars.map((b) => (
-            <View key={b.label}>
-              <Text style={{ color: C.ink3, fontSize: 11 }}>{b.label}</Text>
-              <View style={{ height: 6, borderRadius: 3, backgroundColor: C.hair, marginTop: 4, overflow: 'hidden' }}>
-                <View style={{ height: 6, borderRadius: 3, width: `${Math.max(0, Math.min(1, b.value)) * prog * 100}%`, backgroundColor: scoreColorSmooth(b.value * 10 * prog) }} />
-              </View>
-            </View>
+            <GBar key={b.label} C={C} b={b} p={p} target={target} />
           ))}
         </View>
       </View>
@@ -56,6 +59,18 @@ function Gauge({ C, score, bars, verdict }) {
           {verdict.right ? <Text style={{ color, fontSize: 14, fontWeight: '700' }}>{verdict.right}</Text> : null}
         </View>
       ) : null}
+    </View>
+  );
+}
+
+function GBar({ C, b, p, target }) {
+  const w = useAnimatedStyle(() => ({ width: `${Math.max(0, Math.min(1, b.value)) * (target > 0 ? Math.min(1, p.value / target) : 0) * 100}%` }), [b.value, target]);
+  return (
+    <View>
+      <Text style={{ color: C.ink3, fontSize: 11 }}>{b.label}</Text>
+      <View style={{ height: 6, borderRadius: 3, backgroundColor: C.hair, marginTop: 4, overflow: 'hidden' }}>
+        <Animated.View style={[{ height: 6, borderRadius: 3, backgroundColor: scoreColorSmooth(b.value * 10) }, w]} />
+      </View>
     </View>
   );
 }

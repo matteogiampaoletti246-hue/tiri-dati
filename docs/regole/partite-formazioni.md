@@ -199,3 +199,7 @@ Il riquadro "Infortunati" (nativo `PartitaLineups.js`, sito `MatchLineupsPanel.j
 ## Formazioni per tutte le partite e foto allenatore (02/12/2026, regola fissa)
 - Con FotMob giu' e nessuna fonte con la formazione (coppe e campionati non coperti da diretta/LiveScore/ESPN: Coppa di Grecia, Albania, Copa del Rey...), il worker (`archLastXI` in `worker/index.js`) costruisce la formazione PROBABILE dall'ultima formazione di ogni squadra nel nostro archivio (`arch/` + `partite/`, stessa competizione, ultima partita finita): modulo e posti dalla posizione FotMob salvata, nessun voto, `ty: lastStarting11`, `luSrc: ultima`. Ogni squadra a parte. Mai inventata.
 - Foto allenatore: le fonti di riserva danno solo il nome ("T. Lieberknecht"): `coachIdOf` (`data/rose.js`) trova l'id FotMob dalla rosa della squadra (rose.json, rosa/) o per cognome+iniziale in tutte le rose; usato da `CoachPill` (sito e nativo).
+
+## Formazioni probabili: diretta.it prima (02/12/2026)
+- In `fxAlt` la probabile di diretta.it ha la precedenza su ESPN/PitchAPI/LiveScore/ultima formazione; ufficiali dalla prima fonte che le mostra.
+- Una copia `pre-err` vecchia si usa solo se ha meno di 30 min, altrimenti `altGo`. Probabili riletti ogni 30 min (`EARLY_MS`), poi ogni 2 s dalla finestra di 1h26 prima del calcio d'inizio. Diagnosi: rotta `/dldbg`. FotMob risponde 401 al worker dal 1/12/2026.

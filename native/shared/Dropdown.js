@@ -38,20 +38,20 @@ export default function Dropdown({ C, options, value, onChange, side = 'right', 
     if (busy.current) return;
     busy.current = true;
     setPicked(kOf(o));
-    fl.value = withTiming(1, { duration: 175 });
+    fl.value = withTiming(1, { duration: 110 });
     // 450 ms: la tendina si ripiega e il velo si schiarisce
-    setTimeout(() => { cl.value = withTiming(1, { duration: 275, easing: INOUT }); sc.value = withTiming(0, { duration: 175 }); }, 225);
+    setTimeout(() => { cl.value = withTiming(1, { duration: 170, easing: INOUT }); sc.value = withTiming(0, { duration: 110 }); }, 120);
     // 750 ms: il tasto si gira (a 90 gradi cambia la voce, poi torna con una molla)
-    setTimeout(() => { flip.value = withSequence(withTiming(90, { duration: 175, easing: Easing.in(Easing.quad) }), withTiming(-90, { duration: 0 }), withSpring(0, { damping: 17, stiffness: 560, mass: 0.9 })); }, 375);
-    setTimeout(() => { close(); }, 510);
+    setTimeout(() => { flip.value = withSequence(withTiming(90, { duration: 110, easing: Easing.in(Easing.quad) }), withTiming(-90, { duration: 0 }), withSpring(0, { damping: 17, stiffness: 560, mass: 0.9 })); }, 200);
+    setTimeout(() => { close(); }, 290);
     setTimeout(() => {
       setOv(o);
       startTransition(() => onChange(kOf(o)));
       cancelAnimation(flash); cancelAnimation(glow);
-      flash.value = 0.45; flash.value = withTiming(0, { duration: 400 });
-      glow.value = 0; glow.value = withDelay(50, withTiming(1, { duration: 500 }));
-    }, 550);
-    setTimeout(() => { busy.current = false; }, 850);
+      flash.value = 0.45; flash.value = withTiming(0, { duration: 300 });
+      glow.value = 0; glow.value = withDelay(30, withTiming(1, { duration: 380 }));
+    }, 310);
+    setTimeout(() => { busy.current = false; }, 480);
   };
   const rich = options.some((o) => okHex(o.color));
   const wid = fill && pos ? Math.max(pos.w, minWidth || 0, rich ? 270 : 200) : Math.max(width, minWidth || 0);
@@ -98,13 +98,13 @@ export default function Dropdown({ C, options, value, onChange, side = 'right', 
         <Pressable style={{ flex: 1 }} onPress={close}>
           <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: C.scrim }, scrimSt]} />
           {pos ? (
-            <Animated.View entering={FadeIn.duration(140)} exiting={FadeOut.duration(100)} style={{ position: 'absolute', left, top, width: wid, shadowColor: '#000', shadowOpacity: 0.4, shadowRadius: 22, shadowOffset: { width: 0, height: 12 }, elevation: 12 }}>
+            <Animated.View entering={FadeIn.duration(90)} exiting={FadeOut.duration(100)} style={{ position: 'absolute', left, top, width: wid, shadowColor: '#000', shadowOpacity: 0.4, shadowRadius: 22, shadowOffset: { width: 0, height: 12 }, elevation: 12 }}>
               <Animated.View style={listSt}>
               <RingBox C={C} radius={24} plain style={{ height: listH }} innerStyle={{ backgroundColor: C.sheet }}>
                 <ScrollView showsVerticalScrollIndicator={false} bounces={false} contentContainerStyle={{ padding: 6 }}>
                   {options.map((o, i) => {
                     // concept A "Cascata": le voci scendono una dopo l'altra (dal basso se la tendina si apre verso l'alto)
-                    const cas = (node) => <Animated.View key={String(kOf(o))} entering={(up ? FadeInDown : FadeInUp).delay(40 + Math.min(i, 9) * 32).duration(240)}>{node}</Animated.View>;
+                    const cas = (node) => <Animated.View key={String(kOf(o))} entering={(up ? FadeInDown : FadeInUp).delay(Math.min(i, 5) * 16).duration(140)}>{node}</Animated.View>;
                     const on = picked != null ? kOf(o) === picked : !!cur && kOf(o) === kOf(cur);
                     if (rich && okHex(o.color)) {
                       const [c0, c1] = legible(o.color, okHex(o.color2) || o.color);

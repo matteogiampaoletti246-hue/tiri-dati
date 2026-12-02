@@ -5,10 +5,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import Animated, { useSharedValue, useAnimatedStyle, withTiming, withSpring, withDelay, cancelAnimation, Easing } from 'react-native-reanimated';
+import Animated, { useSharedValue, useAnimatedStyle, withTiming, withDelay, cancelAnimation, Easing } from 'react-native-reanimated';
 
 const PH = 62; // altezza della riga "Cerca e seleziona"
-const GROW = Easing.bezier(0.3, 1.25, 0.5, 1);
 const OUT = Easing.bezier(0.2, 0.8, 0.2, 1);
 
 export default function BannerMorph({ C, color, k, ready, still, children }) {
@@ -38,14 +37,14 @@ export default function BannerMorph({ C, color, k, ready, still, children }) {
     if (!ready || started.current || lastK.current !== k) return undefined;
     const to = setTimeout(() => {
       started.current = true;
-      if (!had.current) { cancelAnimation(g); g.value = 0; g.value = withTiming(1, { duration: 900, easing: GROW }); had.current = true; }
-      bg.value = withDelay(200, withTiming(1, { duration: 800 }));
-      ring.value = withDelay(400, withTiming(1, { duration: 1500 }));
-      face.value = withDelay(400, withSpring(1, { damping: 11, stiffness: 150, mass: 0.9 }));
-      n1.value = withDelay(650, withTiming(1, { duration: 650, easing: OUT }));
-      n2.value = withDelay(780, withTiming(1, { duration: 650, easing: OUT }));
-      chg.value = withDelay(950, withSpring(1, { damping: 10, stiffness: 200, mass: 0.8 }));
-      nxt.value = withDelay(850, withTiming(1, { duration: 750, easing: OUT }));
+      if (!had.current) { cancelAnimation(g); g.value = 0; g.value = withTiming(1, { duration: 420, easing: OUT }); had.current = true; }
+      bg.value = withDelay(80, withTiming(1, { duration: 380 }));
+      ring.value = withDelay(160, withTiming(1, { duration: 650 }));
+      face.value = withDelay(160, withTiming(1, { duration: 380, easing: OUT }));
+      n1.value = withDelay(260, withTiming(1, { duration: 340, easing: OUT }));
+      n2.value = withDelay(320, withTiming(1, { duration: 340, easing: OUT }));
+      chg.value = withDelay(380, withTiming(1, { duration: 300, easing: OUT }));
+      nxt.value = withDelay(340, withTiming(1, { duration: 360, easing: OUT }));
     }, Math.max(0, 150 - (Date.now() - tK.current)));
     return () => clearTimeout(to);
   }, [ready, k]); // eslint-disable-line react-hooks/exhaustive-deps
