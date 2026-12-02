@@ -237,4 +237,4 @@ Il riquadro "Infortunati" (nativo `PartitaLineups.js`, sito `MatchLineupsPanel.j
 - diretta.it scrive i club in italiano (es. "Augusta", "Francoforte"). Senza alias in `CLUB` (`worker/diretta.js`) la partita non si abbina e mancano voti, statistiche giocatori e orologio. Quando una partita ESPN non ha voti, controllare prima `/dldbg?ko=&h=&a=` e aggiungere l'alias del club.
 
 ## Mappa tiri: filtro 1° / 2° tempo (02/12/2026)
-- Il filtro usa `period` del tiro; le fonti di riserva non lo danno, quindi in `data/fotmob.js` si ricava dal minuto (<=45 = 1T, 46-90 = 2T). Senza minuto il tiro resta solo in "Totale".
+- Il filtro usa `period` del tiro (FotMob: "FirstHalf"/"SecondHalf"; ESPN/365Scores: 1/2, convertito); le fonti di riserva non lo danno, quindi in `data/fotmob.js` si ricava dal minuto (<=45 = 1T, 46-90 = 2T). Senza minuto il tiro resta solo in "Totale".

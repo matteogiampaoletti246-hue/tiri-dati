@@ -215,7 +215,7 @@ export function mapShots(sh, hi) {
     xg: s[13] || 0,
     xgot: s[14] || 0,
     // fonti senza il campo periodo (365Scores, LiveScore, ESPN): si ricava dal minuto, il recupero del 1T (45+x) resta nel 1T; senza minuto resta vuoto
-    period: s[18] || (s[0] == null ? null : s[0] <= 45 ? 'FirstHalf' : s[0] <= 90 ? 'SecondHalf' : null),
+    period: s[18] === 1 || s[18] === '1' ? 'FirstHalf' : s[18] === 2 || s[18] === '2' ? 'SecondHalf' : typeof s[18] === 'string' && s[18] ? s[18] : (s[0] == null ? null : s[0] <= 45 ? 'FirstHalf' : s[0] <= 90 ? 'SecondHalf' : null),
     // autogol: il tiro e' registrato a favore del difensore ma sta nella sua area, non e' un tiro della squadra
     own: !!s[17] || (OUT[s[6]] === 'Gol' && s[4] != null && s[4] < 30),
     px: s[4],
