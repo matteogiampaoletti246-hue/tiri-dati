@@ -32,8 +32,11 @@ const jget0 = async (url) => {
 // worker occupato (503, errore 1102 di Cloudflare): un secondo tentativo dopo 0,8 s invece di restare senza formazione (18/11/2026)
 const jget = async (url) => {
   try { return await jget0(url); } catch (e) {
-    if (!/^(50[0-4]|timeout)$/.test(String(e && e.message))) throw e; // anche 500/502/504 e attesa scaduta: un secondo tentativo
-    await new Promise((ok) => setTimeout(ok, 800));
+    if (!/^(50[0-4]|timeout)$/.test(String(e && e.message))) throw e; // anche 500/502/504 e attesa scaduta: altri tentativi (03/12/2026: /f dava 503 una volta su due)
+    for (let i = 1; i <= 3; i += 1) {
+      await new Promise((ok) => setTimeout(ok, 500 * i));
+      try { return await jget0(url); } catch (e2) { if (i === 3 || !/^(50[0-4]|timeout)$/.test(String(e2 && e2.message))) throw e2; }
+    }
     return jget0(url);
   }
 };

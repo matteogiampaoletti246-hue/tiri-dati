@@ -240,6 +240,7 @@ function fmTeam(tid) {
 const LINKED = new Map();
 const FXLIVE = new Map(); // /fx delle partite live: 1 secondo (tanti telefoni che chiedono ogni secondo = un solo calcolo), al massimo 100
 const PHMEM = new Map(); // /pf: i 100 pezzi idx:ph/<n> (capienza fissa: al massimo 100, uno per resto), 1 ora
+const FBDAY = new Map(); // /f con FotMob giu': elenco del giorno da diretta.it, 10 secondi (al massimo 30)
 const FXMEM = new Map(); // /fx delle partite lontane dal fischio: 5 minuti, al massimo 300
 // /fx delle partite non iniziate con le due formazioni (22/11/2026): ultima risposta completa, in memoria (al massimo 300) e in KV `idx:fxpre/<id>`
 // (scadenza 8 giorni, mai nel repository). KV si scrive solo quando la formazione cambia o ogni 30 minuti (poche scritture al giorno).
@@ -1848,8 +1849,17 @@ export default {
         }
         if (!j) { // FotMob non risponde (1/12/2026: 401): elenco del giorno da diretta.it, stesso formato; torna FotMob appena risponde
           const all = u.searchParams.get("all") === "1";
+          // 03/12/2026: questo ramo costa CPU (feed di diretta + abbinamenti) e a volte superava il limite del worker (errore 1102 / 503 una volta su due):
+          // senza l'elenco del giorno l'app non trovava l'id FotMob e la scheda Formazioni di TUTTE le partite restava vuota. Risposta condivisa 10 s (cache del colo) e in memoria.
+          const fbKey = new Request("https://fbday.cache/" + dt + (all ? "?all=1" : ""));
+          const memo = FBDAY.get(dt + (all ? "a" : ""));
+          if (memo && Date.now() - memo.t < 10000) return new Response(memo.b, { headers: cors(req, { "Cache-Control": "public, max-age=3", "X-F-Cache": "mem" }) });
+          try { const ch = await caches.default.match(fbKey); if (ch) { const b = await ch.text(); return new Response(b, { headers: cors(req, { "Cache-Control": "public, max-age=3", "X-F-Cache": "colo" }) }); } } catch (e) { /* cache facoltativa */ }
           const fb = (await fbDayList(dt)).filter((x) => all || OK.includes(x.l));
-          return new Response(JSON.stringify({ t: Date.now(), m: fb, fb: 1 }), { headers: cors(req, { "Cache-Control": "public, max-age=3" }) });
+          const fbBody = JSON.stringify({ t: Date.now(), m: fb, fb: 1 });
+          FBDAY.set(dt + (all ? "a" : ""), { t: Date.now(), b: fbBody }); while (FBDAY.size > 30) FBDAY.delete(FBDAY.keys().next().value);
+          { const put = caches.default.put(fbKey, new Response(fbBody, { headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=10" } })).catch(() => {}); if (ctx && ctx.waitUntil) ctx.waitUntil(put); }
+          return new Response(fbBody, { headers: cors(req, { "Cache-Control": "public, max-age=3" }) });
         }
         const m = [];
         // ?all=1 (22/11/2026): tutte le competizioni del giorno in una risposta sola. La Home nativa lo usa al posto di una richiesta /fx per partita

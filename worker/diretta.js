@@ -48,7 +48,17 @@ const CLUB = [[/\bmunich\b/g, "monaco"], [/\b(cologne|koln)\b/g, "colonia"], [/\
   [/\bnuremberg\b/g, "norimberga"], [/\bstuttgart\b/g, "stoccarda"], [/\bdresden\b/g, "dresda"], [/\bbrunswick\b/g, "braunschweig"], [/\bmoenchengladbach\b/g, "monchengladbach"], [/\bglasgow\b/g, "glasgow"],
   [/\baugsburg\b/g, "augusta"], [/\bfrankfurt\b/g, "francoforte"], [/\bhamburg(er)?\b/g, "amburgo"], [/\bmainz\b/g, "magonza"], [/\bfreiburg\b/g, "friburgo"], [/\bleipzig\b/g, "lipsia"], [/\bbremen\b/g, "brema"], [/\bunited\b/g, "utd"], [/\batletico\b/g, "atl"], [/\bathletic club\b/g, "athletic bilbao"], [/\bparis saint germain\b/g, "psg"], [/\bparis sg\b/g, "psg"]];
 const NOISE = new Set(["fc", "cf", "afc", "sc", "ac", "sv", "fk", "sk", "bk", "if", "ik", "ssc", "us", "ss", "cd", "ud", "rc", "vfl", "vfb", "tsg", "bsc", "1", "de", "the"]);
+const CANON_MEM = new Map(); // canon() e bigrammi si ripetono migliaia di volte per giro (abbinamento partite): memoria a capienza fissa (03/12/2026, errore 1102 = limite CPU del worker)
 export function canon(name) {
+  const k0 = String(name == null ? '' : name);
+  const hit = CANON_MEM.get(k0);
+  if (hit !== undefined) return hit;
+  const v = canon0(k0);
+  if (CANON_MEM.size >= 4000) CANON_MEM.delete(CANON_MEM.keys().next().value);
+  CANON_MEM.set(k0, v);
+  return v;
+}
+function canon0(name) {
   let s = norm(name);
   s = s.replace(/\b(women|woman|w|ladies|femminile|fem)\b$/, "d");
   const whole = s.replace(/ (u ?\d\d)$/, "");
@@ -58,7 +68,9 @@ export function canon(name) {
   s = s.split(" ").filter((t) => t && !NOISE.has(t)).join(" ");
   return s;
 }
-const bigrams = (s) => { const t = s.replace(/ /g, ""); const m = new Map(); for (let i = 0; i < t.length - 1; i++) { const g = t.slice(i, i + 2); m.set(g, (m.get(g) || 0) + 1); } return m; };
+const BG_MEM = new Map();
+const bigrams = (s) => { const h = BG_MEM.get(s); if (h) return h; const m = bigrams0(s); if (BG_MEM.size >= 4000) BG_MEM.delete(BG_MEM.keys().next().value); BG_MEM.set(s, m); return m; };
+const bigrams0 = (s) => { const t = s.replace(/ /g, ""); const m = new Map(); for (let i = 0; i < t.length - 1; i++) { const g = t.slice(i, i + 2); m.set(g, (m.get(g) || 0) + 1); } return m; };
 export function sim(a, b) {
   const x = canon(a), y = canon(b);
   if (!x || !y) return 0;
