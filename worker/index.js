@@ -1972,6 +1972,12 @@ export default {
         }
         return new Response(JSON.stringify(out, null, 1), { headers: cors(req, { "Cache-Control": "no-store" }) });
       }
+      if (u.pathname === "/lsraw") { // diagnosi LiveScore: ?p=statistics/soccer/<Eid>
+        const pp = String(u.searchParams.get("p") || "");
+        if (!/^(statistics|incidents|lineups)\/soccer\/\d+$/.test(pp)) return new Response("{}", { status: 400, headers: cors(req) });
+        const o = await lsGet(LSB + pp + "?locale=en", 5);
+        return new Response(JSON.stringify(o), { headers: cors(req, { "Cache-Control": "no-store" }) });
+      }
       if (u.pathname === "/dldbg") { // diagnosi diretta.it: ?ko=<ISO>&h=<casa FotMob>&a=<ospite FotMob>[&mid=<id diretta>]
         const o = await dlDebug(u.searchParams.get("ko") || "", u.searchParams.get("h") || "", u.searchParams.get("a") || "", u.searchParams.get("mid") || null);
         return new Response(JSON.stringify(o, null, 1), { headers: cors(req, { "Cache-Control": "no-store" }) });
