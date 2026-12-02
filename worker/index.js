@@ -1177,7 +1177,13 @@ async function s365Shots(out, startIso, hn, an) {
     const r1 = (v) => Math.round(v * 10) / 10;
     let bx = null, by = null, gy = null, gz = null;
     if (tipo === "Blocked") { if (typeof oc.x === "number" && typeof oc.y === "number") { bx = r1(Math.min(105, oc.x * 1.05)); by = r1(oc.y * 0.68); } }
-    else if (typeof oc.y === "number") { gy = Math.round(oc.y * 0.68 * 100) / 100; gz = typeof oc.z === "number" ? oc.z : null; if (gz == null) gy = null; }
+    else if (typeof oc.y === "number") {
+      gy = Math.round(oc.y * 0.68 * 100) / 100;
+      // altezza: in metri per i gol (es. 1.9); per i tiri fuori la fonte usa un'altra scala (es. 66.7): si usa la sua descrizione (High/Mid/Low)
+      const gd = String(e.goalDescription || "").toLowerCase();
+      gz = typeof oc.z === "number" && oc.z <= 4.5 ? oc.z : /high|top|over/.test(gd) ? 3.0 : /low|bottom/.test(gd) ? 0.4 : /mid|centre|center/.test(gd) ? 1.2 : null;
+      if (gz == null) gy = null;
+    }
     rows.push({ e, row: [mt ? +mt[1] : null, mt && mt[2] ? +mt[2] : null, home ? out.hi : out.ai, lp ? lp[0] : raw, r1(Math.min(105, e.side * 1.05)), r1(e.line * 0.68), tipo, tipo === "Blocked" ? 1 : 0, inP, bx, by, gy, gz, f(e.xg), f(e.xgot), body, null, 0, null] });
   });
   if (!rows.length) return null;
