@@ -320,3 +320,7 @@ Come nel sito: il filtro delle linee (`Segmented fit pad={10}`) prende lo spazio
 ## App nativa: scorrimento verticale sempre libero (regola fissa, 30/11/2026)
 - I gesti laterali (giorni della Home in `App.js`, schede `SwipeBodyN`, giorni `DayNav`) sono a attivazione manuale e cedono subito allo scorrimento: `fail` appena il dito va piu' in verticale che di lato (>8 px), `activate` solo se il movimento e' orizzontale (>1,6 volte il verticale). Prima 10-12 px di deriva laterale entro 14-28 px verticali bloccavano la pagina.
 - Tendina Competizione del Calcolatore (`Select` in `pages/CalcPlayer.js`): dentro il cerchio bianco il logo e' la versione originale per sfondo chiaro (Champions, Europa League, Premier... scuri), mai bianca; sulla pillola scura resta la versione chiara.
+
+## Ritorno dal background: tocco subito (regola fissa, 02/12/2026)
+- `justResumed()` (`shared/resume.js`) riconosce il ritorno anche col battito: se il thread JS e' rimasto fermo >1,5 s (app sospesa) vale come ritorno, senza aspettare l'evento `active` (i timer scaduti scattano al risveglio e prima partivano per primi, a tocco morto).
+- `memoryWarning` entro i primi 2,5 s dal ritorno NON svuota la cache immagini: l'avviso arriva al rientro (memoria presa dall'altra app) e svuotare faceva ricaricare tutti gli stemmi proprio mentre l'utente tocca. Fuori da quella finestra (e dopo 10 minuti) lo svuotamento resta.

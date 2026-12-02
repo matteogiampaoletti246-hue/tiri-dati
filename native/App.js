@@ -1409,7 +1409,7 @@ function Screen({ onTheme, onReset, themePref }) {
       edgeOn.value = 0; setEpoch((n) => n + 1); // gesti ricreati: dopo il background un gesto fermo a meta' lasciava lo scroll vivo e i tasti morti
       if (gap > 10 * 60 * 1000) { try { Image.clearMemoryCache(); } catch (e) { /* ignora */ } if (onReset) onReset(); }
     });
-    const mw = AppState.addEventListener('memoryWarning', () => { try { Image.clearMemoryCache(); } catch (e) { /* ignora */ } });
+    const mw = AppState.addEventListener('memoryWarning', () => { if (justResumed()) return; /* l'avviso arriva al rientro (memoria presa dall'altra app, ora libera): svuotare ora faceva ricaricare tutti gli stemmi a tocco morto */ try { Image.clearMemoryCache(); } catch (e) { /* ignora */ } });
     return () => { sub.remove(); mw.remove(); };
   }, [onReset, edgeOn]);
   const finishTab = useCallback((p) => { tsOn.value = 0; ts.value = 0; stackN.value = 1; setNatStack([p]); }, [tsOn, ts, stackN]);
