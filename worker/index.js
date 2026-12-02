@@ -27,6 +27,8 @@ const lsFlat = (o, acc) => {
   else if (o && typeof o === "object") { if (o.IT != null) acc.push(o); Object.values(o).forEach((v) => (v && typeof v === "object") && lsFlat(v, acc)); }
   return acc;
 };
+// id FotMob di una squadra LiveScore: dal nome del badge (enet/<id>.png) oppure da Pids["1"] (badge senza id nel nome, es. RB Leipzig)
+const lsIds = (t) => { const q = (t || [{}])[0] || {}; const r = []; const m = String(q.Img || "").match(/enet\/(\d+)\.png/); if (m) r.push(+m[1]); ((q.Pids || {})["1"] || []).forEach((v) => { if (/^\d+$/.test(String(v))) r.push(+v); }); return r; };
 async function lsMerge(out, startIso) {
   try {
     if (!out.hi || !out.ai) return;
@@ -40,8 +42,7 @@ async function lsMerge(out, startIso) {
     let ev0 = null;
     for (const st of day.Stages || []) {
       for (const x of st.Events || []) {
-        const a = ((x.T1 || [{}])[0].Img || "").match(/enet\/(\d+)\.png/), b = ((x.T2 || [{}])[0].Img || "").match(/enet\/(\d+)\.png/);
-        if (a && b && +a[1] === +out.hi && +b[1] === +out.ai) { ev0 = x; break; }
+        if (lsIds(x.T1).includes(+out.hi) && lsIds(x.T2).includes(+out.ai)) { ev0 = x; break; }
       }
       if (ev0) break;
     }
@@ -425,8 +426,7 @@ async function lsLineups(out, startIso, started) {
       const day = await lsGet(LSB + "date/soccer/" + ymd + "/1?countryCode=GB&locale=en&MD=1", 60);
       for (const st of (day && day.Stages) || []) {
         for (const x of st.Events || []) {
-          const a = ((x.T1 || [{}])[0].Img || "").match(/enet\/(\d+)\.png/), b = ((x.T2 || [{}])[0].Img || "").match(/enet\/(\d+)\.png/);
-          if (a && b && +a[1] === +out.hi && +b[1] === +out.ai) { eid = x.Eid; break; }
+          if (lsIds(x.T1).includes(+out.hi) && lsIds(x.T2).includes(+out.ai)) { eid = x.Eid; break; }
         }
         if (eid) break;
       }
@@ -1089,8 +1089,7 @@ async function lsShots(out, startIso, getSm) {
     const day = await lsGet(LSB + "date/soccer/" + ymd + "/1?countryCode=GB&locale=en&MD=1", 60);
     for (const st of (day && day.Stages) || []) {
       for (const x of st.Events || []) {
-        const a = ((x.T1 || [{}])[0].Img || "").match(/enet\/(\d+)\.png/), b = ((x.T2 || [{}])[0].Img || "").match(/enet\/(\d+)\.png/);
-        if (a && b && +a[1] === +out.hi && +b[1] === +out.ai) { eid = x.Eid; break; }
+        if (lsIds(x.T1).includes(+out.hi) && lsIds(x.T2).includes(+out.ai)) { eid = x.Eid; break; }
       }
       if (eid) break;
     }
