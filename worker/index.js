@@ -1037,6 +1037,45 @@ async function dlPlayerStats(out, g2, stt, id) {
   if (Object.keys(pl).length) { out.pl = pl; out.plSrc = "diretta"; }
 }
 
+// Classifica di riserva quando FotMob non risponde (02/12/2026): stesse righe e stessi gruppi della tabella archiviata (arch/<fm>/<stagione in corso>.json),
+// ma i numeri (partite, V/N/P, gol, punti) si ricalcolano dai risultati finiti del calendario (aggiornati dalle altre fonti). Zone e colori restano legati alla posizione.
+const RAW = "https://raw.githubusercontent.com/matteogiampaoletti246-hue/tiri-dati/main/";
+async function ltFallback(id) {
+  const jget = async (path) => { const r = await fetch(RAW + path, { cf: { cacheTtl: 120, cacheEverything: true } }); if (!r.ok) throw new Error("raw " + r.status); return r.json(); };
+  const idx = await jget("arch/index.json");
+  const e = idx[id];
+  if (!e || !e.s || !e.s.length) return null;
+  const a = await jget("arch/" + id + "/" + e.s[0] + ".json");
+  const tabs = a.groups && a.groups.length ? a.groups.map((g) => ({ n: g.n || "", t: g.table })) : a.table ? [{ n: "", t: a.table }] : [];
+  if (!tabs.length) return null;
+  const fin = (a.fix || []).map((f) => { const m = /^(\d+)\s*-\s*(\d+)$/.exec(String(f[5] || "")); return f[6] && !f[8] && m ? { h: String(f[2]), a: String(f[3]), hs: +m[1], as: +m[2] } : null; }).filter(Boolean);
+  const groups = tabs.map((g) => {
+    const t = {};
+    ["all", "home", "away"].forEach((md) => {
+      const base = (g.t && g.t[md]) || (g.t && g.t.all) || [];
+      const ids = new Set((g.t.all || []).map((r) => String(r.id)));
+      const by = {};
+      base.forEach((r) => { by[String(r.id)] = { ...r, played: 0, wins: 0, draws: 0, losses: 0, gf: 0, ga: 0, pts: 0 }; });
+      fin.forEach((m) => {
+        if (!ids.has(m.h) || !ids.has(m.a)) return;
+        [[m.h, m.hs, m.as, true], [m.a, m.as, m.hs, false]].forEach(([tid, us, them, home]) => {
+          if ((md === "home" && !home) || (md === "away" && home)) return;
+          const r = by[tid]; if (!r) return;
+          r.played++; r.gf += us; r.ga += them;
+          if (us > them) { r.wins++; r.pts += 3; } else if (us === them) { r.draws++; r.pts += 1; } else r.losses++;
+        });
+      });
+      const rows = Object.values(by);
+      rows.forEach((r) => { if (md === "all" && r.deduction && r.deduction.amount) r.pts -= Number(r.deduction.amount) || 0; r.scoresStr = r.gf + "-" + r.ga; r.goalConDiff = r.gf - r.ga; });
+      const zones = base.slice().sort((x, y) => (x.idx || 0) - (y.idx || 0)).map((r) => r.qualColor);
+      rows.sort((x, y) => y.pts - x.pts || y.goalConDiff - x.goalConDiff || y.gf - x.gf || (x.idx || 0) - (y.idx || 0));
+      t[md] = rows.map((r, i) => { const o = { id: r.id, name: r.name, shortName: r.shortName, idx: i + 1, played: r.played, wins: r.wins, draws: r.draws, losses: r.losses, scoresStr: r.scoresStr, goalConDiff: r.goalConDiff, pts: r.pts, qualColor: zones[i] }; if (r.deduction) o.deduction = r.deduction; if (r.pageUrl) o.pageUrl = r.pageUrl; return o; });
+    });
+    return { n: g.n, t, live: [] };
+  });
+  return { t: Date.now(), groups, live: [], src: "archivio" };
+}
+
 export default {
   async fetch(req, env, ctx) {
     if (req.method === "OPTIONS") return new Response(null, { headers: { ...cors(req), "Access-Control-Allow-Methods": "GET", "Access-Control-Max-Age": "86400" } });
@@ -1462,7 +1501,11 @@ export default {
         const id = u.searchParams.get("id");
         if (!/^\d{1,6}$/.test(id || "")) return new Response("{}", { status: 400, headers: cors(req) });
         const r = await fetch("https://www.fotmob.com/api/data/leagues?id=" + id + "&ccode3=ITA", { headers: FMH, cf: { cacheTtl: 5, cacheEverything: true } });
-        if (!r.ok) throw new Error("FotMob " + r.status);
+        if (!r.ok) {
+          const fb = await ltFallback(id).catch(() => null);
+          if (fb) return new Response(JSON.stringify(fb), { headers: cors(req, { "Cache-Control": "public, max-age=20" }) });
+          throw new Error("FotMob " + r.status);
+        }
         const j = await r.json();
         const cut = (x) => (x || []).map((q) => ({ id: q.id, name: q.name, shortName: q.shortName, idx: q.idx, played: q.played, wins: q.wins, draws: q.draws, losses: q.losses, scoresStr: q.scoresStr, goalConDiff: q.goalConDiff, pts: q.pts, qualColor: q.qualColor, og: q.ongoing || null }));
         const groups = [];
