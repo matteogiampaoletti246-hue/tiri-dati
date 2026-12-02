@@ -764,6 +764,122 @@ async function archLastXI(fm, tid, kickIso, env) {
   }
   return null;
 }
+// Partita FINITA dal nostro archivio (arch/ + partite/), quando FotMob non risponde (03/12/2026): stessa forma di /fx con formazioni e voti, statistiche dei
+// giocatori (`pl`), mappa tiri (`sh`), statistiche di squadra, eventi e arbitro, per qualsiasi stagione archiviata (anche passate).
+// Serve `l` (id FotMob della competizione) e, se nota, `s` (stagione) nella richiesta; senza `l` si prova la partita-del-giorno (giorniFind).
+const ST_GROUPS = ["shots", "expected_goals", "passes", "defense", "duels", "discipline", "physical_metrics", "attack"];
+async function fxArch(id, q) {
+  const lid = String(q.l || "");
+  if (!/^\d+$/.test(lid)) return null;
+  const y = new Date(q.k || Date.now()).getUTCFullYear() || new Date().getUTCFullYear();
+  const sks = q.s ? [String(q.s)] : [y + "-" + (y + 1), (y - 1) + "-" + y, String(y), String(y - 1)];
+  let P = null, rec = null, A = null, sk = null;
+  for (const k of sks) {
+    const pp = await archJson("partite/" + lid + "/" + k + ".json.gz", true);
+    const r = pp && pp.m && pp.m[String(id)];
+    if (r && (r.h || r.p || r.s || r.e)) { P = pp; rec = r; sk = k; break; }
+  }
+  if (!rec) return null;
+  A = await archJson("arch/" + lid + "/" + sk + ".json", false);
+  const fx = A && Array.isArray(A.fix) ? A.fix.find((f) => String(f[0]) === String(id)) : null;
+  const mm = fx && /^(\d+)\s*-\s*(\d+)$/.exec(String(fx[5] || ""));
+  const ph = (pid) => (pid ? "https://images.fotmob.com/image_resources/playerimages/" + pid + ".png" : null);
+  const lineup = (L) => {
+    if (!L || !Array.isArray(L.st) || !L.st.length) return null;
+    const row = (p, x, yy) => [p[1], p[2] != null && p[2] !== "" ? (+p[2] || p[2]) : null, x, yy, p[5] === "C", ph(p[0]), p[4] != null ? p[4] : null, p[0], null];
+    const gk = L.st.filter((p) => Number(p[3]) === 11), rest = L.st.filter((p) => Number(p[3]) !== 11).sort((a, b) => Number(a[3]) - Number(b[3]));
+    const parts = String(L.f || "").split("-").map(Number);
+    const bench = (L.sb || []).map((p) => row(p, null, null));
+    if (L.st.length === 11 && gk.length === 1 && parts.length && !parts.some((n) => !(n > 0)) && parts.reduce((u, v) => u + v, 0) === 10) {
+      const sRows = [row(gk[0], 0.05, 0.5)];
+      let i = 0;
+      parts.forEach((n, r) => {
+        const x = parts.length === 1 ? 0.5 : 0.25 + r * (0.6 / (parts.length - 1));
+        rest.slice(i, i + n).forEach((p, k) => sRows.push(row(p, x, 1 - (k + 1) / (n + 1))));
+        i += n;
+      });
+      return { f: L.f, s: sRows, b: bench, co: L.co || null };
+    }
+    return { f: L.f || null, s: L.st.map((p) => row(p, null, null)), b: bench, co: L.co || null, l: 1 };
+  };
+  const out = { t: Date.now(), hi: rec.h && rec.h.id ? String(rec.h.id) : q.hi || null, ai: rec.a && rec.a.id ? String(rec.a.id) : q.ai || null, h: lineup(rec.h), a: lineup(rec.a), ty: "standard", sh: [], mo: null, alt: 1, arch: 1, st: true, started: true, fin: true, clk: "FT", src: "archivio", luSrc: "archivio" };
+  if (mm) out.sc = [+mm[1], +mm[2]];
+  if (out.h && out.h.l) out.luList = 1;
+  // eventi nel formato di /fx
+  const inSide = {}; // nome -> id dalla distinta, per ricollegare l'assistente
+  [rec.h, rec.a].forEach((L) => L && [...(L.st || []), ...(L.sb || [])].forEach((p) => { inSide[String(p[1]).toLowerCase()] = p[0]; }));
+  const ev = [];
+  (rec.e || []).forEach((e) => {
+    const t = Number(e.time) || 0, a = Number(e.overloadTime) || 0, base = { t, a, h: !!e.isHome, ts: t * 100 + a };
+    if (e.type === "Goal") { const as = e.assistStr ? String(e.assistStr).replace(/^assist by\s*/i, "") : null; ev.push({ ...base, ty: "Goal", n: e.nameStr || (e.p && e.p[1]) || "", id: e.p ? e.p[0] : null, as, aid: as ? inSide[as.toLowerCase()] || null : null, og: /own/i.test(e.goalDescription || ""), pen: /penalty/i.test(e.goalDescription || "") }); }
+    else if (e.type === "Card") ev.push({ ...base, ty: "Card", n: e.nameStr || (e.p && e.p[1]) || "", id: e.p ? e.p[0] : null, cd: /red/i.test(e.card || "") ? "Red" : "Yellow" });
+    else if (e.type === "Substitution") { const sw = e.swap || []; if (sw[0] && sw[1]) ev.push({ ...base, ty: "Substitution", n: sw[0].name || "", id: sw[0].id ? +sw[0].id : null, o: sw[1].name || "", oid: sw[1].id ? +sw[1].id : null }); }
+  });
+  if (ev.length) out.ev = ev.sort((x, y2) => x.ts - y2.ts);
+  // statistiche di squadra: le voci [null, null] aprono un nuovo gruppo (ordine originale FotMob)
+  if (rec.s && typeof rec.s === "object") {
+    const groups = [];
+    let cur = ["top_stats", "top_stats", []];
+    groups.push(cur);
+    const pct = (v) => { const m = /^(-?[\d.]+)\s*\((\d+)%\)$/.exec(String(v)); return m ? m : null; };
+    Object.entries(rec.s).forEach(([k, v]) => {
+      if (!Array.isArray(v)) return;
+      if (v[0] == null && v[1] == null) { cur = [k, k, []]; groups.push(cur); return; }
+      if (v[0] == null || v[1] == null) return;
+      const ph0 = pct(v[0]), pa0 = pct(v[1]);
+      const num = (x, m) => (m ? Number(m[1]) : Number(x));
+      const fmt = ph0 || pa0 ? "integerWithPercentage" : /^\d+\.\d+$/.test(String(v[0])) || /^\d+\.\d+$/.test(String(v[1])) ? "double" : "integer";
+      cur[2].push([k, k, num(v[0], ph0), num(v[1], pa0), ph0 ? Math.round(Number(ph0[1]) * 100 / Number(ph0[2])) : null, pa0 ? Math.round(Number(pa0[1]) * 100 / Number(pa0[2])) : null, fmt]);
+    });
+    const All = groups.filter((g) => g[2].length);
+    if (All.length) { out.stats = { All, FirstHalf: null, SecondHalf: null }; out.stSrc = "archivio"; }
+  }
+  if (Array.isArray(rec.sx) && rec.sx.length) { out.sh = rec.sx.map((r) => r.slice(0, 19)); out.shSrc = "archivio"; }
+  // statistiche dei giocatori (stessa forma di dlPlayerStats): { idGiocatore: [nome, idSquadra, portiere, gruppi] }
+  if (rec.p && typeof rec.p === "object") {
+    const pl = {};
+    [[out.h, out.hi, rec.h], [out.a, out.ai, rec.a]].forEach(([t, tid, L]) => {
+      if (!t || !L) return;
+      const names = {};
+      [...(L.st || []), ...(L.sb || [])].forEach((p) => { names[String(p[0])] = [p[1], Number(p[3]) === 11]; });
+      Object.keys(names).forEach((pid) => {
+        const v = rec.p[pid];
+        if (!v || !Object.keys(v).length) return;
+        const gk = names[pid][1];
+        const by = {};
+        DLK.forEach(([k, , tot, fm]) => {
+          if (v[k] == null) return;
+          if (!gk && DLGK.has(k)) return;
+          const t2 = tot != null ? v[k + "_t"] : null;
+          by[k] = [k, DLF[k] || k, v[k], t2 != null ? t2 : null, t2 != null ? fm : fm === "fractionWithPercentage" ? "integer" : fm || "integer"];
+        });
+        const groups = Object.keys(DLG).map((g) => [g, DLT[g], DLG[g].map((k) => by[k]).filter(Boolean)]).filter((g) => g[2].length);
+        if (groups.length) pl[pid] = [names[pid][0], tid, gk ? 1 : 0, groups];
+      });
+    });
+    if (Object.keys(pl).length) { out.pl = pl; out.plSrc = "archivio"; }
+  }
+  if (rec.i && rec.i.ref) out.ref = { n: rec.i.ref };
+  if (rec.i && rec.i.st) out.stad = rec.i.st;
+  if (!out.h && !out.a && !out.pl && !out.stats && !(out.ev || []).length && !out.sh.length) return null;
+  return out;
+}
+// dove la fonte alternativa non ha formazione, voti o statistiche (partite oltre la finestra di diretta/ESPN) si usa l'archivio
+function fxArchMerge(o, A) {
+  if (!A) return o;
+  if (!o) return A;
+  const out = { ...o };
+  const hasRatings = (t) => !!(t && (t.s || []).some((p) => p && p[6] != null));
+  if (A.h && A.a && (!fxFull(o.h) || !fxFull(o.a) || !hasRatings(o.h) || !out.pl)) { out.h = A.h; out.a = A.a; out.luSrc = "archivio"; out.ty = "standard"; if (A.luList) out.luList = 1; if (A.pl) { out.pl = A.pl; out.plSrc = "archivio"; } }
+  if (A.stats && !(o.stats && o.stats.All && o.stats.All.length)) { out.stats = A.stats; out.stSrc = "archivio"; }
+  if ((A.sh || []).length && !(o.sh || []).length) { out.sh = A.sh; out.shSrc = "archivio"; }
+  if ((A.ev || []).length && !(o.ev || []).length) out.ev = A.ev;
+  if (A.ref && !o.ref) out.ref = A.ref;
+  if (A.stad && !o.stad) out.stad = A.stad;
+  if (!out.sc && A.sc) out.sc = A.sc;
+  return out;
+}
+
 // dettaglio partita senza FotMob: stesso formato di /fx (stato, risultato, minuto, eventi, statistiche), senza formazioni
 async function fxAlt(id, q, env) {
   // anche con i nomi in mano si cercano gli id FotMob delle squadre: servono per collegare giocatori e foto
@@ -1175,8 +1291,8 @@ export default {
         const id = u.searchParams.get("id");
         if (!/^(\d{5,10}|dl[A-Za-z0-9]{4,12}_\d{9,11})$/.test(id || "")) return new Response("{}", { status: 400, headers: cors(req) });
         if (u.searchParams.get("dbg") === "1") { const g = await giorniFind(id).catch((e) => "ERR " + e); return new Response(JSON.stringify({ g, mem: [...GIORNI_MEM.entries()].map(([k, v]) => [k, v.m.length]) }), { headers: cors(req) }); }
-        const altQ = { h: u.searchParams.get("h"), a: u.searchParams.get("a"), k: u.searchParams.get("k"), hi: u.searchParams.get("hi"), ai: u.searchParams.get("ai") };
-        const altGo = async () => { const hitA = ALTMEM.get(id); if (hitA && Date.now() - hitA.t < hitA.ttl) return new Response(hitA.b, { headers: cors(req, { "Cache-Control": "no-store", "X-Fx-Cache": "alt-mem" }) }); let o; try { o = await fxAlt(id, altQ, env); } catch (e) { return new Response(JSON.stringify({ errore: "alt " + e }), { status: 502, headers: cors(req) }); } if (!o) return null; const b = JSON.stringify(o); ALTMEM.delete(id); ALTMEM.set(id, { t: Date.now(), b, ttl: o.st && !o.fin ? 1500 : 20000 }); while (ALTMEM.size > 120) ALTMEM.delete(ALTMEM.keys().next().value); return new Response(b, { headers: cors(req, { "Cache-Control": "no-store", "X-Fx-Cache": "alt" }) }); };
+        const altQ = { l: u.searchParams.get("l"), s: u.searchParams.get("s"), h: u.searchParams.get("h"), a: u.searchParams.get("a"), k: u.searchParams.get("k"), hi: u.searchParams.get("hi"), ai: u.searchParams.get("ai") };
+        const altGo = async () => { const hitA = ALTMEM.get(id); if (hitA && Date.now() - hitA.t < hitA.ttl) return new Response(hitA.b, { headers: cors(req, { "Cache-Control": "no-store", "X-Fx-Cache": "alt-mem" }) }); let o; try { o = await fxAlt(id, altQ, env); } catch (e) { if (!altQ.l) return new Response(JSON.stringify({ errore: "alt " + e }), { status: 502, headers: cors(req) }); o = null; } if (altQ.l) { const AR = await fxArch(id, altQ).catch(() => null); if (AR) o = fxArchMerge(o, AR); } if (!o) return null; const b = JSON.stringify(o); ALTMEM.delete(id); ALTMEM.set(id, { t: Date.now(), b, ttl: o.st && !o.fin ? 1500 : 20000 }); while (ALTMEM.size > 120) ALTMEM.delete(ALTMEM.keys().next().value); return new Response(b, { headers: cors(req, { "Cache-Control": "no-store", "X-Fx-Cache": "alt" }) }); };
         if (/^dl/.test(id)) { const x = await altGo().catch(() => null); if (x) return x; if (/^dl/.test(id)) return new Response('{"errore":"nessuna fonte"}', { status: 502, headers: cors(req) }); }
         // partite lontane dal fischio (oltre 1h26): risposta tenuta 5 minuti nella cache di Cloudflare (18/11/2026: con molte partite aperte insieme
         // il worker andava oltre i 10 s e le formazioni sparivano). Dentro la finestra, live e partite finite: sempre fresca.

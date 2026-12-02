@@ -2,7 +2,7 @@ import { lruSet } from '@/lib/lru';
 // Dettaglio partita in diretta da FotMob (tramite il Worker): cronologia, statistiche per tempo,
 // mappa tiri, momentum e formazioni. Vale per partite live, di oggi e anche per quelle passate.
 import { playerFace } from './faces';
-import { dayFile } from './archive';
+import { dayFile, FM_ID } from './archive';
 import { WORKER } from './load';
 import { buildLineup, MATCHES, withRoleXY } from './matches';
 import { romeTime } from './util';
@@ -43,8 +43,11 @@ const dayFly = {};
 // /fx con nomi e orario della partita: se FotMob non risponde (401 del 1/12/2026) il worker trova la partita su diretta.it / ESPN; con FotMob attivo i dati sono i suoi
 export function fxUrl(id, m) {
   const h = m && teamById(m.homeId), a = m && teamById(m.awayId);
-  if (!h || !a || !m.ts) return `${WORKER}/fx?id=${id}`;
-  return `${WORKER}/fx?id=${id}&h=${encodeURIComponent(h.name)}&a=${encodeURIComponent(a.name)}&k=${encodeURIComponent(new Date(m.ts).toISOString())}`;
+  // competizione (id FotMob) e stagione: senza FotMob il worker ricostruisce la partita finita dal nostro archivio (formazioni, voti, statistiche, tiri)
+  const lg = m && (m.archive ? m.archive.fm : FM_ID[m.leagueId]);
+  const ex = lg ? `&l=${lg}${m.archive && m.archive.sk ? `&s=${encodeURIComponent(m.archive.sk)}` : ''}` : '';
+  if (!h || !a || !m.ts) return `${WORKER}/fx?id=${id}${ex}`;
+  return `${WORKER}/fx?id=${id}&h=${encodeURIComponent(h.name)}&a=${encodeURIComponent(a.name)}&k=${encodeURIComponent(new Date(m.ts).toISOString())}${ex}`;
 }
 export async function fmDay(iso) {
   const key = iso.replace(/-/g, '');
@@ -95,6 +98,7 @@ export const labelIt = (key, fallback) => LABEL[key] || fallback;
 
 const ptsFmt = (fmt, v, tot) => {
   if (v === null || v === undefined) return '—';
+  if (typeof v === 'string' && /\(\d+%\)/.test(v)) return v; // gia' "353 (81%)" (archivio)
   const n = typeof v === 'number' ? v : parseFloat(v);
   const f = (x) => (Number.isInteger(x) ? String(x) : String(Math.round(x * 100) / 100).replace('.', ','));
   if (fmt === 'integerWithPercentage' || fmt === 'fractionWithPercentage') {
@@ -113,8 +117,8 @@ function buildStats(periodGroups) {
     rows: rows.map(([k, lab, a, b, ta, tb, fmt]) => ({
       key: k,
       label: LABEL[k] || lab,
-      home: Number(a) || 0,
-      away: Number(b) || 0,
+      home: parseFloat(a) || 0,
+      away: parseFloat(b) || 0,
       homeText: key === 'top_stats' && k === 'BallPossesion' ? `${a}%` : ptsFmt(fmt, a, ta),
       awayText: key === 'top_stats' && k === 'BallPossesion' ? `${b}%` : ptsFmt(fmt, b, tb),
     })),
