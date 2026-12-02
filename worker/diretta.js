@@ -407,15 +407,18 @@ export async function dlPlayers(g2, stt, fmId) {
     const seg = await dlSegment(g2, stt);
     if (seg) mid = seg.slice(4, seg.indexOf("¬"));
     if (!mid) { const mm = MAP.get(String(fmId)); mid = (mm && mm.mid) || (koMs ? await midOf(String(fmId), koMs, g2.homeTeam && g2.homeTeam.name, g2.awayTeam && g2.awayTeam.name) : null); }
+    globalThis.__pd = ["mid", mid, !!seg];
     if (!mid) return null;
     const now = Date.now(), ttl = g2.finished ? 600000 : 8000;
     const memo = PSMEM.get(mid);
     if (memo && now - memo.t < ttl) return memo.d;
     let set = PSET.get(mid);
     if (!set || now - set.t > 3600000) { const d = await gqlJson("epmsse&eventId=" + mid + "&projectId=400"); set = d ? { t: now, d } : set; if (set) memSet(PSET, mid, set); }
+    globalThis.__pd.push("set", !!set);
     if (!set) return memo ? memo.d : null;
     const S = set.d, prov = S.updateFeedProviderId && S.updateFeedProviderId.id != null ? S.updateFeedProviderId.id : 7;
     const D = await gqlJson("epmsd&eventId=" + mid + "&providerId=" + prov);
+    globalThis.__pd.push("dat", !!D);
     if (!D || !D.stats || !D.stats.entries || !D.stats.entries.length) return memo ? memo.d : null;
     const side = {}; (S.teams || []).forEach((t) => { side[t.id] = t.side === "HOME" ? "home" : "away"; });
     const by = {};
@@ -429,5 +432,5 @@ export async function dlPlayers(g2, stt, fmId) {
     const d = pl.length ? { mid, pl, lab } : null;
     memSet(PSMEM, mid, { t: now, d });
     return d;
-  } catch (e) { return null; }
+  } catch (e) { globalThis.__pd = ["err", String(e && e.message)]; return null; }
 }
