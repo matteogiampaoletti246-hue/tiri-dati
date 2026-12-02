@@ -1,0 +1,85 @@
+{
+ "competizioni": {
+  "Cymru Premier 2026-2027": {
+   "con_statistiche": 5,
+   "da_fare": 8
+  },
+  "Premier League 2026-2027": {
+   "con_statistiche": 1,
+   "da_fare": 8
+  },
+  "Primera Division 2026-2027": {
+   "con_statistiche": 5,
+   "da_fare": 8
+  },
+  "Championship 2026-2027": {
+   "con_statistiche": 1,
+   "da_fare": 1
+  },
+  "Premiership 2026-2027": {
+   "con_statistiche": 5,
+   "da_fare": 6
+  },
+  "1. Division 2026-2027": {
+   "con_statistiche": 1,
+   "da_fare": 1
+  },
+  "Scottish Cup 2026-2027": {
+   "con_statistiche": 16,
+   "da_fare": 20
+  },
+  "Copa del Rey 2026-2027": {
+   "con_statistiche": 3,
+   "da_fare": 10
+  },
+  "Turkish Cup 2026-2027": {
+   "con_statistiche": 3,
+   "da_fare": 8
+  },
+  "Prva Liga 2026-2027": {
+   "con_statistiche": 2,
+   "da_fare": 9
+  },
+  "Slovak Cup 2026-2027": {
+   "con_statistiche": 1,
+   "da_fare": 2
+  },
+  "Liga Portugal 2 2026-2027": {
+   "con_statistiche": 2,
+   "da_fare": 10
+  },
+  "Cupa României 2026-2027": {
+   "con_statistiche": 1,
+   "da_fare": 6
+  },
+  "DFB Pokal 2026-2027": {
+   "con_statistiche": 1,
+   "da_fare": 4
+  },
+  "1. CFL 2026-2027": {
+   "con_statistiche": 1,
+   "da_fare": 6
+  },
+  "KNVB Cup 2026-2027": {
+   "con_statistiche": 3,
+   "da_fare": 6
+  },
+  "Premier League 2026": {
+   "con_statistiche": 3,
+   "da_fare": 12
+  },
+  "Primera Division 2026-2027 - Apertura": {
+   "con_statistiche": 1,
+   "da_fare": 5
+  },
+  "Erovnuli Liga 2026": {
+   "con_statistiche": 2,
+   "da_fare": 9
+  },
+  "Ligue 1 2026-2027": {
+   "con_statistiche": 1,
+   "da_fare": 8
+  }
+ },
+ "partite_in_questo_giro": 300
+}
