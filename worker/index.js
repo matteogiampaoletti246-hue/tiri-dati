@@ -1948,7 +1948,7 @@ export default {
           const r = await fetch(LSB + "date/soccer/" + day + "/1?countryCode=GB&locale=en&MD=1", { headers: H });
           const j = await r.json().catch(() => ({}));
           out.eventi = [];
-          (j.Stages || []).forEach((st) => (st.Events || []).forEach((e) => { const t = ((e.T1 || [{}])[0].Nm || "") + " - " + ((e.T2 || [{}])[0].Nm || ""); if (!team || t.toLowerCase().includes(team)) out.eventi.push({ Eid: e.Eid, t, lega: st.Snm || st.Cnm, Esd: e.Esd, Eps: e.Eps }); }));
+          (j.Stages || []).forEach((st) => (st.Events || []).forEach((e) => { const t = ((e.T1 || [{}])[0].Nm || "") + " - " + ((e.T2 || [{}])[0].Nm || ""); if (!team || t.toLowerCase().includes(team)) out.eventi.push({ Eid: e.Eid, T1: (e.T1 || [{}])[0], T2: (e.T2 || [{}])[0], t, lega: st.Snm || st.Cnm, Esd: e.Esd, Eps: e.Eps }); }));
         }
         const pth = u.searchParams.get("p");
         if (pth) {
