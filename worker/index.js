@@ -873,9 +873,10 @@ async function dlPlayerStats(out, g2, stt, id) {
   [[out.h, out.hi, "home"], [out.a, out.ai, "away"]].forEach(([t, tid, side]) => {
     const rows = D.pl.filter((q) => q.side === side);
     [...(t.s || []), ...(t.b || [])].forEach((p) => {
+      out.plDbg.push(p && p[7] ? 1 : 0);
       if (!p || !p[7]) return;
       const q = rows.find((x) => samePerson(x.n, p[0]) || samePerson(x.sn, p[0]));
-      if (!q) return;
+      if (!q) { out.plDbg.push("no:" + p[0] + "|" + rows.length); return; }
       const by = {};
       DLK.forEach(([k, ty, tot, fm]) => {
         const v = ty === "@R" ? q.r : q.v[ty];
