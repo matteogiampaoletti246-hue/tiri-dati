@@ -45,7 +45,7 @@ const COUNTRY = {
   "ecuador": "ecuador", "bolivia": "bolivia", "venezuela": "venezuela", "canada": "canada", "panama": "panama", "costa rica": "costa rica", "australia": "australia", "uzbekistan": "uzbekistan", "qatar": "qatar",
 };
 const CLUB = [[/\bmunich\b/g, "monaco"], [/\b(cologne|koln)\b/g, "colonia"], [/\bmarseille\b/g, "marsiglia"], [/\bseville\b/g, "siviglia"], [/\blisbon\b/g, "lisbona"], [/\bturin\b/g, "torino"],
-  [/\bnuremberg\b/g, "norimberga"], [/\bstuttgart\b/g, "stoccarda"], [/\bbrunswick\b/g, "braunschweig"], [/\bmoenchengladbach\b/g, "monchengladbach"], [/\bglasgow\b/g, "glasgow"],
+  [/\bnuremberg\b/g, "norimberga"], [/\bstuttgart\b/g, "stoccarda"], [/\bdresden\b/g, "dresda"], [/\bbrunswick\b/g, "braunschweig"], [/\bmoenchengladbach\b/g, "monchengladbach"], [/\bglasgow\b/g, "glasgow"],
   [/\bunited\b/g, "utd"], [/\batletico\b/g, "atl"], [/\bathletic club\b/g, "athletic bilbao"], [/\bparis saint germain\b/g, "psg"], [/\bparis sg\b/g, "psg"]];
 const NOISE = new Set(["fc", "cf", "afc", "sc", "ac", "sv", "fk", "sk", "bk", "if", "ik", "ssc", "us", "ss", "cd", "ud", "rc", "vfl", "vfb", "tsg", "bsc", "1", "de", "the"]);
 export function canon(name) {

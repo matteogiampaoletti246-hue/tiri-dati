@@ -99,7 +99,12 @@ def fallback_day(d, old):
         r = list(r)
         best = None
         t0 = iso_ts(r[2])
+        # il worker ha gia' abbinato la partita (stesso id FotMob, anche con nomi italiani di diretta: Stoccarda/VfB Stuttgart)
         for x in fb:
+            if str(x.get("id")) == str(r[0]):
+                best = (9.0, x)
+                break
+        for x in ([] if best else fb):
             t1 = iso_ts(x.get("t"))
             if t0 is None or t1 is None or abs(t0 - t1) > 5400:
                 continue

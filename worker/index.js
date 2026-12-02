@@ -647,10 +647,10 @@ async function fbDayList(dt) {
   let G = [];
   try { G = await giorniDay(day); } catch (e) { G = []; }
   const used = new Set();
-  return L.map((x) => {
-    const live = x.ab === "2", fin = x.ab === "3";
-    const sc = (live || fin) && x.sh !== "" && x.sa !== "" ? x.sh + " - " + x.sa : null;
-    // stessa partita nel feed FotMob di ieri/oggi/domani (giorni/<data>.json): si usa il suo id, gli id delle squadre e il campionato, cosi' tutto resta come con FotMob
+  // 1) abbinamento stretto (entrambe le squadre simili); 2) per chi resta fuori: stesso minuto di inizio e unica coppia possibile (nomi italiani di diretta:
+  // "Stoccarda"/"VfB Stuttgart"), purche' almeno una squadra assomigli un poco
+  const pick = new Map();
+  L.forEach((x, i) => {
     let g = null, bs = 0;
     G.forEach((r) => {
       if (used.has(r[0])) return;
@@ -659,7 +659,18 @@ async function fbDayList(dt) {
       const a = dlSim(x.h, r[5]), b = dlSim(x.a, r[6]);
       if (a >= 0.6 && b >= 0.6 && a + b > bs) { bs = a + b; g = r; }
     });
-    if (g) used.add(g[0]);
+    if (g) { used.add(g[0]); pick.set(i, g); }
+  });
+  L.forEach((x, i) => {
+    if (pick.has(i)) return;
+    const c = G.filter((r) => !used.has(r[0]) && Math.abs(Date.parse(r[2]) - x.ts * 1000) <= 300000).map((r) => ({ r, a: dlSim(x.h, r[5]), b: dlSim(x.a, r[6]) })).filter((q) => Math.max(q.a, q.b) >= 0.45 && q.a + q.b >= 0.55).sort((p, q) => q.a + q.b - (p.a + p.b));
+    if (c[0] && !(c[1] && c[0].a + c[0].b - (c[1].a + c[1].b) < 0.15)) { used.add(c[0].r[0]); pick.set(i, c[0].r); }
+  });
+  return L.map((x, i) => {
+    const live = x.ab === "2", fin = x.ab === "3";
+    const sc = (live || fin) && x.sh !== "" && x.sa !== "" ? x.sh + " - " + x.sa : null;
+    // stessa partita nel feed FotMob di ieri/oggi/domani (giorni/<data>.json): si usa il suo id, gli id delle squadre e il campionato, cosi' tutto resta come con FotMob
+    const g = pick.get(i) || null;
     return { id: g ? String(g[0]) : "dl" + x.mid + "_" + x.ts, l: g ? g[1] : fbLeague(x.lg), h: x.h, a: x.a, hi: g ? g[3] : null, ai: g ? g[4] : null, t: new Date(x.ts * 1000).toISOString(), f: fin, s: live || fin, sc, lt: live ? dlMinute(x) : null, fb: 1, lgn: x.lg };
   });
 }
@@ -800,6 +811,15 @@ async function fxAlt(id, q, env) {
   // STATISTICHE DEI SINGOLI GIOCATORI (stesso formato di FotMob `pl`, chiave = id FotMob del giocatore): dalle rose di ESPN (gol, assist, tiri, tiri in porta,
   // falli commessi e subiti, fuorigioco, parate...). I voti esistono solo su FotMob: senza di lui la scheda giocatore non mostra il voto.
   try { await dlPlayerStats(out, g2, stt, String(id)); } catch (e) { /* diretta facoltativa: si resta su ESPN */ }
+  // voto di ogni giocatore (diretta.it) nella formazione, nel posto dove FotMob lo metteva (riga[6]): pillola voto sul campo, stella al migliore, tendina giocatore
+  try {
+    if (out.pl) [out.h, out.a].forEach((t) => [...((t && t.s) || []), ...((t && t.b) || [])].forEach((p) => {
+      const r = p && p[7] && out.pl[p[7]] ? out.pl[p[7]][3] : null;
+      if (!r || p[6] != null) return;
+      const row = r.reduce((f, g3) => f || (g3[2] || []).find((q) => q[0] === "rating_title"), null);
+      if (row && Number.isFinite(row[2]) && row[2] > 0) p[6] = row[2];
+    }));
+  } catch (e) { /* voti facoltativi */ }
   try {
     const sm = !out.pl && (out.st || out.fin) ? await getSm() : null;
     if (sm && sm.rosters && (out.h || out.a)) {
@@ -828,6 +848,7 @@ async function fxAlt(id, q, env) {
     }
   } catch (e) { /* statistiche giocatore facoltative */ }
   try { if (out.hi && out.ai) await lsMerge(out, iso); } catch (e) { /* LiveScore facoltativo */ }
+  try { if ((out.st || out.fin) && !(out.sh || []).length) { const sm = await getSm(); const sh = sm ? espnShots(sm, out) : null; if (sh) { out.sh = sh; out.shSrc = "espn"; } } } catch (e) { /* mappa tiri facoltativa */ }
   { const rr = [0, 0]; (out.ev || []).forEach((e) => { if (e.ty === "Card" && (e.cd === "Red" || e.cd === "YellowRed")) rr[e.h ? 0 : 1] += 1; }); if (rr[0] || rr[1]) out.rc = rr; }
   if (out.st && !out.fin) {
     const dk = await dlClock(g2, stt).catch(() => null);
@@ -839,6 +860,61 @@ async function fxAlt(id, q, env) {
   return out;
 }
 
+
+// ---- Mappa tiri da ESPN (2/12/2026, FotMob non risponde): la cronaca ESPN ha per ogni tiro la posizione nel campo (fieldPositionX/Y), il punto in cui e' stato murato
+// (fieldPosition2X/Y) e la posizione orizzontale nella porta (goalPositionY). L'altezza nella porta ESPN non la da': si ricava dal testo ("angolo in alto", "in basso", "al centro",
+// "troppo alto", "traversa"); senza indicazione resta a meta' altezza. Stesso formato delle righe `sh` di FotMob (x 0-105 verso la porta di destra, y = 68 - posizione dall'alto).
+const ESPN_TIRO = { "shot-off-target": ["Miss", 0], "shot-on-target": ["AttemptSaved", 1], "shot-blocked": ["Blocked", 0], "shot-hit-woodwork": ["Post", 1], "goal": ["Goal", 1], "goal---header": ["Goal", 1],
+  "goal---volley": ["Goal", 1], "goal---free-kick": ["Goal", 1], "penalty---scored": ["Goal", 1], "penalty---missed": ["Miss", 0], "penalty---saved": ["AttemptSaved", 1] };
+function espnShots(sm, out) {
+  const com = (sm && sm.commentary) || [];
+  const comp = (((sm || {}).header || {}).competitions || [{}])[0] || {};
+  const nameOf = (ha) => { const c = (comp.competitors || []).find((x) => x.homeAway === ha); return String((c && c.team && (c.team.displayName || c.team.name)) || ""); };
+  const hn = nameOf("home"), an = nameOf("away");
+  if (!out.hi || !out.ai || !hn || !an) return null;
+  const plays = [];
+  com.forEach((c) => {
+    const pl = c.play || {}, t = pl.type && pl.type.type;
+    if (!ESPN_TIRO[t] || typeof pl.fieldPositionX !== "number" || typeof pl.fieldPositionY !== "number") return;
+    plays.push({ c, pl, t });
+  });
+  if (!plays.length) return null;
+  const B = plays.every((q) => Math.max(Math.abs(q.pl.fieldPositionX), Math.abs(q.pl.fieldPositionY)) <= 1);
+  const xy = (X, Y) => { const px = B ? 105 - X * 52.5 : X * 1.05, py = B ? Y * 68 : (100 - Y) * 0.68; return [Math.round(Math.min(105, px + 1.0) * 10) / 10, Math.round((68 - py) * 10) / 10]; };
+  const rows = [];
+  plays.forEach(({ c, pl, t }) => {
+    const tn = String((pl.team && pl.team.displayName) || "");
+    const side = dlSim(tn, hn) >= dlSim(tn, an) ? "h" : "a";
+    const team = side === "h" ? out.h : out.a;
+    const who = ((pl.participants || [])[0] || {}).athlete;
+    const raw = who && (who.displayName || who.fullName);
+    if (!raw) return;
+    const lp = team ? [...(team.s || []), ...(team.b || [])].find((p) => p && samePerson(raw, p[0])) : null;
+    const text = String(c.text || "").toLowerCase();
+    const [x, y] = xy(pl.fieldPositionX, pl.fieldPositionY);
+    const [tipo, inPorta] = ESPN_TIRO[t];
+    let bx = null, by = null;
+    if (tipo === "Blocked" && typeof pl.fieldPosition2X === "number" && typeof pl.fieldPosition2Y === "number") [bx, by] = xy(pl.fieldPosition2X, pl.fieldPosition2Y);
+    // porta: posizione orizzontale vera (0-100 sulla larghezza del campo), altezza dal testo
+    let gy = null, gz = null;
+    if (tipo !== "Blocked" && !B && typeof pl.goalPositionY === "number") {
+      gy = Math.round(pl.goalPositionY * 0.68 * 100) / 100;
+      gz = /hits the (bar|crossbar)|crossbar/.test(text) ? 2.44
+        : /top (left|right)? ?corner|top of the (goal|net)|upper (left|right)? ?corner|top bins/.test(text) ? 2.0
+        : /bottom (left|right)? ?corner|bottom of the (goal|net)|low /.test(text) ? 0.4
+        : /too high|high and wide|high over|over the (bar|crossbar)|goes over|is high\b/.test(text) ? 3.0
+        : /centre of the goal|middle of the goal|saved in the centre/.test(text) ? 1.1
+        : /hits the (left |right )?post/.test(text) ? 1.1 : 1.0;
+    }
+    const body = /header/.test(text) || t === "goal---header" ? "Header" : /right footed/.test(text) ? "RightFoot" : /left footed/.test(text) ? "LeftFoot" : "OtherBodyParts";
+    const sit = t.startsWith("penalty") ? "Penalty" : /following a corner/.test(text) ? "FromCorner" : /free kick/.test(text) && (/direct|from a free kick/.test(text) || t === "goal---free-kick") ? "FreeKick"
+      : /set piece/.test(text) ? "SetPiece" : /fast break/.test(text) ? "FastBreak" : /throw/.test(text) ? "ThrowInSetPiece" : "RegularPlay";
+    const dv = String(((c.time || pl.clock || {}).displayValue) || "");
+    const mn = dv.match(/(\d+)'?(?:\s*\+\s*(\d+))?/);
+    rows.push([mn ? +mn[1] : 0, mn && mn[2] ? +mn[2] : null, side === "h" ? out.hi : out.ai, lp ? lp[0] : raw, x, y, tipo, tipo === "Blocked" ? 1 : 0, inPorta ? 1 : 0, bx, by, gy, gz, null, null, body, sit, 0, (pl.period || {}).number || null]);
+  });
+  return rows.length ? rows : null;
+}
 
 // ---- Statistiche giocatore da diretta.it (prima fonte, 2/12/2026), nello STESSO formato di FotMob `pl` con le stesse chiavi: la scheda giocatore dell'app resta quella di sempre.
 // [chiave app, tipo diretta, tipo del totale (frazione) | null, formato]; i nomi delle voci sono quelli italiani di diretta.
