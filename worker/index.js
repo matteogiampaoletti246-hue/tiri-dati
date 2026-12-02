@@ -802,7 +802,7 @@ async function fxArch(id, q) {
     }
     return { f: L.f || null, s: L.st.map((p) => row(p, null, null)), b: bench, co: L.co || null, l: 1 };
   };
-  const out = { t: Date.now(), hi: rec.h && rec.h.id ? String(rec.h.id) : q.hi || null, ai: rec.a && rec.a.id ? String(rec.a.id) : q.ai || null, h: lineup(rec.h), a: lineup(rec.a), ty: "standard", sh: [], mo: null, alt: 1, arch: 1, st: true, started: true, fin: true, clk: "FT", src: "archivio", luSrc: "archivio" };
+  const out = { t: Date.now(), hi: rec.h && rec.h.id ? Number(rec.h.id) : q.hi || null, ai: rec.a && rec.a.id ? Number(rec.a.id) : q.ai || null, h: lineup(rec.h), a: lineup(rec.a), ty: "standard", sh: [], mo: null, alt: 1, arch: 1, st: true, started: true, fin: true, clk: "FT", src: "archivio", luSrc: "archivio" };
   if (mm) out.sc = [+mm[1], +mm[2]];
   if (out.h && out.h.l) out.luList = 1;
   // eventi nel formato di /fx
@@ -834,7 +834,13 @@ async function fxArch(id, q) {
     const All = groups.filter((g) => g[2].length);
     if (All.length) { out.stats = { All, FirstHalf: null, SecondHalf: null }; out.stSrc = "archivio"; }
   }
-  if (Array.isArray(rec.sx) && rec.sx.length) { out.sh = rec.sx.map((r) => r.slice(0, 19)); out.shSrc = "archivio"; }
+  if (Array.isArray(rec.sx) && rec.sx.length) {
+    // /fx: colonna 3 = NOME del giocatore (l'archivio ha l'id, in coda); squadra (colonna 2) come numero, uguale a `hi`
+    const nm = {};
+    [rec.h, rec.a].forEach((L) => L && [...(L.st || []), ...(L.sb || [])].forEach((p) => { nm[String(p[0])] = p[1]; }));
+    out.sh = rec.sx.map((r) => [r[0], r[1], Number(r[2]), nm[String(r[3])] || (r[19] != null && nm[String(r[19])]) || "", ...r.slice(4, 19)]);
+    out.shSrc = "archivio";
+  }
   // statistiche dei giocatori (stessa forma di dlPlayerStats): { idGiocatore: [nome, idSquadra, portiere, gruppi] }
   if (rec.p && typeof rec.p === "object") {
     const pl = {};
@@ -873,7 +879,7 @@ function fxArchMerge(o, A) {
   if (A.h && A.a && (!fxFull(o.h) || !fxFull(o.a) || !hasRatings(o.h) || !out.pl)) { out.h = A.h; out.a = A.a; out.luSrc = "archivio"; out.ty = "standard"; if (A.luList) out.luList = 1; if (A.pl) { out.pl = A.pl; out.plSrc = "archivio"; } }
   const nRows = (x) => (x && x.All ? x.All.reduce((n, g) => n + g[2].length, 0) : 0);
   if (A.stats && nRows(A.stats) > nRows(o.stats)) { out.stats = A.stats; out.stSrc = "archivio"; }
-  if ((A.sh || []).length && !(o.sh || []).length) { out.sh = A.sh; out.shSrc = "archivio"; }
+  if ((A.sh || []).length && !(o.sh || []).length) { out.sh = A.sh; out.shSrc = "archivio"; out.hi = A.hi; out.ai = A.ai; }
   if ((A.ev || []).length && !(o.ev || []).length) out.ev = A.ev;
   if (A.ref && !o.ref) out.ref = A.ref;
   if (A.stad && !o.stad) out.stad = A.stad;
