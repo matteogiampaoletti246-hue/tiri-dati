@@ -244,3 +244,6 @@ Il riquadro "Infortunati" (nativo `PartitaLineups.js`, sito `MatchLineupsPanel.j
 
 ## Tendina giocatore: tasto del cambio (03/12/2026)
 - Se il giocatore e' stato sostituito o e' subentrato, nel fondo della tendina (sito e nativo) c'e' il tasto "Subentrato: X" / "Sostituito: X" che apre l'altro giocatore del cambio (`subPartner`, `data/playerSheet.js`; abbinamento iniziale + cognome come per le frecce).
+
+## Scheda Formazioni sempre presente (03/12/2026, regola fissa)
+- Il tasto/scheda Formazioni non si nasconde mai (`hasPanel` nativo, `has.lineups` sito). Senza formazione da nessuna fonte: "Formazioni non ancora disponibili"; il ricontrollo ogni 30 s (`lineupBeat`) la riempie appena una fonte la da'.

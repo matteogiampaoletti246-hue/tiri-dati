@@ -16,7 +16,6 @@ import MatchStandingsPanel from '@/components/match/MatchStandingsPanel';
 import Bracket from '@/components/bracket/Bracket';
 import { isPureCup, peekBracket } from '@/data/bracket';
 import { hasMatchStats } from '@/components/match/MatchStatsPanel';
-import { hasLineups } from '@/components/match/MatchLineupsPanel';
 import { hasReliability } from '@/components/match/MatchReliabilityList';
 import useTicker from '@/hooks/useTicker';
 import { matchById, viewMatch } from '@/data/matches';
@@ -147,7 +146,7 @@ export default function Match() {
   // una scheda senza dati non si mostra (mai "non disponibile")
   const has = {
     stats: hasMatchStats(raw, view, home, away, pre),
-    lineups: hasLineups(view),
+    lineups: true, // la scheda c'e' sempre (regola fissa 03/12/2026): senza dati mostra "Formazioni non ancora disponibili"
     rel: (!raw.archive || ALL_KEYS.includes(raw.leagueId) || isDomCupKey(raw.leagueId)) && hasReliability(raw),
     standings: cup ? !!((peekBracket(raw.archive.fm, raw.archive.sk) || {}).rounds || []).length : !raw.archive || !!(raw.season && (raw.season.table || (raw.season.groups && raw.season.groups.length))),
   };

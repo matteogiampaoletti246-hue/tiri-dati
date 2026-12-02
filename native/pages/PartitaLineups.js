@@ -459,6 +459,7 @@ export default function Formazioni({ C, match, view, home, away, pre, openRoute 
       <Text style={{ color: C.ink2 }}>{la.formation.label}</Text>
     </Text>
   ) : null;
+  if (!hasLineups(view)) return <View style={{ paddingVertical: 56, paddingHorizontal: 24, alignItems: 'center' }}><Text style={{ color: C.ink3, fontSize: 15, fontWeight: '700', textAlign: 'center' }}>Formazioni non ancora disponibili</Text></View>;
   return (
     <View style={{ gap: 20, paddingTop: 12, paddingBottom: 24 }}>
       {okH && okA ? (

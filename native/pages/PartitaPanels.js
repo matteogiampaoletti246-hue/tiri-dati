@@ -51,7 +51,7 @@ export const PANELS = { summary: Riepilogo, overview: Panoramica, stats: Statist
 export function hasPanel(key, raw, view, home, away, pre, cup) {
   if (!PANELS[key]) return false; // scheda non ancora portata
   if (key === 'stats') return pre ? preStatsOk(raw, home, away) : hasPlayedStats(view);
-  if (key === 'lineups') return hasLineups(view);
+  if (key === 'lineups') return true; // la scheda c'e' sempre (regola fissa 03/12/2026): senza dati mostra "Formazioni non ancora disponibili"
   if (key === 'rel') return (!raw.archive || ALL_KEYS.includes(raw.leagueId) || isDomCupKey(raw.leagueId)) && hasReliability(raw);
   if (key === 'standings') return cup ? true : (!raw.archive && !!FM_ID[raw.leagueId]) || !raw.archive || !!(raw.season && (raw.season.table || (raw.season.groups && raw.season.groups.length)));
   return true;

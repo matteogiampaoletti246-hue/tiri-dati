@@ -16,6 +16,7 @@ App calcio: Home nativa Expo (`native/`), sito React in WebView (`aurora-src/`, 
 
 ## Regole generali dell'interfaccia
 - **Uniformita'**: ogni scheda (campionato, squadra, giocatore, partita) usa gli stessi componenti per top campionati e minori, passati e attuali: stessi font, schede, disposizione, foto, colori, tasti. Cambiano solo i dati.
+- **Eccezione fissa (utente 03/12/2026)**: la scheda **Formazioni** di una partita c'e' SEMPRE (sito e nativo, partite non iniziate, live e finite); se nessuna fonte ha la formazione mostra "Formazioni non ancora disponibili" e compare da sola appena arriva. Mai sparire.
 - **Niente "non disponibile"**: statistica, riquadro, pillola, voce o scheda senza dati non si mostra (mai "non disponibile", "in arrivo", "nessun dato", riquadri vuoti, "—"); la pagina parte dal primo elemento con dati. Mai dati inventati. (Due eccezioni per le statistiche giocatore: vedi `giocatori-dati.md`.)
 - **Swipe indietro**: sempre a scorrimento con la pagina di destinazione sotto (`pageDrag`/`pageBack` in `lib/carousel.js`), mai schermo nero, mai salti. Ogni punto che torna indietro passa da li'.
 - **Tendine e finestre**: `usePopFit`/`popScroll`, `MenuBackdrop`, `useModalLock`; scorre solo la lista; con una finestra aperta nessuno swipe di pagina.

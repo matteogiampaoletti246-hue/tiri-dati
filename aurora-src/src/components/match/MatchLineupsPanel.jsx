@@ -420,6 +420,7 @@ export default function MatchLineupsPanel({ match, view, home, away, pre }) {
   }
   const title = pre ? (official ? 'Formazione ufficiale' : 'Formazione probabile') : 'Formazioni';
 
+  if (!hasLineups(view)) return <div className="px-6 py-14 text-center text-[15px] font-bold" style={{ color: 'var(--ink-3)' }}>Formazioni non ancora disponibili</div>;
   return (
     <div ref={wrapRef} className="relative">
     <div className="pointer-events-none absolute left-4 right-4 top-0.5 z-10 h-[3px] overflow-hidden rounded" style={{ background: 'var(--line, rgba(128,128,128,.15))' }}>
