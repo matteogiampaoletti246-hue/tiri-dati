@@ -225,3 +225,10 @@ Il riquadro "Infortunati" (nativo `PartitaLineups.js`, sito `MatchLineupsPanel.j
 - Worker: `htEarly()` in `worker/index.js`: nessuna fonte (diretta.it, FotMob, LiveScore) puo' dire "Intervallo" se sono passati meno di 35 minuti dall'orario d'inizio (Bochum-Augsburg a 12' risultava all'intervallo).
 - Riepilogo: in una partita in corso senza eventi il riquadro "Riassunto" compare lo stesso, vuoto (solo la linea centrale, nessun testo), e si espande man mano che arrivano gli eventi (nativo: `LayoutAnimation`). Eccezione voluta alla regola "riquadro senza dati non si mostra": vale solo per il Riassunto in diretta.
 - Causa vera (2/12/2026): nel percorso ESPN la descrizione "First Half"/"Second Half" veniva letta come intervallo perche' la regex era `/half/i`; ora e' `/half\s*-?\s*time/i`. Il minuto delle partite senza FotMob/diretta viene dall'orologio ESPN (parte dal fischio vero, anche in ritardo), non dall'orario previsto.
+
+## Mappa tiri live: 365Scores prima di LiveScore (02/12/2026, regola fissa)
+- Ordine fisso: archivio/FotMob, ESPN (se ha le coordinate), **365Scores** (`s365Shots` nel worker: `game/?gameId` -> `chartEvents`), poi LiveScore. LiveScore da' solo posizione + parato/fuori; 365Scores da' minuto, piede (`bodyPart`), xG/xGOT, situazione, murato (con punto di arrivo `outcome.x/y`) e punto in porta. Stesse coordinate di LiveScore (x lungo il campo 0-100, y 0-100): conversione x*1.05, y*0.68. I tiri che 365Scores non ha ma LiveScore si' vengono aggiunti (mai doppioni: stessa squadra e stesso punto).
+- La partita si trova da `games/allscores` (data + nomi squadra con `dlSim`, orario entro 3 ore). Giocatori da `members` (id evento `playerId`).
+- Altezza in porta: la scala numerica di `outcome.z` NON e' in metri (gol "Low Left" = 1.9, fuori "High Right" = 66.7): si usa `goalDescription` (High/Mid/Low). Larghezza: `outcome.y*0.68`.
+- Scheda del tiro (web `MatchShotMap.jsx`, nativo `native/shared/ShotMap.js`): Esito, Situazione, Tipo di tiro, Zona gol, xG, xGOT e minuto compaiono solo se hanno un dato (mai "Altro", "—", "0,00" o "· '").
+
