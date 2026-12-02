@@ -124,6 +124,57 @@ def load_players():
     return P
 
 
+# ---------------------------------------------------------------- senza FotMob (dal 1/12/2026 risponde 401)
+def team_ids():
+    """nome squadra -> {id lega: id squadra} dagli archivi locali arch/<lega>/<stagione>.json (stagione in corso)."""
+    out = {}
+    try:
+        idx = json.load(open("arch/index.json"))
+    except Exception:
+        return out
+    for lg, e in idx.items():
+        for sk in (e.get("s") or [])[:1]:
+            try:
+                tm = json.load(open(f"arch/{lg}/{sk}.json")).get("teams") or {}
+            except Exception:
+                continue
+            for tid, n in tm.items():
+                out.setdefault(n, {})[int(lg)] = int(tid)
+    return out
+
+
+def fallback_players(P):
+    """FotMob non risponde: si ricostruisce lo stato di ogni giocatore dai dati locali.
+    squadra = giocatori.json (nome + lega) -> id; distinta = date delle sue ultime partite giocate (giocatori.json, `h`);
+    notizia = voce precedente di infortuni.json (dato FotMob di prima del blocco), che resta valida finche' un'altra fonte non la smentisce."""
+    tids = team_ids()
+    g = json.load(open("giocatori.json"))["players"]
+    try:
+        old = json.load(open(OUT)).get("p", {})
+    except Exception:
+        old = {}
+    F = {}
+    for p in g:
+        fm = p.get("f")
+        if not fm or int(fm) not in P:
+            continue
+        cand = tids.get(p.get("t")) or {}
+        tid = cand.get(p.get("dl")) or (next(iter(cand.values())) if len(set(cand.values())) == 1 else None)
+        if not tid:
+            continue
+        sq = []
+        for r in p.get("h") or []:
+            if len(r) > 5 and r[2] and r[5]:
+                d = str(r[5])
+                sq.append((f"{d[:4]}-{d[4:6]}-{d[6:]}", None))
+        e = {"tid": tid, "tn": p.get("t"), "sq": sq, "loan": None}
+        o = old.get(p.get("i"))
+        if isinstance(o, dict) and o.get("k") in ("inj", "sus") and o.get("s"):
+            e["inj"] = {"r": o.get("r") or "Injury", "k": o["k"], "ed": o.get("ed"), "e": o.get("e"), "s": o["s"], "dub": False, "src": "fm"}
+        F[int(fm)] = e
+    return F
+
+
 # ---------------------------------------------------------------- FotMob
 def fm_player(fm):
     j = get("https://www.fotmob.com/api/data/playerData?id=%d" % fm)
@@ -359,11 +410,19 @@ def main():
             if r:
                 F[fm] = r
     print("FotMob giocatori letti", len(F), "minuti", round((time.time() - T0) / 60, 1), flush=True)
+    NOFM = len(F) < max(20, len(P) * 0.1)      # FotMob giu': tutto da dati locali + LiveScore
+    if NOFM:
+        F = fallback_players(P)
+        print("FotMob non risponde: stato ricostruito da dati locali per", len(F), "giocatori", flush=True)
     tids = sorted({f["tid"] for f in F.values() if f.get("tid")})
     T = {}
-    with ThreadPoolExecutor(8) as ex:
-        for tid, r in zip(tids, ex.map(fm_team, tids)):
-            T[tid] = r or {"past": [], "next": []}
+    if NOFM:
+        for tid in tids:
+            T[tid] = {"past": [], "next": [], "inj": {}}
+    else:
+        with ThreadPoolExecutor(8) as ex:
+            for tid, r in zip(tids, ex.map(fm_team, tids)):
+                T[tid] = r or {"past": [], "next": []}
     # partite "coperte": ce n'e' traccia nella distinta di almeno un nostro giocatore della squadra (FotMob ha le formazioni)
     seen = {}
     for f in F.values():
@@ -372,7 +431,7 @@ def main():
     for tid, t in T.items():
         t["cov"] = sorted(seen.get(tid, set()))
     N = {}
-    jobs = [(tid, t["next"][0]) for tid, t in T.items() if t["next"]]
+    jobs = [(tid, t["next"][0]) for tid, t in T.items() if t["next"] and not NOFM]
     with ThreadPoolExecutor(8) as ex:
         for (tid, (d, mid)), r in zip(jobs, ex.map(lambda a: fm_next_match(a[1][1], a[0]), jobs)):
             if r:
@@ -384,7 +443,7 @@ def main():
     L = {}
     lsrep = {"squadre_abbinate": 0, "con_IS": 0}
     try:
-        days = [(NOW + timedelta(days=k)).strftime("%Y%m%d") for k in range(-10, 4)]
+        days = [(NOW + timedelta(days=k)).strftime("%Y%m%d") for k in range(-24 if NOFM else -10, 4)]
         with ThreadPoolExecutor(6) as ex:
             evs = [e for day in ex.map(ls_day, days) for e in day]
         by_team = {}
@@ -403,6 +462,9 @@ def main():
             nxt = [x for x in lst if x[0]["ns"]][:1]
             find = team_matcher(roster.get(tid, []))
             r = {"sq": {}, "is": {}, "cov": [], "next_ps": set(), "next_d": nxt[0][0]["d"] if nxt else None}
+            if NOFM:   # calendario della squadra da LiveScore (FotMob non c'e')
+                T[tid]["past"] = [(x[0]["d"], x[0]["eid"]) for x in lst if x[0]["fin"]]
+                T[tid]["next"] = [(x[0]["d"], x[0]["eid"]) for x in nxt]
             ref = None   # partita di riferimento per l'elenco IS: la prossima se l'elenco c'e' gia', altrimenti l'ultima giocata
             for e, side in fin:
                 lu = (ls_lineup(e["eid"]) or {}).get(side)
@@ -461,7 +523,9 @@ def main():
     kv_ok = False
     if KV_ON and L:
         from rose_livescore import kv_put
-        kv_ok = bool(kv_put([(KV_KEY, {"updated_at": upd, "p": full})]))
+        # id FotMob dei fuori (infortunati/squalificati): il worker li toglie dalla formazione probabile "ultima distinta"
+        fmout = sorted(fm for fm, info in P.items() if any((full.get(i) or {}).get("k") in ("inj", "sus") for i in info["ids"]))
+        kv_ok = bool(kv_put([(KV_KEY, {"updated_at": upd, "p": full}), ("idx:injfm", {"updated_at": upd, "ids": fmout})]))
     os.makedirs("report", exist_ok=True)
     json.dump({"updated_at": upd, "giocatori": len(P), "letti_fotmob": len(F), "squadre": len(T), "prossime_fotmob": len(N),
                "livescore": lsrep, "solo_fotmob": st_fm, "completo": st_full, "kv_scritto": kv_ok,

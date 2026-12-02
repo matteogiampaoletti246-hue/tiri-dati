@@ -714,8 +714,18 @@ async function archJson(path, gz) {
   while (ARCH_MEM.size > 6) ARCH_MEM.delete(ARCH_MEM.keys().next().value);
   return p;
 }
-async function archLastXI(fm, tid, kickIso) {
+// id FotMob dei giocatori fuori (infortunati/squalificati), scritti da infortuni.py su KV idx:injfm; 10 minuti in memoria
+let INJFM = { t: 0, s: new Set() };
+async function injFmSet(env) {
+  if (Date.now() - INJFM.t < 600000) return INJFM.s;
+  let ids = [];
+  try { const v = env && env.ROSE ? JSON.parse((await env.ROSE.get("idx:injfm")) || "{}") : {}; ids = Array.isArray(v.ids) ? v.ids : []; } catch (e) { ids = []; }
+  INJFM = { t: Date.now(), s: new Set(ids.map(Number)) };
+  return INJFM.s;
+}
+async function archLastXI(fm, tid, kickIso, env) {
   if (!fm || !tid) return null;
+  const out = await injFmSet(env);
   const y = new Date(kickIso).getUTCFullYear();
   const sks = [y + "-" + (y + 1), (y - 1) + "-" + y, String(y), String(y - 1)];
   for (const sk of sks) {
@@ -725,7 +735,8 @@ async function archLastXI(fm, tid, kickIso) {
     if (!mine.length) continue;
     const P = await archJson("partite/" + fm + "/" + sk + ".json.gz", true);
     if (!P || !P.m) continue;
-    for (const f of mine.slice(0, 4)) {
+    let best = null;
+    for (const f of mine.slice(0, 6)) {
       const rec = P.m[String(f[0])];
       const side = String(f[2]) === String(tid) ? "h" : "a";
       const L = rec && rec[side];
@@ -735,6 +746,8 @@ async function archLastXI(fm, tid, kickIso) {
       const rest = st.filter((q) => Number(q[3]) !== 11).sort((p, q) => Number(p[3]) - Number(q[3]));
       const parts = String(L.f || "").split("-").map(Number);
       if (gk.length !== 1 || !parts.length || parts.some((n) => !(n > 0)) || parts.reduce((u, v) => u + v, 0) !== 10) continue;
+      const nOut = st.filter((q) => out.has(Number(q[0]))).length; // titolari oggi infortunati/squalificati: meglio una distinta senza di loro
+      if (best && nOut >= best.n) continue;
       const ph2 = (id) => (id ? "https://images.fotmob.com/image_resources/playerimages/" + id + ".png" : null);
       const row = (q, x, y2) => [q[1], q[2] != null && q[2] !== "" ? (+q[2] || q[2]) : null, x, y2, false, ph2(q[0]), null, q[0], null];
       const s = [row(gk[0], 0.05, 0.5)];
@@ -744,8 +757,10 @@ async function archLastXI(fm, tid, kickIso) {
         rest.slice(i, i + n).forEach((q, k) => s.push(row(q, x, 1 - (k + 1) / (n + 1))));
         i += n;
       });
-      return { f: L.f, s, b: [], co: null };
+      best = { n: nOut, v: { f: L.f, s, b: [], co: null } };
+      if (!nOut) return best.v;
     }
+    if (best) return best.v;
   }
   return null;
 }
@@ -867,7 +882,7 @@ async function fxAlt(id, q, env) {
     // nessuna fonte ha la formazione (partita non iniziata): formazione PROBABILE = ultima formazione di ogni squadra dal nostro archivio (ogni squadra a parte)
     if (!g2.started && !g2.finished && !(full(out.h) && full(out.a))) {
       const fmId = q.fm || ((await giorniFind(id).catch(() => null)) || {}).fm;
-      const [lh, la] = await Promise.all([full(out.h) ? null : archLastXI(fmId, out.hi, iso).catch(() => null), full(out.a) ? null : archLastXI(fmId, out.ai, iso).catch(() => null)]);
+      const [lh, la] = await Promise.all([full(out.h) ? null : archLastXI(fmId, out.hi, iso, env).catch(() => null), full(out.a) ? null : archLastXI(fmId, out.ai, iso, env).catch(() => null)]);
       if (lh) out.h = lh;
       if (la) out.a = la;
       if ((lh || la) && full(out.h) && full(out.a) && (!out.ty || out.ty === "unavailable")) { out.ty = "lastStarting11"; out.luSrc = "ultima"; }
