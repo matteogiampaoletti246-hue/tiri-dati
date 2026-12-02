@@ -405,8 +405,11 @@ def main():
         P = {k: v for k, v in P.items() if k in keep}
     print("giocatori da controllare", len(P), flush=True)
     F = {}
+    # sonda: se FotMob rifiuta i primi 12 giocatori e' giu' (401 dal 1/12/2026): niente 40 minuti di tentativi a vuoto
+    fm_up = any(fm_player(fm) for fm in list(P)[:12])
+    print("FotMob raggiungibile:", fm_up, flush=True)
     with ThreadPoolExecutor(8) as ex:
-        for fm, r in zip(P, ex.map(lambda fm: None if late() else fm_player(fm), list(P))):
+        for fm, r in zip(P, ex.map(lambda fm: None if (late() or not fm_up) else fm_player(fm), list(P))):
             if r:
                 F[fm] = r
     print("FotMob giocatori letti", len(F), "minuti", round((time.time() - T0) / 60, 1), flush=True)
