@@ -7,6 +7,7 @@ import { FM_ID, curSeasonSync } from './archive';
 import { archiveId } from './archivePlayer';
 import { roseOf } from './rose';
 import { RAW } from './load';
+import { setSheetActive } from './sheetTick';
 
 // competizioni di nazionali: Nations League A-D, Mondiali e qualificazioni
 const isNatLg = (lid) => /^fm-(9806|9807|9808|9809|114|77|10195|10196|10197|10198|10199)$/.test(String(lid || ''));
@@ -15,8 +16,8 @@ const isNatLg = (lid) => /^fm-(9806|9807|9808|9809|114|77|10195|10196|10197|1019
 let state = null;
 const subs = new Set();
 const emit = () => subs.forEach((f) => f());
-export const openPlayer = (p) => { state = p; emit(); };
-export const closePlayer = () => { state = null; emit(); };
+export const openPlayer = (p) => { state = p; setSheetActive(true); emit(); };
+export const closePlayer = () => { state = null; setSheetActive(false); emit(); };
 export const usePlayerSheet = () => useSyncExternalStore((f) => { subs.add(f); return () => subs.delete(f); }, () => state);
 
 // Trova il giocatore dentro la partita (per id FotMob o per nome).

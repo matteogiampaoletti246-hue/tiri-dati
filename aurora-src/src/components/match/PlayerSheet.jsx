@@ -9,6 +9,7 @@ import TextFilter from '@/components/TextFilter';
 import ShotExplorer from './ShotExplorer';
 import StatTabs from './StatTabs';
 import { CardIcon, SubIcon, BallIcon } from './EventIcons';
+import { useSheetTick } from '@/data/sheetTick';
 import { closePlayer, openPlayer, findInMatch, matchOf, ourPlayerId, usePlayerSheet, subPartner } from '@/data/playerSheet';
 import { comma } from '@/lib/format';
 import { shortName } from './Riassunto';
@@ -43,6 +44,7 @@ const fmt = (v, tot, type) => {
 const tone = (v) => (v == null ? 'var(--hair)' : v >= 7.5 ? '#1FA45B' : v >= 7 ? '#5DBB3F' : v >= 6.5 ? '#E0B400' : v >= 6 ? '#E8892B' : '#E5484D');
 
 function useCard(sheet) {
+  const tick = useSheetTick(); // dati della partita arrivati dopo l'apertura: la scheda si ricalcola
   return useMemo(() => {
     if (!sheet) return null;
     const match = matchOf(sheet.matchId);
@@ -88,7 +90,7 @@ function useCard(sheet) {
     }
     const swap = subPartner(match, roster, sheet.name);
     return { swap, liveMins, match, f, fmId, groups, flat, shots, evs, rating, photo, roster, idx, team: f && f.team, side: f && f.side, ourId: ourPlayerId(match, sheet.name, fmId), name: sheet.name };
-  }, [sheet]);
+  }, [sheet, tick]);
 }
 
 function Face({ c, size = 76 }) {

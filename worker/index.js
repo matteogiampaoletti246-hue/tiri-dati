@@ -669,13 +669,20 @@ async function fbDayList(dt) {
     const c = G.filter((r) => !used.has(r[0]) && Math.abs(Date.parse(r[2]) - x.ts * 1000) <= 300000).map((r) => ({ r, a: dlSim(x.h, r[5]), b: dlSim(x.a, r[6]) })).filter((q) => Math.max(q.a, q.b) >= 0.45 && q.a + q.b >= 0.55).sort((p, q) => q.a + q.b - (p.a + p.b));
     if (c[0] && !(c[1] && c[0].a + c[0].b - (c[1].a + c[1].b) < 0.15)) { used.add(c[0].r[0]); pick.set(i, c[0].r); }
   });
-  return L.map((x, i) => {
+  const rowsL = L.map((x, i) => {
     const live = x.ab === "2", fin = x.ab === "3";
     const sc = (live || fin) && x.sh !== "" && x.sa !== "" ? x.sh + " - " + x.sa : null;
     // stessa partita nel feed FotMob di ieri/oggi/domani (giorni/<data>.json): si usa il suo id, gli id delle squadre e il campionato, cosi' tutto resta come con FotMob
     const g = pick.get(i) || null;
     return { id: g ? String(g[0]) : "dl" + x.mid + "_" + x.ts, l: g ? g[1] : fbLeague(x.lg), h: x.h, a: x.a, hi: g ? g[3] : null, ai: g ? g[4] : null, t: new Date(x.ts * 1000).toISOString(), f: fin, s: live || fin, sc, lt: live ? dlMinute(x) : null, fb: 1, lgn: x.lg };
   });
+  // 03/12/2026: partite FINITE del calendario (giorni/, giorni_arch/) che diretta.it non elenca (giorni passati, campionati che non copre): stesso formato,
+  // con id FotMob e campionato veri, cosi' l'app ritrova la partita e chiede il dettaglio (/fx dall'archivio) anche con FotMob fermo
+  G.forEach((r) => {
+    if (used.has(r[0]) || r[8] !== "f") return;
+    rowsL.push({ id: String(r[0]), l: r[1], h: r[5], a: r[6], hi: r[3], ai: r[4], t: r[2], f: true, s: true, sc: r[7] || null, lt: null, fb: 1, lgn: "" });
+  });
+  return rowsL;
 }
 // id FotMob -> squadre e orario, dai file giorni/<data>.json del sito (feed FotMob di ieri/oggi/domani, scritti da risultati.py): serve quando l'app non manda i nomi
 const GIORNI_MEM = new Map();
@@ -684,7 +691,12 @@ async function giorniDay(day) {
   let e = GIORNI_MEM.get(day);
   if (!e || now - e.t > 300000) {
     let m = e ? e.m : [];
-    try { const r = await fetch(ORIGIN + "/tiri-dati/giorni/" + day + ".json", { cf: { cacheTtl: 300, cacheEverything: true } }); if (r.ok) m = (await r.json()).m || []; } catch (x) { /* si tiene il vecchio */ }
+    try {
+      let r = await fetch(ORIGIN + "/tiri-dati/giorni/" + day + ".json", { cf: { cacheTtl: 300, cacheEverything: true } });
+      // 03/12/2026: i file giorni/ coprono pochi giorni; i giorni passati sono in giorni_arch/ (stessa forma): servono a ritrovare id FotMob e campionato di qualsiasi partita passata
+      if (!r.ok) r = await fetch(ORIGIN + "/tiri-dati/giorni_arch/" + day + ".json", { cf: { cacheTtl: 3600, cacheEverything: true } });
+      if (r.ok) m = (await r.json()).m || [];
+    } catch (x) { /* si tiene il vecchio */ }
     e = { t: now, m }; GIORNI_MEM.delete(day); GIORNI_MEM.set(day, e);
     while (GIORNI_MEM.size > 14) GIORNI_MEM.delete(GIORNI_MEM.keys().next().value);
   }
@@ -1560,7 +1572,7 @@ export default {
         if (!/^(\d{5,10}|dl[A-Za-z0-9]{4,12}_\d{9,11})$/.test(id || "")) return new Response("{}", { status: 400, headers: cors(req) });
         if (u.searchParams.get("dbg") === "1") { const g = await giorniFind(id).catch((e) => "ERR " + e); return new Response(JSON.stringify({ g, mem: [...GIORNI_MEM.entries()].map(([k, v]) => [k, v.m.length]) }), { headers: cors(req) }); }
         const altQ = { l: u.searchParams.get("l"), s: u.searchParams.get("s"), h: u.searchParams.get("h"), a: u.searchParams.get("a"), k: u.searchParams.get("k"), hi: u.searchParams.get("hi"), ai: u.searchParams.get("ai") };
-        const altGo = async () => { const hitA = ALTMEM.get(id); if (hitA && Date.now() - hitA.t < hitA.ttl) return new Response(hitA.b, { headers: cors(req, { "Cache-Control": "no-store", "X-Fx-Cache": "alt-mem" }) }); let o; try { o = await fxAlt(id, altQ, env); } catch (e) { if (!altQ.l) return new Response(JSON.stringify({ errore: "alt " + e }), { status: 502, headers: cors(req) }); o = null; } if (altQ.l) { const AR = await fxArch(id, altQ).catch(() => null); if (AR) o = fxArchMerge(o, AR); } if (!o) return null; if (o.ht && htEarly(Date.parse(altQ.k || ""))) { o.ht = false; if (o.clk === "HT") o.clk = null; if (o.lc) o.lc = { ...o.lc, ht: 0 }; } const b = JSON.stringify(o); fxPreSave(id, env, ctx, o, { matchTimeUTCDate: altQ.k || "" }, null, b); ALTMEM.delete(id); ALTMEM.set(id, { t: Date.now(), b, ttl: o.st && !o.fin ? 1500 : 20000 }); while (ALTMEM.size > 120) ALTMEM.delete(ALTMEM.keys().next().value); return new Response(b, { headers: cors(req, { "Cache-Control": "no-store", "X-Fx-Cache": "alt" }) }); };
+        const altGo = async () => { if (!altQ.l && !/^dl/.test(id)) { const g0 = await giorniFind(id, altQ.k).catch(() => null); if (g0 && g0.fm) { altQ.l = String(g0.fm); altQ.k = altQ.k || g0.k; altQ.h = altQ.h || g0.h; altQ.a = altQ.a || g0.a; } } const hitA = ALTMEM.get(id); if (hitA && Date.now() - hitA.t < hitA.ttl) return new Response(hitA.b, { headers: cors(req, { "Cache-Control": "no-store", "X-Fx-Cache": "alt-mem" }) }); let o; try { o = await fxAlt(id, altQ, env); } catch (e) { if (!altQ.l) return new Response(JSON.stringify({ errore: "alt " + e }), { status: 502, headers: cors(req) }); o = null; } if (altQ.l) { const AR = await fxArch(id, altQ).catch(() => null); if (AR) o = fxArchMerge(o, AR); } if (!o) return null; if (o.ht && htEarly(Date.parse(altQ.k || ""))) { o.ht = false; if (o.clk === "HT") o.clk = null; if (o.lc) o.lc = { ...o.lc, ht: 0 }; } const b = JSON.stringify(o); fxPreSave(id, env, ctx, o, { matchTimeUTCDate: altQ.k || "" }, null, b); ALTMEM.delete(id); ALTMEM.set(id, { t: Date.now(), b, ttl: o.st && !o.fin ? 1500 : 20000 }); while (ALTMEM.size > 120) ALTMEM.delete(ALTMEM.keys().next().value); return new Response(b, { headers: cors(req, { "Cache-Control": "no-store", "X-Fx-Cache": "alt" }) }); };
         if (/^dl/.test(id)) { const x = await altGo().catch(() => null); if (x) return x; if (/^dl/.test(id)) return new Response('{"errore":"nessuna fonte"}', { status: 502, headers: cors(req) }); }
         // partite lontane dal fischio (oltre 1h26): risposta tenuta 5 minuti nella cache di Cloudflare (18/11/2026: con molte partite aperte insieme
         // il worker andava oltre i 10 s e le formazioni sparivano). Dentro la finestra, live e partite finite: sempre fresca.

@@ -3,7 +3,7 @@ import { lruSet } from '@/lib/lru';
 // mappa tiri, momentum e formazioni. Vale per partite live, di oggi e anche per quelle passate.
 import { playerFace } from './faces';
 import { dayFile, FM_ID } from './archive';
-import { WORKER } from './load';
+import { WORKER, BASE } from './load';
 import { buildLineup, MATCHES, withRoleXY } from './matches';
 import { romeTime } from './util';
 import { teamById } from './teams';
@@ -12,6 +12,7 @@ import { slug } from './util';
 import { applyRefExtra } from './archiveMatch';
 import { lineupWindowMs, lineupIsOfficial } from './lineupWindow';
 import { realName, renameEvents } from './realNames';
+import { sheetDataChanged } from './sheetTick';
 
 // Coppe europee: la formazione ufficiale esce prima dal sito UEFA (worker /lu) che da FotMob; FotMob la sostituisce appena la pubblica
 const UEFA_LG = { 'champions-league': 'ucl', 'europa-league': 'uel', 'conference-league': 'uecl' };
@@ -47,7 +48,7 @@ const dayFly = {};
 export function fxUrl(id, m) {
   const h = m && teamById(m.homeId), a = m && teamById(m.awayId);
   // competizione (id FotMob) e stagione: senza FotMob il worker ricostruisce la partita finita dal nostro archivio (formazioni, voti, statistiche, tiri)
-  const lg = m && (m.archive ? m.archive.fm : FM_ID[m.leagueId]);
+  const lg = m && (m.archive ? m.archive.fm : FM_ID[m.leagueId] || m.fmLg);
   const ex = lg ? `&l=${lg}${m.archive && m.archive.sk ? `&s=${encodeURIComponent(m.archive.sk)}` : ''}` : '';
   if (!h || !a || !m.ts) return `${WORKER}/fx?id=${id}${ex}`;
   return `${WORKER}/fx?id=${id}&h=${encodeURIComponent(h.name)}&a=${encodeURIComponent(a.name)}&k=${encodeURIComponent(new Date(m.ts).toISOString())}${m.homeId && m.awayId ? `&hi=${m.homeId}&ai=${m.awayId}` : ''}${ex}`;
@@ -73,8 +74,29 @@ export async function findFmId(m) {
   if (!home || !away) return null;
   const list = await fmDay(m.date);
   const hit = list.find((x) => same(home.name, x.h) && same(away.name, x.a));
-  if (hit) m.fmId = hit.id;
+  if (hit) { m.fmId = hit.id; if (hit.l) m.fmLg = hit.l; }
+  else {
+    // 03/12/2026: FotMob fermo (401) e l'elenco del giorno del worker non ha i giorni passati: id FotMob e campionato dal calendario archiviato
+    // (giorni/, giorni_arch/), cosi' ogni partita passata chiede il suo dettaglio (formazioni, statistiche giocatori, mappa tiri) e non resta con i soli dati base
+    const r = await archDayRow(m.date, home.name, away.name);
+    if (r) { m.fmId = String(r[0]); m.fmLg = r[1]; }
+  }
   return m.fmId || null;
+}
+const ARCH_DAYS = new Map();
+function archDay(iso) {
+  const hit = ARCH_DAYS.get(iso);
+  if (hit) return hit;
+  const p = fetch(`${BASE}giorni_arch/${iso}.json`).then((r) => (r.ok ? r.json() : null)).then((d) => (d && d.m) || []).catch(() => []);
+  ARCH_DAYS.set(iso, p);
+  while (ARCH_DAYS.size > 12) ARCH_DAYS.delete(ARCH_DAYS.keys().next().value);
+  return p;
+}
+async function archDayRow(iso, hn, an) {
+  if (!iso) return null;
+  const find = (rows) => (rows || []).find((x) => same(hn, x[5]) && same(an, x[6])) || null;
+  const a = await dayFile(iso).catch(() => null);
+  return find(a && a.m) || find(await archDay(iso));
 }
 
 // ───── traduzioni ─────
@@ -436,6 +458,7 @@ export async function loadFm(m, playerLookup, force = false) {
       liveErr(e);
       applyLiveCore(m, d);
     }
+    sheetDataChanged(); // tendina giocatore gia' aperta: si ricalcola con statistiche e tiri appena arrivati
   } catch {
     /* dettaglio non raggiungibile: si resta con i dati già presenti */
   }

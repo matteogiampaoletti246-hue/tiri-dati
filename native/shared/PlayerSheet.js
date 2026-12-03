@@ -10,6 +10,7 @@ import { Ionicons } from '@expo/vector-icons';
 import Svg, { G, Rect, Line, Circle, Polyline, Path } from 'react-native-svg';
 import './shim';
 import { goalFrame } from './goalFrame';
+import { useSheetTick } from '@/data/sheetTick';
 import { closePlayer, openPlayer, findInMatch, matchOf, ourPlayerId, usePlayerSheet, subPartner } from '@/data/playerSheet';
 import { norm } from '@/data/util';
 import { teamById } from '@/data/teams';
@@ -58,6 +59,7 @@ const shortName = (nm) => {
 
 // ── dati della scheda (stessa logica del sito)
 function useCard(sheet) {
+  const tick = useSheetTick(); // dati della partita arrivati dopo l'apertura: la scheda si ricalcola
   return useMemo(() => {
     if (!sheet) return null;
     const match = matchOf(sheet.matchId);
@@ -96,7 +98,7 @@ function useCard(sheet) {
     }
     const swap = subPartner(match, roster, sheet.name);
     return { swap, liveMins, match, f, fmId, groups, flat, shots, evs, rating, photo, roster, idx, team: f && f.team, side: f && f.side, ourId: ourPlayerId(match, sheet.name, fmId), name: sheet.name };
-  }, [sheet]);
+  }, [sheet, tick]);
 }
 
 const KPI_KEYS = ['minutes_played', 'goals', 'assists', 'expected_goals'];
