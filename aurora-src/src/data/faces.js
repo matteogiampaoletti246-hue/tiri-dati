@@ -4,3 +4,10 @@ const OVR = new Map();
 export const hasFace = (fm) => OVR.has(String(fm));
 export const setFace = (fm, url) => { if (fm != null && url) OVR.set(String(fm), url); };
 export const playerFace = (id) => OVR.get(String(id)) || `https://images.fotmob.com/image_resources/playerimages/${id}.png`;
+
+// Seconda possibilita' (03/12/2026): se la foto FotMob non esiste (404) si prova il worker (`/pf/<id>.png`: foto di diretta.it, API-Football, ESPN salvate in KV da
+// foto_extra.py / foto_top5.py), anche quando l'elenco `idx:ph/ids` non e' arrivato in tempo all'avvio. Se anche questa manca resta la sagoma.
+export const faceFallback = (uri) => {
+  const m = /playerimages\/(\d+)\.png/.exec(String(uri || ''));
+  return m ? `https://scalperlab-live.matteo-giampaoletti04.workers.dev/pf/${m[1]}.png` : null;
+};

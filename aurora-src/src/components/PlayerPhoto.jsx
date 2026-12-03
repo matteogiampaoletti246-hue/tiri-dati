@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { faceFallback } from '@/data/faces';
 
 // Foto mancante o che non si carica: busto scuro "non sbloccato" senza volto (capelli rasati), ritagliato senza sfondo: dietro si vede il colore del riquadro (colori squadra). Colori dai temi (--sil-*).
 export function Silhouette({ className = 'h-full w-full' }) {
@@ -19,18 +20,22 @@ export function Silhouette({ className = 'h-full w-full' }) {
 // Foto del giocatore (stessa foto ovunque: formazioni, rose, liste, schede). Mai l'icona di immagine rotta del telefono.
 export default function PlayerPhoto({ src, alt = '', className = 'h-full w-full', cover = true }) {
   const [bad, setBad] = useState(false);
-  useEffect(() => { setBad(false); }, [src]);
+  const [alt2, setAlt2] = useState(false);
+  useEffect(() => { setBad(false); setAlt2(false); }, [src]);
+  const fb = faceFallback(src);
+  const shown = alt2 && fb ? fb : src;
+  const fail = () => { if (!alt2 && fb) setAlt2(true); else setBad(true); };
   if (!src || bad) return <Silhouette className={className} />;
   return (
     <img
-      src={src}
+      src={shown}
       alt={alt}
       loading="lazy"
       decoding="async"
       className={className}
       style={{ objectFit: cover ? 'cover' : 'contain', objectPosition: 'center top' }}
-      onError={() => setBad(true)}
-      onLoad={(e) => { if (e.currentTarget.naturalWidth <= 2) setBad(true); }}
+      onError={fail}
+      onLoad={(e) => { if (e.currentTarget.naturalWidth <= 2) fail(); }}
     />
   );
 }

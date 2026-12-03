@@ -2,6 +2,7 @@
 // colori e loghi delle competizioni, righe partita. Metadati da meta.json (generato da data/leagues.js e data/countries.js).
 import './shared/shim'; // PRIMO: il livello dati del sito (load.js) legge document.baseURI appena viene importato
 import React, { createContext, memo, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { faceFallback } from '@/data/faces';
 import { Alert, View, Text, FlatList, Pressable as RNPressable, ScrollView, StatusBar, Dimensions, useColorScheme, StyleSheet, Animated as RNAnimated, Easing as RNEasing, AccessibilityInfo, LayoutAnimation, Platform, UIManager, AppState, Modal, TextInput, Keyboard, BackHandler, useWindowDimensions } from 'react-native';
 import { onResumeCalm, justResumed } from './shared/resume';
 import { InteractionManager } from './shared/afterInteractions';
@@ -643,10 +644,12 @@ function useKeyboardH() {
 const Face = memo(({ uri, color, size }) => {
   const { C } = useT();
   const [bad, setBad] = useState(false);
+  const [alt2, setAlt2] = useState(false);
+  const fb = faceFallback(uri);
   const c = color || C.hair;
   return (
     <View style={{ width: size, height: size, borderRadius: size / 2, borderWidth: 2, borderColor: c, backgroundColor: c, overflow: 'hidden' }}>
-      {uri && !bad ? <Image source={{ uri }} style={{ width: '100%', height: '100%' }} contentFit="cover" contentPosition="top" cachePolicy="memory-disk" onError={() => setBad(true)} /> : (
+      {uri && !bad ? <Image source={{ uri: alt2 && fb ? fb : uri }} style={{ width: '100%', height: '100%' }} contentFit="cover" contentPosition="top" cachePolicy="memory-disk" onError={() => { if (!alt2 && fb) setAlt2(true); else setBad(true); }} /> : (
         <Svg width="100%" height="100%" viewBox="0 6 100 114" preserveAspectRatio="none">
           <SvgPath d="M0 121 L0 101 C12 95 30 89 37 85 L63 85 C70 89 88 95 100 101 L100 121 Z" fill={C.silShirt} />
           <SvgPath d="M0 121 L0 104 C10 99 20 95 28 92 L30 121 Z M100 121 L100 104 C90 99 80 95 72 92 L70 121 Z" fill={C.silShirt2} />

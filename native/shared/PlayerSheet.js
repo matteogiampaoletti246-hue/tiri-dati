@@ -1,7 +1,7 @@
 // Tendina del giocatore dal basso (nativa): partite iniziate o finite. Volto col voto, gol/assist/cartellini/cambi, 4 numeri,
 // mappa tiri del giocatore (porta + minuti + metà campo + dettagli) e statistiche a schede. Due altezze (55% / 92%), trascinando
 // l'intestazione si cambia altezza o si chiude; swipe laterale = compagno prima/dopo. Stessi dati del sito (@/data/playerSheet).
-import { playerFace } from '@/data/faces';
+import { playerFace, faceFallback } from '@/data/faces';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { View, Text, Pressable, ScrollView, Animated, Easing, PanResponder, useWindowDimensions } from 'react-native';
 import { Image } from 'expo-image';
@@ -261,12 +261,15 @@ function ShotExplorer({ C, shots, colors }) {
 
 // ── intestazione e corpo
 function Face({ c, size = 78 }) {
+  const [alt2, setAlt2] = useState(false);
+  const [bad, setBad] = useState(false);
+  const fb = faceFallback(c.photo);
   const cs = (c.team && c.team.colors) || ['#2a3a66', '#2a3a66'];
   return (
     <View style={{ width: size, height: size }}>
       <View style={{ width: size, height: size, borderRadius: size / 2, overflow: 'hidden', alignItems: 'center', justifyContent: 'flex-end' }}>
         <LinearGradient colors={[cs[0], cs[1] || cs[0]]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0 }} />
-        {c.photo ? <Image source={{ uri: c.photo }} style={{ width: size, height: size }} contentFit="cover" cachePolicy="memory-disk" /> : <Ionicons name="person" size={size * 0.8} color="rgba(255,255,255,.55)" style={{ marginBottom: -size * 0.08 }} />}
+        {c.photo && !bad ? <Image source={{ uri: alt2 && fb ? fb : c.photo }} style={{ width: size, height: size }} contentFit="cover" cachePolicy="memory-disk" onError={() => { if (!alt2 && fb) setAlt2(true); else setBad(true); }} /> : <Ionicons name="person" size={size * 0.8} color="rgba(255,255,255,.55)" style={{ marginBottom: -size * 0.08 }} />}
       </View>
       {c.rating != null ? (
         <View style={{ position: 'absolute', right: -8, bottom: -4, borderRadius: 999, paddingHorizontal: 7, paddingVertical: 2, backgroundColor: scoreColorSmooth(c.rating), borderWidth: 2, borderColor: 'rgba(0,0,0,.25)' }}>

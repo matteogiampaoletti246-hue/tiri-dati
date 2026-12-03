@@ -3,6 +3,7 @@ import { officialAllowed } from '@/data/lineupWindow';
 // infortunati; formazione a soli nomi quando la fonte non da' il campo. Stessi dati del sito.
 import { FlagN } from '../shared/FlagN';
 import React, { useEffect, useRef, useState } from 'react';
+import { faceFallback } from '@/data/faces';
 import { View, Text, Pressable, Animated, Easing } from 'react-native';
 import { InteractionManager } from '../shared/afterInteractions';
 import { Image } from 'expo-image';
@@ -49,12 +50,15 @@ const lighten = (c) => {
 const tcol = (t) => lighten(t && t.colors && t.colors[0]);
 
 function Face({ C, p, size = 46, team, ring }) {
+  const [alt2, setAlt2] = useState(false);
+  const [bad, setBad] = useState(false);
+  const fb = faceFallback(p.photo);
   const cs = (team && team.colors) || ['#1B2C4E', '#0E1830'];
   return (
     <View style={[{ width: size, height: size, borderRadius: size / 2 }, ring ? { borderWidth: 2.5, borderColor: '#FFC83D', shadowColor: '#FFC83D', shadowOpacity: 0.55, shadowRadius: 7 } : null]}>
       <LinearGradient colors={[cs[0], cs[1] || cs[0]]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, borderRadius: size / 2 }} />
       <View style={{ flex: 1, borderRadius: size / 2, overflow: 'hidden', alignItems: 'center', justifyContent: 'flex-end' }}>
-        {p.photo ? <Image source={{ uri: p.photo }} style={{ width: size, height: size }} contentFit="cover" cachePolicy="memory-disk" /> : <Ionicons name="person" size={size * 0.8} color="rgba(255,255,255,.55)" style={{ marginBottom: -size * 0.08 }} />}
+        {p.photo && !bad ? <Image source={{ uri: alt2 && fb ? fb : p.photo }} style={{ width: size, height: size }} contentFit="cover" cachePolicy="memory-disk" onError={() => { if (!alt2 && fb) setAlt2(true); else setBad(true); }} /> : <Ionicons name="person" size={size * 0.8} color="rgba(255,255,255,.55)" style={{ marginBottom: -size * 0.08 }} />}
       </View>
     </View>
   );
