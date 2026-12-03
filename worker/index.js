@@ -686,14 +686,19 @@ async function giorniDay(day) {
     let m = e ? e.m : [];
     try { const r = await fetch(ORIGIN + "/tiri-dati/giorni/" + day + ".json", { cf: { cacheTtl: 300, cacheEverything: true } }); if (r.ok) m = (await r.json()).m || []; } catch (x) { /* si tiene il vecchio */ }
     e = { t: now, m }; GIORNI_MEM.delete(day); GIORNI_MEM.set(day, e);
-    while (GIORNI_MEM.size > 8) GIORNI_MEM.delete(GIORNI_MEM.keys().next().value);
+    while (GIORNI_MEM.size > 14) GIORNI_MEM.delete(GIORNI_MEM.keys().next().value);
   }
   return e.m;
 }
-async function giorniFind(id) {
+async function giorniFind(id, kIso) {
   const now = Date.now();
-  for (const dd of [-1, 0, 1, 2]) {
-    const m = await giorniDay(new Date(now + dd * 86400000 + 3600000).toISOString().slice(0, 10));
+  // 3/12/2026: oltre domani il file del giorno non si cercava (partite di domenica senza formazioni il giovedi'): con l'orario noto si parte dal suo giorno
+  const kt = kIso ? Date.parse(kIso) : NaN;
+  const days = [];
+  if (kt === kt) [0, -1, 1].forEach((d) => days.push(new Date(kt + d * 86400000 + 3600000).toISOString().slice(0, 10)));
+  [-1, 0, 1, 2, 3, 4, 5, 6, 7].forEach((dd) => days.push(new Date(now + dd * 86400000 + 3600000).toISOString().slice(0, 10)));
+  for (const day of [...new Set(days)]) {
+    const m = await giorniDay(day);
     const r = m.find((x) => String(x[0]) === String(id));
     if (r) return { k: r[2], h: r[5], a: r[6], hi: r[3], ai: r[4], fm: r[1] };
   }
@@ -920,7 +925,7 @@ function xyPos(t, src) {
               
 async function fxAlt(id, q, env) {
   // anche con i nomi in mano si cercano gli id FotMob delle squadre: servono per collegare giocatori e foto
-  if (!/^dl/.test(String(id)) && (!(q.h && q.a && q.k) || !q.hi || !q.ai)) { const g = await giorniFind(id).catch(() => null); if (g) q = { ...q, h: q.h || g.h, a: q.a || g.a, k: q.k || g.k, hi: q.hi || g.hi, ai: q.ai || g.ai }; }
+  if (!/^dl/.test(String(id)) && (!(q.h && q.a && q.k) || !q.hi || !q.ai)) { const g = await giorniFind(id, q.k).catch(() => null); if (g) q = { ...q, h: q.h || g.h, a: q.a || g.a, k: q.k || g.k, hi: q.hi || g.hi, ai: q.ai || g.ai }; }
   let hn = q.h || "", an = q.a || "", ts = Number(q.ts) || (q.k ? Math.floor(Date.parse(q.k) / 1000) : 0), rec = null;
   const dm = String(id).match(/^dl([A-Za-z0-9]+)_(\d{9,11})$/);
   if (dm) { ts = Number(dm[2]); rec = await dlFind(dm[1], ts); if (rec) { hn = rec.h; an = rec.a; } }

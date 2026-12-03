@@ -50,7 +50,7 @@ export function fxUrl(id, m) {
   const lg = m && (m.archive ? m.archive.fm : FM_ID[m.leagueId]);
   const ex = lg ? `&l=${lg}${m.archive && m.archive.sk ? `&s=${encodeURIComponent(m.archive.sk)}` : ''}` : '';
   if (!h || !a || !m.ts) return `${WORKER}/fx?id=${id}${ex}`;
-  return `${WORKER}/fx?id=${id}&h=${encodeURIComponent(h.name)}&a=${encodeURIComponent(a.name)}&k=${encodeURIComponent(new Date(m.ts).toISOString())}${ex}`;
+  return `${WORKER}/fx?id=${id}&h=${encodeURIComponent(h.name)}&a=${encodeURIComponent(a.name)}&k=${encodeURIComponent(new Date(m.ts).toISOString())}${m.homeId && m.awayId ? `&hi=${m.homeId}&ai=${m.awayId}` : ''}${ex}`;
 }
 export async function fmDay(iso) {
   const key = iso.replace(/-/g, '');
