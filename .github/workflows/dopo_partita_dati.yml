@@ -42,6 +42,10 @@ jobs:
         run: |
           SHARD=9 NSHARD=1 YEARS=2026 CAPN=1 BUDGET_MIN=10 ONLY_IDS="$IDS" python partite.py
           rm -f partite/.done9 partite/.cap9
+      - name: Partite senza FotMob (diretta.it, ESPN, 365Scores) - stesso formato dell'archivio
+        continue-on-error: true
+        timeout-minutes: 12
+        run: BUDGET_MIN=9 python3 partite_alt.py "$(date -u -d '3 days ago' +%F)"
       - name: Falli - file snelli (partf)
         continue-on-error: true
         timeout-minutes: 8
