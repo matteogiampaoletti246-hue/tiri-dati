@@ -20,7 +20,7 @@
   ]
  ],
  "doppi_uniti": 1,
- "giocatori_con_partite_aggiunte": 61,
+ "giocatori_con_partite_aggiunte": 31,
  "competizioni_partite_aggiunte": [
   [
    "EFL Cup",
@@ -120,7 +120,7 @@
   ],
   [
    "Copa del Rey",
-   577
+   579
   ],
   [
    "Primera A",
@@ -289,6 +289,10 @@
   [
    "Premiership",
    295
+  ],
+  [
+   "Ligat ha'Al",
+   293
   ],
   [
    "Premier Division",
