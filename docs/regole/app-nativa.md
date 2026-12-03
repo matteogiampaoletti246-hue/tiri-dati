@@ -324,3 +324,7 @@ Come nel sito: il filtro delle linee (`Segmented fit pad={10}`) prende lo spazio
 ## Ritorno dal background: tocco subito (regola fissa, 02/12/2026)
 - `justResumed()` (`shared/resume.js`) riconosce il ritorno anche col battito: se il thread JS e' rimasto fermo >1,5 s (app sospesa) vale come ritorno, senza aspettare l'evento `active` (i timer scaduti scattano al risveglio e prima partivano per primi, a tocco morto).
 - `memoryWarning` entro i primi 2,5 s dal ritorno NON svuota la cache immagini: l'avviso arriva al rientro (memoria presa dall'altra app) e svuotare faceva ricaricare tutti gli stemmi proprio mentre l'utente tocca. Fuori da quella finestra (e dopo 10 minuti) lo svuotamento resta.
+
+## Swipe indietro dalla testata partita: un tocco perso non lo blocca (regola fissa, 3/12/2026)
+- Da una pagina con testata e schede (Partita) lo swipe indietro parte SEMPRE dalla testata (risultato, squadre) e dalla barra delle schede, su ogni scheda; dentro le schede lo swipe e' delle schede (`backScoped` + `pagerTouch`, `shared/backGate.js`).
+- `pagerTouch` non e' piu' 1/0 ma l'istante (`Date.now()`) in cui il dito e' sceso su un pager (DayNav, SwipeBodyN, HitChart): `anyBack` (`native/App.js`) lo conta solo se e' del tocco in corso (non piu' vecchio di 400 ms prima). Prima, aprendo una partita con un tocco sulla Home (pager che sparisce prima del "dito su") il valore restava 1 e la testata non tornava piu' indietro.

@@ -57,7 +57,7 @@ export function DayPagerN({ count, index, onIndex, x, render }) {
   const ox = useSharedValue(0); const oy = useSharedValue(0);
   // attivazione a mano: un pager orizzontale interno (tiri) che parte sotto il dito ha la precedenza
   const pan = React.useMemo(() => Gesture.Pan().manualActivation(true)
-    .onTouchesDown((e) => { const t = e.allTouches[0]; if (t) { ox.value = t.absoluteX; oy.value = t.absoluteY; } pagerTouch.value = 1; })
+    .onTouchesDown((e) => { const t = e.allTouches[0]; if (t) { ox.value = t.absoluteX; oy.value = t.absoluteY; } pagerTouch.value = Date.now(); })
     .onTouchesMove((e, st) => {
       if (innerPagerTouch.value) { st.fail(); return; }
       const t = e.allTouches[0]; if (!t) return;

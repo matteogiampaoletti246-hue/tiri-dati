@@ -1525,7 +1525,7 @@ function Screen({ onTheme, onReset, themePref }) {
     }), [x, x0, hpx, hpy, N, epoch]);
 
   // bordo sinistro: scorrimento indietro dalla pagina web
-  const bx = useSharedValue(0); const by = useSharedValue(0); const sheetSV = useSharedValue(0);
+  const bx = useSharedValue(0); const by = useSharedValue(0); const bt = useSharedValue(0); const sheetSV = useSharedValue(0);
   useEffect(() => { sheetSV.value = sheetOpen ? 1 : 0; }, [sheetOpen, sheetSV]);
   // (edgeOn e' definito sopra, vicino a bgAt)
   // 1 mentre il dito trascina: onFinalize chiude comunque il gesto se onEnd non arriva (gesto interrotto da un'altra scheda/scroll)
@@ -1547,9 +1547,9 @@ function Screen({ onTheme, onReset, themePref }) {
     .onFinalize((e) => { edgeSettle(e); }), [ov, ovStart, nv, nvIdx, stackN, natBelow, afterClose, markClosed, finishPop, revealNat, edgeOn, hx, epoch]); // eslint-disable-line react-hooks/exhaustive-deps
   // swipe indietro da qualunque punto dello schermo (sulla prima scheda o nelle pagine senza schede)
   const anyBack = useMemo(() => Gesture.Pan().manualActivation(true)
-    .onTouchesDown((e) => { const t = e.allTouches[0]; if (t) { bx.value = t.absoluteX; by.value = t.absoluteY; } })
+    .onTouchesDown((e) => { bt.value = Date.now(); const t = e.allTouches[0]; if (t) { bx.value = t.absoluteX; by.value = t.absoluteY; } })
     .onTouchesMove((e, st) => {
-      if (!backAny.value || (backScoped.value && pagerTouch.value) || sheetSV.value) { st.fail(); return; }
+      if (!backAny.value || (backScoped.value && pagerTouch.value && pagerTouch.value >= bt.value - 400) || sheetSV.value) { st.fail(); return; }
       const t = e.allTouches[0]; if (!t) return;
       const dx = t.absoluteX - bx.value, dy = t.absoluteY - by.value;
       if (dx > 12 && Math.abs(dy) < dx * 0.7) st.activate(); else if (Math.abs(dy) > 16 || dx < -12) st.fail();
@@ -1557,7 +1557,7 @@ function Screen({ onTheme, onReset, themePref }) {
     .onStart(() => { cancelAnimation(ov); cancelAnimation(nv); edgeOn.value = 1; hx.value = 0; if (stackN.value > 1) { nvIdx.value = stackN.value - 1; ovStart.value = nv.value; } else ovStart.value = ov.value; })
     .onUpdate((e) => { const v = Math.min(W, Math.max(0, ovStart.value + e.translationX * SWIPE_GAIN)); if (stackN.value > 1) nv.value = v; else ov.value = v; })
     .onEnd((e) => { edgeSettle(e); })
-    .onFinalize((e) => { edgeSettle(e); }), [ov, ovStart, nv, nvIdx, stackN, natBelow, afterClose, markClosed, finishPop, revealNat, edgeOn, bx, by, sheetSV, hx, epoch]); // eslint-disable-line react-hooks/exhaustive-deps
+    .onFinalize((e) => { edgeSettle(e); }), [ov, ovStart, nv, nvIdx, stackN, natBelow, afterClose, markClosed, finishPop, revealNat, edgeOn, bx, by, bt, sheetSV, hx, epoch]); // eslint-disable-line react-hooks/exhaustive-deps
   const homeSt = useAnimatedStyle(() => ({ transform: [{ translateX: hx.value }] }));
   const ovStyle = useAnimatedStyle(() => ({ transform: [{ translateX: ov.value }] }));
 

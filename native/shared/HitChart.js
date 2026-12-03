@@ -147,7 +147,7 @@ export default function HitChart({ C, pages, line, under, statLabel, openRoute, 
           {ticks.map((v) => <TickLine key={v} v={v} mx={mx} C={C} />)}
           {W > 0 ? (
             <ScrollView ref={ref} horizontal pagingEnabled showsHorizontalScrollIndicator={false} bounces={list.length > 1} scrollEnabled={list.length > 1} onScroll={onScroll} scrollEventThrottle={16}
-              onTouchStart={() => { pagerTouch.value = 1; innerPagerTouch.value = 1; }} onTouchEnd={() => { release(); innerPagerTouch.value = 0; }} onTouchCancel={() => { release(); innerPagerTouch.value = 0; }} onScrollEndDrag={release} onMomentumScrollEnd={(e) => { innerPagerTouch.value = 0; settle(e); }}
+              onTouchStart={() => { pagerTouch.value = Date.now(); innerPagerTouch.value = 1; }} onTouchEnd={() => { release(); innerPagerTouch.value = 0; }} onTouchCancel={() => { release(); innerPagerTouch.value = 0; }} onScrollEndDrag={release} onMomentumScrollEnd={(e) => { innerPagerTouch.value = 0; settle(e); }}
               style={{ overflow: 'hidden' }}>
               {list.map((p, pi) => {
                 const n = p.values.length;
