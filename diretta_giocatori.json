@@ -1,13 +1,118 @@
 {
  "competizioni": {
+  "Kategoria Superiore 2026-2027": {
+   "partite_completate": 0,
+   "giocatori": 0,
+   "da_fare": 3
+  },
+  "Primera B Nacional 2026": {
+   "partite_completate": 1,
+   "giocatori": 30,
+   "da_fare": 2
+  },
+  "Copa Argentina 2026": {
+   "partite_completate": 1,
+   "giocatori": 16,
+   "da_fare": 1
+  },
+  "Premier League 2026-2027": {
+   "partite_completate": 1,
+   "giocatori": 18,
+   "da_fare": 1
+  },
+  "Série A 2026": {
+   "partite_completate": 7,
+   "giocatori": 214,
+   "da_fare": 7
+  },
   "Primera A 2026 - Clausura": {
    "partite_completate": 1,
-   "giocatori": 26,
+   "giocatori": 25,
+   "da_fare": 1
+  },
+  "Coppa Italia 2026-2027": {
+   "partite_completate": 1,
+   "giocatori": 32,
+   "da_fare": 1
+  },
+  "Copa del Rey 2026-2027": {
+   "partite_completate": 12,
+   "giocatori": 310,
+   "da_fare": 12
+  },
+  "DFB Pokal 2026-2027": {
+   "partite_completate": 4,
+   "giocatori": 121,
+   "da_fare": 4
+  },
+  "Liga Portugal 2 2026-2027": {
+   "partite_completate": 1,
+   "giocatori": 22,
+   "da_fare": 2
+  },
+  "KNVB Cup 2026-2027": {
+   "partite_completate": 3,
+   "giocatori": 89,
+   "da_fare": 3
+  },
+  "Turkish Cup 2026-2027": {
+   "partite_completate": 13,
+   "giocatori": 201,
+   "da_fare": 15
+  },
+  "Premiership 2026-2027": {
+   "partite_completate": 1,
+   "giocatori": 32,
+   "da_fare": 1
+  },
+  "Swiss Cup 2026-2027": {
+   "partite_completate": 5,
+   "giocatori": 150,
+   "da_fare": 5
+  },
+  "Greece Cup 2026-2027": {
+   "partite_completate": 8,
+   "giocatori": 233,
+   "da_fare": 8
+  },
+  "Puchar Polski 2026-2027": {
+   "partite_completate": 3,
+   "giocatori": 45,
+   "da_fare": 3
+  },
+  "Czech Cup 2026-2027": {
+   "partite_completate": 1,
+   "giocatori": 15,
+   "da_fare": 1
+  },
+  "Croatian Cup 2026-2027": {
+   "partite_completate": 0,
+   "giocatori": 0,
+   "da_fare": 1
+  },
+  "Cupa României 2026-2027": {
+   "partite_completate": 0,
+   "giocatori": 0,
+   "da_fare": 3
+  },
+  "1. Division 2026-2027": {
+   "partite_completate": 0,
+   "giocatori": 0,
+   "da_fare": 3
+  },
+  "Prva Liga 2026-2027": {
+   "partite_completate": 0,
+   "giocatori": 0,
+   "da_fare": 3
+  },
+  "Division Profesional 2026 - Clausura": {
+   "partite_completate": 1,
+   "giocatori": 29,
    "da_fare": 1
   }
  },
- "partite_completate": 1,
- "giocatori": 26,
- "senza_abbinamento": 0,
- "senza_formazioni_diretta": 0
+ "partite_completate": 66,
+ "giocatori": 1642,
+ "senza_abbinamento": 4,
+ "senza_formazioni_diretta": 16
 }
