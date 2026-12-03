@@ -1,7 +1,7 @@
 {
- "giocatori": 6481,
- "con_id_fotmob": 6392,
- "senza_id_fotmob": 89,
+ "giocatori": 6465,
+ "con_id_fotmob": 6422,
+ "senza_id_fotmob": 43,
  "squadre_pitchapi": 299,
  "squadre_abbinate": 297,
  "squadre_non_abbinate": [
@@ -20,7 +20,7 @@
   ]
  ],
  "doppi_uniti": 1,
- "giocatori_con_partite_aggiunte": 43,
+ "giocatori_con_partite_aggiunte": 60,
  "competizioni_partite_aggiunte": [
   [
    "EFL Cup",
@@ -35,12 +35,12 @@
    1252
   ],
   [
-   "Premier League",
-   1190
-  ],
-  [
    "Copa Sudamericana",
    1175
+  ],
+  [
+   "Premier League",
+   1159
   ],
   [
    "Friendlies",
@@ -420,8 +420,8 @@
   ]
  ],
  "hit_rate_con_stagione_passata": 7352,
- "hit_rate_sotto_5": 8783,
- "hit_rate_0_partite": 3526,
+ "hit_rate_sotto_5": 8767,
+ "hit_rate_0_partite": 3522,
  "stagione_passata_non_scaricata": [],
  "kv_terze_parti": true,
  "trasferiti": 67,
@@ -879,16 +879,6 @@
    0
   ],
   [
-   "Ahmad Ibrahim Salman",
-   "Bnei Sakhnin",
-   1
-  ],
-  [
-   "Ahmad Taha",
-   "Bnei Sakhnin",
-   1
-  ],
-  [
    "Aimar Blázquez",
    "Valencia",
    0
@@ -1062,6 +1052,16 @@
    "Anis Soubeir",
    "Monaco",
    0
+  ],
+  [
+   "Anrie Chase",
+   "Salzburg",
+   4
+  ],
+  [
+   "Anthony Philips",
+   "Kortrijk",
+   4
   ]
  ],
  "esempi_senza_id": [
@@ -1070,36 +1070,12 @@
    "Heart of Midlothian"
   ],
   [
-   "Ahmad Ibrahim Salman",
-   "Bnei Sakhnin"
-  ],
-  [
-   "Ahmad Taha",
-   "Bnei Sakhnin"
-  ],
-  [
-   "Allen Obando",
-   "Nacional"
-  ],
-  [
    "Amadou Ba-Sy",
    "Heart of Midlothian"
   ],
   [
-   "Ante Jurič",
-   "Rijeka"
-  ],
-  [
    "Arnór Sigurðsson",
    "Kalamata"
-  ],
-  [
-   "Aviv Salem",
-   "Maccabi Petah Tikva"
-  ],
-  [
-   "Bashar Abdach",
-   "Maccabi Petah Tikva"
   ],
   [
    "Beau Reus",
@@ -1110,10 +1086,6 @@
    "Heart of Midlothian"
   ],
   [
-   "Chiheb Labidi",
-   "Nacional"
-  ],
-  [
    "Christian Dahle Borchgrevink",
    "Heart of Midlothian"
   ],
@@ -1122,48 +1094,12 @@
    "Heart of Midlothian"
   ],
   [
-   "Daniel",
-   "Nacional"
-  ],
-  [
-   "Daniel Paraschiv",
-   "Bnei Sakhnin"
-  ],
-  [
-   "Deivison",
-   "Nacional"
-  ],
-  [
    "Djibril Diallo",
    "Parma"
   ],
   [
-   "Dor Hevron",
-   "Maccabi Petah Tikva"
-  ],
-  [
    "Dor Hugi",
    "Maccabi Netanya"
-  ],
-  [
-   "Eitan Tibi",
-   "Maccabi Petah Tikva"
-  ],
-  [
-   "Eloge Koffi Yao Guy",
-   "Maccabi Petah Tikva"
-  ],
-  [
-   "Francisco Gonçalves",
-   "Nacional"
-  ],
-  [
-   "Guy Amos Deznet",
-   "Maccabi Petah Tikva"
-  ],
-  [
-   "Guy Hadida",
-   "Maccabi Petah Tikva"
   ],
   [
    "Hamza Mohammed",
@@ -1174,28 +1110,12 @@
    "Hapoel Ramat Gan"
   ],
   [
-   "Ido Cohen",
-   "Maccabi Petah Tikva"
-  ],
-  [
-   "Ilai Hagag",
-   "Bnei Sakhnin"
-  ],
-  [
-   "Itamar Shviro",
-   "Bnei Sakhnin"
-  ],
-  [
    "Itzik Shoolmayster",
    "Ironi Kiryat Shmona"
   ],
   [
    "Ivan Đorić",
    "Rudeš"
-  ],
-  [
-   "Iyad Abu Abaid",
-   "Bnei Sakhnin"
   ],
   [
    "JJ Williams",
@@ -1222,16 +1142,8 @@
    "Heart of Midlothian"
   ],
   [
-   "José Ricardo Cortés",
-   "Maccabi Petah Tikva"
-  ],
-  [
    "Juan Miguel Carrión Gallardo",
    "Spartak Trnava"
-  ],
-  [
-   "Kyle Cameron Walter Spence",
-   "Maccabi Petah Tikva"
   ],
   [
    "Laurent Mendy",
@@ -1242,28 +1154,8 @@
    "Heart of Midlothian"
   ],
   [
-   "Leeroy Owusu",
-   "Bnei Sakhnin"
-  ],
-  [
    "Lion Shimon Mizrachi",
    "Hapoel Jerusalem"
-  ],
-  [
-   "Lior Kasa",
-   "Maccabi Petah Tikva"
-  ],
-  [
-   "Liran Hazan",
-   "Maccabi Petah Tikva"
-  ],
-  [
-   "Loei Helf",
-   "Bnei Sakhnin"
-  ],
-  [
-   "Léo Santos",
-   "Nacional"
   ],
   [
    "Maksym Khiminets",
@@ -1274,40 +1166,8 @@
    "Heart of Midlothian"
   ],
   [
-   "Markus Gustav Jensen",
-   "Nacional"
-  ],
-  [
-   "Maroun Gantus",
-   "Bnei Sakhnin"
-  ],
-  [
-   "Matchoi",
-   "Nacional"
-  ],
-  [
-   "Matheus Dias",
-   "Nacional"
-  ],
-  [
-   "Mathew Anim Cudjoe",
-   "Bnei Sakhnin"
-  ],
-  [
-   "Miguel Baeza",
-   "Nacional"
-  ],
-  [
    "Milos Kratochvíl",
    "Zlín"
-  ],
-  [
-   "Modestas Vorobjovas",
-   "Bnei Sakhnin"
-  ],
-  [
-   "Moreno Živković",
-   "Rijeka"
   ],
   [
    "Nadav Aviv Niddam",
@@ -1330,24 +1190,12 @@
    "Heart of Midlothian"
   ],
   [
-   "Pablo Ruan",
-   "Nacional"
-  ],
-  [
    "Pierre Landry Kaboré",
    "Heart of Midlothian"
   ],
   [
    "Prince Emmanuel Chibuzor",
    "Zlín"
-  ],
-  [
-   "Raul Andrei Bălbărău",
-   "Bnei Sakhnin"
-  ],
-  [
-   "Renato Marin",
-   "Nacional"
   ],
   [
    "Rogers Mato",
@@ -1366,24 +1214,28 @@
    "Heart of Midlothian"
   ],
   [
-   "Samuel Kwame Owusu",
-   "Maccabi Petah Tikva"
-  ],
-  [
    "Samuel Sul'a",
    "Skalica"
   ],
   [
-   "Saná Gomes",
-   "Bnei Sakhnin"
-  ],
-  [
-   "Stavros Gavriel",
-   "Nacional"
-  ],
-  [
    "Stephen Kingsley",
    "Heart of Midlothian"
+  ],
+  [
+   "Stuart Findlay",
+   "Heart of Midlothian"
+  ],
+  [
+   "Tommy James Pilling",
+   "Zemplín Michalovce"
+  ],
+  [
+   "Tómas Magnússon",
+   "Heart of Midlothian"
+  ],
+  [
+   "Waheb Habiballah",
+   "Hapoel Haifa"
   ]
  ],
  "partite_hit_rate": {
@@ -4508,12 +4360,6 @@
     135
    ]
   ],
-  "p_09wQAq": [
-   [
-    "2026-12-03",
-    null
-   ]
-  ],
   "p_1aL9Lf": [
    [
     "2026-11-28",
@@ -4534,12 +4380,6 @@
    [
     "2026-10-18",
     135
-   ]
-  ],
-  "p_2Uzjxo": [
-   [
-    "2026-12-03",
-    null
    ]
   ],
   "p_30IoKR": [
@@ -11942,7 +11782,6 @@
     252
    ]
   ],
-  "p_40Y7H3": [],
   "p_4ODok2": [
    [
     "2026-11-29",
@@ -26527,12 +26366,6 @@
    [
     "2026-08-30",
     38
-   ]
-  ],
-  "p_193iwO": [
-   [
-    "2026-12-03",
-    null
    ]
   ],
   "p_1xbgjj": [
@@ -52257,7 +52090,6 @@
     87
    ]
   ],
-  "p_1BxL2I": [],
   "p_4U0h8j": [
    [
     "2026-11-29",
@@ -53852,7 +53684,6 @@
     127
    ]
   ],
-  "p_2DjxGn": [],
   "p_0uS9LB": [
    [
     "2026-11-28",
@@ -54685,12 +54516,6 @@
    [
     "2026-08-07",
     57
-   ]
-  ],
-  "p_1pRHjg": [
-   [
-    "2026-12-03",
-    null
    ]
   ],
   "p_15TqgD": [
@@ -73892,12 +73717,6 @@
     114
    ]
   ],
-  "p_1orcSt": [
-   [
-    "2026-12-03",
-    null
-   ]
-  ],
   "p_2TYdk6": [
    [
     "2026-11-29",
@@ -75683,7 +75502,6 @@
     73
    ]
   ],
-  "p_1w9zpY": [],
   "p_3AxmdS": [
    [
     "2026-11-29",
@@ -85394,12 +85212,6 @@
     87
    ]
   ],
-  "p_2DUzNh": [
-   [
-    "2026-12-03",
-    null
-   ]
-  ],
   "p_2gRmEE": [
    [
     "2026-11-28",
@@ -87619,12 +87431,6 @@
    [
     "2026-10-31",
     47
-   ]
-  ],
-  "p_2w6wQe": [
-   [
-    "2026-12-03",
-    null
    ]
   ],
   "p_0tlJ1Z": [
@@ -94247,12 +94053,6 @@
     252
    ]
   ],
-  "p_0Wk53X": [
-   [
-    "2026-12-03",
-    null
-   ]
-  ],
   "p_0QzI2S": [
    [
     "2026-11-29",
@@ -95260,12 +95060,6 @@
    [
     "2026-02-07",
     127
-   ]
-  ],
-  "p_1hZ6HH": [
-   [
-    "2026-12-03",
-    null
    ]
   ],
   "p_3OlDD7": [
@@ -111331,12 +111125,6 @@
     176
    ]
   ],
-  "p_4VOzC8": [
-   [
-    "2026-12-03",
-    null
-   ]
-  ],
   "p_0WYm3D": [
    [
     "2026-11-26",
@@ -118814,12 +118602,6 @@
    [
     "2026-10-22",
     10216
-   ]
-  ],
-  "p_0IEMxB": [
-   [
-    "2026-12-03",
-    null
    ]
   ],
   "p_4TNarV": [
@@ -131159,12 +130941,6 @@
    [
     "2026-11-07",
     87
-   ]
-  ],
-  "p_32N8Uf": [
-   [
-    "2026-12-03",
-    null
    ]
   ],
   "p_24M29E": [
