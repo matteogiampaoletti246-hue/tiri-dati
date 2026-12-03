@@ -32,11 +32,15 @@ def main():
             if m.get("f"):
                 fin[str(m["id"])] = m
     # ogni partita finita fa partire la catena fino a 3 volte (i dati dei fornitori possono arrivare con qualche minuto di ritardo)
-    todo = [i for i in fin if cnt.get(i, 0) < 3]
+    # un giro ogni 12 minuti almeno per partita (il motore guarda ogni ~2 minuti, i fornitori mandano i dati con ritardo): 3 giri distanziati, non 3 di fila
+    last = st.get("t") or {}
+    gap = lambda i: now.timestamp() - float(last.get(i, 0)) >= 12 * 60
+    todo = [i for i in fin if cnt.get(i, 0) < 3 and gap(i)]
     print(f"finite nel feed: {len(fin)}, da elaborare: {len(todo)}")
     go = bool(todo)
     for i in todo:
         cnt[i] = cnt.get(i, 0) + 1
+        last[i] = now.timestamp()
     st["n"] = {i: cnt[i] for i in sorted(cnt, key=int)[-600:]}
     # TUTTE le competizioni (Nations League, nazionali, campionati aggiunti, coppe): il feed del Worker ne ha solo 8, ma giorni/<data>.json
     # (risultati.py, ogni 10 min) le ha tutte. Ogni partita finita nuova avvia l'aggiornamento completo (dopo_partita_dati.yml): calendario,
@@ -51,12 +55,14 @@ def main():
                     fin2[str(r[0])] = str(r[1])
         except Exception:
             pass
-    todo2 = [i for i in fin2 if dcnt.get(i, 0) < 3]
+    todo2 = [i for i in fin2 if dcnt.get(i, 0) < 3 and gap('d' + i)]
     go2 = bool(todo2)
     lg = sorted({fin2[i] for i in todo2})[:25]
     for i in todo2:
         dcnt[i] = dcnt.get(i, 0) + 1
+        last['d' + i] = now.timestamp()
     st["d"] = {i: dcnt[i] for i in sorted(dcnt, key=int)[-1500:]}
+    st["t"] = {i: last[i] for i in sorted(last)[-1500:]}
     st["ts"] = now.isoformat()
     if go or go2:
         json.dump(st, open(STATE, "w"))

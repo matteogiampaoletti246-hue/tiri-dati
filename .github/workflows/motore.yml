@@ -1,0 +1,29 @@
+name: Motore aggiornamenti (ciclo continuo)
+# Sostituisce i cron "*/5" e "*/10" di GitHub, che partono troppo di rado (vedi tools/motore.sh). Un solo ciclo alla volta (concurrency),
+# rilanciato da se' a fine turno e, come rete di sicurezza, ogni ora dal cron.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "11 * * * *"
+  push:
+    paths:
+      - tools/motore.sh
+concurrency:
+  group: motore
+  cancel-in-progress: false
+permissions:
+  contents: write
+  actions: write
+jobs:
+  ciclo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PITCHAPI_KEY: ${{ secrets.PITCHAPI_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: bash tools/motore.sh
