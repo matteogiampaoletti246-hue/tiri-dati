@@ -203,6 +203,37 @@ def build(mid):
     return P
 
 
+W = "https://scalperlab-live.matteo-giampaoletti04.workers.dev"
+FX_KEYS = {"total_shots", "ShotsOnTarget", "ShotsOffTarget", "blocked_shots", "fouls", "was_fouled", "expected_goals", "expected_assists", "rating_title",
+           "touches", "accurate_passes", "chances_created", "dribbles_succeeded", "shots_woodwork", "big_chance_missed_title", "Offsides"}
+
+
+def fx_players(r, teams):
+    """3/12/2026: diretta.it ha i tiri per giocatore (GraphQL `epmsd`, gia' letto dal worker `/fx` -> `pl`, chiavi FotMob). -> {id FotMob: {chiave: valore}} o {}."""
+    import urllib.parse
+    q = urllib.parse.urlencode({"id": r[0], "h": teams.get(str(r[2])) or "", "a": teams.get(str(r[3])) or "", "k": r[4], "hi": r[2], "ai": r[3]})
+    for _ in range(2):
+        try:
+            j = json.loads(urllib.request.urlopen(urllib.request.Request(f"{W}/fx?{q}", headers={"User-Agent": UA}), timeout=45).read())
+            break
+        except Exception:
+            j = None
+            time.sleep(1.5)
+    out = {}
+    for fid, row in ((j or {}).get("pl") or {}).items():
+        try:
+            flat = {}
+            for g in row[3]:
+                for it in g[2]:
+                    if it[0] in FX_KEYS and it[2] is not None and it[0] not in flat:
+                        flat[it[0]] = it[2]
+            if flat:
+                out[str(fid)] = flat
+        except Exception:
+            continue
+    return out
+
+
 def main():
     if not kvstats.ON:
         sys.exit("Manca CLOUDFLARE_API_TOKEN: le statistiche di fonti terze vanno solo su KV")
@@ -228,7 +259,13 @@ def main():
             kv = kvstats.load(fm, sk)
             stk = f"{fm}|{sk}"
             tried = set(state.get(stk) or [])
-            todo = [r for r in rec if not (kv.get(str(r[0])) or {}).get("p") and str(r[0]) not in tried]
+            tried2 = set(state.get(stk + "|v2") or [])
+            # partite gia' scritte da diretta.it solo con i minuti (senza tiri): si rifanno una volta con i tiri del worker
+            def senza_tiri(mid):
+                e2 = kv.get(mid) or {}
+                return e2.get("px") == "diretta" and e2.get("p") and not any("total_shots" in v for v in e2["p"].values())
+            todo = [r for r in rec if (not (kv.get(str(r[0])) or {}).get("p") and str(r[0]) not in tried)
+                    or (senza_tiri(str(r[0])) and str(r[0]) not in tried2)]
             if not todo:
                 continue
             teams = arch.get("teams") or {}
@@ -242,11 +279,11 @@ def main():
                 hn, an = teams.get(str(r[2])) or "", teams.get(str(r[3])) or ""
                 seg = find_mid(ts, hn, an) if ts else None
                 if not seg:
-                    rep["senza_abbinamento"] += 1; tried.add(mid); continue
+                    rep["senza_abbinamento"] += 1; tried.add(mid); tried2.add(mid); continue
                 P = build(seg["AA"])
                 time.sleep(0.3)
                 if not P:
-                    rep["senza_formazioni_diretta"] += 1; tried.add(mid); continue
+                    rep["senza_formazioni_diretta"] += 1; tried.add(mid); tried2.add(mid); continue
                 m = d["m"].get(mid) or {}
                 hidx = {**tidx.get(str(r[2]), {}), **lineup_index(m.get("h") or {})}
                 aidx = {**tidx.get(str(r[3]), {}), **lineup_index(m.get("a") or {})}
@@ -265,13 +302,22 @@ def main():
                                 v[kk] = x[k]
                         out[fid] = v
                         pn[fid] = [name, "h" if side == 1 else "a", str(tid)]
+                tiri = fx_players(r, teams)
+                for fid, v in out.items():
+                    t = tiri.get(fid)
+                    if not t:
+                        continue
+                    for k, val in t.items():
+                        if k != "rating_title":
+                            v.setdefault(k, val)
+                    v.setdefault("total_shots", 0); v.setdefault("ShotsOnTarget", 0)
                 if out:
                     kv.setdefault(mid, {}).update({"p": out, "px": "diretta"})
                     if not m.get("h") or not m.get("a"):
                         kv[mid]["pn"] = pn
                     n_ok += 1; n_pl += len(out)
-                tried.add(mid)
-            state[stk] = sorted(tried)
+                tried.add(mid); tried2.add(mid)
+            state[stk] = sorted(tried); state[stk + "|v2"] = sorted(tried2)
             if n_ok and not kvstats.save([(fm, sk, kv)]):
                 print("scrittura KV fallita", fm, sk); sys.exit(1)
             if n_ok or todo:

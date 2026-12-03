@@ -81,7 +81,7 @@ function Details({ s, cols = 2 }) {
         ...(s.body ? [['Tipo di tiro', bodyOf(s.body)]] : []),
         ...(zoneOf(s) !== '—' ? [['Zona gol', zoneOf(s)]] : []),
         ...(dist(s) != null ? [['Distanza', `${dist(s)} m`]] : []),
-        ...(s.minute !== '' ? [['Minuto', `${s.minute}'`]] : []),
+        ...(s.minute !== '' && s.minute != null ? [['Minuto', `${s.minute}'`]] : []),
       ]
     : [];
   if (!s) return <p className="py-3 text-center text-[12px]" style={{ color: 'var(--ink-3)' }}>Scegli un minuto per vedere posizione e coordinate verso la porta</p>;
@@ -105,7 +105,7 @@ function Chips({ list, sel, onSel, variant, team }) {
     const el = ref.current && ref.current.querySelector('[data-on="1"]');
     if (el && ref.current) ref.current.scrollTo({ left: Math.max(0, el.offsetLeft - 60), behavior: 'smooth' });
   }, [sel]);
-  const items = [{ label: 'Tutti', i: null }, ...list.map((s, i) => ({ label: s.minute === '' ? `${i + 1}` : `${s.minute}'`, i, s }))];
+  const items = [{ label: 'Tutti', i: null }, ...list.map((s, i) => ({ label: (s.minute === '' || s.minute == null) ? `${i + 1}` : `${s.minute}'`, i, s }))];
   return (
     <div ref={ref} data-no-swipe className="hide-sb -mx-1 flex gap-2.5 overflow-x-auto px-2 py-2" style={{ touchAction: 'pan-x' }}>
       {items.map((it) => {
@@ -121,7 +121,7 @@ function Chips({ list, sel, onSel, variant, team }) {
           const full = it.s && (it.s.outcome === 'Gol' || (it.s.onTarget && !isBlocked(it.s)));
           st = it.i === null
             ? { ...base, width: 54, height: 40, borderRadius: 999, background: on ? 'var(--accent)' : 'var(--pill-bg)', border: '2px solid transparent', color: on ? '#fff' : 'var(--ink)', fontSize: 12, fontWeight: 800 }
-            : { ...base, minWidth: 40, padding: String(it.s.minute).length > 2 ? '0 10px' : 0, whiteSpace: 'nowrap', height: 40, borderRadius: 999, boxSizing: 'border-box', background: full ? tc : 'var(--sky-2)', border: `2.5px solid ${tc}`, color: full ? onTc : 'var(--ink)', fontSize: 12, fontWeight: 800, boxShadow: goal ? '0 0 0 2.5px var(--sky-2), 0 0 0 5px #f5c542' : 'none', transform: on ? 'scale(1.1)' : 'none', opacity: on || sel == null ? 1 : 0.55 };
+            : { ...base, minWidth: 40, padding: String(it.s.minute == null ? '' : it.s.minute).length > 2 ? '0 10px' : 0, whiteSpace: 'nowrap', height: 40, borderRadius: 999, boxSizing: 'border-box', background: full ? tc : 'var(--sky-2)', border: `2.5px solid ${tc}`, color: full ? onTc : 'var(--ink)', fontSize: 12, fontWeight: 800, boxShadow: goal ? '0 0 0 2.5px var(--sky-2), 0 0 0 5px #f5c542' : 'none', transform: on ? 'scale(1.1)' : 'none', opacity: on || sel == null ? 1 : 0.55 };
         }
         else if (variant === 'b') st = { ...base, padding: '0 14px', height: 34, borderRadius: 999, background: it.i === null ? (on ? 'var(--ink)' : 'var(--pill-bg)') : c, color: it.i === null ? (on ? 'var(--sky-2)' : 'var(--ink)') : fg, border: on ? '2px solid #fff' : '1px solid var(--glass-border)', boxShadow: on && c ? `0 0 0 2px ${c}` : 'none', opacity: on || sel == null || it.i === null ? 1 : 0.55, fontSize: 12.5, fontWeight: 800 };
         else st = { ...base, minWidth: 52, height: 46, borderRadius: 14, background: it.i === null ? (on ? 'var(--accent)' : 'var(--hair-2)') : c, color: it.i === null ? (on ? '#fff' : 'var(--ink)') : fg, border: on ? '2px solid #fff' : '2px solid transparent', boxShadow: on && c ? `0 0 0 2px ${c}` : 'none', opacity: on || sel == null || it.i === null ? 1 : 0.55, fontSize: 12.5, fontWeight: 800 };

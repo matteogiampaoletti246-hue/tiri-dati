@@ -163,11 +163,12 @@ def match_rows(fm, sk):
         for pid, v in (m.get("pn") or {}).items():
             if isinstance(v, list) and len(v) >= 3:
                 side.setdefault(str(pid), (str(v[2]), v[0]))
-        shots_ok = m.get("px") != "livescore"     # LiveScore non ha tiri
         for pid, v in (m.get("p") or {}).items():
             mins = v.get("minutes_played") or 0
             if mins <= 0:
                 continue
+            # LiveScore non ha tiri; diretta.it senza `total_shots` ha solo i minuti: mai contare 0 tiri dove la fonte non li da' (3/12/2026, Kade)
+            shots_ok = m.get("px") != "livescore" and not (m.get("px") == "diretta" and "total_shots" not in v)
             tid, nm = side.get(str(pid), ("", ""))
             out[str(pid)].append((dd, fm, tid, float(mins), float(v.get("total_shots") or 0), int(v.get("ShotsOnTarget") or 0),
                                   v.get("fouls", 0 if shots_ok else None), v.get("was_fouled", 0 if shots_ok else None), shots_ok, nm,
