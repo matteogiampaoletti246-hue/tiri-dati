@@ -226,6 +226,16 @@ async function freshen(lid, sk, d) {
     const n = patch(m, x.fin ? 'f' : x.st ? 'l' : 'n', sc);
     if (n) P[m[0]] = n;
   }).catch(() => null)));
+  // 4) il file del giorno non e' stato aggiornato (aggiornamento automatico fermo o FotMob giu'): l'elenco del giorno del worker (diretta.it)
+  //    da' stato e risultato con lo stesso id FotMob, anche per le partite finite da piu' di 5 ore (3/12/2026: Hull-Forest "Finita" senza risultato)
+  rest = left().filter((m) => now - Date.parse(m[4]) >= 5 * 3600e3);
+  if (rest.length) {
+    const ds = [...new Set(rest.map((m) => romeDay(m[4])))].slice(-3);
+    const fl = await Promise.all(ds.map((dd) => fetch(`${WORKER}/f?date=${String(dd).replace(/-/g, '')}&all=1`).then((r) => (r.ok ? r.json() : null)).catch(() => null)));
+    const by = {};
+    fl.forEach((f) => ((f && f.m) || []).forEach((x) => { by[String(x.id)] = x; }));
+    rest.forEach((m) => { const x = by[String(m[0])]; if (x && x.f && x.sc) { const n = patch(m, 'f', x.sc); if (n) P[m[0]] = n; } });
+  }
   const ids = Object.keys(P).filter((k) => P[k] && JSON.stringify(P[k]) !== JSON.stringify((d.fix.find((m) => String(m[0]) === k) || [])));
   if (!ids.length) return false;
   d.fix = d.fix.map((m) => P[m[0]] || m);
