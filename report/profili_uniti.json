@@ -1,18 +1,8 @@
 {
 "nota": "unioni di profili doppi (stesso giocatore con piu' id) e collegamenti PitchAPI -> FotMob",
-"doppi_uniti": 15,
-"collegati": 6398,
+"doppi_uniti": 14,
+"collegati": 6382,
 "unioni": [
-{
-"nome": "Wesley",
-"squadra": "Nacional",
-"id_uniti": [
-"p_4SGeit",
-"fm~8814~2026~887683"
-],
-"tenuto": "p_4SGeit",
-"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
-},
 {
 "nome": "Eitan Tibi",
 "squadra": "Maccabi Petach Tikva",
