@@ -415,9 +415,9 @@
    1
   ]
  ],
- "hit_rate_con_stagione_passata": 7618,
- "hit_rate_sotto_5": 8859,
- "hit_rate_0_partite": 3588,
+ "hit_rate_con_stagione_passata": 7614,
+ "hit_rate_sotto_5": 8873,
+ "hit_rate_0_partite": 3594,
  "stagione_passata_non_scaricata": [],
  "kv_terze_parti": true,
  "trasferiti": 65,
@@ -1056,10 +1056,6 @@
    "Heart of Midlothian"
   ],
   [
-   "Allen Obando",
-   "Nacional"
-  ],
-  [
    "Amadou Ba-Sy",
    "Heart of Midlothian"
   ],
@@ -1068,24 +1064,12 @@
    "Kalamata"
   ],
   [
-   "Aviv Salem",
-   "Maccabi Petah Tikva"
-  ],
-  [
-   "Bashar Abdach",
-   "Maccabi Petah Tikva"
-  ],
-  [
    "Beau Reus",
    "Heart of Midlothian"
   ],
   [
    "Calvin Miller",
    "Heart of Midlothian"
-  ],
-  [
-   "Chiheb Labidi",
-   "Nacional"
   ],
   [
    "Christian Dahle Borchgrevink",
@@ -1100,44 +1084,12 @@
    "Amed Sportif"
   ],
   [
-   "Daniel",
-   "Nacional"
-  ],
-  [
-   "Deivison",
-   "Nacional"
-  ],
-  [
    "Djibril Diallo",
    "Parma"
   ],
   [
-   "Dor Hevron",
-   "Maccabi Petah Tikva"
-  ],
-  [
    "Dor Hugi",
    "Maccabi Netanya"
-  ],
-  [
-   "Eitan Tibi",
-   "Maccabi Petah Tikva"
-  ],
-  [
-   "Eloge Koffi Yao Guy",
-   "Maccabi Petah Tikva"
-  ],
-  [
-   "Francisco Gonçalves",
-   "Nacional"
-  ],
-  [
-   "Guy Amos Deznet",
-   "Maccabi Petah Tikva"
-  ],
-  [
-   "Guy Hadida",
-   "Maccabi Petah Tikva"
   ],
   [
    "Hamza Mohammed",
@@ -1146,10 +1098,6 @@
   [
    "Idan Barnes",
    "Hapoel Ramat Gan"
-  ],
-  [
-   "Ido Cohen",
-   "Maccabi Petah Tikva"
   ],
   [
    "Itzik Shoolmayster",
@@ -1184,16 +1132,8 @@
    "Heart of Midlothian"
   ],
   [
-   "José Ricardo Cortés",
-   "Maccabi Petah Tikva"
-  ],
-  [
    "Juan Miguel Carrión Gallardo",
    "Spartak Trnava"
-  ],
-  [
-   "Kyle Cameron Walter Spence",
-   "Maccabi Petah Tikva"
   ],
   [
    "Laurent Mendy",
@@ -1208,40 +1148,12 @@
    "Hapoel Jerusalem"
   ],
   [
-   "Lior Kasa",
-   "Maccabi Petah Tikva"
-  ],
-  [
-   "Liran Hazan",
-   "Maccabi Petah Tikva"
-  ],
-  [
-   "Léo Santos",
-   "Nacional"
-  ],
-  [
    "Maksym Khiminets",
    "Podbrezová"
   ],
   [
    "Malachi Fagan-Walcott",
    "Heart of Midlothian"
-  ],
-  [
-   "Markus Gustav Jensen",
-   "Nacional"
-  ],
-  [
-   "Matchoi",
-   "Nacional"
-  ],
-  [
-   "Matheus Dias",
-   "Nacional"
-  ],
-  [
-   "Miguel Baeza",
-   "Nacional"
   ],
   [
    "Milos Kratochvíl",
@@ -1272,20 +1184,12 @@
    "Heart of Midlothian"
   ],
   [
-   "Pablo Ruan",
-   "Nacional"
-  ],
-  [
    "Pierre Landry Kaboré",
    "Heart of Midlothian"
   ],
   [
    "Prince Emmanuel Chibuzor",
    "Zlín"
-  ],
-  [
-   "Renato Marin",
-   "Nacional"
   ],
   [
    "Rogers Mato",
@@ -1304,16 +1208,8 @@
    "Heart of Midlothian"
   ],
   [
-   "Samuel Kwame Owusu",
-   "Maccabi Petah Tikva"
-  ],
-  [
    "Samuel Sul'a",
    "Skalica"
-  ],
-  [
-   "Stavros Gavriel",
-   "Nacional"
   ],
   [
    "Stephen Kingsley",
@@ -1336,24 +1232,8 @@
    "Hapoel Haifa"
   ],
   [
-   "Wesley",
-   "Nacional"
-  ],
-  [
-   "William Kokolo",
-   "Nacional"
-  ],
-  [
    "Xayal Əliyev",
    "Sabah FK"
-  ],
-  [
-   "Yoav Koren",
-   "Maccabi Petah Tikva"
-  ],
-  [
-   "Zé Vítor",
-   "Nacional"
   ],
   [
    "Łukasz Zjawiński",
