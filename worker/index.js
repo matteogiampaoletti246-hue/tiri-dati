@@ -937,7 +937,11 @@ function xyPos(t, src) {
               
 async function fxAlt(id, q, env) {
   // anche con i nomi in mano si cercano gli id FotMob delle squadre: servono per collegare giocatori e foto
-  if (!/^dl/.test(String(id)) && (!(q.h && q.a && q.k) || !q.hi || !q.ai)) { const g = await giorniFind(id, q.k).catch(() => null); if (g) q = { ...q, h: q.h || g.h, a: q.a || g.a, k: q.k || g.k, hi: q.hi || g.hi, ai: q.ai || g.ai }; }
+  // 3/12/2026: l'app manda hi/ai = id delle squadre dell'app (slug, es. "atletico-madrid"), ma rosa del sito, pagina squadra e archivio vogliono l'id FotMob (numerico):
+  // con lo slug i giocatori restavano senza id, foto e voto (formazioni "spogliate"). Solo gli id numerici valgono; gli altri si ricavano dal file del giorno.
+  const fmNum = (x) => (/^\d+$/.test(String(x == null ? "" : x)) ? String(x) : null);
+  q = { ...q, hi: fmNum(q.hi), ai: fmNum(q.ai) };
+  if (!/^dl/.test(String(id)) && (!(q.h && q.a && q.k) || !q.hi || !q.ai)) { const g = await giorniFind(id, q.k).catch(() => null); if (g) q = { ...q, h: q.h || g.h, a: q.a || g.a, k: q.k || g.k, hi: q.hi || fmNum(g.hi), ai: q.ai || fmNum(g.ai) }; }
   let hn = q.h || "", an = q.a || "", ts = Number(q.ts) || (q.k ? Math.floor(Date.parse(q.k) / 1000) : 0), rec = null;
   const dm = String(id).match(/^dl([A-Za-z0-9]+)_(\d{9,11})$/);
   if (dm) { ts = Number(dm[2]); rec = await dlFind(dm[1], ts); if (rec) { hn = rec.h; an = rec.a; } }
@@ -1571,7 +1575,7 @@ export default {
         const id = u.searchParams.get("id");
         if (!/^(\d{5,10}|dl[A-Za-z0-9]{4,12}_\d{9,11})$/.test(id || "")) return new Response("{}", { status: 400, headers: cors(req) });
         if (u.searchParams.get("dbg") === "1") { const g = await giorniFind(id).catch((e) => "ERR " + e); return new Response(JSON.stringify({ g, mem: [...GIORNI_MEM.entries()].map(([k, v]) => [k, v.m.length]) }), { headers: cors(req) }); }
-        const altQ = { l: u.searchParams.get("l"), s: u.searchParams.get("s"), h: u.searchParams.get("h"), a: u.searchParams.get("a"), k: u.searchParams.get("k"), hi: u.searchParams.get("hi"), ai: u.searchParams.get("ai") };
+        const altQ = { l: u.searchParams.get("l"), s: u.searchParams.get("s"), h: u.searchParams.get("h"), a: u.searchParams.get("a"), k: u.searchParams.get("k"), hi: /^\d+$/.test(u.searchParams.get("hi") || "") ? u.searchParams.get("hi") : null, ai: /^\d+$/.test(u.searchParams.get("ai") || "") ? u.searchParams.get("ai") : null };
         const altGo = async () => { if (!altQ.l && !/^dl/.test(id)) { const g0 = await giorniFind(id, altQ.k).catch(() => null); if (g0 && g0.fm) { altQ.l = String(g0.fm); altQ.k = altQ.k || g0.k; altQ.h = altQ.h || g0.h; altQ.a = altQ.a || g0.a; } } const hitA = ALTMEM.get(id); if (hitA && Date.now() - hitA.t < hitA.ttl) return new Response(hitA.b, { headers: cors(req, { "Cache-Control": "no-store", "X-Fx-Cache": "alt-mem" }) }); let o; try { o = await fxAlt(id, altQ, env); } catch (e) { if (!altQ.l) return new Response(JSON.stringify({ errore: "alt " + e }), { status: 502, headers: cors(req) }); o = null; } if (altQ.l) { const AR = await fxArch(id, altQ).catch(() => null); if (AR) o = fxArchMerge(o, AR); } if (!o) return null; if (o.ht && htEarly(Date.parse(altQ.k || ""))) { o.ht = false; if (o.clk === "HT") o.clk = null; if (o.lc) o.lc = { ...o.lc, ht: 0 }; } const b = JSON.stringify(o); fxPreSave(id, env, ctx, o, { matchTimeUTCDate: altQ.k || "" }, null, b); ALTMEM.delete(id); ALTMEM.set(id, { t: Date.now(), b, ttl: o.st && !o.fin ? 1500 : 20000 }); while (ALTMEM.size > 120) ALTMEM.delete(ALTMEM.keys().next().value); return new Response(b, { headers: cors(req, { "Cache-Control": "no-store", "X-Fx-Cache": "alt" }) }); };
         if (/^dl/.test(id)) { const x = await altGo().catch(() => null); if (x) return x; if (/^dl/.test(id)) return new Response('{"errore":"nessuna fonte"}', { status: 502, headers: cors(req) }); }
         // partite lontane dal fischio (oltre 1h26): risposta tenuta 5 minuti nella cache di Cloudflare (18/11/2026: con molte partite aperte insieme
