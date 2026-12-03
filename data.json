@@ -525,16 +525,16 @@
    "handicap": 0.65,
    "label": "HNL (CRO)",
    "league_avg": {
-    "sotAgainst": 3.214,
-    "sotFor": 6.786,
-    "totalAgainst": 8.786,
-    "totalFor": 20.143
+    "sotAgainst": 3.2,
+    "sotFor": 6.667,
+    "totalAgainst": 8.6,
+    "totalFor": 19.933
    },
    "logo": "https://cdn.pitchapi.dev/images/leagues/4465aea105839a24f2d53ead9c53bda99ad9ac5ef046d92dd47db55804698e1a.webp",
    "logos": {
     "Dinamo Zagreb": "https://cdn.pitchapi.dev/images/teams/156d34e6aa49318bc7cca25f3d06df36a7d09c4651d715fc5dd4dfca4a81ff65.webp"
    },
-   "matches": 14,
+   "matches": 15,
    "matches_without_stats": 0,
    "name": "HNL",
    "restricted": true,
@@ -542,11 +542,11 @@
    "size": 1,
    "teams": {
     "Dinamo Zagreb": {
-     "games": 14,
-     "sotAgainst": 3.214,
-     "sotFor": 6.786,
-     "totalAgainst": 8.786,
-     "totalFor": 20.143
+     "games": 15,
+     "sotAgainst": 3.2,
+     "sotFor": 6.667,
+     "totalAgainst": 8.6,
+     "totalFor": 19.933
     }
    }
   },
@@ -1048,16 +1048,16 @@
    "handicap": 0.55,
    "label": "Ligat ha'Al (ISR)",
    "league_avg": {
-    "sotAgainst": 4.909,
-    "sotFor": 4.364,
-    "totalAgainst": 12.182,
-    "totalFor": 13.0
+    "sotAgainst": 4.667,
+    "sotFor": 4.25,
+    "totalAgainst": 12.0,
+    "totalFor": 13.667
    },
    "logo": "https://cdn.pitchapi.dev/images/leagues/16df8edb8db92cd890e3959a3352a6ba60b7b01a4bb67f547de99a7745dd5030.webp",
    "logos": {
     "Hapoel Beer Sheva": "https://cdn.pitchapi.dev/images/teams/3e8114be84981b01f4e320a55ce9b4b5053987ad0615116534d05a06b7d7bfef.webp"
    },
-   "matches": 11,
+   "matches": 12,
    "matches_without_stats": 0,
    "name": "Ligat ha'Al",
    "restricted": true,
@@ -1065,11 +1065,11 @@
    "size": 1,
    "teams": {
     "Hapoel Beer Sheva": {
-     "games": 11,
-     "sotAgainst": 4.909,
-     "sotFor": 4.364,
-     "totalAgainst": 12.182,
-     "totalFor": 13.0
+     "games": 12,
+     "sotAgainst": 4.667,
+     "sotFor": 4.25,
+     "totalAgainst": 12.0,
+     "totalFor": 13.667
     }
    }
   },
@@ -1515,10 +1515,10 @@
    "country": "ENG",
    "label": "Premier League",
    "league_avg": {
-    "sotAgainst": 4.363,
-    "sotFor": 4.37,
-    "totalAgainst": 13.775,
-    "totalFor": 13.785
+    "sotAgainst": 4.354,
+    "sotFor": 4.354,
+    "totalAgainst": 13.758,
+    "totalFor": 13.758
    },
    "logo": "https://cdn.pitchapi.dev/images/leagues/91b2d9475023f0a6197af3d0d9295809f8a2ba871e9a8dc538da6a3d5604bb3e.webp",
    "logos": {
@@ -1543,7 +1543,7 @@
     "Sunderland": "https://cdn.pitchapi.dev/images/teams/c7480c6686f3054f22a90d172989397e9e1716ac05bd71149b2853a7fb86c28c.webp",
     "Tottenham Hotspur": "https://cdn.pitchapi.dev/images/teams/00b0e0e6c36a26b40a6526b0a180ff5b136c5a6b6510bd3d73e2e17d38c9aa9d.webp"
    },
-   "matches": 129,
+   "matches": 130,
    "matches_without_stats": 0,
    "name": "Premier League",
    "restricted": false,
@@ -1614,11 +1614,11 @@
      "totalFor": 13.308
     },
     "Fulham": {
-     "games": 12,
-     "sotAgainst": 4.0,
-     "sotFor": 4.417,
-     "totalAgainst": 13.583,
-     "totalFor": 12.75
+     "games": 13,
+     "sotAgainst": 3.769,
+     "sotFor": 4.385,
+     "totalAgainst": 13.462,
+     "totalFor": 12.462
     },
     "Hull City": {
      "games": 13,
@@ -1684,11 +1684,11 @@
      "totalFor": 11.231
     },
     "Tottenham Hotspur": {
-     "games": 12,
-     "sotAgainst": 3.25,
-     "sotFor": 4.75,
-     "totalAgainst": 11.917,
-     "totalFor": 15.25
+     "games": 13,
+     "sotAgainst": 3.308,
+     "sotFor": 4.462,
+     "totalAgainst": 11.692,
+     "totalFor": 15.0
     }
    }
   },
@@ -2027,5 +2027,5 @@
   }
  },
  "season_start": "2026",
- "updated_at": "2026-12-03T11:55:27+00:00"
+ "updated_at": "2026-12-03T22:03:05+00:00"
 }

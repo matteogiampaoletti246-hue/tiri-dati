@@ -1,476 +1,11 @@
 {
- "updated_at": "2026-12-03T11:56:14+00:00",
+ "updated_at": "2026-12-03T22:04:15+00:00",
  "window": {
   "nlast": 0,
   "min_games": 1,
   "days_ahead": 8
  },
  "days": {
-  "2026-12-03": {
-   "analizzate": 1,
-   "con_dati": 1,
-   "corner": [
-    {
-     "id": "m_1sGD9w",
-     "date": "2026-12-03",
-     "time": "2026-12-03",
-     "league": "Premier League",
-     "home": "Tottenham Hotspur",
-     "away": "Fulham",
-     "non_coperto": [],
-     "corners_home": 8.1,
-     "corners_away": 4.2,
-     "gap": 3.9,
-     "games": [
-      6,
-      6
-     ],
-     "tiri_home": 19.2,
-     "tiri_away": 9.1,
-     "tiri_gap": 10.1,
-     "tiri_games": [
-      6,
-      6
-     ],
-     "sot_home": 5.6,
-     "sot_away": 2.6,
-     "sot_gap": 2.9,
-     "sot_games": [
-      6,
-      6
-     ],
-     "falli_home": 11.4,
-     "falli_away": 12.0,
-     "falli_gap": 0.6,
-     "falli_games": [
-      12,
-      12
-     ],
-     "off_home": 2.2,
-     "off_away": 1.7,
-     "off_gap": 0.5,
-     "off_games": [
-      12,
-      12
-     ],
-     "cards": 4.0,
-     "cards_1t": 1.8,
-     "cards_home": 1.9,
-     "cards_away": 2.1,
-     "cards_1t_home": 0.8,
-     "cards_1t_away": 1.0,
-     "games_k": [
-      12,
-      12
-     ],
-     "home_logo": "https://cdn.pitchapi.dev/images/teams/00b0e0e6c36a26b40a6526b0a180ff5b136c5a6b6510bd3d73e2e17d38c9aa9d.webp",
-     "away_logo": "https://cdn.pitchapi.dev/images/teams/8cbb72b70c5474cfb23bc99dc7e571266268c44c844f32f03f8a0f78eb19f3cc.webp"
-    }
-   ],
-   "tiri": [
-    {
-     "id": "m_1sGD9w",
-     "date": "2026-12-03",
-     "time": "2026-12-03",
-     "league": "Premier League",
-     "home": "Tottenham Hotspur",
-     "away": "Fulham",
-     "non_coperto": [],
-     "corners_home": 8.1,
-     "corners_away": 4.2,
-     "gap": 3.9,
-     "games": [
-      6,
-      6
-     ],
-     "tiri_home": 19.2,
-     "tiri_away": 9.1,
-     "tiri_gap": 10.1,
-     "tiri_games": [
-      6,
-      6
-     ],
-     "sot_home": 5.6,
-     "sot_away": 2.6,
-     "sot_gap": 2.9,
-     "sot_games": [
-      6,
-      6
-     ],
-     "falli_home": 11.4,
-     "falli_away": 12.0,
-     "falli_gap": 0.6,
-     "falli_games": [
-      12,
-      12
-     ],
-     "off_home": 2.2,
-     "off_away": 1.7,
-     "off_gap": 0.5,
-     "off_games": [
-      12,
-      12
-     ],
-     "cards": 4.0,
-     "cards_1t": 1.8,
-     "cards_home": 1.9,
-     "cards_away": 2.1,
-     "cards_1t_home": 0.8,
-     "cards_1t_away": 1.0,
-     "games_k": [
-      12,
-      12
-     ],
-     "home_logo": "https://cdn.pitchapi.dev/images/teams/00b0e0e6c36a26b40a6526b0a180ff5b136c5a6b6510bd3d73e2e17d38c9aa9d.webp",
-     "away_logo": "https://cdn.pitchapi.dev/images/teams/8cbb72b70c5474cfb23bc99dc7e571266268c44c844f32f03f8a0f78eb19f3cc.webp"
-    }
-   ],
-   "tiri_sot": [
-    {
-     "id": "m_1sGD9w",
-     "date": "2026-12-03",
-     "time": "2026-12-03",
-     "league": "Premier League",
-     "home": "Tottenham Hotspur",
-     "away": "Fulham",
-     "non_coperto": [],
-     "corners_home": 8.1,
-     "corners_away": 4.2,
-     "gap": 3.9,
-     "games": [
-      6,
-      6
-     ],
-     "tiri_home": 19.2,
-     "tiri_away": 9.1,
-     "tiri_gap": 10.1,
-     "tiri_games": [
-      6,
-      6
-     ],
-     "sot_home": 5.6,
-     "sot_away": 2.6,
-     "sot_gap": 2.9,
-     "sot_games": [
-      6,
-      6
-     ],
-     "falli_home": 11.4,
-     "falli_away": 12.0,
-     "falli_gap": 0.6,
-     "falli_games": [
-      12,
-      12
-     ],
-     "off_home": 2.2,
-     "off_away": 1.7,
-     "off_gap": 0.5,
-     "off_games": [
-      12,
-      12
-     ],
-     "cards": 4.0,
-     "cards_1t": 1.8,
-     "cards_home": 1.9,
-     "cards_away": 2.1,
-     "cards_1t_home": 0.8,
-     "cards_1t_away": 1.0,
-     "games_k": [
-      12,
-      12
-     ],
-     "home_logo": "https://cdn.pitchapi.dev/images/teams/00b0e0e6c36a26b40a6526b0a180ff5b136c5a6b6510bd3d73e2e17d38c9aa9d.webp",
-     "away_logo": "https://cdn.pitchapi.dev/images/teams/8cbb72b70c5474cfb23bc99dc7e571266268c44c844f32f03f8a0f78eb19f3cc.webp"
-    }
-   ],
-   "falli": [
-    {
-     "id": "m_1sGD9w",
-     "date": "2026-12-03",
-     "time": "2026-12-03",
-     "league": "Premier League",
-     "home": "Tottenham Hotspur",
-     "away": "Fulham",
-     "non_coperto": [],
-     "corners_home": 8.1,
-     "corners_away": 4.2,
-     "gap": 3.9,
-     "games": [
-      6,
-      6
-     ],
-     "tiri_home": 19.2,
-     "tiri_away": 9.1,
-     "tiri_gap": 10.1,
-     "tiri_games": [
-      6,
-      6
-     ],
-     "sot_home": 5.6,
-     "sot_away": 2.6,
-     "sot_gap": 2.9,
-     "sot_games": [
-      6,
-      6
-     ],
-     "falli_home": 11.4,
-     "falli_away": 12.0,
-     "falli_gap": 0.6,
-     "falli_games": [
-      12,
-      12
-     ],
-     "off_home": 2.2,
-     "off_away": 1.7,
-     "off_gap": 0.5,
-     "off_games": [
-      12,
-      12
-     ],
-     "cards": 4.0,
-     "cards_1t": 1.8,
-     "cards_home": 1.9,
-     "cards_away": 2.1,
-     "cards_1t_home": 0.8,
-     "cards_1t_away": 1.0,
-     "games_k": [
-      12,
-      12
-     ],
-     "home_logo": "https://cdn.pitchapi.dev/images/teams/00b0e0e6c36a26b40a6526b0a180ff5b136c5a6b6510bd3d73e2e17d38c9aa9d.webp",
-     "away_logo": "https://cdn.pitchapi.dev/images/teams/8cbb72b70c5474cfb23bc99dc7e571266268c44c844f32f03f8a0f78eb19f3cc.webp"
-    }
-   ],
-   "fuorigiochi": [
-    {
-     "id": "m_1sGD9w",
-     "date": "2026-12-03",
-     "time": "2026-12-03",
-     "league": "Premier League",
-     "home": "Tottenham Hotspur",
-     "away": "Fulham",
-     "non_coperto": [],
-     "corners_home": 8.1,
-     "corners_away": 4.2,
-     "gap": 3.9,
-     "games": [
-      6,
-      6
-     ],
-     "tiri_home": 19.2,
-     "tiri_away": 9.1,
-     "tiri_gap": 10.1,
-     "tiri_games": [
-      6,
-      6
-     ],
-     "sot_home": 5.6,
-     "sot_away": 2.6,
-     "sot_gap": 2.9,
-     "sot_games": [
-      6,
-      6
-     ],
-     "falli_home": 11.4,
-     "falli_away": 12.0,
-     "falli_gap": 0.6,
-     "falli_games": [
-      12,
-      12
-     ],
-     "off_home": 2.2,
-     "off_away": 1.7,
-     "off_gap": 0.5,
-     "off_games": [
-      12,
-      12
-     ],
-     "cards": 4.0,
-     "cards_1t": 1.8,
-     "cards_home": 1.9,
-     "cards_away": 2.1,
-     "cards_1t_home": 0.8,
-     "cards_1t_away": 1.0,
-     "games_k": [
-      12,
-      12
-     ],
-     "home_logo": "https://cdn.pitchapi.dev/images/teams/00b0e0e6c36a26b40a6526b0a180ff5b136c5a6b6510bd3d73e2e17d38c9aa9d.webp",
-     "away_logo": "https://cdn.pitchapi.dev/images/teams/8cbb72b70c5474cfb23bc99dc7e571266268c44c844f32f03f8a0f78eb19f3cc.webp"
-    }
-   ],
-   "cartellini": [
-    {
-     "id": "m_1sGD9w",
-     "date": "2026-12-03",
-     "time": "2026-12-03",
-     "league": "Premier League",
-     "home": "Tottenham Hotspur",
-     "away": "Fulham",
-     "non_coperto": [],
-     "corners_home": 8.1,
-     "corners_away": 4.2,
-     "gap": 3.9,
-     "games": [
-      6,
-      6
-     ],
-     "tiri_home": 19.2,
-     "tiri_away": 9.1,
-     "tiri_gap": 10.1,
-     "tiri_games": [
-      6,
-      6
-     ],
-     "sot_home": 5.6,
-     "sot_away": 2.6,
-     "sot_gap": 2.9,
-     "sot_games": [
-      6,
-      6
-     ],
-     "falli_home": 11.4,
-     "falli_away": 12.0,
-     "falli_gap": 0.6,
-     "falli_games": [
-      12,
-      12
-     ],
-     "off_home": 2.2,
-     "off_away": 1.7,
-     "off_gap": 0.5,
-     "off_games": [
-      12,
-      12
-     ],
-     "cards": 4.0,
-     "cards_1t": 1.8,
-     "cards_home": 1.9,
-     "cards_away": 2.1,
-     "cards_1t_home": 0.8,
-     "cards_1t_away": 1.0,
-     "games_k": [
-      12,
-      12
-     ],
-     "home_logo": "https://cdn.pitchapi.dev/images/teams/00b0e0e6c36a26b40a6526b0a180ff5b136c5a6b6510bd3d73e2e17d38c9aa9d.webp",
-     "away_logo": "https://cdn.pitchapi.dev/images/teams/8cbb72b70c5474cfb23bc99dc7e571266268c44c844f32f03f8a0f78eb19f3cc.webp"
-    }
-   ],
-   "cartellini_1t": [
-    {
-     "id": "m_1sGD9w",
-     "date": "2026-12-03",
-     "time": "2026-12-03",
-     "league": "Premier League",
-     "home": "Tottenham Hotspur",
-     "away": "Fulham",
-     "non_coperto": [],
-     "corners_home": 8.1,
-     "corners_away": 4.2,
-     "gap": 3.9,
-     "games": [
-      6,
-      6
-     ],
-     "tiri_home": 19.2,
-     "tiri_away": 9.1,
-     "tiri_gap": 10.1,
-     "tiri_games": [
-      6,
-      6
-     ],
-     "sot_home": 5.6,
-     "sot_away": 2.6,
-     "sot_gap": 2.9,
-     "sot_games": [
-      6,
-      6
-     ],
-     "falli_home": 11.4,
-     "falli_away": 12.0,
-     "falli_gap": 0.6,
-     "falli_games": [
-      12,
-      12
-     ],
-     "off_home": 2.2,
-     "off_away": 1.7,
-     "off_gap": 0.5,
-     "off_games": [
-      12,
-      12
-     ],
-     "cards": 4.0,
-     "cards_1t": 1.8,
-     "cards_home": 1.9,
-     "cards_away": 2.1,
-     "cards_1t_home": 0.8,
-     "cards_1t_away": 1.0,
-     "games_k": [
-      12,
-      12
-     ],
-     "home_logo": "https://cdn.pitchapi.dev/images/teams/00b0e0e6c36a26b40a6526b0a180ff5b136c5a6b6510bd3d73e2e17d38c9aa9d.webp",
-     "away_logo": "https://cdn.pitchapi.dev/images/teams/8cbb72b70c5474cfb23bc99dc7e571266268c44c844f32f03f8a0f78eb19f3cc.webp"
-    }
-   ],
-   "tutte": [
-    {
-     "id": "m_1sGD9w",
-     "date": "2026-12-03",
-     "time": "2026-12-03",
-     "league": "Premier League",
-     "home": "Tottenham Hotspur",
-     "away": "Fulham",
-     "corners_home": 8.1,
-     "corners_away": 4.2,
-     "gap": 3.9,
-     "games": [
-      6,
-      6
-     ],
-     "tiri_home": 19.2,
-     "tiri_away": 9.1,
-     "tiri_gap": 10.1,
-     "tiri_games": [
-      6,
-      6
-     ],
-     "sot_home": 5.6,
-     "sot_away": 2.6,
-     "sot_gap": 2.9,
-     "sot_games": [
-      6,
-      6
-     ],
-     "falli_home": 11.4,
-     "falli_away": 12.0,
-     "falli_gap": 0.6,
-     "falli_games": [
-      12,
-      12
-     ],
-     "off_home": 2.2,
-     "off_away": 1.7,
-     "off_gap": 0.5,
-     "off_games": [
-      12,
-      12
-     ],
-     "cards": 4.0,
-     "cards_1t": 1.8,
-     "cards_home": 1.9,
-     "cards_away": 2.1,
-     "cards_1t_home": 0.8,
-     "cards_1t_away": 1.0,
-     "games_k": [
-      12,
-      12
-     ]
-    }
-   ]
-  },
   "2026-12-04": {
    "analizzate": 4,
    "con_dati": 4,
@@ -4462,112 +3997,6 @@
      ]
     },
     {
-     "id": "m_0e2RrY",
-     "date": "2026-12-05",
-     "time": "2026-12-05",
-     "league": "Premier League",
-     "home": "Leeds United",
-     "away": "Ipswich Town",
-     "corners_home": 6.1,
-     "corners_away": 3.5,
-     "gap": 2.6,
-     "games": [
-      6,
-      7
-     ],
-     "tiri_home": 19.5,
-     "tiri_away": 9.8,
-     "tiri_gap": 9.7,
-     "tiri_games": [
-      6,
-      7
-     ],
-     "sot_home": 5.9,
-     "sot_away": 3.3,
-     "sot_gap": 2.6,
-     "sot_games": [
-      6,
-      7
-     ],
-     "falli_home": 12.1,
-     "falli_away": 11.6,
-     "falli_gap": 0.5,
-     "falli_games": [
-      13,
-      13
-     ],
-     "off_home": 2.0,
-     "off_away": 2.1,
-     "off_gap": 0.1,
-     "off_games": [
-      13,
-      13
-     ],
-     "cards": 3.6,
-     "cards_1t": 1.5,
-     "cards_home": 1.8,
-     "cards_away": 1.8,
-     "cards_1t_home": 0.8,
-     "cards_1t_away": 0.6,
-     "games_k": [
-      13,
-      13
-     ]
-    },
-    {
-     "id": "m_11rrz2",
-     "date": "2026-12-05",
-     "time": "2026-12-05",
-     "league": "Premier League",
-     "home": "Manchester United",
-     "away": "Coventry City",
-     "corners_home": 6.5,
-     "corners_away": 2.8,
-     "gap": 3.7,
-     "games": [
-      8,
-      6
-     ],
-     "tiri_home": 22.7,
-     "tiri_away": 8.5,
-     "tiri_gap": 14.2,
-     "tiri_games": [
-      8,
-      6
-     ],
-     "sot_home": 7.0,
-     "sot_away": 2.5,
-     "sot_gap": 4.4,
-     "sot_games": [
-      8,
-      6
-     ],
-     "falli_home": 11.3,
-     "falli_away": 11.7,
-     "falli_gap": 0.4,
-     "falli_games": [
-      18,
-      13
-     ],
-     "off_home": 2.2,
-     "off_away": 1.5,
-     "off_gap": 0.7,
-     "off_games": [
-      18,
-      13
-     ],
-     "cards": 3.4,
-     "cards_1t": 1.1,
-     "cards_home": 2.3,
-     "cards_away": 1.1,
-     "cards_1t_home": 0.7,
-     "cards_1t_away": 0.4,
-     "games_k": [
-      18,
-      13
-     ]
-    },
-    {
      "id": "m_0SwdA8",
      "date": "2026-12-05",
      "time": "2026-12-05",
@@ -4670,6 +4099,112 @@
      "cards_1t_away": 1.2,
      "games_k": [
       18,
+      13
+     ]
+    },
+    {
+     "id": "m_11rrz2",
+     "date": "2026-12-05",
+     "time": "2026-12-05",
+     "league": "Premier League",
+     "home": "Manchester United",
+     "away": "Coventry City",
+     "corners_home": 6.5,
+     "corners_away": 2.8,
+     "gap": 3.7,
+     "games": [
+      8,
+      6
+     ],
+     "tiri_home": 22.7,
+     "tiri_away": 8.5,
+     "tiri_gap": 14.2,
+     "tiri_games": [
+      8,
+      6
+     ],
+     "sot_home": 7.0,
+     "sot_away": 2.5,
+     "sot_gap": 4.4,
+     "sot_games": [
+      8,
+      6
+     ],
+     "falli_home": 11.3,
+     "falli_away": 11.7,
+     "falli_gap": 0.4,
+     "falli_games": [
+      18,
+      13
+     ],
+     "off_home": 2.2,
+     "off_away": 1.5,
+     "off_gap": 0.7,
+     "off_games": [
+      18,
+      13
+     ],
+     "cards": 3.4,
+     "cards_1t": 1.1,
+     "cards_home": 2.3,
+     "cards_away": 1.1,
+     "cards_1t_home": 0.7,
+     "cards_1t_away": 0.4,
+     "games_k": [
+      18,
+      13
+     ]
+    },
+    {
+     "id": "m_0e2RrY",
+     "date": "2026-12-05",
+     "time": "2026-12-05",
+     "league": "Premier League",
+     "home": "Leeds United",
+     "away": "Ipswich Town",
+     "corners_home": 6.1,
+     "corners_away": 3.5,
+     "gap": 2.6,
+     "games": [
+      6,
+      7
+     ],
+     "tiri_home": 19.5,
+     "tiri_away": 9.8,
+     "tiri_gap": 9.7,
+     "tiri_games": [
+      6,
+      7
+     ],
+     "sot_home": 5.9,
+     "sot_away": 3.3,
+     "sot_gap": 2.6,
+     "sot_games": [
+      6,
+      7
+     ],
+     "falli_home": 12.1,
+     "falli_away": 11.6,
+     "falli_gap": 0.5,
+     "falli_games": [
+      13,
+      13
+     ],
+     "off_home": 2.0,
+     "off_away": 2.1,
+     "off_gap": 0.1,
+     "off_games": [
+      13,
+      13
+     ],
+     "cards": 3.6,
+     "cards_1t": 1.5,
+     "cards_home": 1.8,
+     "cards_away": 1.8,
+     "cards_1t_home": 0.8,
+     "cards_1t_away": 0.6,
+     "games_k": [
+      13,
       13
      ]
     },
@@ -4886,6 +4421,59 @@
      ]
     },
     {
+     "id": "m_0v6q2m",
+     "date": "2026-12-05",
+     "time": "2026-12-05",
+     "league": "Bundesliga",
+     "home": "Freiburg",
+     "away": "Hoffenheim",
+     "corners_home": 6.5,
+     "corners_away": 3.8,
+     "gap": 2.7,
+     "games": [
+      6,
+      7
+     ],
+     "tiri_home": 17.6,
+     "tiri_away": 11.3,
+     "tiri_gap": 6.3,
+     "tiri_games": [
+      6,
+      7
+     ],
+     "sot_home": 5.9,
+     "sot_away": 3.2,
+     "sot_gap": 2.7,
+     "sot_games": [
+      6,
+      7
+     ],
+     "falli_home": 9.9,
+     "falli_away": 13.7,
+     "falli_gap": 3.8,
+     "falli_games": [
+      11,
+      16
+     ],
+     "off_home": 1.2,
+     "off_away": 1.8,
+     "off_gap": 0.6,
+     "off_games": [
+      11,
+      16
+     ],
+     "cards": 3.9,
+     "cards_1t": 1.3,
+     "cards_home": 1.9,
+     "cards_away": 2.0,
+     "cards_1t_home": 0.6,
+     "cards_1t_away": 0.7,
+     "games_k": [
+      11,
+      16
+     ]
+    },
+    {
      "id": "m_1rTgKX",
      "date": "2026-12-05",
      "time": "2026-12-05",
@@ -4989,59 +4577,6 @@
      "games_k": [
       16,
       11
-     ]
-    },
-    {
-     "id": "m_0v6q2m",
-     "date": "2026-12-05",
-     "time": "2026-12-05",
-     "league": "Bundesliga",
-     "home": "Freiburg",
-     "away": "Hoffenheim",
-     "corners_home": 6.5,
-     "corners_away": 3.8,
-     "gap": 2.7,
-     "games": [
-      6,
-      7
-     ],
-     "tiri_home": 17.6,
-     "tiri_away": 11.3,
-     "tiri_gap": 6.3,
-     "tiri_games": [
-      6,
-      7
-     ],
-     "sot_home": 5.9,
-     "sot_away": 3.2,
-     "sot_gap": 2.7,
-     "sot_games": [
-      6,
-      7
-     ],
-     "falli_home": 9.9,
-     "falli_away": 13.7,
-     "falli_gap": 3.8,
-     "falli_games": [
-      11,
-      16
-     ],
-     "off_home": 1.2,
-     "off_away": 1.8,
-     "off_gap": 0.6,
-     "off_games": [
-      11,
-      16
-     ],
-     "cards": 3.9,
-     "cards_1t": 1.3,
-     "cards_home": 1.9,
-     "cards_away": 2.0,
-     "cards_1t_home": 0.6,
-     "cards_1t_away": 0.7,
-     "games_k": [
-      11,
-      16
      ]
     },
     {
@@ -5697,49 +5232,49 @@
      "home": "Tottenham Hotspur",
      "away": "Arsenal",
      "non_coperto": [],
-     "corners_home": 7.8,
-     "corners_away": 3.4,
-     "gap": 4.3,
+     "corners_home": 7.4,
+     "corners_away": 3.3,
+     "gap": 4.2,
      "games": [
-      6,
+      7,
       10
      ],
-     "tiri_home": 18.8,
-     "tiri_away": 10.0,
-     "tiri_gap": 8.8,
+     "tiri_home": 18.1,
+     "tiri_away": 9.9,
+     "tiri_gap": 8.2,
      "tiri_games": [
-      6,
+      7,
       10
      ],
-     "sot_home": 5.4,
-     "sot_away": 2.9,
-     "sot_gap": 2.5,
+     "sot_home": 5.0,
+     "sot_away": 3.0,
+     "sot_gap": 2.0,
      "sot_games": [
-      6,
+      7,
       10
      ],
      "falli_home": 14.2,
-     "falli_away": 11.6,
-     "falli_gap": 2.5,
+     "falli_away": 11.4,
+     "falli_gap": 2.8,
      "falli_games": [
-      12,
+      13,
       18
      ],
      "off_home": 2.0,
-     "off_away": 2.2,
-     "off_gap": 0.2,
+     "off_away": 2.3,
+     "off_gap": 0.3,
      "off_games": [
-      12,
+      13,
       18
      ],
-     "cards": 3.6,
+     "cards": 3.5,
      "cards_1t": 1.4,
-     "cards_home": 1.9,
+     "cards_home": 1.8,
      "cards_away": 1.7,
      "cards_1t_home": 0.8,
      "cards_1t_away": 0.6,
      "games_k": [
-      12,
+      13,
       18
      ],
      "home_logo": "https://cdn.pitchapi.dev/images/teams/00b0e0e6c36a26b40a6526b0a180ff5b136c5a6b6510bd3d73e2e17d38c9aa9d.webp",
@@ -6084,62 +5619,6 @@
      "away_logo": "https://cdn.pitchapi.dev/images/teams/c310928ed40f0513c11bd6ad30e631df2bd6256cd828fa906288cde82806ad33.webp"
     },
     {
-     "id": "m_48334Y",
-     "date": "2026-12-06",
-     "time": "2026-12-06",
-     "league": "Premier League",
-     "home": "Tottenham Hotspur",
-     "away": "Arsenal",
-     "non_coperto": [],
-     "corners_home": 7.8,
-     "corners_away": 3.4,
-     "gap": 4.3,
-     "games": [
-      6,
-      10
-     ],
-     "tiri_home": 18.8,
-     "tiri_away": 10.0,
-     "tiri_gap": 8.8,
-     "tiri_games": [
-      6,
-      10
-     ],
-     "sot_home": 5.4,
-     "sot_away": 2.9,
-     "sot_gap": 2.5,
-     "sot_games": [
-      6,
-      10
-     ],
-     "falli_home": 14.2,
-     "falli_away": 11.6,
-     "falli_gap": 2.5,
-     "falli_games": [
-      12,
-      18
-     ],
-     "off_home": 2.0,
-     "off_away": 2.2,
-     "off_gap": 0.2,
-     "off_games": [
-      12,
-      18
-     ],
-     "cards": 3.6,
-     "cards_1t": 1.4,
-     "cards_home": 1.9,
-     "cards_away": 1.7,
-     "cards_1t_home": 0.8,
-     "cards_1t_away": 0.6,
-     "games_k": [
-      12,
-      18
-     ],
-     "home_logo": "https://cdn.pitchapi.dev/images/teams/00b0e0e6c36a26b40a6526b0a180ff5b136c5a6b6510bd3d73e2e17d38c9aa9d.webp",
-     "away_logo": "https://cdn.pitchapi.dev/images/teams/cc89aa6a111b43694223ca0506940e05f825369c259a6c8bf4ab8cf8b080a05b.webp"
-    },
-    {
      "id": "m_4Vrs6K",
      "date": "2026-12-06",
      "time": "2026-12-06",
@@ -6194,6 +5673,62 @@
      ],
      "home_logo": "https://cdn.pitchapi.dev/images/teams/e88a92bcdd0c1c32989fcffab9239e4a411961c9f8de71a0afe80f09b4b7d89b.webp",
      "away_logo": "https://cdn.pitchapi.dev/images/teams/1cc190e198bb61e1cb6616fdc68811525ede3438e3ad58b8c857ac82cfdc0b40.webp"
+    },
+    {
+     "id": "m_3h0vxe",
+     "date": "2026-12-06",
+     "time": "2026-12-06",
+     "league": "Serie A",
+     "home": "Juventus",
+     "away": "Udinese",
+     "non_coperto": [],
+     "corners_home": 6.5,
+     "corners_away": 3.1,
+     "gap": 3.4,
+     "games": [
+      9,
+      6
+     ],
+     "tiri_home": 17.8,
+     "tiri_away": 9.6,
+     "tiri_gap": 8.2,
+     "tiri_games": [
+      9,
+      6
+     ],
+     "sot_home": 6.2,
+     "sot_away": 2.8,
+     "sot_gap": 3.3,
+     "sot_games": [
+      9,
+      6
+     ],
+     "falli_home": 11.2,
+     "falli_away": 10.7,
+     "falli_gap": 0.5,
+     "falli_games": [
+      18,
+      13
+     ],
+     "off_home": 2.5,
+     "off_away": 1.2,
+     "off_gap": 1.3,
+     "off_games": [
+      18,
+      13
+     ],
+     "cards": 3.0,
+     "cards_1t": 1.6,
+     "cards_home": 1.4,
+     "cards_away": 1.6,
+     "cards_1t_home": 0.6,
+     "cards_1t_away": 1.0,
+     "games_k": [
+      18,
+      13
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/7eaf5f4fe543152082fc53d035dc7f0663b4a090cab3ab701fc5f4df3a711784.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/bf074b2992c5c0d8bb4fefdf71b549070c402656ac2e6405a52e8ee9ef6c8801.webp"
     }
    ],
    "tiri_sot": [
@@ -6487,49 +6022,49 @@
      "home": "Tottenham Hotspur",
      "away": "Arsenal",
      "non_coperto": [],
-     "corners_home": 7.8,
-     "corners_away": 3.4,
-     "gap": 4.3,
+     "corners_home": 7.4,
+     "corners_away": 3.3,
+     "gap": 4.2,
      "games": [
-      6,
+      7,
       10
      ],
-     "tiri_home": 18.8,
-     "tiri_away": 10.0,
-     "tiri_gap": 8.8,
+     "tiri_home": 18.1,
+     "tiri_away": 9.9,
+     "tiri_gap": 8.2,
      "tiri_games": [
-      6,
+      7,
       10
      ],
-     "sot_home": 5.4,
-     "sot_away": 2.9,
-     "sot_gap": 2.5,
+     "sot_home": 5.0,
+     "sot_away": 3.0,
+     "sot_gap": 2.0,
      "sot_games": [
-      6,
+      7,
       10
      ],
      "falli_home": 14.2,
-     "falli_away": 11.6,
-     "falli_gap": 2.5,
+     "falli_away": 11.4,
+     "falli_gap": 2.8,
      "falli_games": [
-      12,
+      13,
       18
      ],
      "off_home": 2.0,
-     "off_away": 2.2,
-     "off_gap": 0.2,
+     "off_away": 2.3,
+     "off_gap": 0.3,
      "off_games": [
-      12,
+      13,
       18
      ],
-     "cards": 3.6,
+     "cards": 3.5,
      "cards_1t": 1.4,
-     "cards_home": 1.9,
+     "cards_home": 1.8,
      "cards_away": 1.7,
      "cards_1t_home": 0.8,
      "cards_1t_away": 0.6,
      "games_k": [
-      12,
+      13,
       18
      ],
      "home_logo": "https://cdn.pitchapi.dev/images/teams/00b0e0e6c36a26b40a6526b0a180ff5b136c5a6b6510bd3d73e2e17d38c9aa9d.webp",
@@ -6544,39 +6079,39 @@
      "away": "Fulham",
      "non_coperto": [],
      "corners_home": 5.1,
-     "corners_away": 4.3,
-     "gap": 0.8,
+     "corners_away": 4.0,
+     "gap": 1.1,
      "games": [
       6,
-      6
+      7
      ],
-     "tiri_home": 16.5,
-     "tiri_away": 11.1,
+     "tiri_home": 16.4,
+     "tiri_away": 11.0,
      "tiri_gap": 5.4,
      "tiri_games": [
       6,
-      6
+      7
      ],
-     "sot_home": 4.7,
+     "sot_home": 4.5,
      "sot_away": 3.3,
-     "sot_gap": 1.4,
+     "sot_gap": 1.2,
      "sot_games": [
       6,
-      6
+      7
      ],
-     "falli_home": 8.9,
-     "falli_away": 11.2,
-     "falli_gap": 2.2,
+     "falli_home": 9.2,
+     "falli_away": 11.0,
+     "falli_gap": 1.9,
      "falli_games": [
       13,
-      12
+      13
      ],
-     "off_home": 1.9,
-     "off_away": 1.3,
-     "off_gap": 0.6,
+     "off_home": 2.0,
+     "off_away": 1.4,
+     "off_gap": 0.5,
      "off_games": [
       13,
-      12
+      13
      ],
      "cards": 4.1,
      "cards_1t": 1.6,
@@ -6586,7 +6121,7 @@
      "cards_1t_away": 1.0,
      "games_k": [
       13,
-      12
+      13
      ],
      "home_logo": "https://cdn.pitchapi.dev/images/teams/a755328b0286a79ef4e19406b2c63417922769a93ca17365b7333d4173cb9a2b.webp",
      "away_logo": "https://cdn.pitchapi.dev/images/teams/8cbb72b70c5474cfb23bc99dc7e571266268c44c844f32f03f8a0f78eb19f3cc.webp"
@@ -7827,39 +7362,39 @@
      "home": "Everton",
      "away": "Fulham",
      "corners_home": 5.1,
-     "corners_away": 4.3,
-     "gap": 0.8,
+     "corners_away": 4.0,
+     "gap": 1.1,
      "games": [
       6,
-      6
+      7
      ],
-     "tiri_home": 16.5,
-     "tiri_away": 11.1,
+     "tiri_home": 16.4,
+     "tiri_away": 11.0,
      "tiri_gap": 5.4,
      "tiri_games": [
       6,
-      6
+      7
      ],
-     "sot_home": 4.7,
+     "sot_home": 4.5,
      "sot_away": 3.3,
-     "sot_gap": 1.4,
+     "sot_gap": 1.2,
      "sot_games": [
       6,
-      6
+      7
      ],
-     "falli_home": 8.9,
-     "falli_away": 11.2,
-     "falli_gap": 2.2,
+     "falli_home": 9.2,
+     "falli_away": 11.0,
+     "falli_gap": 1.9,
      "falli_games": [
       13,
-      12
+      13
      ],
-     "off_home": 1.9,
-     "off_away": 1.3,
-     "off_gap": 0.6,
+     "off_home": 2.0,
+     "off_away": 1.4,
+     "off_gap": 0.5,
      "off_games": [
       13,
-      12
+      13
      ],
      "cards": 4.1,
      "cards_1t": 1.6,
@@ -7869,7 +7404,7 @@
      "cards_1t_away": 1.0,
      "games_k": [
       13,
-      12
+      13
      ]
     },
     {
@@ -7932,49 +7467,49 @@
      "league": "Premier League",
      "home": "Tottenham Hotspur",
      "away": "Arsenal",
-     "corners_home": 7.8,
-     "corners_away": 3.4,
-     "gap": 4.3,
+     "corners_home": 7.4,
+     "corners_away": 3.3,
+     "gap": 4.2,
      "games": [
-      6,
+      7,
       10
      ],
-     "tiri_home": 18.8,
-     "tiri_away": 10.0,
-     "tiri_gap": 8.8,
+     "tiri_home": 18.1,
+     "tiri_away": 9.9,
+     "tiri_gap": 8.2,
      "tiri_games": [
-      6,
+      7,
       10
      ],
-     "sot_home": 5.4,
-     "sot_away": 2.9,
-     "sot_gap": 2.5,
+     "sot_home": 5.0,
+     "sot_away": 3.0,
+     "sot_gap": 2.0,
      "sot_games": [
-      6,
+      7,
       10
      ],
      "falli_home": 14.2,
-     "falli_away": 11.6,
-     "falli_gap": 2.5,
+     "falli_away": 11.4,
+     "falli_gap": 2.8,
      "falli_games": [
-      12,
+      13,
       18
      ],
      "off_home": 2.0,
-     "off_away": 2.2,
-     "off_gap": 0.2,
+     "off_away": 2.3,
+     "off_gap": 0.3,
      "off_games": [
-      12,
+      13,
       18
      ],
-     "cards": 3.6,
+     "cards": 3.5,
      "cards_1t": 1.4,
-     "cards_home": 1.9,
+     "cards_home": 1.8,
      "cards_away": 1.7,
      "cards_1t_home": 0.8,
      "cards_1t_away": 0.6,
      "games_k": [
-      12,
+      13,
       18
      ]
     },
@@ -15311,50 +14846,50 @@
      "home": "Rennes",
      "away": "Dinamo Zagreb",
      "non_coperto": [],
-     "corners_home": 7.0,
+     "corners_home": 7.1,
      "corners_away": 3.2,
      "gap": 3.8,
      "games": [
       8,
-      9
+      10
      ],
-     "tiri_home": 18.7,
-     "tiri_away": 8.5,
-     "tiri_gap": 10.2,
+     "tiri_home": 18.5,
+     "tiri_away": 8.4,
+     "tiri_gap": 10.0,
      "tiri_games": [
       8,
-      9
+      10
      ],
      "sot_home": 6.7,
      "sot_away": 2.6,
-     "sot_gap": 4.2,
+     "sot_gap": 4.1,
      "sot_games": [
       8,
-      9
+      10
      ],
      "falli_home": 11.8,
-     "falli_away": 13.3,
-     "falli_gap": 1.5,
+     "falli_away": 13.1,
+     "falli_gap": 1.3,
      "falli_games": [
       17,
-      19
+      20
      ],
-     "off_home": 1.6,
+     "off_home": 1.7,
      "off_away": 1.2,
      "off_gap": 0.5,
      "off_games": [
       17,
-      19
+      20
      ],
      "cards": 3.7,
      "cards_1t": 1.1,
      "cards_home": 2.0,
      "cards_away": 1.7,
      "cards_1t_home": 0.6,
-     "cards_1t_away": 0.5,
+     "cards_1t_away": 0.6,
      "games_k": [
       17,
-      19
+      20
      ],
      "home_logo": "https://cdn.pitchapi.dev/images/teams/87e4093af8a42182c2394abd11392cfe7a9b5988266f8161a20e126a66a8238b.webp",
      "away_logo": "https://cdn.pitchapi.dev/images/teams/156d34e6aa49318bc7cca25f3d06df36a7d09c4651d715fc5dd4dfca4a81ff65.webp"
@@ -15425,50 +14960,50 @@
      "home": "Rennes",
      "away": "Dinamo Zagreb",
      "non_coperto": [],
-     "corners_home": 7.0,
+     "corners_home": 7.1,
      "corners_away": 3.2,
      "gap": 3.8,
      "games": [
       8,
-      9
+      10
      ],
-     "tiri_home": 18.7,
-     "tiri_away": 8.5,
-     "tiri_gap": 10.2,
+     "tiri_home": 18.5,
+     "tiri_away": 8.4,
+     "tiri_gap": 10.0,
      "tiri_games": [
       8,
-      9
+      10
      ],
      "sot_home": 6.7,
      "sot_away": 2.6,
-     "sot_gap": 4.2,
+     "sot_gap": 4.1,
      "sot_games": [
       8,
-      9
+      10
      ],
      "falli_home": 11.8,
-     "falli_away": 13.3,
-     "falli_gap": 1.5,
+     "falli_away": 13.1,
+     "falli_gap": 1.3,
      "falli_games": [
       17,
-      19
+      20
      ],
-     "off_home": 1.6,
+     "off_home": 1.7,
      "off_away": 1.2,
      "off_gap": 0.5,
      "off_games": [
       17,
-      19
+      20
      ],
      "cards": 3.7,
      "cards_1t": 1.1,
      "cards_home": 2.0,
      "cards_away": 1.7,
      "cards_1t_home": 0.6,
-     "cards_1t_away": 0.5,
+     "cards_1t_away": 0.6,
      "games_k": [
       17,
-      19
+      20
      ],
      "home_logo": "https://cdn.pitchapi.dev/images/teams/87e4093af8a42182c2394abd11392cfe7a9b5988266f8161a20e126a66a8238b.webp",
      "away_logo": "https://cdn.pitchapi.dev/images/teams/156d34e6aa49318bc7cca25f3d06df36a7d09c4651d715fc5dd4dfca4a81ff65.webp"
@@ -15881,50 +15416,50 @@
      "home": "Rennes",
      "away": "Dinamo Zagreb",
      "non_coperto": [],
-     "corners_home": 7.0,
+     "corners_home": 7.1,
      "corners_away": 3.2,
      "gap": 3.8,
      "games": [
       8,
-      9
+      10
      ],
-     "tiri_home": 18.7,
-     "tiri_away": 8.5,
-     "tiri_gap": 10.2,
+     "tiri_home": 18.5,
+     "tiri_away": 8.4,
+     "tiri_gap": 10.0,
      "tiri_games": [
       8,
-      9
+      10
      ],
      "sot_home": 6.7,
      "sot_away": 2.6,
-     "sot_gap": 4.2,
+     "sot_gap": 4.1,
      "sot_games": [
       8,
-      9
+      10
      ],
      "falli_home": 11.8,
-     "falli_away": 13.3,
-     "falli_gap": 1.5,
+     "falli_away": 13.1,
+     "falli_gap": 1.3,
      "falli_games": [
       17,
-      19
+      20
      ],
-     "off_home": 1.6,
+     "off_home": 1.7,
      "off_away": 1.2,
      "off_gap": 0.5,
      "off_games": [
       17,
-      19
+      20
      ],
      "cards": 3.7,
      "cards_1t": 1.1,
      "cards_home": 2.0,
      "cards_away": 1.7,
      "cards_1t_home": 0.6,
-     "cards_1t_away": 0.5,
+     "cards_1t_away": 0.6,
      "games_k": [
       17,
-      19
+      20
      ],
      "home_logo": "https://cdn.pitchapi.dev/images/teams/87e4093af8a42182c2394abd11392cfe7a9b5988266f8161a20e126a66a8238b.webp",
      "away_logo": "https://cdn.pitchapi.dev/images/teams/156d34e6aa49318bc7cca25f3d06df36a7d09c4651d715fc5dd4dfca4a81ff65.webp"
@@ -16107,49 +15642,49 @@
      "home": "Hapoel Beer Sheva",
      "away": "Juventus",
      "non_coperto": [],
-     "corners_home": 4.5,
+     "corners_home": 4.7,
      "corners_away": 4.6,
      "gap": 0.1,
      "games": [
-      7,
+      8,
       9
      ],
-     "tiri_home": 14.3,
+     "tiri_home": 14.5,
      "tiri_away": 12.5,
-     "tiri_gap": 1.8,
+     "tiri_gap": 2.0,
      "tiri_games": [
-      7,
+      8,
       9
      ],
      "sot_home": 3.4,
-     "sot_away": 4.1,
-     "sot_gap": 0.7,
+     "sot_away": 4.0,
+     "sot_gap": 0.6,
      "sot_games": [
-      7,
+      8,
       9
      ],
-     "falli_home": 12.1,
-     "falli_away": 12.1,
-     "falli_gap": 0.0,
+     "falli_home": 12.2,
+     "falli_away": 12.0,
+     "falli_gap": 0.2,
      "falli_games": [
-      16,
+      17,
       18
      ],
      "off_home": 1.2,
      "off_away": 1.9,
      "off_gap": 0.7,
      "off_games": [
-      16,
+      17,
       18
      ],
-     "cards": 4.1,
+     "cards": 4.2,
      "cards_1t": 1.6,
      "cards_home": 2.8,
      "cards_away": 1.4,
-     "cards_1t_home": 1.0,
+     "cards_1t_home": 0.9,
      "cards_1t_away": 0.6,
      "games_k": [
-      16,
+      17,
       18
      ],
      "home_logo": "https://cdn.pitchapi.dev/images/teams/3e8114be84981b01f4e320a55ce9b4b5053987ad0615116534d05a06b7d7bfef.webp",
@@ -16849,49 +16384,49 @@
      "league": "Europa League",
      "home": "Hapoel Beer Sheva",
      "away": "Juventus",
-     "corners_home": 4.5,
+     "corners_home": 4.7,
      "corners_away": 4.6,
      "gap": 0.1,
      "games": [
-      7,
+      8,
       9
      ],
-     "tiri_home": 14.3,
+     "tiri_home": 14.5,
      "tiri_away": 12.5,
-     "tiri_gap": 1.8,
+     "tiri_gap": 2.0,
      "tiri_games": [
-      7,
+      8,
       9
      ],
      "sot_home": 3.4,
-     "sot_away": 4.1,
-     "sot_gap": 0.7,
+     "sot_away": 4.0,
+     "sot_gap": 0.6,
      "sot_games": [
-      7,
+      8,
       9
      ],
-     "falli_home": 12.1,
-     "falli_away": 12.1,
-     "falli_gap": 0.0,
+     "falli_home": 12.2,
+     "falli_away": 12.0,
+     "falli_gap": 0.2,
      "falli_games": [
-      16,
+      17,
       18
      ],
      "off_home": 1.2,
      "off_away": 1.9,
      "off_gap": 0.7,
      "off_games": [
-      16,
+      17,
       18
      ],
-     "cards": 4.1,
+     "cards": 4.2,
      "cards_1t": 1.6,
      "cards_home": 2.8,
      "cards_away": 1.4,
-     "cards_1t_home": 1.0,
+     "cards_1t_home": 0.9,
      "cards_1t_away": 0.6,
      "games_k": [
-      16,
+      17,
       18
      ]
     },
@@ -16902,50 +16437,50 @@
      "league": "Europa League",
      "home": "Rennes",
      "away": "Dinamo Zagreb",
-     "corners_home": 7.0,
+     "corners_home": 7.1,
      "corners_away": 3.2,
      "gap": 3.8,
      "games": [
       8,
-      9
+      10
      ],
-     "tiri_home": 18.7,
-     "tiri_away": 8.5,
-     "tiri_gap": 10.2,
+     "tiri_home": 18.5,
+     "tiri_away": 8.4,
+     "tiri_gap": 10.0,
      "tiri_games": [
       8,
-      9
+      10
      ],
      "sot_home": 6.7,
      "sot_away": 2.6,
-     "sot_gap": 4.2,
+     "sot_gap": 4.1,
      "sot_games": [
       8,
-      9
+      10
      ],
      "falli_home": 11.8,
-     "falli_away": 13.3,
-     "falli_gap": 1.5,
+     "falli_away": 13.1,
+     "falli_gap": 1.3,
      "falli_games": [
       17,
-      19
+      20
      ],
-     "off_home": 1.6,
+     "off_home": 1.7,
      "off_away": 1.2,
      "off_gap": 0.5,
      "off_games": [
       17,
-      19
+      20
      ],
      "cards": 3.7,
      "cards_1t": 1.1,
      "cards_home": 2.0,
      "cards_away": 1.7,
      "cards_1t_home": 0.6,
-     "cards_1t_away": 0.5,
+     "cards_1t_away": 0.6,
      "games_k": [
       17,
-      19
+      20
      ]
     },
     {
