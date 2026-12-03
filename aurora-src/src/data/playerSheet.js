@@ -87,11 +87,35 @@ export function sameAbbr(ev, full) {
 }
 export function subPartner(match, roster, name) {
   const evs = (match && match.events) || [];
-  let other = null, kind = null;
+  let other = null, kind = null, minute = null;
   const out = evs.find((e) => e.type === 'sub' && e.inName && sameAbbr(e.name, name));
-  if (out) { other = out.inName; kind = 'in'; }
-  else { const inn = evs.find((e) => e.type === 'sub' && e.name && sameAbbr(e.inName, name)); if (inn) { other = inn.name; kind = 'out'; } }
+  if (out) { other = out.inName; kind = 'in'; minute = out.minute; }
+  else { const inn = evs.find((e) => e.type === 'sub' && e.name && sameAbbr(e.inName, name)); if (inn) { other = inn.name; kind = 'out'; minute = inn.minute; } }
   if (!other) return null;
   const p = (roster || []).find((x) => x && x.name && (sameAbbr(other, x.name) || (x.rawName && sameAbbr(other, x.rawName))));
-  return p ? { name: p.name, fmId: p.fmId, kind } : null;
+  return p ? { name: p.name, fmId: p.fmId, kind, minute, photo: p.photo || null } : null;
+}
+
+// Minuti giocati ricavati da formazione + cambi + rossi (usati quando la fonte non li da' o da' 0 per un titolare). Nomi abbreviati degli eventi
+// abbinati con sameAbbr. Partita live: minuto attuale; finita: 90 (o l'ultimo minuto degli eventi oltre il 90). Non iniziata: null.
+export function derivedMinutes(match, lu, idx, name) {
+  if (!match || idx < 0 || !lu) return null;
+  const finished = match.status === 'finished';
+  if (match.status !== 'live' && !finished) return null;
+  const mn = (x) => String(x == null ? '' : x).split('+').reduce((t, q) => t + (parseInt(q, 10) || 0), 0);
+  const evs = match.events || [];
+  let now;
+  if (finished) now = Math.min(120, Math.max(90, ...evs.map((e) => mn(e.minute))));
+  else now = match.liveHalf ? 45 : (Number(match.liveMinute) || 0);
+  const nxi = lu.xi ? lu.xi.length : 0;
+  const inEv = evs.find((e) => e.type === 'sub' && sameAbbr(e.inName, name));
+  const outEv = evs.find((e) => e.type === 'sub' && sameAbbr(e.name, name));
+  const redEv = evs.find((e) => e.type === 'red' && sameAbbr(e.name, name));
+  let start = null;
+  if (idx < nxi) start = 0; else if (inEv) start = mn(inEv.minute);
+  if (start == null) return null;
+  let end = now;
+  if (outEv) end = Math.min(end, mn(outEv.minute));
+  if (redEv) end = Math.min(end, mn(redEv.minute));
+  return Math.max(0, end - start);
 }

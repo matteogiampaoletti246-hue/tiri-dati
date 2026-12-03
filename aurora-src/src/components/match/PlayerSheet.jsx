@@ -3,16 +3,15 @@ import PlayerPhoto from '@/components/PlayerPhoto';
 import { useMemo, useRef } from 'react';
 import Drawer from '@/components/ui/Drawer';
 import { useNavigate } from 'react-router-dom';
-import { X, ChevronRight, ArrowLeftRight } from 'lucide-react';
+import { X, ChevronRight } from 'lucide-react';
 import Crest from '@/components/Crest';
 import TextFilter from '@/components/TextFilter';
 import ShotExplorer from './ShotExplorer';
 import StatTabs from './StatTabs';
 import { CardIcon, SubIcon, BallIcon } from './EventIcons';
 import { useSheetTick } from '@/data/sheetTick';
-import { closePlayer, openPlayer, findInMatch, matchOf, ourPlayerId, usePlayerSheet, subPartner } from '@/data/playerSheet';
+import { closePlayer, openPlayer, findInMatch, matchOf, ourPlayerId, usePlayerSheet, subPartner, derivedMinutes } from '@/data/playerSheet';
 import { comma } from '@/lib/format';
-import { shortName } from './Riassunto';
 import { carousel, finishCarousel } from '@/lib/carousel';
 import { norm } from '@/data/util';
 
@@ -69,25 +68,10 @@ function useCard(sheet) {
     const lu = f && match.lineup ? match.lineup[f.side] : null;
     const roster = lu ? [...(lu.xi || []), ...(lu.bench || [])].filter((p) => p && p.name) : [];
     const idx = roster.findIndex((p) => norm(p.name) === norm(sheet.name) || (fmId && String(p.fmId) === String(fmId)));
-    // minuti giocati dal cronometro della partita live: titolare = minuto attuale, subentrato = minuto attuale - minuto di ingresso,
-    // sostituito = minuto di uscita - ingresso, espulso = minuto del rosso (solo se la fonte non da' gia' i minuti)
-    let liveMins = null;
-    if (match.status === 'live' && !flat.minutes_played && idx >= 0) {
-      const mn = (x) => String(x == null ? '' : x).split('+').reduce((t, q) => t + (parseInt(q, 10) || 0), 0);
-      const now = match.liveHalf ? 45 : (Number(match.liveMinute) || 0);
-      const nxi = lu && lu.xi ? lu.xi.length : 0;
-      const inEv = (match.events || []).find((e) => e.type === 'sub' && norm(e.inName) === n);
-      const outEv = (match.events || []).find((e) => e.type === 'sub' && norm(e.name) === n);
-      const redEv = (match.events || []).find((e) => e.type === 'red' && norm(e.name) === n);
-      let start = null;
-      if (idx < nxi) start = 0; else if (inEv) start = mn(inEv.minute);
-      if (start != null) {
-        let end = now;
-        if (outEv) end = Math.min(end, mn(outEv.minute));
-        if (redEv) end = Math.min(end, mn(redEv.minute));
-        liveMins = Math.max(0, end - start);
-      }
-    }
+    // minuti giocati: se la fonte non li da' (o da' 0) si ricavano da formazione + cambi + cronometro (live e finite)
+    const srcMin = flat.minutes_played ? Number(flat.minutes_played.v) : 0;
+    let liveMins = srcMin > 0 ? null : derivedMinutes(match, lu, idx, sheet.name);
+    if (liveMins != null && liveMins <= 0) liveMins = null;
     const swap = subPartner(match, roster, sheet.name);
     return { swap, liveMins, match, f, fmId, groups, flat, shots, evs, rating, photo, roster, idx, team: f && f.team, side: f && f.side, ourId: ourPlayerId(match, sheet.name, fmId), name: sheet.name };
   }, [sheet, tick]);
@@ -114,29 +98,27 @@ function Badges({ c, onOpen }) {
   const ass = c.evs.filter((e) => e.type === 'goal' && e.assist && norm(e.assist) === norm(c.name));
   if (ass.length) items.push(<span key="a" className="flex items-center gap-1">Assist {ass.map((g) => `${g.minute}'`).join(' ')}</span>);
   c.evs.filter((e) => (e.type === 'yellow' || e.type === 'red') && norm(e.name) === norm(c.name)).forEach((e, i) => items.push(<span key={`c${i}`} className="flex items-center gap-1"><CardIcon red={e.type === 'red'} size={15} />{e.minute}&apos;</span>));
-  const subs = c.evs.filter((e) => e.type === 'sub');
-  const outs = subs.filter((e) => norm(e.inName) !== norm(c.name));
-  const ins = subs.filter((e) => norm(e.inName) === norm(c.name));
-  if (!items.length && !outs.length && !ins.length) return null;
+  if (!items.length) return null;
   return (
     <div className="flex flex-wrap gap-2">
       {items.map((it, i) => <span key={i} className="glass-flat rounded-full px-3 py-1.5 text-[12px] font-bold">{it}</span>)}
-      {[...ins.map((e) => ({ e, who: e.name, label: 'Entra', d: -1 })), ...outs.map((e) => ({ e, who: e.inName, label: 'Esce', d: 1 }))].map(({ e, who, label, d }, i) => {
-        const f = findInMatch(c.match, who, null);
-        const fm = f && f.fmId;
-        const photo = (f && f.entry && f.entry.photo) || (fm ? playerFace(fm) : null);
-        return (
-          <button key={`o${i}`} type="button" data-no-swipe onClick={() => onOpen({ matchId: c.match.id, name: who, fmId: fm || undefined }, d)} className="glass-flat press flex min-w-0 basis-full items-center gap-2 rounded-full py-1.5 pl-3 pr-2 text-left text-[12px] font-bold">
-            <SubIcon size={15} />
-            <span className="shrink-0">{label} {e.minute}&apos;</span>
-            <span className="mx-0.5 h-4 w-px shrink-0" style={{ background: 'var(--hair)' }} />
-            <span className="h-[26px] w-[26px] shrink-0 overflow-hidden rounded-full" style={{ background: 'var(--hair)' }}>{photo ? <img src={photo} alt="" className="h-full w-full object-cover" decoding="async" /> : null}</span>
-            <span className="min-w-0 flex-1 truncate">{shortName(who)}</span>
-            <ChevronRight size={15} className="shrink-0" style={{ color: 'var(--ink-3)' }} />
-          </button>
-        );
-      })}
     </div>
+  );
+}
+
+// Striscia del cambio, sopra la mappa tiri: simbolo cambio, minuto, foto piccola, nome e cognome del compagno; tutta la riga apre la sua scheda
+function SubStrip({ c, onOpen }) {
+  const s = c.swap;
+  if (!s) return null;
+  const photo = s.photo || (s.fmId ? playerFace(s.fmId) : null);
+  return (
+    <button type="button" data-no-swipe onClick={() => onOpen({ name: s.name, fmId: s.fmId }, s.kind === 'in' ? 1 : -1)} className="glass-flat press flex w-full min-w-0 items-center gap-2.5 rounded-full py-1.5 pl-3.5 pr-3 text-left text-[13px] font-bold">
+      <SubIcon size={16} />
+      {s.minute != null ? <span className="tnum shrink-0">{s.minute}&apos;</span> : null}
+      <span className="h-[28px] w-[28px] shrink-0 overflow-hidden rounded-full" style={{ background: 'var(--hair)' }}>{photo ? <img src={photo} alt="" className="h-full w-full object-cover" decoding="async" /> : null}</span>
+      <span className="min-w-0 flex-1 truncate">{s.name}</span>
+      <ChevronRight size={16} className="shrink-0" style={{ color: 'var(--ink-3)' }} />
+    </button>
   );
 }
 
@@ -177,7 +159,7 @@ const KPI_FALLBACK = { minutes_played: 'Minuti giocati', goals: 'Gol', assists: 
 function build(c) {
   const used = new Set(['rating_title', ...KPI_KEYS, 'expected_goals_on_target_variant', 'expected_assists', 'xg_and_xa']);
   const extra = ['expected_goals_on_target_variant', 'expected_assists'].map((k) => c.flat[k]).filter(Boolean);
-  const kpi = KPI_KEYS.map((k) => ({ k, label: (c.flat[k] && c.flat[k].label) || KPI_FALLBACK[k], text: c.flat[k] ? c.flat[k].text : (k === 'minutes_played' && c.liveMins != null ? String(c.liveMins) : '—') }));
+  const kpi = KPI_KEYS.map((k) => ({ k, label: (c.flat[k] && c.flat[k].label) || KPI_FALLBACK[k], text: (k === 'minutes_played' && c.liveMins != null) ? String(c.liveMins) : (c.flat[k] ? c.flat[k].text : '—') }));
   const cats = CATS.map(([title, keys], i) => {
     const rows = keys.map((k) => { used.add(k); return c.flat[k]; }).filter(Boolean);
     if (i === 0) rows.unshift(...extra);
@@ -221,6 +203,7 @@ function Body({ c, concept, onOpen }) {
           ))}
         </div>
       ) : null}
+      <SubStrip c={c} onOpen={onOpen} />
       <ShotExplorer key={c.name} shots={c.shots} concept={concept} team={c.team ? c.team.colors[0] : null} colors={c.team ? c.team.colors : null} />
       {noStats ? (
         null
@@ -334,11 +317,6 @@ export default function PlayerSheetHost() {
         <div className="flex items-center gap-3 px-5 pb-[max(14px,env(safe-area-inset-bottom))] pt-3" style={{ background: 'linear-gradient(to top, var(--sky-2) 70%, transparent)' }}>
           <button type="button" onClick={close} aria-label="Chiudi" className="press flex h-12 w-12 items-center justify-center rounded-full" style={{ background: 'var(--pill-bg)', border: '1px solid var(--glass-border)' }}><X size={20} /></button>
           <span className="flex-1" />
-          {c.swap ? (
-            <button type="button" className="press flex items-center gap-1.5 rounded-full px-4 py-3 text-[13px] font-bold" style={{ background: 'var(--pill-bg)', border: '1px solid var(--glass-border)', color: 'var(--ink)' }} onClick={() => switchTo({ name: c.swap.name, fmId: c.swap.fmId }, c.swap.kind === 'in' ? 1 : -1)}>
-              <ArrowLeftRight size={15} />{c.swap.kind === 'in' ? 'Subentrato: ' : 'Sostituito: '}{c.swap.name.split(' ').slice(-1)[0]}
-            </button>
-          ) : null}
           {toProfile ? (
             <button type="button" className="press rounded-full px-6 py-3 text-[14px] font-extrabold" style={{ background: 'var(--accent)', color: '#fff' }} onClick={toProfile}>Profilo</button>
           ) : null}

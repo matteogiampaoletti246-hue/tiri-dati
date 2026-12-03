@@ -11,7 +11,7 @@ import Svg, { G, Rect, Line, Circle, Polyline, Path } from 'react-native-svg';
 import './shim';
 import { goalFrame } from './goalFrame';
 import { useSheetTick } from '@/data/sheetTick';
-import { closePlayer, openPlayer, findInMatch, matchOf, ourPlayerId, usePlayerSheet, subPartner } from '@/data/playerSheet';
+import { closePlayer, openPlayer, findInMatch, matchOf, ourPlayerId, usePlayerSheet, subPartner, derivedMinutes } from '@/data/playerSheet';
 import { norm } from '@/data/util';
 import { teamById } from '@/data/teams';
 import { playerFouls, useMatchFouls } from './foulsMatch';
@@ -78,24 +78,10 @@ function useCard(sheet) {
     const lu = f && match.lineup ? match.lineup[f.side] : null;
     const roster = lu ? [...(lu.xi || []), ...(lu.bench || [])].filter((p) => p && p.name) : [];
     const idx = roster.findIndex((p) => norm(p.name) === norm(sheet.name) || (fmId && String(p.fmId) === String(fmId)));
-    // minuti dal cronometro della partita live (solo se la fonte non da' gia' i minuti)
-    let liveMins = null;
-    if (match.status === 'live' && !flat.minutes_played && idx >= 0) {
-      const mn = (x) => String(x == null ? '' : x).split('+').reduce((t, q) => t + (parseInt(q, 10) || 0), 0);
-      const now = match.liveHalf ? 45 : (Number(match.liveMinute) || 0);
-      const nxi = lu && lu.xi ? lu.xi.length : 0;
-      const inEv = (match.events || []).find((e) => e.type === 'sub' && norm(e.inName) === n);
-      const outEv = (match.events || []).find((e) => e.type === 'sub' && norm(e.name) === n);
-      const redEv = (match.events || []).find((e) => e.type === 'red' && norm(e.name) === n);
-      let start = null;
-      if (idx < nxi) start = 0; else if (inEv) start = mn(inEv.minute);
-      if (start != null) {
-        let end = now;
-        if (outEv) end = Math.min(end, mn(outEv.minute));
-        if (redEv) end = Math.min(end, mn(redEv.minute));
-        liveMins = Math.max(0, end - start);
-      }
-    }
+    // minuti giocati: se la fonte non li da' (o da' 0) si ricavano da formazione + cambi + cronometro (live e finite)
+    const srcMin = flat.minutes_played ? Number(flat.minutes_played.v) : 0;
+    let liveMins = srcMin > 0 ? null : derivedMinutes(match, lu, idx, sheet.name);
+    if (liveMins != null && liveMins <= 0) liveMins = null;
     const swap = subPartner(match, roster, sheet.name);
     return { swap, liveMins, match, f, fmId, groups, flat, shots, evs, rating, photo, roster, idx, team: f && f.team, side: f && f.side, ourId: ourPlayerId(match, sheet.name, fmId), name: sheet.name };
   }, [sheet, tick]);
@@ -292,36 +278,31 @@ function Badges({ C, c, onOpen }) {
   const ass = c.evs.filter((e) => e.type === 'goal' && e.assist && norm(e.assist) === me);
   if (ass.length) items.push(chip('a', tx(`Assist ${ass.map((g) => `${g.minute}'`).join(' ')}`)));
   c.evs.filter((e) => (e.type === 'yellow' || e.type === 'red') && norm(e.name) === me).forEach((e, i) => items.push(chip(`c${i}`, <><CardIcon red={e.type === 'red'} size={15} />{tx(`${e.minute}'`)}</>)));
-  const subs = c.evs.filter((e) => e.type === 'sub');
-  const outs = subs.filter((e) => norm(e.inName) !== me);
-  const ins = subs.filter((e) => norm(e.inName) === me);
-  if (!items.length && !outs.length && !ins.length) return null;
-  const rows = [...ins.map((e) => ({ e, who: e.name, label: 'Entra', d: -1 })), ...outs.map((e) => ({ e, who: e.inName, label: 'Esce', d: 1 }))];
+  if (!items.length) return null;
   return (
-    <View style={{ gap: 8 }}>
-      {items.length ? <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>{items}</View> : null}
-      {rows.map(({ e, who, label, d }, i) => {
-        const f = findInMatch(c.match, who, null);
-        const fm = f && f.fmId;
-        const photo = (f && f.entry && f.entry.photo) || (fm ? playerFace(fm) : null);
-        return (
-          <Pressable key={`o${i}`} onPress={() => onOpen({ matchId: c.match.id, name: who, fmId: fm || undefined }, d)} style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', gap: 8, borderRadius: 999, paddingVertical: 6, paddingLeft: 12, paddingRight: 8, backgroundColor: C.chip }, pressed && { opacity: 0.7 }]}>
-            <SubIcon size={15} />
-            <Text style={{ color: C.ink, fontSize: 12, fontWeight: '700' }}>{label} {e.minute}'</Text>
-            <View style={{ width: 1, height: 16, backgroundColor: C.hair }} />
-            <View style={{ width: 26, height: 26, borderRadius: 13, overflow: 'hidden', backgroundColor: C.hair }}>{photo ? <Image source={{ uri: photo }} style={{ width: 26, height: 26 }} contentFit="cover" cachePolicy="memory-disk" /> : null}</View>
-            <Text numberOfLines={1} style={{ flex: 1, color: C.ink, fontSize: 12, fontWeight: '700' }}>{shortName(who)}</Text>
-            <Ionicons name="chevron-forward" size={15} color={C.ink3} />
-          </Pressable>
-        );
-      })}
-    </View>
+    <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>{items}</View>
+  );
+}
+
+// Striscia del cambio, sopra la mappa tiri: simbolo cambio, minuto, foto piccola, nome e cognome del compagno; tutta la riga apre la sua scheda
+function SubStrip({ C, c, onOpen }) {
+  const s = c.swap;
+  if (!s) return null;
+  const photo = s.photo || (s.fmId ? playerFace(s.fmId) : null);
+  return (
+    <Pressable onPress={() => onOpen({ name: s.name, fmId: s.fmId }, s.kind === 'in' ? 1 : -1)} style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', gap: 10, borderRadius: 999, paddingVertical: 6, paddingLeft: 14, paddingRight: 12, backgroundColor: C.chip }, pressed && { opacity: 0.7 }]}>
+      <SubIcon size={16} />
+      {s.minute != null ? <Text style={{ color: C.ink, fontSize: 13, fontWeight: '700' }}>{s.minute}'</Text> : null}
+      <View style={{ width: 28, height: 28, borderRadius: 14, overflow: 'hidden', backgroundColor: C.hair }}>{photo ? <Image source={{ uri: photo }} style={{ width: 28, height: 28 }} contentFit="cover" cachePolicy="memory-disk" /> : null}</View>
+      <Text numberOfLines={1} style={{ flex: 1, color: C.ink, fontSize: 13, fontWeight: '700' }}>{s.name}</Text>
+      <Ionicons name="chevron-forward" size={16} color={C.ink3} />
+    </Pressable>
   );
 }
 
 function Body({ C, c, onOpen, fl, onFouls }) {
   const noStats = !c.groups.length;
-  const kpi = KPI_KEYS.map((k) => ({ k, label: (c.flat[k] && c.flat[k].label) || KPI_FALLBACK[k], text: c.flat[k] ? c.flat[k].text : (k === 'minutes_played' && c.liveMins != null ? String(c.liveMins) : '—') }));
+  const kpi = KPI_KEYS.map((k) => ({ k, label: (c.flat[k] && c.flat[k].label) || KPI_FALLBACK[k], text: (k === 'minutes_played' && c.liveMins != null) ? String(c.liveMins) : (c.flat[k] ? c.flat[k].text : '—') }));
   return (
     <View style={{ gap: 16, paddingHorizontal: 20, paddingTop: 12, paddingBottom: 24 }}>
       <Badges C={C} c={c} onOpen={onOpen} />
@@ -335,6 +316,7 @@ function Body({ C, c, onOpen, fl, onFouls }) {
           ))}
         </View>
       ) : null}
+      <SubStrip C={C} c={c} onOpen={onOpen} />
       <ShotExplorer key={c.name} C={C} shots={c.shots} colors={c.team ? c.team.colors : null} />
       {!noStats ? <StatTabs key={`${c.name}t`} C={C} c={c} fl={fl} onFouls={onFouls} /> : null}
     </View>
@@ -523,7 +505,6 @@ export default function PlayerSheetHost({ C, bottom = 0, openRoute }) {
           <LinearGradient pointerEvents="none" colors={['rgba(0,0,0,0)', C.sheet]} locations={[0, 0.3]} style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0 }} />
           <Pressable onPress={() => closePlayer()} style={{ width: 48, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center', backgroundColor: C.chip, borderWidth: 1, borderColor: C.border }}><Ionicons name="close" size={20} color={C.ink} /></Pressable>
           <View style={{ flex: 1 }} />
-          {c.swap ? <Pressable onPress={() => switchTo({ name: c.swap.name, fmId: c.swap.fmId }, c.swap.kind === 'in' ? 1 : -1)} style={{ flexDirection: 'row', alignItems: 'center', gap: 6, borderRadius: 999, paddingHorizontal: 14, paddingVertical: 12, backgroundColor: C.chip, borderWidth: 1, borderColor: C.border }}><Ionicons name="swap-horizontal" size={16} color={C.ink} /><Text style={{ color: C.ink, fontSize: 13, fontWeight: '700' }}>{c.swap.kind === 'in' ? 'Subentrato: ' : 'Sostituito: '}{c.swap.name.split(' ').slice(-1)[0]}</Text></Pressable> : null}
           {toProfile ? <Pressable onPress={toProfile} style={{ borderRadius: 999, paddingHorizontal: 24, paddingVertical: 12, backgroundColor: C.accent }}><Text style={{ color: '#fff', fontSize: 14, fontWeight: '800' }}>Profilo</Text></Pressable> : null}
         </Animated.View>
       </Animated.View>

@@ -242,8 +242,9 @@ Il riquadro "Infortunati" (nativo `PartitaLineups.js`, sito `MatchLineupsPanel.j
 ## Formazioni: frecce dei cambi (02/12/2026)
 - Gli eventi (diretta/ESPN) scrivono "S. Pontisso", la formazione "Simone Pontisso": `buildLineup` abbina per iniziale + cognome senza accenti (`byName`, `data/matches.js`), non solo per nome identico.
 
-## Tendina giocatore: tasto del cambio (03/12/2026)
-- Se il giocatore e' stato sostituito o e' subentrato, nel fondo della tendina (sito e nativo) c'e' il tasto "Subentrato: X" / "Sostituito: X" che apre l'altro giocatore del cambio (`subPartner`, `data/playerSheet.js`; abbinamento iniziale + cognome come per le frecce).
+## Tendina giocatore: striscia del cambio sopra la mappa tiri (03/12/2026, sostituisce il tasto in basso)
+- Se il giocatore e' stato sostituito o e' subentrato, SOPRA la mappa tiri (prima della porta) c'e' una sola riga cliccabile: simbolo del cambio (frecce rossa/verde), minuto, foto piccola, nome e cognome del compagno; tocco = scheda di quel giocatore (`SubStrip`, sito e nativo; `subPartner` in `data/playerSheet.js` da' nome, foto e minuto, abbinamento iniziale + cognome). Il tasto "Subentrato/Sostituito" nel fondo non c'e' piu'.
+- Minuti giocati: se la fonte dice 0 o manca, si ricavano da formazione + cambi + rossi + cronometro (`derivedMinutes`, live e finite; finita = 90 o ultimo minuto oltre il 90). Gli eventi hanno nomi abbreviati: sempre `sameAbbr`, mai uguaglianza esatta.
 
 ## Scheda Formazioni sempre presente (03/12/2026, regola fissa)
 - Il tasto/scheda Formazioni non si nasconde mai (`hasPanel` nativo, `has.lineups` sito). Senza formazione da nessuna fonte: "Formazioni non ancora disponibili"; il ricontrollo ogni 30 s (`lineupBeat`) la riempie appena una fonte la da'.
