@@ -1,39 +1,11 @@
 {
  "competizioni": {
-  "Premier League (ENG) 2026-2027": {
-   "lega_pitch": "Premier League",
-   "partite_completate": 0,
-   "giocatori": 0,
-   "senza_abbinamento": 0,
-   "da_fare": 2
-  },
-  "Premiership (SCO) 2026-2027": {
-   "lega_pitch": "Premiership",
-   "partite_completate": 0,
-   "giocatori": 0,
-   "senza_abbinamento": 0,
-   "da_fare": 1
-  },
   "LaLiga (ESP) 2026-2027": {
    "lega_pitch": "LaLiga",
    "partite_completate": 0,
    "giocatori": 0,
    "senza_abbinamento": 0,
    "da_fare": 1
-  },
-  "League One (ENG) 2026-2027": {
-   "lega_pitch": "League One",
-   "partite_completate": 0,
-   "giocatori": 0,
-   "senza_abbinamento": 0,
-   "da_fare": 2
-  },
-  "Série A (BRA) 2026": {
-   "lega_pitch": "Serie A",
-   "partite_completate": 0,
-   "giocatori": 0,
-   "senza_abbinamento": 0,
-   "da_fare": 7
   },
   "3. Liga (GER) 2026-2027": {
    "lega_pitch": "3. Liga",

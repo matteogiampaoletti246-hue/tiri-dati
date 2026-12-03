@@ -1,158 +1,28 @@
 {
  "competizioni": {
-  "Primera B Nacional 2026": {
-   "partite_completate": 3,
-   "giocatori": 86,
-   "da_fare": 3
-  },
-  "Copa Argentina 2026": {
+  "Turkish Cup 2026-2027": {
    "partite_completate": 1,
-   "giocatori": 16,
+   "giocatori": 21,
    "da_fare": 1
-  },
-  "Premier League 2026": {
-   "partite_completate": 8,
-   "giocatori": 159,
-   "da_fare": 8
-  },
-  "Série A 2026": {
-   "partite_completate": 7,
-   "giocatori": 214,
-   "da_fare": 7
-  },
-  "First Professional League 2026-2027": {
-   "partite_completate": 2,
-   "giocatori": 58,
-   "da_fare": 2
-  },
-  "Primera A 2026 - Clausura": {
-   "partite_completate": 4,
-   "giocatori": 100,
-   "da_fare": 4
-  },
-  "Coppa Italia 2026-2027": {
-   "partite_completate": 2,
-   "giocatori": 62,
-   "da_fare": 2
   },
   "Premier League 2026-2027": {
-   "partite_completate": 2,
-   "giocatori": 60,
-   "da_fare": 2
-  },
-  "League One 2026-2027": {
-   "partite_completate": 2,
-   "giocatori": 60,
-   "da_fare": 2
-  },
-  "Primera Federación 2026-2027": {
-   "partite_completate": 19,
-   "giocatori": 354,
-   "da_fare": 19
-  },
-  "Copa del Rey 2026-2027": {
-   "partite_completate": 21,
-   "giocatori": 553,
-   "da_fare": 21
-  },
-  "3. Liga 2026-2027": {
-   "partite_completate": 1,
-   "giocatori": 31,
-   "da_fare": 1
-  },
-  "DFB Pokal 2026-2027": {
-   "partite_completate": 8,
-   "giocatori": 241,
-   "da_fare": 8
-  },
-  "Liga Portugal 2 2026-2027": {
    "partite_completate": 9,
-   "giocatori": 194,
+   "giocatori": 236,
    "da_fare": 9
   },
-  "KNVB Cup 2026-2027": {
-   "partite_completate": 8,
-   "giocatori": 228,
-   "da_fare": 8
-  },
-  "Turkish Cup 2026-2027": {
-   "partite_completate": 21,
-   "giocatori": 332,
-   "da_fare": 21
-  },
-  "Premiership 2026-2027": {
-   "partite_completate": 1,
-   "giocatori": 32,
-   "da_fare": 1
-  },
-  "Championship 2026-2027": {
-   "partite_completate": 1,
-   "giocatori": 27,
-   "da_fare": 1
-  },
-  "Scottish Cup 2026-2027": {
-   "partite_completate": 20,
-   "giocatori": 505,
-   "da_fare": 20
-  },
-  "MLS 2026": {
-   "partite_completate": 1,
-   "giocatori": 29,
-   "da_fare": 2
-  },
-  "Liga MX 2026-2027 - Apertura": {
-   "partite_completate": 0,
-   "giocatori": 0,
-   "da_fare": 1
-  },
-  "Swiss Cup 2026-2027": {
-   "partite_completate": 7,
-   "giocatori": 205,
-   "da_fare": 7
-  },
-  "Greece Cup 2026-2027": {
-   "partite_completate": 8,
-   "giocatori": 233,
-   "da_fare": 8
-  },
   "Puchar Polski 2026-2027": {
-   "partite_completate": 3,
-   "giocatori": 51,
-   "da_fare": 3
-  },
-  "Primera Division 2026-2027": {
-   "partite_completate": 5,
-   "giocatori": 124,
-   "da_fare": 5
-  },
-  "Erovnuli Liga 2026": {
-   "partite_completate": 5,
-   "giocatori": 92,
-   "da_fare": 5
-  },
-  "Nemzeti Bajnokság I 2026-2027": {
-   "partite_completate": 5,
-   "giocatori": 125,
-   "da_fare": 5
-  },
-  "LPF 2026": {
-   "partite_completate": 2,
-   "giocatori": 36,
-   "da_fare": 2
-  },
-  "Division Profesional 2026 - Clausura": {
    "partite_completate": 1,
-   "giocatori": 29,
+   "giocatori": 26,
    "da_fare": 1
   },
-  "K League 1 2026": {
-   "partite_completate": 6,
-   "giocatori": 163,
-   "da_fare": 6
+  "Czech Cup 2026-2027": {
+   "partite_completate": 1,
+   "giocatori": 15,
+   "da_fare": 1
   }
  },
- "partite_completate": 183,
- "giocatori": 4399,
- "senza_abbinamento": 2,
+ "partite_completate": 12,
+ "giocatori": 298,
+ "senza_abbinamento": 0,
  "senza_formazioni_diretta": 0
 }
