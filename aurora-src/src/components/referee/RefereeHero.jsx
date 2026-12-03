@@ -62,7 +62,7 @@ export default function RefereeHero({ referee, league, matchCount, two }) {
               {referee.name}
             </h1>
             <p className="mt-1 truncate text-[11.5px]" style={{ color: 'var(--ink-3)' }}>
-              {referee.country} · {two ? `${two.n} gare nelle ultime 2 stagioni` : `${referee.games} gare arbitrate`}
+              {referee.country ? `${referee.country} · ` : ''}{two ? `${two.n} gare nelle ultime 2 stagioni` : `${referee.games} gare arbitrate`}
             </p>
           </div>
         </div>

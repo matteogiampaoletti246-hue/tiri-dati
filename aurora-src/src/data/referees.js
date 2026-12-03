@@ -175,3 +175,6 @@ export async function refTwoSeasons(fm, name) {
 }
 
 export const findRefereeByName = (name) => (name ? BY_ID[slug(name)] || REFEREES.find((r) => norm(r.name) === norm(name)) || null : null);
+
+// Pagina arbitro per chi non e' nell'archivio medie (es. designati dalle federazioni): si apre dal nome, le partite arrivano da arbitri3/
+export const refLink = (r, name) => (r ? `/arbitro/${r.id}` : name ? `/arbitro/nome/${encodeURIComponent(name)}` : null);

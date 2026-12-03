@@ -118,6 +118,7 @@ export default function App() {
         <Route path="/squadra/:id" element={<Team />} />
         <Route path="/giocatore/:id" element={<Player />} />
         <Route path="/arbitro/:id" element={<Referee />} />
+        <Route path="/arbitro/nome/:name" element={<Referee />} />
         <Route path="*" element={<NativeHomeGuard />} />
       </Routes>
       ) : null}

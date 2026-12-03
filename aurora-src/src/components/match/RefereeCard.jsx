@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import FlagDot from '@/components/FlagDot';
 import UnderBar from '@/components/referee/UnderBar';
-import { refereeById, findRefereeByName, refStatsIn, leagueRefAvg, flagCodeOf, leagueCC } from '@/data/referees';
+import { refereeById, findRefereeByName, refStatsIn, leagueRefAvg, flagCodeOf, leagueCC, refLink } from '@/data/referees';
 import { Image } from '@/components/ui/image';
 import { WhistleIcon } from '@/components/LineIcons';
 import { conceptOf } from '@/components/match/FormCard';
@@ -90,7 +90,7 @@ export default function RefereeCard({ match, concept = 'b' }) {
   const under = two && two.m ? <UnderBar games={two.m} /> : null;
   return (
     <div className={`glass mx-4 rounded-[24px]${r ? ' tint-card' : ''}`}>
-      {r ? <Link to={`/arbitro/${r.id}`} className="press block rounded-[24px]">{inner}</Link> : inner}
+      <Link to={refLink(r, name)} className="press block rounded-[24px]">{inner}</Link>
       {under}
     </div>
   );

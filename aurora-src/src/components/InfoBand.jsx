@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { loadWeather } from '@/data/weather';
 import { Sun, Cloud, CloudRain, Wind } from 'lucide-react';
 import { StadiumIcon, WhistleIcon } from '@/components/LineIcons';
-import { refereeById, flagCodeOf } from '@/data/referees';
+import { refereeById, flagCodeOf, refLink } from '@/data/referees';
 import FlagDot from '@/components/FlagDot';
 import { Image } from '@/components/ui/image';
 import { teamById } from '@/data/teams';
@@ -61,7 +61,7 @@ function RefTile({ rf, refName, cc, games }) {
       </span>
     </>
   );
-  return rf ? <Link to={`/arbitro/${rf.id}`} className="ref-tile press">{body}</Link> : <div className="ref-tile">{body}</div>;
+  return <Link to={refLink(rf, refName)} className="ref-tile press">{body}</Link>;
 }
 
 function WxRef({ match, wx, w, rf, refName }) {
