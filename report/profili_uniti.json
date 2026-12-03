@@ -1,7 +1,7 @@
 {
 "nota": "unioni di profili doppi (stesso giocatore con piu' id) e collegamenti PitchAPI -> FotMob",
-"doppi_uniti": 18,
-"collegati": 6387,
+"doppi_uniti": 32,
+"collegati": 6401,
 "unioni": [
 {
 "nome": "Femi Azeez",
@@ -11,6 +11,176 @@
 "fm~48~2026-2027~1083185"
 ],
 "tenuto": "p_3r6kwo",
+"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
+},
+{
+"nome": "Bradley Fink",
+"squadra": "Dundee FC",
+"id_uniti": [
+"p_3SLxP1",
+"fm~108~2026-2027~1329747"
+],
+"tenuto": "p_3SLxP1",
+"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
+},
+{
+"nome": "Alex Lebarbier",
+"squadra": "Real Sociedad B",
+"id_uniti": [
+"p_2F64Gy",
+"fm~140~2026-2027~1426185"
+],
+"tenuto": "p_2F64Gy",
+"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
+},
+{
+"nome": "Drey Wright",
+"squadra": "Dundee FC",
+"id_uniti": [
+"p_3zrQUJ",
+"fm~64~2026-2027~363341"
+],
+"tenuto": "p_3zrQUJ",
+"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
+},
+{
+"nome": "Alan Forrest",
+"squadra": "Dundee FC",
+"id_uniti": [
+"p_1jSLlf",
+"fm~64~2026-2027~470409"
+],
+"tenuto": "p_1jSLlf",
+"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
+},
+{
+"nome": "Ethan Hamilton",
+"squadra": "Dundee FC",
+"id_uniti": [
+"p_1AXAyC",
+"fm~64~2026-2027~923281"
+],
+"tenuto": "p_1AXAyC",
+"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
+},
+{
+"nome": "Ryan Astley",
+"squadra": "Dundee FC",
+"id_uniti": [
+"p_176utq",
+"fm~64~2026-2027~966016"
+],
+"tenuto": "p_176utq",
+"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
+},
+{
+"nome": "Charlie Reilly",
+"squadra": "Dundee FC",
+"id_uniti": [
+"p_3QXksP",
+"fm~64~2026-2027~1092687"
+],
+"tenuto": "p_3QXksP",
+"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
+},
+{
+"nome": "Ryan Finnigan",
+"squadra": "Dundee FC",
+"id_uniti": [
+"p_0H8wRX",
+"fm~64~2026-2027~1186512"
+],
+"tenuto": "p_0H8wRX",
+"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
+},
+{
+"nome": "Owen Bevan",
+"squadra": "Dundee FC",
+"id_uniti": [
+"p_0QVh9Z",
+"fm~64~2026-2027~1334834"
+],
+"tenuto": "p_0QVh9Z",
+"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
+},
+{
+"nome": "Joe Westley",
+"squadra": "Dundee FC",
+"id_uniti": [
+"p_4MN0Xc",
+"fm~64~2026-2027~1363144"
+],
+"tenuto": "p_4MN0Xc",
+"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
+},
+{
+"nome": "Owen Goodman",
+"squadra": "Dundee FC",
+"id_uniti": [
+"p_4ciQbg",
+"fm~64~2026-2027~1415372"
+],
+"tenuto": "p_4ciQbg",
+"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
+},
+{
+"nome": "Ashley Hay",
+"squadra": "Dundee FC",
+"id_uniti": [
+"p_05Bb89",
+"fm~64~2026-2027~1417421"
+],
+"tenuto": "p_05Bb89",
+"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
+},
+{
+"nome": "Joe Bevan",
+"squadra": "Dundee FC",
+"id_uniti": [
+"p_3nu2PU",
+"fm~64~2026-2027~1430910"
+],
+"tenuto": "p_3nu2PU",
+"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
+},
+{
+"nome": "Zan Besir",
+"squadra": "Dundee FC",
+"id_uniti": [
+"p_3BYxRT",
+"fm~64~2026-2027~1094475"
+],
+"tenuto": "p_3BYxRT",
+"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
+},
+{
+"nome": "Joe Wright",
+"squadra": "Dundee FC",
+"id_uniti": [
+"p_4VeRqT",
+"fm~64~2026-2027~480791"
+],
+"tenuto": "p_4VeRqT",
+"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
+},
+{
+"nome": "Imari Samuels",
+"squadra": "Dundee FC",
+"id_uniti": [
+"p_06uj4m",
+"fm~64~2026-2027~1180165"
+],
+"tenuto": "p_06uj4m",
+"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
+},
+{
+"nome": "Alfie Harrison",
+"squadra": "Dundee FC",
+"id_uniti": [
+"p_1IN9t2",
+"fm~64~2026-2027~1418100"
+],
+"tenuto": "p_1IN9t2",
 "motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
 },
 {
