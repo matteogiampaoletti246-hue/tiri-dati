@@ -4,7 +4,7 @@
 import { BASE } from './load';
 
 const TTL = 10 * 60 * 1000;
-const SRC = ['arbitri_uefa.json', 'arbitri_extra.json'];
+const SRC = ['arbitri_uefa.json', 'arbitri_ufficiali.json', 'arbitri_extra.json'];
 const CACHE = new Map();
 
 function load(file) {

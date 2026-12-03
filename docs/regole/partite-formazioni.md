@@ -271,3 +271,8 @@ Il riquadro "Infortunati" (nativo `PartitaLineups.js`, sito `MatchLineupsPanel.j
 - Dal 1/12/2026 FotMob risponde 401: `partite.py` non riceve piu' le partite finite. `partite_alt.py` (in `dopo_partita_dati.yml` dopo "Archivio partite", ultimi 3 giorni) chiede al worker `/fx` (diretta.it, ESPN, 365Scores) il dettaglio di ogni partita finita del calendario (`giorni_arch/`, `giorni/`) mancante o vuota in `partite/` e la salva nello STESSO formato (h/a, e, s, p, sx, i; marcata `alt`). Cosi' Hit Rate, Calcolatore, profili, statistiche stagione e mappe tiri tornano a vederla.
 - Formazioni e id giocatore solo se la fonte da' l'id FotMob certo; mai nomi a caso. Parti di fonte LiveScore/PitchAPI NON entrano nel repository (restano su KV). Se FotMob torna, `partite.py` sovrascrive il record alt.
 - Uso manuale: `python3 partite_alt.py DA A` (date YYYY-MM-DD).
+
+## Arbitri designati: fonti ufficiali (regola fissa, 03/12/2026)
+- FotMob e API-Football possono mancare: le designazioni si leggono anche da `arbitri_ufficiali.json` (`{idFotMob: {n, src, at}}`), generato da `arbitri_ufficiali.py` a partire da `designazioni_ufficiali.json` (federazioni/leghe: PL, AIA, DFB, LFP, RFEF, KNVB, TFF, FPF). Ordine in `arbitriDesignati.js`: UEFA, ufficiali, extra.
+- Il nome va scritto completo (non iniziali) cosi' `refKey` trova `arbitri3/<nome-cognome>.json`; la scheda arbitro in Panoramica e' sempre la stessa (bandiera, "N gare nelle ultime 2 stagioni", cartellini/falli per partita con media, barra Under cartellini 1T/2,5).
+- Ogni giovedi' si rifanno le designazioni del weekend e si rilancia `python3 arbitri_ufficiali.py`.
