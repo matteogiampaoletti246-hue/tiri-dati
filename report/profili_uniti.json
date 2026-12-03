@@ -2114,6 +2114,17 @@
 "tipo": "collegato"
 },
 {
+"nome": "Alan Forrest",
+"squadra": "Dundee FC",
+"id_uniti": [
+"p_1jSLlf",
+"fm:470409"
+],
+"tenuto": "p_1jSLlf",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
 "nome": "Alan Marinelli",
 "squadra": "Slovácko",
 "id_uniti": [
@@ -2950,6 +2961,17 @@
 "tipo": "collegato"
 },
 {
+"nome": "Alex Lebarbier",
+"squadra": "Real Sociedad",
+"id_uniti": [
+"p_2F64Gy",
+"fm:1426185"
+],
+"tenuto": "p_2F64Gy",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
 "nome": "Alex Lowry",
 "squadra": "Motherwell",
 "id_uniti": [
@@ -3507,6 +3529,17 @@
 "fm:1377040"
 ],
 "tenuto": "p_43VGyH",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
+"nome": "Alfie Harrison",
+"squadra": "Dundee FC",
+"id_uniti": [
+"p_1IN9t2",
+"fm:1418100"
+],
+"tenuto": "p_1IN9t2",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
@@ -7020,6 +7053,17 @@
 "tipo": "collegato"
 },
 {
+"nome": "Ashley Hay",
+"squadra": "Dundee FC",
+"id_uniti": [
+"p_05Bb89",
+"fm:1417421"
+],
+"tenuto": "p_05Bb89",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
 "nome": "Asier Osambela",
 "squadra": "Osasuna",
 "id_uniti": [
@@ -9099,6 +9143,17 @@
 "tipo": "collegato"
 },
 {
+"nome": "Bradley Fink",
+"squadra": "Dundee FC",
+"id_uniti": [
+"p_3SLxP1",
+"fm:1329747"
+],
+"tenuto": "p_3SLxP1",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
 "nome": "Bradley Locko",
 "squadra": "Brest",
 "id_uniti": [
@@ -10624,6 +10679,17 @@
 "fm:1186444"
 ],
 "tenuto": "p_38Rd5i",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
+"nome": "Charlie Reilly",
+"squadra": "Dundee FC",
+"id_uniti": [
+"p_3QXksP",
+"fm:1092687"
+],
+"tenuto": "p_3QXksP",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
@@ -16150,6 +16216,17 @@
 "tipo": "collegato"
 },
 {
+"nome": "Drey Wright",
+"squadra": "Dundee FC",
+"id_uniti": [
+"p_3zrQUJ",
+"fm:363341"
+],
+"tenuto": "p_3zrQUJ",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
 "nome": "Dries Wouters",
 "squadra": "Lommel",
 "id_uniti": [
@@ -18790,6 +18867,17 @@
 "tipo": "collegato"
 },
 {
+"nome": "Ethan Hamilton",
+"squadra": "Dundee FC",
+"id_uniti": [
+"p_1AXAyC",
+"fm:923281"
+],
+"tenuto": "p_1AXAyC",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
 "nome": "Ethan Mbappé",
 "squadra": "Lille",
 "id_uniti": [
@@ -19721,6 +19809,17 @@
 "fm:767800"
 ],
 "tenuto": "p_31wH0Y",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
+"nome": "Femi Azeez",
+"squadra": "Brighton & Hove Albion",
+"id_uniti": [
+"p_3r6kwo",
+"fm:1083185"
+],
+"tenuto": "p_3r6kwo",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
@@ -26215,6 +26314,17 @@
 "tipo": "collegato"
 },
 {
+"nome": "Imari Samuels",
+"squadra": "Dundee FC",
+"id_uniti": [
+"p_06uj4m",
+"fm:1180165"
+],
+"tenuto": "p_06uj4m",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
 "nome": "Imrân Louza",
 "squadra": "Panathinaikos",
 "id_uniti": [
@@ -30329,6 +30439,17 @@
 "tipo": "collegato"
 },
 {
+"nome": "Joe Bevan",
+"squadra": "Dundee FC",
+"id_uniti": [
+"p_3nu2PU",
+"fm:1430910"
+],
+"tenuto": "p_3nu2PU",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
 "nome": "Joe Gelhardt",
 "squadra": "Hull City",
 "id_uniti": [
@@ -30380,6 +30501,28 @@
 "fm:717174"
 ],
 "tenuto": "p_3KhI6A",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
+"nome": "Joe Westley",
+"squadra": "Dundee FC",
+"id_uniti": [
+"p_4MN0Xc",
+"fm:1363144"
+],
+"tenuto": "p_4MN0Xc",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
+"nome": "Joe Wright",
+"squadra": "Dundee FC",
+"id_uniti": [
+"p_4VeRqT",
+"fm:480791"
+],
+"tenuto": "p_4VeRqT",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
@@ -52593,6 +52736,17 @@
 "tipo": "collegato"
 },
 {
+"nome": "Owen Bevan",
+"squadra": "Dundee FC",
+"id_uniti": [
+"p_0QVh9Z",
+"fm:1334834"
+],
+"tenuto": "p_0QVh9Z",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
 "nome": "Owen Eames",
 "squadra": "Falkirk",
 "id_uniti": [
@@ -52611,6 +52765,17 @@
 "fm:1459966"
 ],
 "tenuto": "p_2Ryb6G",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
+"nome": "Owen Goodman",
+"squadra": "Dundee FC",
+"id_uniti": [
+"p_4ciQbg",
+"fm:1415372"
+],
+"tenuto": "p_4ciQbg",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
@@ -58016,6 +58181,17 @@
 "tipo": "collegato"
 },
 {
+"nome": "Ryan Astley",
+"squadra": "Dundee FC",
+"id_uniti": [
+"p_176utq",
+"fm:966016"
+],
+"tenuto": "p_176utq",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
 "nome": "Ryan Carr",
 "squadra": "St. Mirren",
 "id_uniti": [
@@ -58045,6 +58221,17 @@
 "fm:1404384"
 ],
 "tenuto": "p_4O4IRk",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
+"nome": "Ryan Finnigan",
+"squadra": "Dundee FC",
+"id_uniti": [
+"p_0H8wRX",
+"fm:1186512"
+],
+"tenuto": "p_0H8wRX",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
@@ -67652,6 +67839,17 @@
 "tipo": "collegato"
 },
 {
+"nome": "William Saliba",
+"squadra": "Arsenal",
+"id_uniti": [
+"p_1n5cXF",
+"fm:955406"
+],
+"tenuto": "p_1n5cXF",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
 "nome": "Willian Pacho",
 "squadra": "Paris Saint-Germain",
 "id_uniti": [
@@ -70486,6 +70684,17 @@
 "fm:1119670"
 ],
 "tenuto": "p_0Z1E30",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
+"nome": "Žan Bešir",
+"squadra": "Dundee FC",
+"id_uniti": [
+"p_3BYxRT",
+"fm:1094475"
+],
+"tenuto": "p_3BYxRT",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
