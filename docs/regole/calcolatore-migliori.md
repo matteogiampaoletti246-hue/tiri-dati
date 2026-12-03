@@ -292,3 +292,7 @@ Testo completo delle regole fisse di quest'area (indice in CLAUDE.md). Valgono p
 - Entrano Coppa Italia, DFB Pokal, EFL Cup (Carabao) e FA Cup (`NAT_CUP_KEYS` in `calcData.js`); **Copa del Rey fuori** per ora (turni con squadre di serie bassissime senza statistiche). Aggiungerne un'altra = una chiave in `NAT_CUP_KEYS` e un id in `CUPS` di `matchup_coppe.py`.
 - **Migliori Giocatori**: medie e affidabilita' calcolate su quella partita come nel Calcolatore, nessun handicap sui giocatori.
 - **Migliori Matchup** (`matchup_coppe.py` -> `matchup_coppe.json`, unito in `matchups.js`): ogni squadra = (media in coppa + media nel suo campionato) / 2; handicap del campionato (`handicap_campionati.py`: Serie B 0,65, 2. Bundesliga 0,50...) solo su angoli, tiri, tiri in porta e divario (fatti x h, subiti / h) + fattore casa 1,15 / 0,85; falli, fuorigiochi e cartellini senza handicap ne' fattore casa. Squadre con meno di 3 partite di campionato coperte: la partita non entra.
+
+## Calcolatore nativo: apertura veloce (3/12/2026)
+- Hit rate e pagine per competizione leggono i file snelli `partf/` (`loadSeasonFouls`, da `falli_stat.py`, versione 2: ora con anche tiri e tiri in porta) invece dei `partite/` completi (~4 MB di JSON per stagione, gunzip+parse in JavaScript). Le partite senza statistiche per giocatore restano intere (servono a `synthP`/KV).
+- Il banner entra dopo 250 ms dalla scelta (prima 900 ms di attesa foto).

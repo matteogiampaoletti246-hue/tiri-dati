@@ -28,7 +28,7 @@ import { FlagN } from '../shared/FlagN';
 import { FLAG_COLORS } from '../shared/flagColors';
 const FLAG_BASE = 'https://matteogiampaoletti246-hue.github.io/tiri-dati/native-link/flags43/';
 import { loadRose, rosePlayer } from '@/data/rose';
-import { playerFace, archIndex, loadSeason, loadSeasonMatches, FM_ID, LID_BY_FM } from '@/data/archive';
+import { playerFace, archIndex, loadSeason, loadSeasonMatches, loadSeasonFouls, FM_ID, LID_BY_FM } from '@/data/archive';
 import { playerComps, calcComp } from '@/components/calc/calcComp';
 import { comma } from '@/lib/format';
 import { hitCol, hitOk, parseDash, parseNum, fmtLine, HIT_OPTIONS, LINE_OPTIONS, SEDE_OPTIONS, COMPETITION_OPTIONS, NATIONS_OPTION, NATIONS_WEIGHTS, SEASON_COMPETITIONS, lineHintText } from '@/lib/calc';
@@ -217,7 +217,7 @@ function PlayerPick({ embedded, C, form, set, player, onSelectPlayer, stat, onSt
   useEffect(() => {
     if (!pid) return undefined;
     if (!bp.photo) { setReadyFor(pid); return undefined; }
-    const t = setTimeout(() => setReadyFor(pid), 900);
+    const t = setTimeout(() => setReadyFor(pid), 250);
     return () => clearTimeout(t);
   }, [pid]); // eslint-disable-line react-hooks/exhaustive-deps
   const club = bp ? (bp.nat && bp.club ? bp.club : bp) : null; // dal giocatore appena scelto (bp), non da quello vecchio: alla prima scelta `player` e' ancora vuoto
@@ -402,7 +402,7 @@ function useCompGames(player, key2) {
         if (!ent || !ent.s) continue;
         const got = [];
         for (const sk of ent.s.slice(0, 2)) {
-          const [se, det] = await Promise.all([loadSeason(fm, sk), loadSeasonMatches(fm, sk)]); // eslint-disable-line no-await-in-loop
+          const [se, det] = await Promise.all([loadSeason(fm, sk), loadSeasonFouls(fm, sk)]); // eslint-disable-line no-await-in-loop
           if (!se || !det || !det.m) continue;
           const fx = {};
           (se.fix || []).forEach((m) => { fx[m[0]] = m; });
@@ -466,7 +466,7 @@ function useCompPages(player, key2) {
         const got = [];
         for (const sk of sks) {
           const cur = isCurSk(sk);
-          const [se, det] = await Promise.all([loadSeason(fm, sk), loadSeasonMatches(fm, sk)]); // eslint-disable-line no-await-in-loop
+          const [se, det] = await Promise.all([loadSeason(fm, sk), loadSeasonFouls(fm, sk)]); // eslint-disable-line no-await-in-loop
           if (!se || !det || !det.m) continue; // eslint-disable-line no-continue
           const fx = {};
           (se.fix || []).forEach((m) => { fx[m[0]] = m; });

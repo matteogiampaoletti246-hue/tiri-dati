@@ -46,7 +46,7 @@ def snello(m):
             if not isinstance(v, dict):
                 continue
             e = {}
-            for k in ("minutes_played", "fouls", "was_fouled"):
+            for k in ("minutes_played", "fouls", "was_fouled", "total_shots", "ShotsOnTarget"):   # v2 (3/12/2026): anche i tiri, per il Calcolatore nativo
                 if k in v:
                     e[k] = v[k]
             if any("save" in k.lower() for k in v):
@@ -69,7 +69,7 @@ def stagioni(fm):
 def fai(fm, sk):
     src = f"partite/{fm}/{sk}.json.gz"
     raw = open(src, "rb").read()
-    h = hashlib.sha1(raw).hexdigest()[:16]
+    h = hashlib.sha1(raw + b"|v2").hexdigest()[:16]
     out = f"partf/{fm}/{sk}.json.gz"
     if os.path.exists(out):
         try:
@@ -78,7 +78,9 @@ def fai(fm, sk):
         except Exception:
             pass
     d = json.loads(gzip.decompress(raw))
-    res = {"src": h, "done": d.get("done"), "m": {mid: snello(m) for mid, m in (d.get("m") or {}).items()}}
+    # v2: le partite SENZA statistiche per giocatore (campionati minori, o con statistiche di terzi nel KV) restano intere: l'app ne ricava i minuti da formazioni ed eventi
+    # (`synthP`) e le completa dal KV, come con il file completo. Solo le partite con `p` vengono ridotte.
+    res = {"v": 2, "src": h, "done": d.get("done"), "m": {mid: (snello(m) if isinstance(m, dict) and m.get("p") else m) for mid, m in (d.get("m") or {}).items()}}
     os.makedirs(os.path.dirname(out), exist_ok=True)
     data = json.dumps(res, separators=(",", ":"), ensure_ascii=False).encode()
     with open(out, "wb") as fh:
