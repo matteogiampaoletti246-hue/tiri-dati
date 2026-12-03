@@ -9089,7 +9089,7 @@
     "competizioni": [
      "Czech Cup 2026-2027"
     ],
-    "motivo": "nessuna partita giocata nella stagione in corso"
+    "motivo": "partite giocate ma l'archivio non ha formazioni, minuti, classifiche giocatori ne' marcatori della squadra"
    },
    {
     "squadra": "Walton and Hersham",
@@ -9298,7 +9298,7 @@
   "squadre": 3174,
   "prima": 2364,
   "dopo": 631,
-  "giocate_dopo": 550,
+  "giocate_dopo": 551,
   "elenco": [
    {
     "squadra": "1. BFK Frýdlant nad Ostravici",
@@ -13226,7 +13226,7 @@
      "Czech Cup 2026-2027"
     ],
     "motivo": [
-     "0 giocatori: FotMob non ha la rosa e nessuna partita giocata nella stagione in corso"
+     "0 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 0"
     ]
    },
    {
@@ -16282,1204 +16282,1204 @@
   "squadre_senza_scheda_giocatori": 4838,
   "senza_scheda": [
    {
-    "squadra": "Esperanca de Lagos",
-    "id": "1795"
+    "squadra": "Donau Linz",
+    "id": "1687"
    },
    {
-    "squadra": "Afan Lido",
-    "id": "2195"
+    "squadra": "Vila Real",
+    "id": "1787"
    },
    {
-    "squadra": "FSV Salmrohr",
-    "id": "2395"
+    "squadra": "Garbarnia",
+    "id": "2387"
    },
    {
-    "squadra": "Cherry Orchard",
-    "id": "5995"
+    "squadra": "Aljustrelense",
+    "id": "5987"
    },
    {
-    "squadra": "Bath City",
-    "id": "6095"
+    "squadra": "Hyeres",
+    "id": "6087"
    },
    {
-    "squadra": "Whitby",
-    "id": "6195"
+    "squadra": "Hereford United",
+    "id": "9787"
    },
    {
-    "squadra": "Pro Sesto",
-    "id": "6495"
+    "squadra": "Sporting Fingal",
+    "id": "112687"
    },
    {
-    "squadra": "Chiasso",
-    "id": "7895"
+    "squadra": "Cinfães",
+    "id": "158087"
    },
    {
-    "squadra": "MYPA",
-    "id": "8095"
+    "squadra": "Atlanta Silverbacks",
+    "id": "162187"
    },
    {
-    "squadra": "Bury",
-    "id": "9895"
+    "squadra": "AS Dragon",
+    "id": "165387"
    },
    {
-    "squadra": "Aalst",
-    "id": "9995"
+    "squadra": "Panegialios",
+    "id": "184687"
    },
    {
-    "squadra": "Al-Sadd",
-    "id": "101895"
+    "squadra": "General Diaz",
+    "id": "188287"
    },
    {
-    "squadra": "Humenné",
-    "id": "103595"
+    "squadra": "Valenciano",
+    "id": "188987"
    },
    {
-    "squadra": "Viry Chatillon",
-    "id": "108895"
+    "squadra": "Stade Lamentinois",
+    "id": "189087"
    },
    {
-    "squadra": "Denizli Belediyespor",
-    "id": "146395"
+    "squadra": "Plácido de Castro",
+    "id": "197387"
    },
    {
-    "squadra": "Anagennisi Giannitsa",
-    "id": "162395"
+    "squadra": "Esportivo",
+    "id": "197887"
    },
    {
-    "squadra": "Kastamonuspor 1966",
-    "id": "162995"
+    "squadra": "Deportivo Santani",
+    "id": "198187"
    },
    {
-    "squadra": "Solidarité Scolaire",
-    "id": "165395"
+    "squadra": "Union Innsbruck",
+    "id": "206087"
    },
    {
-    "squadra": "Andorra CF",
-    "id": "190095"
+    "squadra": "UVS",
+    "id": "206287"
    },
    {
-    "squadra": "Palmas",
-    "id": "197395"
+    "squadra": "FC Fleury 91",
+    "id": "238687"
    },
    {
-    "squadra": "Ferroviário",
-    "id": "197695"
+    "squadra": "Steinseltz",
+    "id": "238887"
    },
    {
-    "squadra": "East Thurrock United",
-    "id": "274595"
+    "squadra": "Tamai",
+    "id": "277987"
    },
    {
-    "squadra": "Hermanice",
-    "id": "279095"
+    "squadra": "Polná",
+    "id": "279087"
    },
    {
-    "squadra": "Bamber Bridge",
-    "id": "282395"
+    "squadra": "Champagnole",
+    "id": "291987"
    },
    {
-    "squadra": "Jura Dolois",
-    "id": "291995"
+    "squadra": "Ergue Gaberic PD",
+    "id": "293287"
    },
    {
-    "squadra": "USM Saran",
-    "id": "293295"
+    "squadra": "US Lyroise",
+    "id": "402287"
    },
    {
-    "squadra": "Jablonec Nad Jizerou",
-    "id": "358095"
+    "squadra": "Sapovnela",
+    "id": "480287"
    },
    {
-    "squadra": "DESO",
-    "id": "372895"
+    "squadra": "Cozes",
+    "id": "497087"
    },
    {
-    "squadra": "South Park",
-    "id": "397895"
+    "squadra": "Ginglin Cesson Saint Brieuc",
+    "id": "497187"
    },
    {
-    "squadra": "Garde St Cyr Moreac",
-    "id": "402295"
+    "squadra": "CE Aimore",
+    "id": "509687"
    },
    {
-    "squadra": "FC Sursee",
-    "id": "459595"
+    "squadra": "Swilly Rovers",
+    "id": "532487"
    },
    {
-    "squadra": "Plouvorn",
-    "id": "497095"
+    "squadra": "1928 Bucaspor",
+    "id": "551687"
    },
    {
-    "squadra": "Vysne Opatske",
-    "id": "557395"
+    "squadra": "FK Iskra Borcice",
+    "id": "555287"
    },
    {
-    "squadra": "MŠK Fomat Martin",
-    "id": "580295"
+    "squadra": "SV Urk",
+    "id": "576187"
    },
    {
-    "squadra": "Portuguesa Santista",
-    "id": "581895"
+    "squadra": "Echirolles FC",
+    "id": "583387"
    },
    {
-    "squadra": "Pyrasos",
-    "id": "582195"
+    "squadra": "US Saint Andre",
+    "id": "592187"
    },
    {
-    "squadra": "Opatija",
-    "id": "591395"
+    "squadra": "AS Novazzano",
+    "id": "645887"
    },
    {
-    "squadra": "La Valette",
-    "id": "591795"
+    "squadra": "FC Pied du Jura",
+    "id": "654387"
    },
    {
-    "squadra": "AS Chantepie",
-    "id": "592195"
+    "squadra": "Acheron Kanalaki",
+    "id": "679587"
    },
    {
-    "squadra": "Montecatini",
-    "id": "674795"
+    "squadra": "FC Iliria",
+    "id": "764287"
    },
    {
-    "squadra": "Saint Nazaire",
-    "id": "687295"
+    "squadra": "Sidirochori",
+    "id": "885287"
    },
    {
-    "squadra": "FC Zollbrück",
-    "id": "764295"
+    "squadra": "AJ Saint-Georges",
+    "id": "1104287"
    },
    {
-    "squadra": "ARC Oleiros",
-    "id": "782195"
+    "squadra": "Val de Reuil-Vaudreuil",
+    "id": "1200287"
    },
    {
-    "squadra": "Aquila Montevarchi",
-    "id": "867595"
+    "squadra": "Radunia Stężyca",
+    "id": "1268987"
    },
    {
-    "squadra": "Colville Park",
-    "id": "879295"
+    "squadra": "Tokat Belediye Plevnespor",
+    "id": "1442087"
    },
    {
-    "squadra": "Glisy AS",
-    "id": "889495"
+    "squadra": "Baník Lehota pod Vtacnikom",
+    "id": "1557687"
    },
    {
-    "squadra": "FC Kendall",
-    "id": "933195"
+    "squadra": "Ursy",
+    "id": "1657087"
    },
    {
-    "squadra": "Cayirovaspor",
-    "id": "960695"
+    "squadra": "Agios Dimitrios Agrinio",
+    "id": "1676487"
    },
    {
-    "squadra": "Ethnikos Neou Keramidiou",
-    "id": "968995"
+    "squadra": "FC Belugas Ria",
+    "id": "1688087"
    },
    {
-    "squadra": "Saint-Malo de Guersac",
-    "id": "971195"
+    "squadra": "Cysoing Wb",
+    "id": "1688187"
    },
    {
-    "squadra": "Newtown Rangers",
-    "id": "1033695"
+    "squadra": "Inca Aruba",
+    "id": "2096787"
    },
    {
-    "squadra": "Penicuik Athletic",
-    "id": "1088195"
+    "squadra": "Belgium/Germany",
+    "id": "2468487"
    },
    {
-    "squadra": "SC Abbeville",
-    "id": "1103195"
+    "squadra": "Chur 97",
+    "id": "2446"
    },
    {
-    "squadra": "Salisbury",
-    "id": "1114695"
+    "squadra": "Malcantone",
+    "id": "2546"
    },
    {
-    "squadra": "AS Hautmont",
-    "id": "1413295"
+    "squadra": "Bishop's Stortford",
+    "id": "4046"
    },
    {
-    "squadra": "AS Rosador",
-    "id": "1576695"
+    "squadra": "Maia",
+    "id": "7846"
    },
    {
-    "squadra": "Lavernose Lherm",
-    "id": "1578795"
+    "squadra": "Pistoiese",
+    "id": "8546"
    },
    {
-    "squadra": "Orestis Orestiada",
-    "id": "1676495"
+    "squadra": "Boston United",
+    "id": "8646"
    },
    {
-    "squadra": "Ontiñena CF",
-    "id": "1686595"
+    "squadra": "Thisted",
+    "id": "9946"
    },
    {
-    "squadra": "Coeur Medoc Atlantique",
-    "id": "1688195"
+    "squadra": "Isidro Metapan",
+    "id": "49746"
    },
    {
-    "squadra": "Montreuil sur Mer",
-    "id": "2392195"
+    "squadra": "KRC Mechelen",
+    "id": "149946"
    },
    {
-    "squadra": "Meyrin",
-    "id": "2451"
+    "squadra": "Campinense",
+    "id": "165546"
    },
    {
-    "squadra": "NK Krško",
-    "id": "2551"
+    "squadra": "Llosetense",
+    "id": "189746"
    },
    {
-    "squadra": "Santo André",
-    "id": "4151"
+    "squadra": "Cirencester Town",
+    "id": "207146"
    },
    {
-    "squadra": "Lancaster City",
-    "id": "4451"
+    "squadra": "FC Drouais Dreux",
+    "id": "238946"
    },
    {
-    "squadra": "Post SV",
-    "id": "4651"
+    "squadra": "Racing Club Zürich",
+    "id": "239146"
    },
    {
-    "squadra": "Novelda",
-    "id": "7851"
+    "squadra": "Youghal United",
+    "id": "264046"
    },
    {
-    "squadra": "Siena",
-    "id": "8551"
+    "squadra": "Portosantense",
+    "id": "290446"
    },
    {
-    "squadra": "Ergotelis",
-    "id": "9751"
+    "squadra": "Décines UGA",
+    "id": "293346"
    },
    {
-    "squadra": "Svetkavitsa",
-    "id": "10151"
+    "squadra": "Haisnes",
+    "id": "293446"
    },
    {
-    "squadra": "Staines Town",
-    "id": "105551"
+    "squadra": "CS De Volvic",
+    "id": "402246"
    },
    {
-    "squadra": "FC Jurmala",
-    "id": "201551"
+    "squadra": "Neuilly Olympique",
+    "id": "497146"
    },
    {
-    "squadra": "Mondinense FC",
-    "id": "231751"
+    "squadra": "Foz do Iguaçu",
+    "id": "584246"
    },
    {
-    "squadra": "Jarnac",
-    "id": "238951"
+    "squadra": "Gualaceo SC",
+    "id": "618246"
    },
    {
-    "squadra": "Wisła Puławy",
-    "id": "273751"
+    "squadra": "Itancourt Neuville",
+    "id": "687546"
    },
    {
-    "squadra": "Worthing",
-    "id": "282351"
+    "squadra": "Capital TO",
+    "id": "728046"
    },
    {
-    "squadra": "AC Boulogne-Billancourt",
-    "id": "292051"
+    "squadra": "BSC Hastedt",
+    "id": "857446"
    },
    {
-    "squadra": "L'Etrat-la-Tour",
-    "id": "293351"
+    "squadra": "Pamisos Messini",
+    "id": "963846"
    },
    {
-    "squadra": "Villeneuve-d'Ascq",
-    "id": "293451"
+    "squadra": "ES Montcornet",
+    "id": "1103646"
    },
    {
-    "squadra": "Real Noroeste",
-    "id": "298451"
+    "squadra": "AS Heimsbrunn",
+    "id": "1200246"
    },
    {
-    "squadra": "Atletico de Lugones",
-    "id": "351551"
+    "squadra": "AS Grand Santi",
+    "id": "1217346"
    },
    {
-    "squadra": "Chevigny Saint Sauveur",
-    "id": "402251"
+    "squadra": "Azuriz",
+    "id": "1223346"
    },
    {
-    "squadra": "CF Illueca",
-    "id": "479151"
+    "squadra": "Maguary",
+    "id": "1426346"
    },
    {
-    "squadra": "Creil",
-    "id": "497151"
+    "squadra": "Karabük Idmanyurdu Spor",
+    "id": "1559146"
    },
    {
-    "squadra": "Zaire",
-    "id": "525251"
+    "squadra": "RC Ploumagoar",
+    "id": "1572746"
    },
    {
-    "squadra": "Barbalha",
-    "id": "545151"
+    "squadra": "Cupar Hearts",
+    "id": "1677546"
    },
    {
-    "squadra": "FC Winterswijk",
-    "id": "556351"
+    "squadra": "AS Montferrand",
+    "id": "1688046"
    },
    {
-    "squadra": "Larkhall Athletic",
-    "id": "580451"
+    "squadra": "Seveux Motey",
+    "id": "1828846"
    },
    {
-    "squadra": "Sparta Petegem",
-    "id": "583851"
+    "squadra": "Thouars Foot 79",
+    "id": "1573"
    },
    {
-    "squadra": "Houston Dutch Lions",
-    "id": "584951"
+    "squadra": "1D",
+    "id": "1873"
    },
    {
-    "squadra": "FK Slavoj Český Krumlov",
-    "id": "659951"
+    "squadra": "Tiverton",
+    "id": "2273"
    },
    {
-    "squadra": "Atlético Arcos",
-    "id": "684351"
+    "squadra": "Kayseri Erciyesspor",
+    "id": "4473"
    },
    {
-    "squadra": "Agouado ASC",
-    "id": "687951"
+    "squadra": "Dacia Chișinău",
+    "id": "4573"
    },
    {
-    "squadra": "RC Caudebecais",
-    "id": "801451"
+    "squadra": "JJK Jyväskylä",
+    "id": "4673"
    },
    {
-    "squadra": "Haroue Benney",
-    "id": "889351"
+    "squadra": "Prato",
+    "id": "6273"
    },
    {
-    "squadra": "FC Gland",
-    "id": "947751"
+    "squadra": "Borac Čačak",
+    "id": "6373"
    },
    {
-    "squadra": "Katastari",
-    "id": "963851"
+    "squadra": "Kolding FC",
+    "id": "8073"
    },
    {
-    "squadra": "US Sinnamary",
-    "id": "970151"
+    "squadra": "Salamanca",
+    "id": "8373"
    },
    {
-    "squadra": "La Jarrie",
-    "id": "971651"
+    "squadra": "Mixto",
+    "id": "162173"
    },
    {
-    "squadra": "Independiente FC",
-    "id": "1073151"
+    "squadra": "Nazilli Belediyespor",
+    "id": "162973"
    },
    {
-    "squadra": "Görelespor",
-    "id": "1088451"
+    "squadra": "Dvůr Králové",
+    "id": "183973"
    },
    {
-    "squadra": "CA Maurienne",
-    "id": "1103651"
+    "squadra": "Sokol Ovcary",
+    "id": "205573"
    },
    {
-    "squadra": "Rosselange Vitry",
-    "id": "1200251"
+    "squadra": "Coimbroes",
+    "id": "212673"
    },
    {
-    "squadra": "Foinikas Neas Epidavrou",
-    "id": "1289251"
+    "squadra": "FC Eschenbach",
+    "id": "238573"
    },
    {
-    "squadra": "Raismes FC",
-    "id": "1309051"
+    "squadra": "Montreuil Rsc",
+    "id": "238673"
    },
    {
-    "squadra": "OSK Trencianske Stankovce",
-    "id": "1557651"
+    "squadra": "Whitehawk",
+    "id": "282373"
    },
    {
-    "squadra": "Comtal",
-    "id": "1688051"
+    "squadra": "Caen PTT",
+    "id": "293273"
    },
    {
-    "squadra": "Zacatecoluca",
-    "id": "1783451"
+    "squadra": "US des Mineurs",
+    "id": "402273"
    },
    {
-    "squadra": "US Ecotay Moingt",
-    "id": "1827851"
+    "squadra": "Diyarbekir Spor AS",
+    "id": "468173"
    },
    {
-    "squadra": "Svačić Stari Slatinik",
-    "id": "2096651"
+    "squadra": "La Gacilly",
+    "id": "497173"
    },
    {
-    "squadra": "Orlando City/FC Cincinnati",
-    "id": "2460351"
+    "squadra": "Icon FC",
+    "id": "540873"
    },
    {
-    "squadra": "Dravograd",
-    "id": "1666"
+    "squadra": "KFC Duffel",
+    "id": "583873"
    },
    {
-    "squadra": "Syrianska",
-    "id": "1866"
+    "squadra": "EF Bastia",
+    "id": "591073"
    },
    {
-    "squadra": "Kaposvári",
-    "id": "2466"
+    "squadra": "St Mayenne FC",
+    "id": "591273"
    },
    {
-    "squadra": "Karşıyaka",
-    "id": "4066"
+    "squadra": "Maryland Bays",
+    "id": "634273"
    },
    {
-    "squadra": "Chasetown",
-    "id": "5766"
+    "squadra": "Deportivo Zulia",
+    "id": "657273"
    },
    {
-    "squadra": "Wattenscheid",
-    "id": "7766"
+    "squadra": "Montauban FCTG",
+    "id": "687673"
    },
    {
-    "squadra": "Sintrense",
-    "id": "9766"
+    "squadra": "AFC Cleveland",
+    "id": "741373"
    },
    {
-    "squadra": "Blagnac",
-    "id": "161366"
+    "squadra": "Maximin",
+    "id": "801473"
    },
    {
-    "squadra": "Duque de Caxias",
-    "id": "162166"
+    "squadra": "New Jersey Copa SC",
+    "id": "839073"
    },
    {
-    "squadra": "Didcot Town",
-    "id": "177066"
+    "squadra": "AGIIR Florival",
+    "id": "889373"
    },
    {
-    "squadra": "Harkemase Boys",
-    "id": "183566"
+    "squadra": "Ouest Tourangeau",
+    "id": "889473"
    },
    {
-    "squadra": "Odranci",
-    "id": "186066"
+    "squadra": "Penmarch",
+    "id": "889573"
    },
    {
-    "squadra": "Atlético Sport Clube Reguengos",
-    "id": "188166"
+    "squadra": "Enosis Vathyllos Pansamiakos",
+    "id": "968973"
    },
    {
-    "squadra": "Catarroja CF",
-    "id": "189666"
+    "squadra": "Florida Soccer Soldiers",
+    "id": "1038473"
    },
    {
-    "squadra": "Vitória-ES",
-    "id": "197666"
+    "squadra": "Salies Mane",
+    "id": "1103473"
    },
    {
-    "squadra": "SK Spartak Hulin",
-    "id": "208566"
+    "squadra": "FC Ajoie-Monterri",
+    "id": "1179373"
    },
    {
-    "squadra": "Vincennois Co",
-    "id": "238666"
+    "squadra": "Monção",
+    "id": "1190973"
    },
    {
-    "squadra": "TuS Erndtebrück",
-    "id": "276266"
+    "squadra": "SC Bailleulois",
+    "id": "1200273"
    },
    {
-    "squadra": "ASKÖ Stinatz",
-    "id": "277866"
+    "squadra": "Hendekspor",
+    "id": "1281773"
    },
    {
-    "squadra": "Carsambaspor",
-    "id": "281466"
+    "squadra": "Orduspor 1967",
+    "id": "1281973"
    },
    {
-    "squadra": "Orvault Sports",
-    "id": "293266"
+    "squadra": "AS Puymoyen",
+    "id": "1309173"
    },
    {
-    "squadra": "Aguiar da Beira",
-    "id": "396266"
+    "squadra": "FC Bischofszell",
+    "id": "1383873"
    },
    {
-    "squadra": "St Jean Beaulieu",
-    "id": "402266"
+    "squadra": "FC Parlan Rouget",
+    "id": "1413273"
    },
    {
-    "squadra": "Düzyurtspor",
-    "id": "468166"
+    "squadra": "Besenov",
+    "id": "1557673"
    },
    {
-    "squadra": "COBSP St Brieuc",
-    "id": "497166"
+    "squadra": "Astrapi Mesopotamia",
+    "id": "1677673"
    },
    {
-    "squadra": "Golden State Misioneros FC",
-    "id": "540866"
+    "squadra": "Perlen-Buchrain",
+    "id": "1779673"
    },
    {
-    "squadra": "FC Bergheim",
-    "id": "550466"
+    "squadra": "ES Revermontoise",
+    "id": "1827873"
    },
    {
-    "squadra": "MFK Nová Bana",
-    "id": "575366"
+    "squadra": "SCNA Derval",
+    "id": "2386573"
    },
    {
-    "squadra": "Lansing United",
-    "id": "634266"
+    "squadra": "NK Svoboda Ljubljana",
+    "id": "2414073"
    },
    {
-    "squadra": "Congleton Town",
-    "id": "674266"
+    "squadra": "Ovarense",
+    "id": "1799"
    },
    {
-    "squadra": "Clarkstown SC Eagles",
-    "id": "741366"
+    "squadra": "Cournon d'Auvergne",
+    "id": "4099"
    },
    {
-    "squadra": "Noisy Le Grand",
-    "id": "801466"
+    "squadra": "Donegal Celtic",
+    "id": "6599"
    },
    {
-    "squadra": "FC Metzing",
-    "id": "889366"
+    "squadra": "FK Baku",
+    "id": "7999"
    },
    {
-    "squadra": "Val Lyonnais",
-    "id": "971166"
+    "squadra": "Berane",
+    "id": "8099"
    },
    {
-    "squadra": "FC Baltimore Christos",
-    "id": "1038466"
+    "squadra": "Roeselare",
+    "id": "9999"
    },
    {
-    "squadra": "1954 Kelkit Belediyespor",
-    "id": "1075466"
+    "squadra": "FK Spišská Nová Ves",
+    "id": "45299"
    },
    {
-    "squadra": "Vigilante Saint Fulgent",
-    "id": "1199966"
+    "squadra": "Le Poire Sur Vie",
+    "id": "108899"
    },
    {
-    "squadra": "US Valmont",
-    "id": "1200166"
+    "squadra": "Gyeongnam FC",
+    "id": "133899"
    },
    {
-    "squadra": "Aris Soudas",
-    "id": "1290066"
+    "squadra": "FK Sloboda Užice",
+    "id": "161199"
    },
    {
-    "squadra": "ASC Ouest",
-    "id": "1312966"
+    "squadra": "Drita",
+    "id": "187799"
    },
    {
-    "squadra": "Aris Voula",
-    "id": "1400666"
+    "squadra": "Arroyo",
+    "id": "189799"
    },
    {
-    "squadra": "1. Maio Funchal",
-    "id": "1404966"
+    "squadra": "Sarinena",
+    "id": "190099"
    },
    {
-    "squadra": "CD L'Alcora",
-    "id": "1417766"
+    "squadra": "FC Presikhaaf",
+    "id": "206299"
    },
    {
-    "squadra": "FCSR Obernai",
-    "id": "1570266"
+    "squadra": "Imphy-Decize",
+    "id": "238899"
    },
    {
-    "squadra": "Six-Fours Le Brusc FC",
-    "id": "1688166"
+    "squadra": "Gallia CL",
+    "id": "291999"
    },
    {
-    "squadra": "Azzurri Bienne",
-    "id": "1779666"
+    "squadra": "Nouaille",
+    "id": "293299"
    },
    {
-    "squadra": "Le Cellier Mauves",
-    "id": "1829066"
+    "squadra": "Barnechea",
+    "id": "304999"
    },
    {
-    "squadra": "Atletico Pinatarense",
-    "id": "2341166"
+    "squadra": "Sorcy Void Vacon",
+    "id": "402199"
    },
    {
-    "squadra": "Pomorac",
-    "id": "1718"
+    "squadra": "AS Brestoise",
+    "id": "402299"
    },
    {
-    "squadra": "UKP Zielona Góra",
-    "id": "2418"
+    "squadra": "Tempo Overijse",
+    "id": "484099"
    },
    {
-    "squadra": "La Rochelle",
-    "id": "2518"
+    "squadra": "Valenciennes Dutemple",
+    "id": "497099"
    },
    {
-    "squadra": "Fjölnir",
-    "id": "4518"
+    "squadra": "PFK Piešťany",
+    "id": "576899"
    },
    {
-    "squadra": "KV.Woluwe-Zaventem",
-    "id": "8518"
+    "squadra": "Cizrespor",
+    "id": "581799"
    },
    {
-    "squadra": "Dorchester Town",
-    "id": "158318"
+    "squadra": "Pays Mazametain",
+    "id": "591799"
    },
    {
-    "squadra": "Ashton United",
-    "id": "161818"
+    "squadra": "CA Poussan",
+    "id": "592199"
    },
    {
-    "squadra": "RBD Borinage",
-    "id": "177018"
+    "squadra": "US Arbedo",
+    "id": "764299"
    },
    {
-    "squadra": "Comercial MS",
-    "id": "197618"
+    "squadra": "Pajde",
+    "id": "857999"
    },
    {
-    "squadra": "Yanbian",
-    "id": "198618"
+    "squadra": "Glenafton Athletic",
+    "id": "879299"
    },
    {
-    "squadra": "Dornach",
-    "id": "213418"
+    "squadra": "Diagoras Vrachnaiika",
+    "id": "885299"
    },
    {
-    "squadra": "FC Illmitz",
-    "id": "238618"
+    "squadra": "Ribemont US",
+    "id": "889499"
    },
    {
-    "squadra": "Charlotte Eagles",
-    "id": "267818"
+    "squadra": "Siirt Il Özel Idaresispor",
+    "id": "960699"
    },
    {
-    "squadra": "Moura Atlético Clube",
-    "id": "280218"
+    "squadra": "Soulge-sur-Ouette",
+    "id": "971199"
    },
    {
-    "squadra": "Magny",
-    "id": "293318"
+    "squadra": "AJS Ouistreham",
+    "id": "973099"
    },
    {
-    "squadra": "Formartine United",
-    "id": "351618"
+    "squadra": "Kokkinou",
+    "id": "1199599"
    },
    {
-    "squadra": "US Vandoeuvre",
-    "id": "402218"
+    "squadra": "AS Levier",
+    "id": "1309099"
    },
    {
-    "squadra": "FC Bassersdorf",
-    "id": "463418"
+    "squadra": "St Julien Divatte",
+    "id": "1413599"
    },
    {
-    "squadra": "Sportivo Estudiantes",
-    "id": "465718"
+    "squadra": "Os Sandinenses",
+    "id": "1521699"
    },
    {
-    "squadra": "Bra",
-    "id": "474518"
+    "squadra": "Vistonida",
+    "id": "1526799"
    },
    {
-    "squadra": "Sol de America Formosa",
-    "id": "568718"
+    "squadra": "Luncarty",
+    "id": "1537099"
    },
    {
-    "squadra": "Lothian Thistle Hutchison Vale",
-    "id": "575418"
+    "squadra": "1. BFK Frýdlant nad Ostravici",
+    "id": "1804899"
    },
    {
-    "squadra": "FC 's-Gravenzande",
-    "id": "584418"
+    "squadra": "Sporting CP/Famalicao",
+    "id": "2424899"
    },
    {
-    "squadra": "Pawłowice Śląskie",
-    "id": "585218"
+    "squadra": "Louletano",
+    "id": "1939"
    },
    {
-    "squadra": "Dersimspor",
-    "id": "658818"
+    "squadra": "Winner QF 4",
+    "id": "2039"
    },
    {
-    "squadra": "Swit Skolwin",
-    "id": "662318"
+    "squadra": "Buochs",
+    "id": "2439"
    },
    {
-    "squadra": "ASDC Gozzano",
-    "id": "674718"
+    "squadra": "Ronse",
+    "id": "4139"
    },
    {
-    "squadra": "Guipry Messac",
-    "id": "687318"
+    "squadra": "Kryvbas",
+    "id": "6639"
    },
    {
-    "squadra": "Clouange",
-    "id": "687518"
+    "squadra": "Cambridge City",
+    "id": "7739"
    },
    {
-    "squadra": "SS Weyersheim",
-    "id": "1103318"
+    "squadra": "Ventforet Kofu",
+    "id": "8539"
    },
    {
-    "squadra": "Betton",
-    "id": "1103618"
+    "squadra": "FC Vaslui",
+    "id": "9739"
    },
    {
-    "squadra": "Louisiana Krewe",
-    "id": "1128318"
+    "squadra": "Marek Dupnitsa",
+    "id": "10139"
    },
    {
-    "squadra": "Ampelokipon",
-    "id": "1199618"
+    "squadra": "CD Águila",
+    "id": "49739"
    },
    {
-    "squadra": "Roanne AS Parc",
-    "id": "1200318"
+    "squadra": "Wormatia Worms",
+    "id": "89339"
    },
    {
-    "squadra": "AS Bavilliers",
-    "id": "1570118"
+    "squadra": "Yate Town",
+    "id": "161839"
    },
    {
-    "squadra": "Apotheos",
-    "id": "1617918"
+    "squadra": "Costuleni",
+    "id": "188139"
    },
    {
-    "squadra": "Dvorniky Vcelare",
-    "id": "1807218"
+    "squadra": "Picos",
+    "id": "197639"
    },
    {
-    "squadra": "Concarneau Hermine",
-    "id": "2390718"
+    "squadra": "Friburguense",
+    "id": "198139"
    },
    {
-    "squadra": "Hoogstraten",
-    "id": "1613"
+    "squadra": "Club Cipolletti",
+    "id": "213539"
    },
    {
-    "squadra": "Étoile Frejus Saint-Raphael",
-    "id": "1813"
+    "squadra": "Nafpaktiakos Asteras",
+    "id": "214139"
    },
    {
-    "squadra": "Genets Anglet",
-    "id": "2513"
+    "squadra": "Auch Football",
+    "id": "238939"
    },
    {
-    "squadra": "Karabükspor",
-    "id": "4113"
+    "squadra": "FC Abtwil-Engelburg",
+    "id": "289339"
    },
    {
-    "squadra": "Redbridge",
-    "id": "6313"
+    "squadra": "St-Marcel-les-Valence",
+    "id": "293339"
    },
    {
-    "squadra": "Sprimont C.",
-    "id": "6613"
+    "squadra": "Durstel",
+    "id": "294239"
    },
    {
-    "squadra": "AD Ceuta",
-    "id": "7813"
+    "squadra": "Kilbarrack United",
+    "id": "310139"
    },
    {
-    "squadra": "Iskra-Stal Rybnitsa",
-    "id": "8013"
+    "squadra": "Benfica Castelo Branco",
+    "id": "361039"
    },
    {
-    "squadra": "Travnik",
-    "id": "10113"
+    "squadra": "La France d'Aizenay",
+    "id": "402239"
    },
    {
-    "squadra": "Jarville",
-    "id": "47213"
+    "squadra": "FC Piberstein Lankowitz",
+    "id": "458639"
    },
    {
-    "squadra": "FK Lovćen",
-    "id": "89513"
+    "squadra": "Ferreiras",
+    "id": "474339"
    },
    {
-    "squadra": "Çankırı Belediyespor",
-    "id": "95813"
+    "squadra": "La Juventus De Papus",
+    "id": "497139"
    },
    {
-    "squadra": "Newton Stewart",
-    "id": "97913"
+    "squadra": "Derby City Rovers",
+    "id": "584939"
    },
    {
-    "squadra": "Dartford",
-    "id": "161813"
+    "squadra": "Shaw Lane AFC",
+    "id": "674339"
    },
    {
-    "squadra": "CD Loja",
-    "id": "189713"
+    "squadra": "Altinova Belediyespor",
+    "id": "675539"
    },
    {
-    "squadra": "Grande Motte",
-    "id": "191113"
+    "squadra": "CA St Savin St Germain",
+    "id": "687339"
    },
    {
-    "squadra": "Leon de Huanuco",
-    "id": "193813"
+    "squadra": "Grigny US",
+    "id": "687539"
    },
    {
-    "squadra": "Náutico RR",
-    "id": "197413"
+    "squadra": "Mons AC",
+    "id": "687939"
    },
    {
-    "squadra": "Sete de Dourados",
-    "id": "197613"
+    "squadra": "UA Niort St. Florent",
+    "id": "801239"
    },
    {
-    "squadra": "Sinop",
-    "id": "197813"
+    "squadra": "San Francisco Deltas",
+    "id": "823139"
    },
    {
-    "squadra": "Düdingen",
-    "id": "213413"
+    "squadra": "Dourados AC",
+    "id": "1233339"
    },
    {
-    "squadra": "Amiens AC",
-    "id": "238913"
+    "squadra": "FC Rorschach-Goldach",
+    "id": "1273039"
    },
    {
-    "squadra": "FCI Tallinn",
-    "id": "245513"
+    "squadra": "UF Comércio e Indústria",
+    "id": "1296839"
    },
    {
-    "squadra": "Rozwoj Katowice",
-    "id": "324113"
+    "squadra": "AS Haut-du-Lievre Nancy",
+    "id": "1308839"
    },
    {
-    "squadra": "UES Montmorillon",
-    "id": "402213"
+    "squadra": "Küçükçekmece Sinop Spor",
+    "id": "1559139"
    },
    {
-    "squadra": "Ets Trinite Lyon",
-    "id": "402313"
+    "squadra": "Tirol",
+    "id": "1696139"
    },
    {
-    "squadra": "ATSV Ober-Grafendorf",
-    "id": "457313"
+    "squadra": "UF Touraine",
+    "id": "1828839"
    },
    {
-    "squadra": "FC Chippis",
-    "id": "463413"
+    "squadra": "Stade Pessacais",
+    "id": "1829939"
    },
    {
-    "squadra": "PAO Vardas",
-    "id": "488113"
+    "squadra": "Troon",
+    "id": "2263839"
    },
    {
-    "squadra": "Alba",
-    "id": "491513"
+    "squadra": "Atalanta/Udinese",
+    "id": "2297939"
    },
    {
-    "squadra": "Balagne FC",
-    "id": "497113"
+    "squadra": "New England Revolution/Philadelphia Union",
+    "id": "2488939"
    },
    {
-    "squadra": "Red Bull Brasil",
-    "id": "581113"
+    "squadra": "3rd ranked",
+    "id": "2"
    },
    {
-    "squadra": "Atlas",
-    "id": "581813"
+    "squadra": "Oliveira Hospital",
+    "id": "2502"
    },
    {
-    "squadra": "Achilles Veen",
-    "id": "584413"
+    "squadra": "Esperance St. Dizier",
+    "id": "4102"
    },
    {
-    "squadra": "Górnik Zabrze II",
-    "id": "585213"
+    "squadra": "Clydebank",
+    "id": "6102"
    },
    {
-    "squadra": "Triangle d'Or",
-    "id": "591113"
+    "squadra": "Santiago Morning",
+    "id": "6202"
    },
    {
-    "squadra": "Pays d'Aix FC",
-    "id": "591213"
+    "squadra": "Echallens",
+    "id": "6402"
    },
    {
-    "squadra": "MŠK Spisske Podhradie",
-    "id": "611313"
+    "squadra": "Certosa Vigor Campagnano",
+    "id": "6502"
    },
    {
-    "squadra": "Sultanbeyli Belediyespor",
-    "id": "658813"
+    "squadra": "Bella Vista",
+    "id": "7802"
    },
    {
-    "squadra": "Haringey Borough",
-    "id": "674313"
+    "squadra": "Grbalj Radanovici",
+    "id": "8102"
    },
    {
-    "squadra": "Iğdır Arasspor",
-    "id": "677213"
+    "squadra": "Tiro Federal Rosario",
+    "id": "10102"
    },
    {
-    "squadra": "Kellermann",
-    "id": "687513"
+    "squadra": "Tokatspor",
+    "id": "146402"
    },
    {
-    "squadra": "Freipaulistano",
-    "id": "816713"
+    "squadra": "Hyde United",
+    "id": "161802"
    },
    {
-    "squadra": "Roubaix Hommelet",
-    "id": "889513"
+    "squadra": "Atlante UTN",
+    "id": "162402"
    },
    {
-    "squadra": "USA Le Chesne",
-    "id": "971213"
+    "squadra": "Atletico Roma",
+    "id": "189502"
    },
    {
-    "squadra": "Güzide Gebzespor",
-    "id": "1075913"
+    "squadra": "Genus",
+    "id": "197602"
    },
    {
-    "squadra": "Apollon Efpalio",
-    "id": "1081713"
+    "squadra": "Unión de Sunchales",
+    "id": "213602"
    },
    {
-    "squadra": "CEP Lorient",
-    "id": "1103613"
+    "squadra": "Juazeiro",
+    "id": "239302"
    },
    {
-    "squadra": "Iraklis Xylokastro",
-    "id": "1199613"
+    "squadra": "Taunton Town",
+    "id": "282502"
    },
    {
-    "squadra": "Roannais Foot 42",
-    "id": "1200313"
+    "squadra": "Limoges",
+    "id": "293302"
    },
    {
-    "squadra": "Winner EF 8",
-    "id": "1440913"
+    "squadra": "US Tremorel",
+    "id": "402202"
    },
    {
-    "squadra": "Winner QF 1",
-    "id": "1526513"
+    "squadra": "CS Villeneuve St Germain",
+    "id": "402302"
    },
    {
-    "squadra": "Agioi Theodoroi",
-    "id": "1526813"
+    "squadra": "Giouchtas FC",
+    "id": "488102"
    },
    {
-    "squadra": "Ambert Livradois Sud",
-    "id": "1570213"
+    "squadra": "Marske United",
+    "id": "495102"
    },
    {
-    "squadra": "Fazendense",
-    "id": "1798613"
+    "squadra": "Uckange",
+    "id": "497102"
    },
    {
-    "squadra": "Horizon Patho",
-    "id": "2426313"
+    "squadra": "FC Nottwil",
+    "id": "553602"
    },
    {
-    "squadra": "Lucon",
-    "id": "1825"
+    "squadra": "FC Rohoznik",
+    "id": "573602"
    },
    {
-    "squadra": "Vetra",
-    "id": "2225"
+    "squadra": "Cleethorpes Town",
+    "id": "580402"
    },
    {
-    "squadra": "Armentieres",
-    "id": "2525"
+    "squadra": "Olympique Salaise Rhodia",
+    "id": "591202"
    },
    {
-    "squadra": "Hapoel Nof HaGalil",
-    "id": "4125"
+    "squadra": "US De Cazeres",
+    "id": "591802"
    },
    {
-    "squadra": "Metalurg Donetsk",
-    "id": "8625"
+    "squadra": "CD Sonsonate",
+    "id": "657202"
    },
    {
-    "squadra": "Besa",
-    "id": "10025"
+    "squadra": "1. CfR Pforzheim",
+    "id": "658402"
    },
    {
-    "squadra": "Assyriska FF",
-    "id": "10225"
+    "squadra": "ASD Lanusei",
+    "id": "674802"
    },
    {
-    "squadra": "Maidenhead United",
-    "id": "45725"
+    "squadra": "Vic-le-Comte",
+    "id": "687302"
    },
    {
-    "squadra": "AD Sarchi",
-    "id": "49725"
+    "squadra": "Armacenenses",
+    "id": "782202"
    },
    {
-    "squadra": "Ittihad Al Shorta",
-    "id": "139525"
+    "squadra": "FC Wyler",
+    "id": "858002"
    },
    {
-    "squadra": "Uhlenhorster SC Paloma",
-    "id": "145725"
+    "squadra": "Leonidio",
+    "id": "885302"
    },
    {
-    "squadra": "Matlock Town",
-    "id": "161825"
+    "squadra": "Fort Worth Vaqueros",
+    "id": "933202"
    },
    {
-    "squadra": "Mallorca B",
-    "id": "177225"
+    "squadra": "GRAP",
+    "id": "1183102"
    },
    {
-    "squadra": "Zamudio SD",
-    "id": "189625"
+    "squadra": "Aris Archangelou",
+    "id": "1199602"
    },
    {
-    "squadra": "US Gavorrano",
-    "id": "212325"
+    "squadra": "TJ Tatran Sedlcany",
+    "id": "1288702"
    },
    {
-    "squadra": "Fesches-le-Chatel",
-    "id": "238925"
+    "squadra": "US Corbie",
+    "id": "1413302"
    },
    {
-    "squadra": "Chrobry Głogów",
-    "id": "273525"
+    "squadra": "Thyella Katsikas",
+    "id": "1526802"
    },
    {
-    "squadra": "VGA Saint-Maur",
-    "id": "292025"
+    "squadra": "Luzense",
+    "id": "1530202"
    },
    {
-    "squadra": "US Reipertswiller",
-    "id": "292125"
+    "squadra": "FC Plaine Tonique",
+    "id": "1570202"
    },
    {
-    "squadra": "Hanworth Villa",
-    "id": "292925"
+    "squadra": "Morlaas Est Bearn",
+    "id": "1572302"
    },
    {
-    "squadra": "Pagny sur Moselle",
-    "id": "293325"
+    "squadra": "Thyella Patras",
+    "id": "1676502"
    },
    {
-    "squadra": "US Oberschaeffolheim",
-    "id": "402225"
+    "squadra": "Jeunesse Villenavaise",
+    "id": "1688202"
    },
    {
-    "squadra": "Leixlip United",
-    "id": "435125"
+    "squadra": "Val de l'Orne",
+    "id": "2389502"
    },
    {
-    "squadra": "FC Cornol",
-    "id": "463425"
+    "squadra": "Marinhense",
+    "id": "1783"
    },
    {
-    "squadra": "Pedras Salgadas",
-    "id": "474325"
+    "squadra": "2F",
+    "id": "1883"
    },
    {
-    "squadra": "Yesil Kirsehirspor",
-    "id": "489525"
+    "squadra": "Winner SF 1",
+    "id": "1983"
    },
    {
-    "squadra": "ASTRM",
-    "id": "497125"
+    "squadra": "Polonia Warszawa",
+    "id": "2183"
    },
    {
-    "squadra": "San Martín Burzaco",
-    "id": "581825"
+    "squadra": "La Saint Colomban Locminé",
+    "id": "4083"
    },
    {
-    "squadra": "SG Marienau",
-    "id": "591225"
+    "squadra": "CMS Oissel",
+    "id": "6083"
    },
    {
-    "squadra": "Étoile Huveaune",
-    "id": "687525"
+    "squadra": "Trollhättan FC",
+    "id": "6183"
    },
    {
-    "squadra": "Langon FC",
-    "id": "687925"
+    "squadra": "Jose Galvez",
+    "id": "6283"
    },
    {
-    "squadra": "Doazit",
-    "id": "801225"
+    "squadra": "Nocerina",
+    "id": "6483"
    },
    {
-    "squadra": "Luc Primaube",
-    "id": "801425"
+    "squadra": "Leiknir Reykjavík",
+    "id": "6683"
    },
    {
-    "squadra": "SC Pacifico",
-    "id": "837625"
+    "squadra": "Vecindario",
+    "id": "8383"
    },
    {
-    "squadra": "Pescara/Cittadella",
-    "id": "1050425"
+    "squadra": "Dravinja Slovensko Konjice",
+    "id": "99683"
    },
    {
-    "squadra": "Schoenberg",
-    "id": "1064625"
+    "squadra": "JK Sillamae Kalev",
+    "id": "112483"
    },
    {
-    "squadra": "Olympic Club",
-    "id": "1128325"
+    "squadra": "Haaglandia/Winston",
+    "id": "150983"
    },
    {
-    "squadra": "Camelon Juniors",
-    "id": "1215925"
+    "squadra": "Banks O'Dee",
+    "id": "154583"
    },
    {
-    "squadra": "Asteras Tripotamos",
-    "id": "1400725"
+    "squadra": "Eordaikos",
+    "id": "162383"
    },
    {
-    "squadra": "Boé Bon Encontre",
-    "id": "1413325"
+    "squadra": "Aspropyrgos Enosis",
+    "id": "184683"
    },
    {
-    "squadra": "Muzillac Olympic Sport",
-    "id": "1413625"
+    "squadra": "Rapido de Bouzas",
+    "id": "189583"
    },
    {
-    "squadra": "Henin Olympique",
-    "id": "1572625"
+    "squadra": "Atlético Acreano",
+    "id": "197383"
    },
    {
-    "squadra": "Le Fuilet Chaussaire",
-    "id": "1688025"
+    "squadra": "Fast Clube",
+    "id": "197683"
    },
    {
-    "squadra": "Sant Just",
-    "id": "1822125"
+    "squadra": "Novo Hamburgo",
+    "id": "197883"
    },
    {
-    "squadra": "Vila Pouca",
-    "id": "2174425"
+    "squadra": "Yugoslavia",
+    "id": "204683"
    },
    {
-    "squadra": "AC de Petit-Bourg",
-    "id": "2419225"
+    "squadra": "ARC",
+    "id": "206283"
    },
    {
-    "squadra": "Calais",
-    "id": "1574"
+    "squadra": "Sarcelles AAS",
+    "id": "238683"
    }
   ]
  },
@@ -17490,7 +17490,7 @@
  },
  "forma": {
   "squadre_senza_forma_prima": 1973,
-  "squadre_senza_forma_dopo": 93,
+  "squadre_senza_forma_dopo": 92,
   "motivo_dopo": "nessuna partita giocata nella stagione in corso: niente riquadro"
  }
 }
