@@ -20,7 +20,7 @@
   ]
  ],
  "doppi_uniti": 1,
- "giocatori_con_partite_aggiunte": 26,
+ "giocatori_con_partite_aggiunte": 40,
  "competizioni_partite_aggiunte": [
   [
    "EFL Cup",
@@ -287,10 +287,6 @@
    295
   ],
   [
-   "Ligat ha'Al",
-   293
-  ],
-  [
    "Premier Division",
    284
   ],
@@ -419,9 +415,9 @@
    1
   ]
  ],
- "hit_rate_con_stagione_passata": 7358,
- "hit_rate_sotto_5": 8767,
- "hit_rate_0_partite": 3523,
+ "hit_rate_con_stagione_passata": 7363,
+ "hit_rate_sotto_5": 8742,
+ "hit_rate_0_partite": 3514,
  "stagione_passata_non_scaricata": [],
  "kv_terze_parti": true,
  "trasferiti": 67,
