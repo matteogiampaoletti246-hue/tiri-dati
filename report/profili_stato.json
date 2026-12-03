@@ -1,7 +1,7 @@
 {
  "giocatori": 6465,
- "con_id_fotmob": 6418,
- "senza_id_fotmob": 47,
+ "con_id_fotmob": 6388,
+ "senza_id_fotmob": 77,
  "squadre_pitchapi": 298,
  "squadre_abbinate": 296,
  "squadre_non_abbinate": [
@@ -20,7 +20,7 @@
   ]
  ],
  "doppi_uniti": 0,
- "giocatori_con_partite_aggiunte": 155,
+ "giocatori_con_partite_aggiunte": 125,
  "competizioni_partite_aggiunte": [
   [
    "EFL Cup",
@@ -275,10 +275,6 @@
    295
   ],
   [
-   "Ligat ha'Al",
-   293
-  ],
-  [
    "1. Division",
    285
   ],
@@ -415,9 +411,9 @@
    1
   ]
  ],
- "hit_rate_con_stagione_passata": 7618,
- "hit_rate_sotto_5": 8859,
- "hit_rate_0_partite": 3588,
+ "hit_rate_con_stagione_passata": 7613,
+ "hit_rate_sotto_5": 8884,
+ "hit_rate_0_partite": 3597,
  "stagione_passata_non_scaricata": [],
  "kv_terze_parti": true,
  "trasferiti": 65,
