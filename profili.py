@@ -29,6 +29,8 @@ EURO = {42, 73, 10216}
 # coppe nazionali (FotMob): le partite contano nella colonna "coppa" (c) insieme a quelle europee, cosi' la media stagione e' su tutte le competizioni col club
 DOM_CUPS = {9305, 278, 149, 9067, 9490, 275, 254, 132, 133, 138, 134, 209, 145, 219, 141, 235, 198, 187, 186, 190, 180, 137, 183, 164, 177, 174, 151, 9441, 142}
 CUPK = EURO | DOM_CUPS
+# Copa del Rey (138): fuori da Hit Rate, ultime 5 e Medie stagione del Calcolatore (scelta dell'utente 03/12/2026: turni con squadre troppo scarse)
+NO_CALC = {138}
 _nt = lambda x: re.sub(r"[^a-z0-9]+", "", unicodedata.normalize("NFKD", str(x or "")).encode("ascii", "ignore").decode().lower())
 RISERVE = re.compile(r"\b(U ?\d{2}|Jong|Next Gen|NXT|Futures|II|B|Fortuna|Castilla|Atl[eé]tico B|Reserves?|Academy|Primavera)\b", re.I)
 CUP_RX = re.compile(r"cup|pokal|copa|coppa|coupe|ta[cç]a|beker|kupa|puchar|trophy|shield|super ?cup|supercopa|supercoppa|troph|pokalen|kupok|cupa|kubok|league cup", re.I)
@@ -530,6 +532,7 @@ def main():
                 k = "c" if x[1] in CUPK else ("l" if x[1] == dl else "o")
                 cur.append({"d": x[0], "k": k, "min": x[3], "sh": x[4], "so": x[5], "fo": x[6], "fs": x[7], "fm": x[1], "st": x[10]})
                 added[pid or fid].add((IDX.get(str(x[1]), {}).get("n") or str(x[1])))
+        cur = [c for c in cur if c["fm"] not in NO_CALC]
         cur.sort(key=lambda c: c["d"], reverse=True)
 
         def agg(k):
@@ -560,7 +563,7 @@ def main():
             pv = [x for x in sorted(pv, key=lambda x: x[0], reverse=True) if not (x[0], x[1]) in seen_d and not seen_d.add((x[0], x[1]))]
             for m in miss:
                 prev_missing[m] += 1
-            pv = sorted([x for x in pv if cand(x[3], x[10] if len(x) > 10 else None) and x[8] and x[2] in CLUB], key=lambda x: x[0], reverse=True)
+            pv = sorted([x for x in pv if cand(x[3], x[10] if len(x) > 10 else None) and x[8] and x[2] in CLUB and x[1] not in NO_CALC], key=lambda x: x[0], reverse=True)
             for x in pv:
                 if sure >= 5 or len(hit) >= 10:
                     break

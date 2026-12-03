@@ -296,3 +296,6 @@ Testo completo delle regole fisse di quest'area (indice in CLAUDE.md). Valgono p
 ## Calcolatore nativo: apertura veloce (3/12/2026)
 - Hit rate e pagine per competizione leggono i file snelli `partf/` (`loadSeasonFouls`, da `falli_stat.py`, versione 2: ora con anche tiri e tiri in porta) invece dei `partite/` completi (~4 MB di JSON per stagione, gunzip+parse in JavaScript). Le partite senza statistiche per giocatore restano intere (servono a `synthP`/KV).
 - Il banner entra dopo 250 ms dalla scelta (prima 900 ms di attesa foto).
+
+## Copa del Rey fuori dal calcolo (03/12/2026, scelta dell'utente)
+- La Copa del Rey (FotMob 138) non entra mai in Hit Rate, ultime 5 e Medie stagione dei giocatori (turni con squadre troppo scarse): `NO_CALC` in `profili.py` (dati nuovi, stagione passata compresa) e `NO_CALC_COMP` in `hitRows` (`data/calcPlayer.js`, copre i dati vecchi). Pagine per competizione e Partite del giocatore restano com'erano. Gia' fuori da Migliori Giocatori/Matchup.

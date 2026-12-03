@@ -47,8 +47,10 @@ export const initialForm = () => ({
 // quelle che ci sono e il Calcolatore lo dice ("su 3 partite"). Dati senza `hn` (vecchio formato): come prima.
 // righe [tiri, in porta, minuti, falli, subiti, giorno, competizione, titolare 1/0]: il server manda le candidate (titolari da 45', subentrati da 50'),
 // qui si tengono le 5 piu' recenti valide per la statistica scelta (`hitOk`: il titolare uscito al 45' conta solo con almeno 1 della statistica)
+// Copa del Rey (FotMob 138): mai nell'Hit Rate (scelta dell'utente 03/12/2026); i dati nuovi non la contengono, questo copre quelli vecchi
+const NO_CALC_COMP = 138;
 export const hitRows = (p, col = 0) => ((p && p.hn !== null && p.hn !== undefined ? p.h : p && p.h && p.h.length >= 5 ? p.h : p && p.r) || [])
-  .filter((x) => x.length < 8 || hitOk(x[2], x[7], x[col])).slice(0, 5);
+  .filter((x) => x[6] !== NO_CALC_COMP && (x.length < 8 || hitOk(x[2], x[7], x[col]))).slice(0, 5);
 
 // Hit Rate con la nazionale (regola dell'utente, 9/11/2026): scegliendo Nations League, oltre all'Hit Rate normale conta quello delle
 // partite giocate in Nations League in questa stagione (almeno 48', come sempre): "2/3", "4/5"... quante ne ha giocate e in quante ha
