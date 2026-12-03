@@ -299,3 +299,6 @@ Testo completo delle regole fisse di quest'area (indice in CLAUDE.md). Valgono p
 
 ## Copa del Rey fuori dal calcolo (03/12/2026, scelta dell'utente)
 - La Copa del Rey (FotMob 138) non entra mai in Hit Rate, ultime 5 e Medie stagione dei giocatori (turni con squadre troppo scarse): `NO_CALC` in `profili.py` (dati nuovi, stagione passata compresa) e `NO_CALC_COMP` in `hitRows` (`data/calcPlayer.js`, copre i dati vecchi). Pagine per competizione e Partite del giocatore restano com'erano. Gia' fuori da Migliori Giocatori/Matchup.
+
+## Migliori Giocatori: coppe nazionali solo con una squadra top (regola fissa, 3/12/2026)
+- Le coppe nazionali (`NAT_CUP_KEYS`: Coppa Italia, DFB-Pokal, EFL Cup, FA Cup) entrano in Migliori Giocatori (tiri, tiri in porta, falli) SOLO se almeno una delle due squadre della partita e' di un top campionato (`TOP5`: Serie A, Premier, LaLiga, Bundesliga, Ligue 1): `topSide` in `data/topPlayers.js`. Coppa tra due squadre non top = nessun giocatore. Migliori Matchup non cambia.

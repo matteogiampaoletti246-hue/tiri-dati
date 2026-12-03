@@ -3,6 +3,7 @@ import { FALLI_KEYS, ROLE_KEYS, autoDuel, falliKeysFor, indexRoles, loadFalli } 
 import { RAW } from './load';
 import { PLAYERS } from './players';
 import { teamById, teamByName } from './teams';
+import { TOP5 } from './leagues';
 import { blendTeam, cupPref, domesticKey, pickLeagueKey, CUPS, DOMESTIC_KEYS, NATIONS_KEYS, NAT_CUP_KEYS } from './calcData';
 import { romeDay } from './util';
 import { calcReliability, fillFrom, hitFromValues, hitRows, initialForm, resultFromFouls } from './calcPlayer';
@@ -142,6 +143,7 @@ const rowOf = (p, f, voto, lam, t) => {
     match: { ts: new Date(f[0]).getTime(), homeId: f[2] === 1 ? own?.id : opp?.id, awayId: f[2] === 1 ? opp?.id : own?.id, oppName: f[1], home: f[2] === 1, comp: f[3] },
   };
 };
+const topSide = (p, f) => { const a = teamById(p.teamId), b = teamByName(f[1]); return !!((a && TOP5.includes(a.leagueId)) || (b && TOP5.includes(b.leagueId))); };
 // giocatori del giorno che possono entrare in classifica (stesse regole di sempre: presenze, minuti, dati delle squadre)
 const candidates = (day, fouls = false) => {
   const bd = fixturesByDay().byDay[day] || {};
@@ -149,6 +151,8 @@ const candidates = (day, fouls = false) => {
   Object.keys(bd).forEach((teamName) => playersOf(teamName).forEach((p) => {
     const f = bd[p.teamName];
     if (!(fouls ? FOUL_COMPS : DOMESTIC).includes(f[3])) return;
+    // coppe nazionali (Coppa Italia, DFB-Pokal, EFL Cup, Coppa di Francia...): solo se una delle due squadre e' di un top campionato (3/12/2026, regola dell'utente)
+    if (NAT_CUP_KEYS.includes(f[3]) && !topSide(p, f)) return;
     if (isOutOn(p.id, day)) return; // infortunato fino al rientro
     out.push([p, f]);
   }));
