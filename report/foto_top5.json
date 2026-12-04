@@ -1,19 +1,17 @@
 {
- "giocatori_top5_senza_foto_fotmob": 11,
- "trovate": {
-  "diretta": 2
- },
- "chiamate_api_football": 3,
+ "giocatori_top5_senza_foto_fotmob": 9,
+ "trovate": {},
+ "chiamate_api_football": 4,
  "senza_foto": [
   "Sevilla: ibrahima sow (1555045)",
   "Levante: manel usedo (2141152)",
   "Málaga: joseph otu (1810991)",
   "Málaga: juan fernandez (1839193)",
   "Hamburger SV: mads broecker (2073721)",
-  "Auxerre: youssef khoudda (2357741)",
+  "Como: ettore broggian (2154327)",
   "Troyes: yacouba kone (2155240)",
   "Troyes: idrissa soukouna (2155239)",
   "Le Havre: bocar wade (2470057)"
  ],
- "nuove_totali": 2
+ "nuove_totali": 0
 }
