@@ -242,6 +242,10 @@ Il riquadro "Infortunati" (nativo `PartitaLineups.js`, sito `MatchLineupsPanel.j
 ## Formazioni: frecce dei cambi (02/12/2026)
 - Gli eventi (diretta/ESPN) scrivono "S. Pontisso", la formazione "Simone Pontisso": `buildLineup` abbina per iniziale + cognome senza accenti (`byName`, `data/matches.js`), non solo per nome identico.
 
+## Rigore sbagliato letto come gol (04/12/2026, regola fissa)
+- Bologna-Roma: diretta.it manda il rigore sbagliato di Malen come "Rigore" senza dire che e' sbagliato; l'app lo contava come gol (Roma 0 ma gol di Malen nel Riassunto). Con FotMob giu' gli eventi di diretta passavano senza controllo.
+- Cura: `capGoals` (`worker/index.js`) in `/fx`: i gol di una squadra non superano mai il suo punteggio; l'ultimo in piu' diventa `MissedPenalty` se era un rigore, altrimenti si scarta (gol annullato VAR). Stessa regola gia' presente nel ramo FotMob.
+
 ## Tendina giocatore: striscia del cambio sopra la mappa tiri (03/12/2026, sostituisce il tasto in basso)
 - Se il giocatore e' stato sostituito o e' subentrato, SOPRA la mappa tiri (prima della porta) c'e' una sola riga cliccabile: simbolo del cambio (frecce rossa/verde), minuto, foto piccola, nome e cognome del compagno; tocco = scheda di quel giocatore (`SubStrip`, sito e nativo; `subPartner` in `data/playerSheet.js` da' nome, foto e minuto, abbinamento iniziale + cognome). Il tasto "Subentrato/Sostituito" nel fondo non c'e' piu'.
 - Minuti giocati: se la fonte dice 0 o manca, si ricavano da formazione + cambi + rossi + cronometro (`derivedMinutes`, live e finite; finita = 90 o ultimo minuto oltre il 90). Gli eventi hanno nomi abbreviati: sempre `sameAbbr`, mai uguaglianza esatta.

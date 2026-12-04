@@ -1,5 +1,24 @@
 // ScalperLab - ponte Live (Cloudflare Worker). Legge ESPN e lo restituisce al sito con una cache di pochi secondi.
 import { dlDebug, dlLineups, dlClock, dlEvents, dlDay, dlMinute, dlFind, dlPlayers, dlTeamStats, sim as dlSim } from "./diretta.js";
+
+// REGOLA FISSA (04/12/2026, Bologna-Roma: rigore di Malen sbagliato letto come gol da diretta.it, la Roma a 0): i gol di una squadra non possono mai
+// superare il suo punteggio. Il gol in piu' (l'ultimo) diventa "rigore sbagliato" se era un rigore, altrimenti (gol annullato dal VAR) si scarta.
+function capGoals(evs, sc) {
+  if (!sc || sc[0] == null || sc[1] == null) return evs;
+  const lim = [+sc[0] || 0, +sc[1] || 0];
+  const out = evs.slice();
+  for (const h of [true, false]) {
+    const side = h ? 0 : 1;
+    const idx = out.map((e, i) => (e.ty === "Goal" && !!e.h === h && !e.og ? i : -1)).filter((i) => i >= 0);
+    const ogs = out.filter((e) => e.ty === "Goal" && !!e.h !== h && e.og).length; // autogol dell'altra squadra contano per questa
+    let extra = idx.length + ogs - lim[side];
+    for (let k = idx.length - 1; k >= 0 && extra > 0; k--, extra--) {
+      const i = idx[k], e = out[i];
+      out[i] = e.pen ? { t: e.t, a: e.a, h: e.h, ts: e.ts, ty: "MissedPenalty", n: e.n, id: e.id || null } : null;
+    }
+  }
+  return out.filter(Boolean);
+}
 // l'intervallo non puo' arrivare prima di ~35 minuti dal fischio: una fonte in ritardo o un record sbagliato non lo fa comparire (2/12/2026: Bochum-Augsburg a 12' segnata "Intervallo")
 const htEarly = (ms) => Number.isFinite(ms) && Date.now() - ms < 35 * 60000;
 const ORIGIN = "https://matteogiampaoletti246-hue.github.io";
@@ -991,7 +1010,7 @@ async function fxAlt(id, q, env) {
       const D = await dlEvents(g2, stt);
       if (D) {
         if (D.sc && (D.live || out.fin)) { const cur = out.sc || [0, 0]; out.sc = [Math.max(cur[0], D.sc[0]), Math.max(cur[1], D.sc[1])]; }
-        if (D.ev && D.ev.length) { out.ev = D.ev.slice().sort((x, y) => x.ts - y.ts); out.dlEv = D.ev.length; }
+        if (D.ev && D.ev.length) { out.ev = capGoals(D.ev.slice().sort((x, y) => x.ts - y.ts), out.sc); out.dlEv = D.ev.length; }
       }
     }
   } catch (e) { /* si resta su quanto gia' preso */ }
