@@ -1,7 +1,7 @@
 {
  "giocatori": 6481,
- "con_id_fotmob": 6422,
- "senza_id_fotmob": 59,
+ "con_id_fotmob": 6424,
+ "senza_id_fotmob": 57,
  "squadre_pitchapi": 299,
  "squadre_abbinate": 297,
  "squadre_non_abbinate": [
@@ -19,8 +19,8 @@
    ]
   ]
  ],
- "doppi_uniti": 0,
- "giocatori_con_partite_aggiunte": 14,
+ "doppi_uniti": 2,
+ "giocatori_con_partite_aggiunte": 2,
  "competizioni_partite_aggiunte": [
   [
    "EFL Cup",
@@ -415,9 +415,9 @@
    1
   ]
  ],
- "hit_rate_con_stagione_passata": 7609,
- "hit_rate_sotto_5": 8874,
- "hit_rate_0_partite": 3591,
+ "hit_rate_con_stagione_passata": 7608,
+ "hit_rate_sotto_5": 8883,
+ "hit_rate_0_partite": 3593,
  "stagione_passata_non_scaricata": [],
  "kv_terze_parti": true,
  "trasferiti": 65,
@@ -1068,10 +1068,6 @@
    "Heart of Midlothian"
   ],
   [
-   "Ante Jurič",
-   "Rijeka"
-  ],
-  [
    "Arnór Sigurðsson",
    "Kalamata"
   ],
@@ -1202,10 +1198,6 @@
   [
    "Modestas Vorobjovas",
    "Bnei Sakhnin"
-  ],
-  [
-   "Moreno Živković",
-   "Rijeka"
   ],
   [
    "Nadav Aviv Niddam",
@@ -11852,7 +11844,28 @@
     252
    ]
   ],
-  "p_40Y7H3": [],
+  "p_40Y7H3": [
+   [
+    "2026-05-23",
+    252
+   ],
+   [
+    "2026-04-22",
+    252
+   ],
+   [
+    "2026-03-22",
+    252
+   ],
+   [
+    "2026-03-15",
+    252
+   ],
+   [
+    "2026-03-08",
+    252
+   ]
+  ],
   "p_4ODok2": [
    [
     "2026-11-29",
@@ -95282,7 +95295,23 @@
   "p_1hZ6HH": [
    [
     "2026-12-03",
-    null
+    252
+   ],
+   [
+    "2026-11-28",
+    252
+   ],
+   [
+    "2026-09-16",
+    275
+   ],
+   [
+    "2026-08-16",
+    252
+   ],
+   [
+    "2026-05-22",
+    252
    ]
   ],
   "p_3OlDD7": [
@@ -385920,28 +385949,6 @@
     71
    ]
   ],
-  "fm~252~2026-2027~1505885": [
-   [
-    "2026-11-28",
-    252
-   ],
-   [
-    "2026-09-16",
-    275
-   ],
-   [
-    "2026-08-16",
-    252
-   ],
-   [
-    "2026-05-22",
-    252
-   ],
-   [
-    "2026-05-08",
-    252
-   ]
-  ],
   "fm~252~2026-2027~1950758": [
    [
     "2026-11-21",
@@ -386133,28 +386140,6 @@
    [
     "2026-09-08",
     275
-   ]
-  ],
-  "fm~252~2026-2027~1516401": [
-   [
-    "2026-05-23",
-    252
-   ],
-   [
-    "2026-04-22",
-    252
-   ],
-   [
-    "2026-03-22",
-    252
-   ],
-   [
-    "2026-03-15",
-    252
-   ],
-   [
-    "2026-03-08",
-    252
    ]
   ],
   "fm~252~2026-2027~1980579": [],
