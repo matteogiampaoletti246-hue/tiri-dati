@@ -1,7 +1,7 @@
 {
  "giocatori": 6481,
- "con_id_fotmob": 6424,
- "senza_id_fotmob": 57,
+ "con_id_fotmob": 6419,
+ "senza_id_fotmob": 62,
  "squadre_pitchapi": 299,
  "squadre_abbinate": 297,
  "squadre_non_abbinate": [
@@ -20,7 +20,7 @@
   ]
  ],
  "doppi_uniti": 2,
- "giocatori_con_partite_aggiunte": 14,
+ "giocatori_con_partite_aggiunte": 0,
  "competizioni_partite_aggiunte": [
   [
    "EFL Cup",
@@ -415,9 +415,9 @@
    1
   ]
  ],
- "hit_rate_con_stagione_passata": 7605,
- "hit_rate_sotto_5": 8886,
- "hit_rate_0_partite": 3596,
+ "hit_rate_con_stagione_passata": 7604,
+ "hit_rate_sotto_5": 8897,
+ "hit_rate_0_partite": 3599,
  "stagione_passata_non_scaricata": [],
  "kv_terze_parti": true,
  "trasferiti": 65,
@@ -1088,6 +1088,10 @@
    "Heart of Midlothian"
   ],
   [
+   "Collins Sor",
+   "Amed Sportif"
+  ],
+  [
    "Daniel Paraschiv",
    "Bnei Sakhnin"
   ],
@@ -1208,6 +1212,10 @@
    "Hapoel Jerusalem"
   ],
   [
+   "Naphthalene Frank Appiah",
+   "Zlín"
+  ],
+  [
    "Netanel Shiferaw",
    "Hapoel Jerusalem"
   ],
@@ -1278,6 +1286,18 @@
   [
    "Waheb Habiballah",
    "Hapoel Haifa"
+  ],
+  [
+   "Xayal Əliyev",
+   "Sabah FK"
+  ],
+  [
+   "Łukasz Sekulski",
+   "Wisła Płock"
+  ],
+  [
+   "Łukasz Zjawiński",
+   "Legia Warszawa"
   ]
  ],
  "partite_hit_rate": {
