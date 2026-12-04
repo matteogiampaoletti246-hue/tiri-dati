@@ -4025,39 +4025,6 @@
    "lega": "coppa-italia",
    "fm": 141,
    "stagione": "2026-2027",
-   "squadra": "Inter",
-   "id": "8636",
-   "motivo": [
-    "Statistiche: nessuna partita archiviata",
-    "Giocatori: nessuna partita archiviata"
-   ]
-  },
-  {
-   "lega": "coppa-italia",
-   "fm": 141,
-   "stagione": "2026-2027",
-   "squadra": "Como",
-   "id": "10171",
-   "motivo": [
-    "Statistiche: nessuna partita archiviata",
-    "Giocatori: nessuna partita archiviata"
-   ]
-  },
-  {
-   "lega": "coppa-italia",
-   "fm": 141,
-   "stagione": "2026-2027",
-   "squadra": "Juventus",
-   "id": "9885",
-   "motivo": [
-    "Statistiche: nessuna partita archiviata",
-    "Giocatori: nessuna partita archiviata"
-   ]
-  },
-  {
-   "lega": "coppa-italia",
-   "fm": 141,
-   "stagione": "2026-2027",
    "squadra": "Bologna",
    "id": "9857",
    "motivo": [
@@ -6520,7 +6487,7 @@
  "squadre_controllate": 1533,
  "rose": {
   "squadre": 3174,
-  "senza_rosa_prima": 2276,
+  "senza_rosa_prima": 2275,
   "senza_rosa_dopo": 345,
   "senza_rosa": [
    {
@@ -9296,7 +9263,7 @@
  },
  "rose_per_ruolo": {
   "squadre": 3174,
-  "prima": 2366,
+  "prima": 2365,
   "dopo": 637,
   "giocate_dopo": 557,
   "elenco": [
