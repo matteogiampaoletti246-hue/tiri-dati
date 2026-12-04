@@ -1,28 +1,58 @@
 {
  "competizioni": {
-  "Turkish Cup 2026-2027": {
+  "Kategoria Superiore 2026-2027": {
+   "partite_completate": 0,
+   "giocatori": 0,
+   "da_fare": 2
+  },
+  "First Professional League 2026-2027": {
    "partite_completate": 1,
-   "giocatori": 21,
+   "giocatori": 30,
    "da_fare": 1
   },
-  "Premier League 2026-2027": {
-   "partite_completate": 9,
-   "giocatori": 236,
-   "da_fare": 9
+  "Turkish Cup 2026-2027": {
+   "partite_completate": 2,
+   "giocatori": 42,
+   "da_fare": 2
+  },
+  "Liga AUF Uruguaya 2026": {
+   "partite_completate": 1,
+   "giocatori": 27,
+   "da_fare": 1
+  },
+  "Swiss Cup 2026-2027": {
+   "partite_completate": 1,
+   "giocatori": 31,
+   "da_fare": 1
   },
   "Puchar Polski 2026-2027": {
    "partite_completate": 1,
-   "giocatori": 26,
+   "giocatori": 24,
    "da_fare": 1
   },
-  "Czech Cup 2026-2027": {
+  "HNL 2026-2027": {
    "partite_completate": 1,
-   "giocatori": 15,
+   "giocatori": 30,
+   "da_fare": 1
+  },
+  "Cupa României 2026-2027": {
+   "partite_completate": 0,
+   "giocatori": 0,
+   "da_fare": 3
+  },
+  "1. Division 2026-2027": {
+   "partite_completate": 0,
+   "giocatori": 0,
+   "da_fare": 3
+  },
+  "Prva Liga 2026-2027": {
+   "partite_completate": 0,
+   "giocatori": 0,
    "da_fare": 1
   }
  },
- "partite_completate": 12,
- "giocatori": 298,
+ "partite_completate": 7,
+ "giocatori": 184,
  "senza_abbinamento": 0,
- "senza_formazioni_diretta": 0
+ "senza_formazioni_diretta": 9
 }
