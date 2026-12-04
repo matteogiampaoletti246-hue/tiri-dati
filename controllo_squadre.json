@@ -9264,8 +9264,8 @@
  "rose_per_ruolo": {
   "squadre": 3174,
   "prima": 2365,
-  "dopo": 637,
-  "giocate_dopo": 557,
+  "dopo": 639,
+  "giocate_dopo": 559,
   "elenco": [
    {
     "squadra": "1. BFK Frýdlant nad Ostravici",
@@ -10006,19 +10006,6 @@
     ]
    },
    {
-    "squadra": "Banfield/Boca Juniors",
-    "id": "1",
-    "giocatori": 0,
-    "competizioni": [
-     "Copa Argentina 2026",
-     "Série B 2026",
-     "Copa do Brasil 2026"
-    ],
-    "motivo": [
-     "0 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 0"
-    ]
-   },
-   {
     "squadra": "Bangladesh",
     "id": "95797",
     "giocatori": 0,
@@ -10114,19 +10101,6 @@
     "giocatori": 0,
     "competizioni": [
      "Coupe de France 2026-2027"
-    ],
-    "motivo": [
-     "0 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 0"
-    ]
-   },
-   {
-    "squadra": "Boca Juniors/Gimnasia LP",
-    "id": "2",
-    "giocatori": 0,
-    "competizioni": [
-     "Liga Profesional 2026 - Clausura",
-     "Série B 2026",
-     "Copa do Brasil 2026"
     ],
     "motivo": [
      "0 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 0"
@@ -14119,6 +14093,19 @@
     ]
    },
    {
+    "squadra": "Boca Juniors/Gimnasia LP",
+    "id": "2",
+    "giocatori": 2,
+    "competizioni": [
+     "Liga Profesional 2026 - Clausura",
+     "Série B 2026",
+     "Copa do Brasil 2026"
+    ],
+    "motivo": [
+     "2 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 2"
+    ]
+   },
+   {
     "squadra": "Bourges Foot 18",
     "id": "293293",
     "giocatori": 2,
@@ -15344,6 +15331,17 @@
     ]
    },
    {
+    "squadra": "Sedan",
+    "id": "9856",
+    "giocatori": 5,
+    "competizioni": [
+     "Coupe de France 2026-2027"
+    ],
+    "motivo": [
+     "5 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 5"
+    ]
+   },
+   {
     "squadra": "Tennessee Tempo",
     "id": "1437472",
     "giocatori": 5,
@@ -15698,6 +15696,17 @@
     ]
    },
    {
+    "squadra": "Ankaragücü",
+    "id": "9742",
+    "giocatori": 8,
+    "competizioni": [
+     "Turkish Cup 2026-2027"
+    ],
+    "motivo": [
+     "8 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 8"
+    ]
+   },
+   {
     "squadra": "Ayvalikgücü Belediyespor",
     "id": "468175",
     "giocatori": 8,
@@ -15923,6 +15932,19 @@
     "giocatori": 9,
     "competizioni": [
      "Turkish Cup 2026-2027"
+    ],
+    "motivo": [
+     "9 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 9"
+    ]
+   },
+   {
+    "squadra": "Banfield/Boca Juniors",
+    "id": "1",
+    "giocatori": 9,
+    "competizioni": [
+     "Copa Argentina 2026",
+     "Série B 2026",
+     "Copa do Brasil 2026"
     ],
     "motivo": [
      "9 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 9"
