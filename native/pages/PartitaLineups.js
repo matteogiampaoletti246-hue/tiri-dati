@@ -240,6 +240,8 @@ function injuredOf(team, lineup, match) {
   const out = [];
   const add = (pl) => {
     if (!pl || seen.has(pl.id) || pl.teamId !== team.id) return;
+    const i0 = injuryOf(pl.id);
+    if (i0 && i0.kind === 'abs') return; // "Fuori dai convocati da N partite" non e' un infortunio: fuori dall'elenco (04/12/2026)
     seen.add(pl.id);
     if (!isOutOn(pl.id, match.date)) return;
     const i = injuryOf(pl.id);

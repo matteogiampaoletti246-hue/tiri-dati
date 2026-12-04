@@ -277,3 +277,6 @@ Il riquadro "Infortunati" (nativo `PartitaLineups.js`, sito `MatchLineupsPanel.j
 - Il nome va scritto completo (non iniziali) cosi' `refKey` trova `arbitri3/<nome-cognome>.json`; la scheda arbitro in Panoramica e' sempre la stessa (bandiera, "N gare nelle ultime 2 stagioni", cartellini/falli per partita con media, barra Under cartellini 1T/2,5).
 - Ogni giovedi' si rifanno le designazioni del weekend e si rilancia `python3 arbitri_ufficiali.py`.
 - **Nome arbitro cliccabile (04/12/2026)**: in Panoramica sia il riquadro Arbitro in alto sia la scheda con le barre aprono la pagina arbitro; chi non e' in archivio apre `/arbitro/nome/<nome>` (`refLink` in `data/referees.js`), con "Partite arbitrate · ultime 2 stagioni" da `arbitri3/` (tutte le competizioni).
+
+## Infortunati: niente "Fuori dai convocati" (04/12/2026, regola fissa)
+Nel riquadro "Infortunati" delle formazioni (`injuredOf` in `MatchLineupsPanel.jsx` e `PartitaLineups.js`) i giocatori con `injuryOf(...).kind === 'abs'` ("Fuori dai convocati da N partite") NON compaiono: restano solo infortunati (e squalificati). Se non resta nessuno il riquadro sparisce.
