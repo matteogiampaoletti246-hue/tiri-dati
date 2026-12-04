@@ -1,9 +1,9 @@
 {
  "competizioni": {
   "Ligue 1 2026-2027": {
-   "partite_completate": 0,
-   "giocatori": 0,
-   "da_fare": 3
+   "partite_completate": 1,
+   "giocatori": 28,
+   "da_fare": 1
   },
   "Premier League 2026-2027": {
    "partite_completate": 1,
@@ -11,18 +11,23 @@
    "da_fare": 1
   },
   "Belgian Cup 2026-2027": {
-   "partite_completate": 2,
-   "giocatori": 63,
-   "da_fare": 2
+   "partite_completate": 1,
+   "giocatori": 32,
+   "da_fare": 1
+  },
+  "Serie A 2026-2027": {
+   "partite_completate": 1,
+   "giocatori": 30,
+   "da_fare": 1
+  },
+  "FA Cup 2026-2027": {
+   "partite_completate": 1,
+   "giocatori": 31,
+   "da_fare": 1
   },
   "LaLiga 2026-2027": {
-   "partite_completate": 1,
-   "giocatori": 27,
-   "da_fare": 2
-  },
-  "Primera Federación 2026-2027": {
-   "partite_completate": 1,
-   "giocatori": 13,
+   "partite_completate": 0,
+   "giocatori": 0,
    "da_fare": 1
   },
   "3. Liga 2026-2027": {
@@ -30,14 +35,14 @@
    "giocatori": 264,
    "da_fare": 9
   },
-  "Liga Portugal 2026-2027": {
-   "partite_completate": 1,
-   "giocatori": 31,
-   "da_fare": 1
-  },
   "Liga Portugal 2 2026-2027": {
    "partite_completate": 1,
-   "giocatori": 22,
+   "giocatori": 23,
+   "da_fare": 1
+  },
+  "Eerste Divisie 2026-2027": {
+   "partite_completate": 1,
+   "giocatori": 31,
    "da_fare": 1
   },
   "Turkish Cup 2026-2027": {
@@ -50,14 +55,14 @@
    "giocatori": 0,
    "da_fare": 1
   },
+  "Ekstraklasa 2026-2027": {
+   "partite_completate": 1,
+   "giocatori": 30,
+   "da_fare": 1
+  },
   "Premiership 2026-2027": {
    "partite_completate": 0,
    "giocatori": 0,
-   "da_fare": 1
-  },
-  "Division Profesional 2026 - Clausura": {
-   "partite_completate": 1,
-   "giocatori": 22,
    "da_fare": 1
   },
   "Cymru Premier 2026-2027": {
@@ -67,7 +72,7 @@
   }
  },
  "partite_completate": 18,
- "giocatori": 477,
+ "giocatori": 504,
  "senza_abbinamento": 2,
  "senza_formazioni_diretta": 8
 }
