@@ -1,7 +1,7 @@
 {
  "giocatori": 6481,
- "con_id_fotmob": 6419,
- "senza_id_fotmob": 62,
+ "con_id_fotmob": 6389,
+ "senza_id_fotmob": 92,
  "squadre_pitchapi": 299,
  "squadre_abbinate": 297,
  "squadre_non_abbinate": [
@@ -19,8 +19,8 @@
    ]
   ]
  ],
- "doppi_uniti": 2,
- "giocatori_con_partite_aggiunte": 14,
+ "doppi_uniti": 20,
+ "giocatori_con_partite_aggiunte": 4524,
  "competizioni_partite_aggiunte": [
   [
    "EFL Cup",
@@ -379,10 +379,6 @@
    20
   ],
   [
-   "Europa League",
-   17
-  ],
-  [
    "Nemzeti Bajnokság I",
    16
   ],
@@ -399,10 +395,6 @@
    2
   ],
   [
-   "Champions League",
-   2
-  ],
-  [
    "Regular Season",
    1
   ],
@@ -411,13 +403,17 @@
    1
   ],
   [
+   "Europa League",
+   1
+  ],
+  [
    "Scottish Cup",
    1
   ]
  ],
- "hit_rate_con_stagione_passata": 7605,
- "hit_rate_sotto_5": 8886,
- "hit_rate_0_partite": 3596,
+ "hit_rate_con_stagione_passata": 7604,
+ "hit_rate_sotto_5": 8897,
+ "hit_rate_0_partite": 3599,
  "stagione_passata_non_scaricata": [],
  "kv_terze_parti": true,
  "trasferiti": 65,
@@ -429,17 +425,17 @@
   ],
   [
    "Ademola Ola-Adebomi",
-   "KSC Lokeren",
+   "WSG Tirol",
    "KSC Lokeren"
   ],
   [
    "Arne Engels",
-   "West Ham",
+   "Celtic",
    "West Ham"
   ],
   [
    "Asger Sørensen",
-   "FC København",
+   "Sparta Prague",
    "FC København"
   ],
   [
@@ -449,22 +445,22 @@
   ],
   [
    "Bjorn Meijer",
-   "Sampdoria",
+   "Club Brugge",
    "Sampdoria"
   ],
   [
    "Brayann Pereira",
-   "West Brom",
+   "NEC Nijmegen",
    "West Brom"
   ],
   [
    "Bryan Adinany",
-   "Debrecen",
+   "Kortrijk",
    "Debrecen"
   ],
   [
    "Calegari",
-   "LA Galaxy",
+   "Eyüpspor",
    "LA Galaxy"
   ],
   [
@@ -474,7 +470,7 @@
   ],
   [
    "Carlos Álvarez",
-   "América",
+   "Levante",
    "América"
   ],
   [
@@ -484,12 +480,12 @@
   ],
   [
    "Dani García",
-   "Atromitos",
+   "Olympiacos",
    "Atromitos"
   ],
   [
    "Diego Díaz",
-   "FC Andorra",
+   "Racing Santander",
    "FC Andorra"
   ],
   [
@@ -504,17 +500,17 @@
   ],
   [
    "Edvin Austbø",
-   "West Ham",
+   "Viking",
    "West Ham"
   ],
   [
    "Ensar Kemaloğlu",
-   "Kayserispor",
+   "Gençlerbirliği",
    "Kayserispor"
   ],
   [
    "Fernando Andrade",
-   "Bodrum FK",
+   "Erzurumspor FK",
    "Bodrum FK"
   ],
   [
@@ -524,17 +520,17 @@
   ],
   [
    "Filippo Delli Carri",
-   "Sampdoria",
+   "Monza",
    "Sampdoria"
   ],
   [
    "Fodé Doucouré",
-   "Nantes",
+   "Le Havre",
    "Nantes"
   ],
   [
    "Gabriele Zappa",
-   "Hellas Verona",
+   "Cagliari",
    "Hellas Verona"
   ],
   [
@@ -549,42 +545,42 @@
   ],
   [
    "Ibrahima Diaby",
-   "Al Ahli",
+   "Cercle Brugge",
    "Al Ahli"
   ],
   [
    "Ivan Šaranić",
-   "Bursaspor",
+   "Istra 1961",
    "Bursaspor"
   ],
   [
    "Jacques Ekomié",
-   "Wrexham",
+   "Angers",
    "Wrexham"
   ],
   [
    "Josué Casimir",
-   "Dinamo",
+   "Auxerre",
    "Dinamo"
   ],
   [
    "Kareem Tunde",
-   "West Brom",
+   "Levante",
    "West Brom"
   ],
   [
    "Kingstone Mutandwa",
-   "Servette",
+   "Cagliari",
    "Servette"
   ],
   [
    "Korede Osundina",
-   "Muğlaspor",
+   "Casa Pia AC",
    "Muğlaspor"
   ],
   [
    "Lasso Coulibaly",
-   "Viborg",
+   "Auxerre",
    "Viborg"
   ],
   [
@@ -594,47 +590,47 @@
   ],
   [
    "Liam Millar",
-   "Birmingham",
+   "Hull City",
    "Birmingham"
   ],
   [
    "Lukás Haraslín",
-   "Al Fateh FC",
+   "Sparta Prague",
    "Al Fateh FC"
   ],
   [
    "Marco Essimi",
-   "Rodez",
+   "Alverca",
    "Rodez"
   ],
   [
    "Mathis Saka",
-   "Rodez",
+   "Toulouse",
    "Rodez"
   ],
   [
    "Mattia Perin",
-   "Palermo",
+   "Juventus",
    "Palermo"
   ],
   [
    "Milan Robin",
-   "Estoril",
+   "Le Mans",
    "Estoril"
   ],
   [
    "Mohammed Fuseini",
-   "Derby",
+   "Union St.Gilloise",
    "Derby"
   ],
   [
    "Nicolas Galazzi",
-   "Padova",
+   "Monza",
    "Padova"
   ],
   [
    "Nolan Martens",
-   "De Graafschap",
+   "Excelsior",
    "De Graafschap"
   ],
   [
@@ -644,7 +640,7 @@
   ],
   [
    "Oumar Konaté",
-   "Laval",
+   "Monaco",
    "Laval"
   ],
   [
@@ -654,32 +650,32 @@
   ],
   [
    "Patrice Čović",
-   "Dynamo Dresden",
+   "Werder Bremen",
    "Dynamo Dresden"
   ],
   [
    "Paulinho",
-   "Académico Viseu",
+   "Wieczysta Kraków",
    "Académico Viseu"
   ],
   [
    "Rachid Kouda",
-   "Mantova",
+   "Parma",
    "Mantova"
   ],
   [
    "Richard Ríos",
-   "Al Ittihad",
+   "Benfica",
    "Al Ittihad"
   ],
   [
    "Rodinei",
-   "Santos",
+   "Olympiacos",
    "Santos"
   ],
   [
    "Ruben Kristensen Alte",
-   "Viborg",
+   "Viking",
    "Viborg"
   ],
   [
@@ -689,7 +685,7 @@
   ],
   [
    "Samuel Gueulette",
-   "UTA Arad",
+   "RAAL La Louvière",
    "UTA Arad"
   ],
   [
@@ -699,42 +695,42 @@
   ],
   [
    "Semuel Pizzignacco",
-   "Carrarese",
+   "Monza",
    "Carrarese"
   ],
   [
    "Serdar Gürler",
-   "Iğdır FK",
+   "Çorum FK",
    "Iğdır FK"
   ],
   [
    "Soliu Afolabi",
-   "FC Zbrojovka Brno",
+   "Zbrojovka Brno",
    "FC Zbrojovka Brno"
   ],
   [
    "Stephen Eustaquio",
-   "Swansea",
+   "FC Porto",
    "Swansea"
   ],
   [
    "Tamar Svetlin",
-   "Saint-Étienne",
+   "Korona Kielce",
    "Saint-Étienne"
   ],
   [
    "Thelonius Bair",
-   "Bolton",
+   "Auxerre",
    "Bolton"
   ],
   [
    "Umaru Konare",
-   "AD Ceuta FC",
+   "Elche",
    "AD Ceuta FC"
   ],
   [
    "Yanis Zouaoui",
-   "Montpellier",
+   "Le Havre",
    "Montpellier"
   ],
   [
@@ -744,7 +740,7 @@
   ],
   [
    "Ángel Baena",
-   "Sabadell",
+   "Widzew Łódź",
    "Sabadell"
   ]
  ],
@@ -1064,6 +1060,10 @@
    "Bnei Sakhnin"
   ],
   [
+   "Allen Obando",
+   "Nacional"
+  ],
+  [
    "Amadou Ba-Sy",
    "Heart of Midlothian"
   ],
@@ -1072,12 +1072,24 @@
    "Kalamata"
   ],
   [
+   "Aviv Salem",
+   "Maccabi Petah Tikva"
+  ],
+  [
+   "Bashar Abdach",
+   "Maccabi Petah Tikva"
+  ],
+  [
    "Beau Reus",
    "Heart of Midlothian"
   ],
   [
    "Calvin Miller",
    "Heart of Midlothian"
+  ],
+  [
+   "Chiheb Labidi",
+   "Nacional"
   ],
   [
    "Christian Dahle Borchgrevink",
@@ -1092,16 +1104,48 @@
    "Amed Sportif"
   ],
   [
+   "Daniel",
+   "Nacional"
+  ],
+  [
    "Daniel Paraschiv",
    "Bnei Sakhnin"
+  ],
+  [
+   "Deivison",
+   "Nacional"
   ],
   [
    "Djibril Diallo",
    "Parma"
   ],
   [
+   "Dor Hevron",
+   "Maccabi Petah Tikva"
+  ],
+  [
    "Dor Hugi",
    "Maccabi Netanya"
+  ],
+  [
+   "Eitan Tibi",
+   "Maccabi Petah Tikva"
+  ],
+  [
+   "Eloge Koffi Yao Guy",
+   "Maccabi Petah Tikva"
+  ],
+  [
+   "Francisco Gonçalves",
+   "Nacional"
+  ],
+  [
+   "Guy Amos Deznet",
+   "Maccabi Petah Tikva"
+  ],
+  [
+   "Guy Hadida",
+   "Maccabi Petah Tikva"
   ],
   [
    "Hamza Mohammed",
@@ -1110,6 +1154,10 @@
   [
    "Idan Barnes",
    "Hapoel Ramat Gan"
+  ],
+  [
+   "Ido Cohen",
+   "Maccabi Petah Tikva"
   ],
   [
    "Ilai Hagag",
@@ -1156,8 +1204,16 @@
    "Heart of Midlothian"
   ],
   [
+   "José Ricardo Cortés",
+   "Maccabi Petah Tikva"
+  ],
+  [
    "Juan Miguel Carrión Gallardo",
    "Spartak Trnava"
+  ],
+  [
+   "Kyle Cameron Walter Spence",
+   "Maccabi Petah Tikva"
   ],
   [
    "Laurent Mendy",
@@ -1176,8 +1232,20 @@
    "Hapoel Jerusalem"
   ],
   [
+   "Lior Kasa",
+   "Maccabi Petah Tikva"
+  ],
+  [
+   "Liran Hazan",
+   "Maccabi Petah Tikva"
+  ],
+  [
    "Loei Helf",
    "Bnei Sakhnin"
+  ],
+  [
+   "Léo Santos",
+   "Nacional"
   ],
   [
    "Maksym Khiminets",
@@ -1188,12 +1256,28 @@
    "Heart of Midlothian"
   ],
   [
+   "Markus Gustav Jensen",
+   "Nacional"
+  ],
+  [
    "Maroun Gantus",
    "Bnei Sakhnin"
   ],
   [
+   "Matchoi",
+   "Nacional"
+  ],
+  [
+   "Matheus Dias",
+   "Nacional"
+  ],
+  [
    "Mathew Anim Cudjoe",
    "Bnei Sakhnin"
+  ],
+  [
+   "Miguel Baeza",
+   "Nacional"
   ],
   [
    "Milos Kratochvíl",
@@ -1228,6 +1312,10 @@
    "Heart of Midlothian"
   ],
   [
+   "Pablo Ruan",
+   "Nacional"
+  ],
+  [
    "Pierre Landry Kaboré",
    "Heart of Midlothian"
   ],
@@ -1238,6 +1326,10 @@
   [
    "Raul Andrei Bălbărău",
    "Bnei Sakhnin"
+  ],
+  [
+   "Renato Marin",
+   "Nacional"
   ],
   [
    "Rogers Mato",
@@ -1256,6 +1348,10 @@
    "Heart of Midlothian"
   ],
   [
+   "Samuel Kwame Owusu",
+   "Maccabi Petah Tikva"
+  ],
+  [
    "Samuel Sul'a",
    "Skalica"
   ],
@@ -1264,40 +1360,12 @@
    "Bnei Sakhnin"
   ],
   [
+   "Stavros Gavriel",
+   "Nacional"
+  ],
+  [
    "Stephen Kingsley",
    "Heart of Midlothian"
-  ],
-  [
-   "Stuart Findlay",
-   "Heart of Midlothian"
-  ],
-  [
-   "Tommy James Pilling",
-   "Zemplín Michalovce"
-  ],
-  [
-   "Tómas Magnússon",
-   "Heart of Midlothian"
-  ],
-  [
-   "Uri Dahan",
-   "Bnei Sakhnin"
-  ],
-  [
-   "Waheb Habiballah",
-   "Hapoel Haifa"
-  ],
-  [
-   "Xayal Əliyev",
-   "Sabah FK"
-  ],
-  [
-   "Łukasz Sekulski",
-   "Wisła Płock"
-  ],
-  [
-   "Łukasz Zjawiński",
-   "Legia Warszawa"
   ]
  ],
  "partite_hit_rate": {
