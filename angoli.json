@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-03T22:04:15+00:00",
+ "updated_at": "2026-12-04T05:49:08+00:00",
  "window": {
   "nlast": 0,
   "min_games": 1,
@@ -19076,6 +19076,3099 @@
      "games_k": [
       12,
       12
+     ]
+    }
+   ]
+  },
+  "2026-12-12": {
+   "analizzate": 21,
+   "con_dati": 21,
+   "corner": [
+    {
+     "id": "m_4NxA4l",
+     "date": "2026-12-12",
+     "time": "2026-12-12",
+     "league": "LaLiga",
+     "home": "Real Betis",
+     "away": "Racing Santander",
+     "non_coperto": [],
+     "corners_home": 8.3,
+     "corners_away": 3.4,
+     "gap": 4.9,
+     "games": [
+      9,
+      7
+     ],
+     "tiri_home": 20.5,
+     "tiri_away": 9.9,
+     "tiri_gap": 10.6,
+     "tiri_games": [
+      9,
+      7
+     ],
+     "sot_home": 7.7,
+     "sot_away": 3.9,
+     "sot_gap": 3.8,
+     "sot_games": [
+      9,
+      7
+     ],
+     "falli_home": 12.1,
+     "falli_away": 12.4,
+     "falli_gap": 0.2,
+     "falli_games": [
+      19,
+      14
+     ],
+     "off_home": 2.1,
+     "off_away": 2.0,
+     "off_gap": 0.1,
+     "off_games": [
+      19,
+      14
+     ],
+     "cards": 4.7,
+     "cards_1t": 1.7,
+     "cards_home": 2.1,
+     "cards_away": 2.6,
+     "cards_1t_home": 0.5,
+     "cards_1t_away": 1.2,
+     "games_k": [
+      19,
+      14
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/3032d6554f9f217984830cb35b054bd116c0546d5f31686fe446efafe48e79e1.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/5678d05be93b701d8cce69ec478e33baf9b71504c96ba5449c6f6664816e16e2.webp"
+    },
+    {
+     "id": "m_0CBLpo",
+     "date": "2026-12-12",
+     "time": "2026-12-12",
+     "league": "Bundesliga",
+     "home": "VfB Stuttgart",
+     "away": "Union Berlin",
+     "non_coperto": [],
+     "corners_home": 7.8,
+     "corners_away": 3.0,
+     "gap": 4.8,
+     "games": [
+      7,
+      5
+     ],
+     "tiri_home": 21.7,
+     "tiri_away": 9.1,
+     "tiri_gap": 12.7,
+     "tiri_games": [
+      7,
+      5
+     ],
+     "sot_home": 8.1,
+     "sot_away": 2.5,
+     "sot_gap": 5.7,
+     "sot_games": [
+      7,
+      5
+     ],
+     "falli_home": 10.9,
+     "falli_away": 11.1,
+     "falli_gap": 0.2,
+     "falli_games": [
+      16,
+      11
+     ],
+     "off_home": 1.8,
+     "off_away": 1.6,
+     "off_gap": 0.2,
+     "off_games": [
+      16,
+      11
+     ],
+     "cards": 4.2,
+     "cards_1t": 2.3,
+     "cards_home": 1.7,
+     "cards_away": 2.5,
+     "cards_1t_home": 0.8,
+     "cards_1t_away": 1.5,
+     "games_k": [
+      16,
+      11
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/3e4064e2cf85702db11b273fb3d69d3bad241733eba932255961f48a2a08b452.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/12972f5dd87b070eac925c03c551c66a612801a33cd23516daae2cd0977ae1c0.webp"
+    },
+    {
+     "id": "m_0Q8rfJ",
+     "date": "2026-12-12",
+     "time": "2026-12-12",
+     "league": "Serie A",
+     "home": "Lecce",
+     "away": "Sassuolo",
+     "non_coperto": [],
+     "corners_home": 7.8,
+     "corners_away": 3.0,
+     "gap": 4.7,
+     "games": [
+      6,
+      6
+     ],
+     "tiri_home": 19.2,
+     "tiri_away": 11.1,
+     "tiri_gap": 8.0,
+     "tiri_games": [
+      6,
+      6
+     ],
+     "sot_home": 7.0,
+     "sot_away": 4.4,
+     "sot_gap": 2.6,
+     "sot_games": [
+      6,
+      6
+     ],
+     "falli_home": 12.6,
+     "falli_away": 9.9,
+     "falli_gap": 2.7,
+     "falli_games": [
+      13,
+      13
+     ],
+     "off_home": 1.2,
+     "off_away": 3.3,
+     "off_gap": 2.1,
+     "off_games": [
+      13,
+      13
+     ],
+     "cards": 3.5,
+     "cards_1t": 0.9,
+     "cards_home": 2.1,
+     "cards_away": 1.4,
+     "cards_1t_home": 0.6,
+     "cards_1t_away": 0.3,
+     "games_k": [
+      13,
+      13
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/fd12bd6e2b68f30eee08cea1fb48d9fb43ce61b3e152f980732e2835fb8be9fd.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/6d1458229c36991186c0335b8d5656e50422806805f2bf064712147162e428c8.webp"
+    },
+    {
+     "id": "m_03ixj1",
+     "date": "2026-12-12",
+     "time": "2026-12-12",
+     "league": "LaLiga",
+     "home": "Villarreal",
+     "away": "Rayo Vallecano",
+     "non_coperto": [],
+     "corners_home": 8.0,
+     "corners_away": 3.5,
+     "gap": 4.4,
+     "games": [
+      8,
+      7
+     ],
+     "tiri_home": 19.5,
+     "tiri_away": 11.0,
+     "tiri_gap": 8.5,
+     "tiri_games": [
+      8,
+      7
+     ],
+     "sot_home": 6.4,
+     "sot_away": 3.7,
+     "sot_gap": 2.7,
+     "sot_games": [
+      8,
+      7
+     ],
+     "falli_home": 12.4,
+     "falli_away": 12.4,
+     "falli_gap": 0.1,
+     "falli_games": [
+      19,
+      13
+     ],
+     "off_home": 2.0,
+     "off_away": 1.7,
+     "off_gap": 0.3,
+     "off_games": [
+      19,
+      13
+     ],
+     "cards": 5.3,
+     "cards_1t": 1.6,
+     "cards_home": 2.7,
+     "cards_away": 2.5,
+     "cards_1t_home": 0.8,
+     "cards_1t_away": 0.8,
+     "games_k": [
+      19,
+      13
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/9cd74c38ef6d75a878041878ed6f18da3fb9e6cf81baae23d266a64821a63a71.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/812173cd09cb7bfc750a9f8923ade529144c4210847198baba02c07655ebdc0d.webp"
+    },
+    {
+     "id": "m_1FFcXp",
+     "date": "2026-12-12",
+     "time": "2026-12-12",
+     "league": "Ligue 1",
+     "home": "Le Havre",
+     "away": "Le Mans",
+     "non_coperto": [],
+     "corners_home": 6.0,
+     "corners_away": 2.9,
+     "gap": 3.1,
+     "games": [
+      7,
+      6
+     ],
+     "tiri_home": 17.5,
+     "tiri_away": 10.8,
+     "tiri_gap": 6.7,
+     "tiri_games": [
+      7,
+      6
+     ],
+     "sot_home": 6.1,
+     "sot_away": 4.7,
+     "sot_gap": 1.4,
+     "sot_games": [
+      7,
+      6
+     ],
+     "falli_home": 12.9,
+     "falli_away": 14.8,
+     "falli_gap": 1.9,
+     "falli_games": [
+      12,
+      12
+     ],
+     "off_home": 1.9,
+     "off_away": 2.2,
+     "off_gap": 0.4,
+     "off_games": [
+      12,
+      12
+     ],
+     "cards": 4.4,
+     "cards_1t": 1.1,
+     "cards_home": 1.8,
+     "cards_away": 2.6,
+     "cards_1t_home": 0.7,
+     "cards_1t_away": 0.4,
+     "games_k": [
+      12,
+      12
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/c9c565fda39bde124db002c75a5b6a34a1a464a961dccf8ae7d256c8eac59ed6.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/1cb6a08139354588a88094bbdfa0f38eb68cbb145b19af79fe548402d4534de4.webp"
+    }
+   ],
+   "tiri": [
+    {
+     "id": "m_0CBLpo",
+     "date": "2026-12-12",
+     "time": "2026-12-12",
+     "league": "Bundesliga",
+     "home": "VfB Stuttgart",
+     "away": "Union Berlin",
+     "non_coperto": [],
+     "corners_home": 7.8,
+     "corners_away": 3.0,
+     "gap": 4.8,
+     "games": [
+      7,
+      5
+     ],
+     "tiri_home": 21.7,
+     "tiri_away": 9.1,
+     "tiri_gap": 12.7,
+     "tiri_games": [
+      7,
+      5
+     ],
+     "sot_home": 8.1,
+     "sot_away": 2.5,
+     "sot_gap": 5.7,
+     "sot_games": [
+      7,
+      5
+     ],
+     "falli_home": 10.9,
+     "falli_away": 11.1,
+     "falli_gap": 0.2,
+     "falli_games": [
+      16,
+      11
+     ],
+     "off_home": 1.8,
+     "off_away": 1.6,
+     "off_gap": 0.2,
+     "off_games": [
+      16,
+      11
+     ],
+     "cards": 4.2,
+     "cards_1t": 2.3,
+     "cards_home": 1.7,
+     "cards_away": 2.5,
+     "cards_1t_home": 0.8,
+     "cards_1t_away": 1.5,
+     "games_k": [
+      16,
+      11
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/3e4064e2cf85702db11b273fb3d69d3bad241733eba932255961f48a2a08b452.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/12972f5dd87b070eac925c03c551c66a612801a33cd23516daae2cd0977ae1c0.webp"
+    },
+    {
+     "id": "m_4NxA4l",
+     "date": "2026-12-12",
+     "time": "2026-12-12",
+     "league": "LaLiga",
+     "home": "Real Betis",
+     "away": "Racing Santander",
+     "non_coperto": [],
+     "corners_home": 8.3,
+     "corners_away": 3.4,
+     "gap": 4.9,
+     "games": [
+      9,
+      7
+     ],
+     "tiri_home": 20.5,
+     "tiri_away": 9.9,
+     "tiri_gap": 10.6,
+     "tiri_games": [
+      9,
+      7
+     ],
+     "sot_home": 7.7,
+     "sot_away": 3.9,
+     "sot_gap": 3.8,
+     "sot_games": [
+      9,
+      7
+     ],
+     "falli_home": 12.1,
+     "falli_away": 12.4,
+     "falli_gap": 0.2,
+     "falli_games": [
+      19,
+      14
+     ],
+     "off_home": 2.1,
+     "off_away": 2.0,
+     "off_gap": 0.1,
+     "off_games": [
+      19,
+      14
+     ],
+     "cards": 4.7,
+     "cards_1t": 1.7,
+     "cards_home": 2.1,
+     "cards_away": 2.6,
+     "cards_1t_home": 0.5,
+     "cards_1t_away": 1.2,
+     "games_k": [
+      19,
+      14
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/3032d6554f9f217984830cb35b054bd116c0546d5f31686fe446efafe48e79e1.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/5678d05be93b701d8cce69ec478e33baf9b71504c96ba5449c6f6664816e16e2.webp"
+    },
+    {
+     "id": "m_3IWMkY",
+     "date": "2026-12-12",
+     "time": "2026-12-12",
+     "league": "Ligue 1",
+     "home": "Paris Saint-Germain",
+     "away": "Paris FC",
+     "non_coperto": [],
+     "corners_home": 5.5,
+     "corners_away": 3.0,
+     "gap": 2.5,
+     "games": [
+      8,
+      6
+     ],
+     "tiri_home": 18.7,
+     "tiri_away": 9.5,
+     "tiri_gap": 9.2,
+     "tiri_games": [
+      8,
+      6
+     ],
+     "sot_home": 7.7,
+     "sot_away": 3.1,
+     "sot_gap": 4.6,
+     "sot_games": [
+      8,
+      6
+     ],
+     "falli_home": 10.1,
+     "falli_away": 12.8,
+     "falli_gap": 2.7,
+     "falli_games": [
+      17,
+      12
+     ],
+     "off_home": 1.3,
+     "off_away": 1.9,
+     "off_gap": 0.6,
+     "off_games": [
+      17,
+      12
+     ],
+     "cards": 2.9,
+     "cards_1t": 0.9,
+     "cards_home": 0.8,
+     "cards_away": 2.2,
+     "cards_1t_home": 0.2,
+     "cards_1t_away": 0.7,
+     "games_k": [
+      17,
+      12
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/79197b8594269f02679ffd055d230e2095d99bde56994d5bc4d6b6a01a1ada13.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/b9cad4d256831ccc0a700cc4a5c7f246a0937745dc14fe981517d735f3be7472.webp"
+    },
+    {
+     "id": "m_03ixj1",
+     "date": "2026-12-12",
+     "time": "2026-12-12",
+     "league": "LaLiga",
+     "home": "Villarreal",
+     "away": "Rayo Vallecano",
+     "non_coperto": [],
+     "corners_home": 8.0,
+     "corners_away": 3.5,
+     "gap": 4.4,
+     "games": [
+      8,
+      7
+     ],
+     "tiri_home": 19.5,
+     "tiri_away": 11.0,
+     "tiri_gap": 8.5,
+     "tiri_games": [
+      8,
+      7
+     ],
+     "sot_home": 6.4,
+     "sot_away": 3.7,
+     "sot_gap": 2.7,
+     "sot_games": [
+      8,
+      7
+     ],
+     "falli_home": 12.4,
+     "falli_away": 12.4,
+     "falli_gap": 0.1,
+     "falli_games": [
+      19,
+      13
+     ],
+     "off_home": 2.0,
+     "off_away": 1.7,
+     "off_gap": 0.3,
+     "off_games": [
+      19,
+      13
+     ],
+     "cards": 5.3,
+     "cards_1t": 1.6,
+     "cards_home": 2.7,
+     "cards_away": 2.5,
+     "cards_1t_home": 0.8,
+     "cards_1t_away": 0.8,
+     "games_k": [
+      19,
+      13
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/9cd74c38ef6d75a878041878ed6f18da3fb9e6cf81baae23d266a64821a63a71.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/812173cd09cb7bfc750a9f8923ade529144c4210847198baba02c07655ebdc0d.webp"
+    },
+    {
+     "id": "m_1JOwlv",
+     "date": "2026-12-12",
+     "time": "2026-12-12",
+     "league": "Bundesliga",
+     "home": "Paderborn",
+     "away": "Elversberg",
+     "non_coperto": [],
+     "corners_home": 6.4,
+     "corners_away": 4.2,
+     "gap": 2.2,
+     "games": [
+      6,
+      6
+     ],
+     "tiri_home": 20.1,
+     "tiri_away": 11.8,
+     "tiri_gap": 8.4,
+     "tiri_games": [
+      6,
+      6
+     ],
+     "sot_home": 6.2,
+     "sot_away": 3.5,
+     "sot_gap": 2.8,
+     "sot_games": [
+      6,
+      6
+     ],
+     "falli_home": 11.5,
+     "falli_away": 11.4,
+     "falli_gap": 0.2,
+     "falli_games": [
+      11,
+      11
+     ],
+     "off_home": 1.9,
+     "off_away": 1.6,
+     "off_gap": 0.3,
+     "off_games": [
+      11,
+      11
+     ],
+     "cards": 2.6,
+     "cards_1t": 1.0,
+     "cards_home": 1.2,
+     "cards_away": 1.5,
+     "cards_1t_home": 0.5,
+     "cards_1t_away": 0.5,
+     "games_k": [
+      11,
+      11
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/587f916f87bf03b606e1661d39cd8b2d6977c3fa206239cd84549e3f110e88a0.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/98b28fb2c34b0949734eda402fd3becbc6ba1b1c2867e0ec858fbc7a748bfa78.webp"
+    }
+   ],
+   "tiri_sot": [
+    {
+     "id": "m_0CBLpo",
+     "date": "2026-12-12",
+     "time": "2026-12-12",
+     "league": "Bundesliga",
+     "home": "VfB Stuttgart",
+     "away": "Union Berlin",
+     "non_coperto": [],
+     "corners_home": 7.8,
+     "corners_away": 3.0,
+     "gap": 4.8,
+     "games": [
+      7,
+      5
+     ],
+     "tiri_home": 21.7,
+     "tiri_away": 9.1,
+     "tiri_gap": 12.7,
+     "tiri_games": [
+      7,
+      5
+     ],
+     "sot_home": 8.1,
+     "sot_away": 2.5,
+     "sot_gap": 5.7,
+     "sot_games": [
+      7,
+      5
+     ],
+     "falli_home": 10.9,
+     "falli_away": 11.1,
+     "falli_gap": 0.2,
+     "falli_games": [
+      16,
+      11
+     ],
+     "off_home": 1.8,
+     "off_away": 1.6,
+     "off_gap": 0.2,
+     "off_games": [
+      16,
+      11
+     ],
+     "cards": 4.2,
+     "cards_1t": 2.3,
+     "cards_home": 1.7,
+     "cards_away": 2.5,
+     "cards_1t_home": 0.8,
+     "cards_1t_away": 1.5,
+     "games_k": [
+      16,
+      11
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/3e4064e2cf85702db11b273fb3d69d3bad241733eba932255961f48a2a08b452.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/12972f5dd87b070eac925c03c551c66a612801a33cd23516daae2cd0977ae1c0.webp"
+    },
+    {
+     "id": "m_3IWMkY",
+     "date": "2026-12-12",
+     "time": "2026-12-12",
+     "league": "Ligue 1",
+     "home": "Paris Saint-Germain",
+     "away": "Paris FC",
+     "non_coperto": [],
+     "corners_home": 5.5,
+     "corners_away": 3.0,
+     "gap": 2.5,
+     "games": [
+      8,
+      6
+     ],
+     "tiri_home": 18.7,
+     "tiri_away": 9.5,
+     "tiri_gap": 9.2,
+     "tiri_games": [
+      8,
+      6
+     ],
+     "sot_home": 7.7,
+     "sot_away": 3.1,
+     "sot_gap": 4.6,
+     "sot_games": [
+      8,
+      6
+     ],
+     "falli_home": 10.1,
+     "falli_away": 12.8,
+     "falli_gap": 2.7,
+     "falli_games": [
+      17,
+      12
+     ],
+     "off_home": 1.3,
+     "off_away": 1.9,
+     "off_gap": 0.6,
+     "off_games": [
+      17,
+      12
+     ],
+     "cards": 2.9,
+     "cards_1t": 0.9,
+     "cards_home": 0.8,
+     "cards_away": 2.2,
+     "cards_1t_home": 0.2,
+     "cards_1t_away": 0.7,
+     "games_k": [
+      17,
+      12
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/79197b8594269f02679ffd055d230e2095d99bde56994d5bc4d6b6a01a1ada13.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/b9cad4d256831ccc0a700cc4a5c7f246a0937745dc14fe981517d735f3be7472.webp"
+    },
+    {
+     "id": "m_0haaqY",
+     "date": "2026-12-12",
+     "time": "2026-12-12",
+     "league": "Ligue 1",
+     "home": "Brest",
+     "away": "Troyes",
+     "non_coperto": [],
+     "corners_home": 4.1,
+     "corners_away": 4.2,
+     "gap": 0.1,
+     "games": [
+      6,
+      6
+     ],
+     "tiri_home": 17.5,
+     "tiri_away": 9.4,
+     "tiri_gap": 8.1,
+     "tiri_games": [
+      6,
+      6
+     ],
+     "sot_home": 6.6,
+     "sot_away": 2.5,
+     "sot_gap": 4.1,
+     "sot_games": [
+      6,
+      6
+     ],
+     "falli_home": 14.0,
+     "falli_away": 13.0,
+     "falli_gap": 1.0,
+     "falli_games": [
+      12,
+      12
+     ],
+     "off_home": 1.4,
+     "off_away": 2.1,
+     "off_gap": 0.7,
+     "off_games": [
+      12,
+      12
+     ],
+     "cards": 3.1,
+     "cards_1t": 1.3,
+     "cards_home": 1.4,
+     "cards_away": 1.7,
+     "cards_1t_home": 0.8,
+     "cards_1t_away": 0.6,
+     "games_k": [
+      12,
+      12
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/dd9ed059b3f4a132cfd8357431d608d7280fbd23b4014ea8552a7a411164d901.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/a805183b27f376ca106faf014559528f32f291be0a93b621357697efc173aeeb.webp"
+    },
+    {
+     "id": "m_4NxA4l",
+     "date": "2026-12-12",
+     "time": "2026-12-12",
+     "league": "LaLiga",
+     "home": "Real Betis",
+     "away": "Racing Santander",
+     "non_coperto": [],
+     "corners_home": 8.3,
+     "corners_away": 3.4,
+     "gap": 4.9,
+     "games": [
+      9,
+      7
+     ],
+     "tiri_home": 20.5,
+     "tiri_away": 9.9,
+     "tiri_gap": 10.6,
+     "tiri_games": [
+      9,
+      7
+     ],
+     "sot_home": 7.7,
+     "sot_away": 3.9,
+     "sot_gap": 3.8,
+     "sot_games": [
+      9,
+      7
+     ],
+     "falli_home": 12.1,
+     "falli_away": 12.4,
+     "falli_gap": 0.2,
+     "falli_games": [
+      19,
+      14
+     ],
+     "off_home": 2.1,
+     "off_away": 2.0,
+     "off_gap": 0.1,
+     "off_games": [
+      19,
+      14
+     ],
+     "cards": 4.7,
+     "cards_1t": 1.7,
+     "cards_home": 2.1,
+     "cards_away": 2.6,
+     "cards_1t_home": 0.5,
+     "cards_1t_away": 1.2,
+     "games_k": [
+      19,
+      14
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/3032d6554f9f217984830cb35b054bd116c0546d5f31686fe446efafe48e79e1.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/5678d05be93b701d8cce69ec478e33baf9b71504c96ba5449c6f6664816e16e2.webp"
+    },
+    {
+     "id": "m_11hdwS",
+     "date": "2026-12-12",
+     "time": "2026-12-12",
+     "league": "Bundesliga",
+     "home": "Borussia Dortmund",
+     "away": "Augsburg",
+     "non_coperto": [],
+     "corners_home": 6.5,
+     "corners_away": 3.9,
+     "gap": 2.6,
+     "games": [
+      8,
+      5
+     ],
+     "tiri_home": 20.4,
+     "tiri_away": 12.6,
+     "tiri_gap": 7.7,
+     "tiri_games": [
+      8,
+      5
+     ],
+     "sot_home": 8.0,
+     "sot_away": 4.8,
+     "sot_gap": 3.2,
+     "sot_games": [
+      8,
+      5
+     ],
+     "falli_home": 10.4,
+     "falli_away": 10.2,
+     "falli_gap": 0.2,
+     "falli_games": [
+      16,
+      11
+     ],
+     "off_home": 2.3,
+     "off_away": 1.9,
+     "off_gap": 0.4,
+     "off_games": [
+      16,
+      11
+     ],
+     "cards": 3.4,
+     "cards_1t": 1.9,
+     "cards_home": 1.9,
+     "cards_away": 1.5,
+     "cards_1t_home": 0.9,
+     "cards_1t_away": 1.0,
+     "games_k": [
+      16,
+      11
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/9a049cf470f5e8a1b096c1ac46c7a742944c23a6c82be592fd7f2889aa476de5.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/2095e7ed15bb5cd6a1204fc1f564eb70e835c50ea0943d20a562f1aa36e950d9.webp"
+    }
+   ],
+   "falli": [
+    {
+     "id": "m_1EwoK6",
+     "date": "2026-12-12",
+     "time": "2026-12-12",
+     "league": "Bundesliga",
+     "home": "Borussia Mönchengladbach",
+     "away": "Eintracht Frankfurt",
+     "non_coperto": [],
+     "corners_home": 7.0,
+     "corners_away": 4.4,
+     "gap": 2.6,
+     "games": [
+      5,
+      6
+     ],
+     "tiri_home": 18.8,
+     "tiri_away": 12.2,
+     "tiri_gap": 6.6,
+     "tiri_games": [
+      5,
+      6
+     ],
+     "sot_home": 6.2,
+     "sot_away": 5.1,
+     "sot_gap": 1.1,
+     "sot_games": [
+      5,
+      6
+     ],
+     "falli_home": 13.2,
+     "falli_away": 10.0,
+     "falli_gap": 3.3,
+     "falli_games": [
+      11,
+      11
+     ],
+     "off_home": 1.6,
+     "off_away": 1.8,
+     "off_gap": 0.2,
+     "off_games": [
+      11,
+      11
+     ],
+     "cards": 4.9,
+     "cards_1t": 1.7,
+     "cards_home": 2.8,
+     "cards_away": 2.1,
+     "cards_1t_home": 1.1,
+     "cards_1t_away": 0.6,
+     "games_k": [
+      11,
+      11
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/900d05c66e5abaad118cad096fa73364f6c70c74faf9619f86eab52f3c700aff.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/452b5eefc3ee2e2ba11aaedb9f1d2f0c25fb2019ac3636c9e5b2104abad54b04.webp"
+    },
+    {
+     "id": "m_0Q8rfJ",
+     "date": "2026-12-12",
+     "time": "2026-12-12",
+     "league": "Serie A",
+     "home": "Lecce",
+     "away": "Sassuolo",
+     "non_coperto": [],
+     "corners_home": 7.8,
+     "corners_away": 3.0,
+     "gap": 4.7,
+     "games": [
+      6,
+      6
+     ],
+     "tiri_home": 19.2,
+     "tiri_away": 11.1,
+     "tiri_gap": 8.0,
+     "tiri_games": [
+      6,
+      6
+     ],
+     "sot_home": 7.0,
+     "sot_away": 4.4,
+     "sot_gap": 2.6,
+     "sot_games": [
+      6,
+      6
+     ],
+     "falli_home": 12.6,
+     "falli_away": 9.9,
+     "falli_gap": 2.7,
+     "falli_games": [
+      13,
+      13
+     ],
+     "off_home": 1.2,
+     "off_away": 3.3,
+     "off_gap": 2.1,
+     "off_games": [
+      13,
+      13
+     ],
+     "cards": 3.5,
+     "cards_1t": 0.9,
+     "cards_home": 2.1,
+     "cards_away": 1.4,
+     "cards_1t_home": 0.6,
+     "cards_1t_away": 0.3,
+     "games_k": [
+      13,
+      13
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/fd12bd6e2b68f30eee08cea1fb48d9fb43ce61b3e152f980732e2835fb8be9fd.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/6d1458229c36991186c0335b8d5656e50422806805f2bf064712147162e428c8.webp"
+    },
+    {
+     "id": "m_3IWMkY",
+     "date": "2026-12-12",
+     "time": "2026-12-12",
+     "league": "Ligue 1",
+     "home": "Paris Saint-Germain",
+     "away": "Paris FC",
+     "non_coperto": [],
+     "corners_home": 5.5,
+     "corners_away": 3.0,
+     "gap": 2.5,
+     "games": [
+      8,
+      6
+     ],
+     "tiri_home": 18.7,
+     "tiri_away": 9.5,
+     "tiri_gap": 9.2,
+     "tiri_games": [
+      8,
+      6
+     ],
+     "sot_home": 7.7,
+     "sot_away": 3.1,
+     "sot_gap": 4.6,
+     "sot_games": [
+      8,
+      6
+     ],
+     "falli_home": 10.1,
+     "falli_away": 12.8,
+     "falli_gap": 2.7,
+     "falli_games": [
+      17,
+      12
+     ],
+     "off_home": 1.3,
+     "off_away": 1.9,
+     "off_gap": 0.6,
+     "off_games": [
+      17,
+      12
+     ],
+     "cards": 2.9,
+     "cards_1t": 0.9,
+     "cards_home": 0.8,
+     "cards_away": 2.2,
+     "cards_1t_home": 0.2,
+     "cards_1t_away": 0.7,
+     "games_k": [
+      17,
+      12
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/79197b8594269f02679ffd055d230e2095d99bde56994d5bc4d6b6a01a1ada13.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/b9cad4d256831ccc0a700cc4a5c7f246a0937745dc14fe981517d735f3be7472.webp"
+    },
+    {
+     "id": "m_1FFcXp",
+     "date": "2026-12-12",
+     "time": "2026-12-12",
+     "league": "Ligue 1",
+     "home": "Le Havre",
+     "away": "Le Mans",
+     "non_coperto": [],
+     "corners_home": 6.0,
+     "corners_away": 2.9,
+     "gap": 3.1,
+     "games": [
+      7,
+      6
+     ],
+     "tiri_home": 17.5,
+     "tiri_away": 10.8,
+     "tiri_gap": 6.7,
+     "tiri_games": [
+      7,
+      6
+     ],
+     "sot_home": 6.1,
+     "sot_away": 4.7,
+     "sot_gap": 1.4,
+     "sot_games": [
+      7,
+      6
+     ],
+     "falli_home": 12.9,
+     "falli_away": 14.8,
+     "falli_gap": 1.9,
+     "falli_games": [
+      12,
+      12
+     ],
+     "off_home": 1.9,
+     "off_away": 2.2,
+     "off_gap": 0.4,
+     "off_games": [
+      12,
+      12
+     ],
+     "cards": 4.4,
+     "cards_1t": 1.1,
+     "cards_home": 1.8,
+     "cards_away": 2.6,
+     "cards_1t_home": 0.7,
+     "cards_1t_away": 0.4,
+     "games_k": [
+      12,
+      12
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/c9c565fda39bde124db002c75a5b6a34a1a464a961dccf8ae7d256c8eac59ed6.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/1cb6a08139354588a88094bbdfa0f38eb68cbb145b19af79fe548402d4534de4.webp"
+    },
+    {
+     "id": "m_0b7SX2",
+     "date": "2026-12-12",
+     "time": "2026-12-12",
+     "league": "Ligue 1",
+     "home": "Angers",
+     "away": "Strasbourg",
+     "non_coperto": [],
+     "corners_home": 5.9,
+     "corners_away": 3.2,
+     "gap": 2.7,
+     "games": [
+      7,
+      7
+     ],
+     "tiri_home": 16.2,
+     "tiri_away": 12.3,
+     "tiri_gap": 3.9,
+     "tiri_games": [
+      7,
+      7
+     ],
+     "sot_home": 5.2,
+     "sot_away": 4.9,
+     "sot_gap": 0.3,
+     "sot_games": [
+      7,
+      7
+     ],
+     "falli_home": 10.8,
+     "falli_away": 12.5,
+     "falli_gap": 1.7,
+     "falli_games": [
+      12,
+      12
+     ],
+     "off_home": 1.3,
+     "off_away": 1.4,
+     "off_gap": 0.1,
+     "off_games": [
+      12,
+      12
+     ],
+     "cards": 3.5,
+     "cards_1t": 1.2,
+     "cards_home": 1.6,
+     "cards_away": 1.9,
+     "cards_1t_home": 0.5,
+     "cards_1t_away": 0.7,
+     "games_k": [
+      12,
+      12
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/97e37649cadc979d8f16bc30ef4064d4144b44dad5392d4eb8585ff6947d367a.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/e49b6b67d4f44ab2182c8f2384be346d13f717d85c447736c43e52ae587de406.webp"
+    }
+   ],
+   "fuorigiochi": [
+    {
+     "id": "m_0Q8rfJ",
+     "date": "2026-12-12",
+     "time": "2026-12-12",
+     "league": "Serie A",
+     "home": "Lecce",
+     "away": "Sassuolo",
+     "non_coperto": [],
+     "corners_home": 7.8,
+     "corners_away": 3.0,
+     "gap": 4.7,
+     "games": [
+      6,
+      6
+     ],
+     "tiri_home": 19.2,
+     "tiri_away": 11.1,
+     "tiri_gap": 8.0,
+     "tiri_games": [
+      6,
+      6
+     ],
+     "sot_home": 7.0,
+     "sot_away": 4.4,
+     "sot_gap": 2.6,
+     "sot_games": [
+      6,
+      6
+     ],
+     "falli_home": 12.6,
+     "falli_away": 9.9,
+     "falli_gap": 2.7,
+     "falli_games": [
+      13,
+      13
+     ],
+     "off_home": 1.2,
+     "off_away": 3.3,
+     "off_gap": 2.1,
+     "off_games": [
+      13,
+      13
+     ],
+     "cards": 3.5,
+     "cards_1t": 0.9,
+     "cards_home": 2.1,
+     "cards_away": 1.4,
+     "cards_1t_home": 0.6,
+     "cards_1t_away": 0.3,
+     "games_k": [
+      13,
+      13
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/fd12bd6e2b68f30eee08cea1fb48d9fb43ce61b3e152f980732e2835fb8be9fd.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/6d1458229c36991186c0335b8d5656e50422806805f2bf064712147162e428c8.webp"
+    },
+    {
+     "id": "m_2QD1uW",
+     "date": "2026-12-12",
+     "time": "2026-12-12",
+     "league": "Serie A",
+     "home": "Como",
+     "away": "Bologna",
+     "non_coperto": [],
+     "corners_home": 5.4,
+     "corners_away": 3.4,
+     "gap": 2.0,
+     "games": [
+      9,
+      7
+     ],
+     "tiri_home": 16.0,
+     "tiri_away": 9.7,
+     "tiri_gap": 6.4,
+     "tiri_games": [
+      9,
+      7
+     ],
+     "sot_home": 5.1,
+     "sot_away": 3.1,
+     "sot_gap": 2.0,
+     "sot_games": [
+      9,
+      7
+     ],
+     "falli_home": 11.5,
+     "falli_away": 12.2,
+     "falli_gap": 0.7,
+     "falli_games": [
+      18,
+      13
+     ],
+     "off_home": 1.5,
+     "off_away": 2.7,
+     "off_gap": 1.2,
+     "off_games": [
+      18,
+      13
+     ],
+     "cards": 3.3,
+     "cards_1t": 1.3,
+     "cards_home": 1.2,
+     "cards_away": 2.1,
+     "cards_1t_home": 0.4,
+     "cards_1t_away": 0.8,
+     "games_k": [
+      18,
+      13
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/35f069058222c070820cbf97102be4379a619b2c9892b41f0ee6c4d1920bdec9.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/666c2362e7fc4aa2380cdb768cfe1a9539333a548feb4268b900ebba19278439.webp"
+    },
+    {
+     "id": "m_39cjIA",
+     "date": "2026-12-12",
+     "time": "2026-12-12",
+     "league": "Bundesliga",
+     "home": "1. FC Köln",
+     "away": "RB Leipzig",
+     "non_coperto": [],
+     "corners_home": 6.1,
+     "corners_away": 4.9,
+     "gap": 1.2,
+     "games": [
+      6,
+      8
+     ],
+     "tiri_home": 18.1,
+     "tiri_away": 13.6,
+     "tiri_gap": 4.5,
+     "tiri_games": [
+      6,
+      8
+     ],
+     "sot_home": 7.7,
+     "sot_away": 4.7,
+     "sot_gap": 2.9,
+     "sot_games": [
+      6,
+      8
+     ],
+     "falli_home": 10.9,
+     "falli_away": 11.2,
+     "falli_gap": 0.3,
+     "falli_games": [
+      11,
+      16
+     ],
+     "off_home": 2.3,
+     "off_away": 1.2,
+     "off_gap": 1.1,
+     "off_games": [
+      11,
+      16
+     ],
+     "cards": 3.8,
+     "cards_1t": 1.2,
+     "cards_home": 2.3,
+     "cards_away": 1.5,
+     "cards_1t_home": 0.5,
+     "cards_1t_away": 0.7,
+     "games_k": [
+      11,
+      16
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/b586b79d51436583827db4053e71f243046c61dd2523b5a50d7cc05a921900ec.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/d0ea8dba830e1ec387985c6fa33f8f4c101f61c955c46054bb406a32e57b4e6d.webp"
+    },
+    {
+     "id": "m_4DCoM4",
+     "date": "2026-12-12",
+     "time": "2026-12-12",
+     "league": "LaLiga",
+     "home": "Levante",
+     "away": "Deportivo Alavés",
+     "non_coperto": [],
+     "corners_home": 6.1,
+     "corners_away": 3.6,
+     "gap": 2.5,
+     "games": [
+      7,
+      7
+     ],
+     "tiri_home": 18.4,
+     "tiri_away": 10.8,
+     "tiri_gap": 7.6,
+     "tiri_games": [
+      7,
+      7
+     ],
+     "sot_home": 6.1,
+     "sot_away": 3.8,
+     "sot_gap": 2.3,
+     "sot_games": [
+      7,
+      7
+     ],
+     "falli_home": 12.0,
+     "falli_away": 13.0,
+     "falli_gap": 1.0,
+     "falli_games": [
+      14,
+      14
+     ],
+     "off_home": 1.4,
+     "off_away": 2.5,
+     "off_gap": 1.1,
+     "off_games": [
+      14,
+      14
+     ],
+     "cards": 3.9,
+     "cards_1t": 1.3,
+     "cards_home": 1.6,
+     "cards_away": 2.2,
+     "cards_1t_home": 0.5,
+     "cards_1t_away": 0.8,
+     "games_k": [
+      14,
+      14
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/3d4e34694800c927780cbd51435b2cf84ceb631683ce1e7c62549259396fbd04.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/e9f08977249bc4545a47dee37f4730f023cab2f5f4a76a34ce20c185665d2d56.webp"
+    },
+    {
+     "id": "m_0haaqY",
+     "date": "2026-12-12",
+     "time": "2026-12-12",
+     "league": "Ligue 1",
+     "home": "Brest",
+     "away": "Troyes",
+     "non_coperto": [],
+     "corners_home": 4.1,
+     "corners_away": 4.2,
+     "gap": 0.1,
+     "games": [
+      6,
+      6
+     ],
+     "tiri_home": 17.5,
+     "tiri_away": 9.4,
+     "tiri_gap": 8.1,
+     "tiri_games": [
+      6,
+      6
+     ],
+     "sot_home": 6.6,
+     "sot_away": 2.5,
+     "sot_gap": 4.1,
+     "sot_games": [
+      6,
+      6
+     ],
+     "falli_home": 14.0,
+     "falli_away": 13.0,
+     "falli_gap": 1.0,
+     "falli_games": [
+      12,
+      12
+     ],
+     "off_home": 1.4,
+     "off_away": 2.1,
+     "off_gap": 0.7,
+     "off_games": [
+      12,
+      12
+     ],
+     "cards": 3.1,
+     "cards_1t": 1.3,
+     "cards_home": 1.4,
+     "cards_away": 1.7,
+     "cards_1t_home": 0.8,
+     "cards_1t_away": 0.6,
+     "games_k": [
+      12,
+      12
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/dd9ed059b3f4a132cfd8357431d608d7280fbd23b4014ea8552a7a411164d901.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/a805183b27f376ca106faf014559528f32f291be0a93b621357697efc173aeeb.webp"
+    }
+   ],
+   "cartellini": [
+    {
+     "id": "m_1JOwlv",
+     "date": "2026-12-12",
+     "time": "2026-12-12",
+     "league": "Bundesliga",
+     "home": "Paderborn",
+     "away": "Elversberg",
+     "non_coperto": [],
+     "corners_home": 6.4,
+     "corners_away": 4.2,
+     "gap": 2.2,
+     "games": [
+      6,
+      6
+     ],
+     "tiri_home": 20.1,
+     "tiri_away": 11.8,
+     "tiri_gap": 8.4,
+     "tiri_games": [
+      6,
+      6
+     ],
+     "sot_home": 6.2,
+     "sot_away": 3.5,
+     "sot_gap": 2.8,
+     "sot_games": [
+      6,
+      6
+     ],
+     "falli_home": 11.5,
+     "falli_away": 11.4,
+     "falli_gap": 0.2,
+     "falli_games": [
+      11,
+      11
+     ],
+     "off_home": 1.9,
+     "off_away": 1.6,
+     "off_gap": 0.3,
+     "off_games": [
+      11,
+      11
+     ],
+     "cards": 2.6,
+     "cards_1t": 1.0,
+     "cards_home": 1.2,
+     "cards_away": 1.5,
+     "cards_1t_home": 0.5,
+     "cards_1t_away": 0.5,
+     "games_k": [
+      11,
+      11
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/587f916f87bf03b606e1661d39cd8b2d6977c3fa206239cd84549e3f110e88a0.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/98b28fb2c34b0949734eda402fd3becbc6ba1b1c2867e0ec858fbc7a748bfa78.webp"
+    },
+    {
+     "id": "m_3IWMkY",
+     "date": "2026-12-12",
+     "time": "2026-12-12",
+     "league": "Ligue 1",
+     "home": "Paris Saint-Germain",
+     "away": "Paris FC",
+     "non_coperto": [],
+     "corners_home": 5.5,
+     "corners_away": 3.0,
+     "gap": 2.5,
+     "games": [
+      8,
+      6
+     ],
+     "tiri_home": 18.7,
+     "tiri_away": 9.5,
+     "tiri_gap": 9.2,
+     "tiri_games": [
+      8,
+      6
+     ],
+     "sot_home": 7.7,
+     "sot_away": 3.1,
+     "sot_gap": 4.6,
+     "sot_games": [
+      8,
+      6
+     ],
+     "falli_home": 10.1,
+     "falli_away": 12.8,
+     "falli_gap": 2.7,
+     "falli_games": [
+      17,
+      12
+     ],
+     "off_home": 1.3,
+     "off_away": 1.9,
+     "off_gap": 0.6,
+     "off_games": [
+      17,
+      12
+     ],
+     "cards": 2.9,
+     "cards_1t": 0.9,
+     "cards_home": 0.8,
+     "cards_away": 2.2,
+     "cards_1t_home": 0.2,
+     "cards_1t_away": 0.7,
+     "games_k": [
+      17,
+      12
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/79197b8594269f02679ffd055d230e2095d99bde56994d5bc4d6b6a01a1ada13.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/b9cad4d256831ccc0a700cc4a5c7f246a0937745dc14fe981517d735f3be7472.webp"
+    },
+    {
+     "id": "m_0haaqY",
+     "date": "2026-12-12",
+     "time": "2026-12-12",
+     "league": "Ligue 1",
+     "home": "Brest",
+     "away": "Troyes",
+     "non_coperto": [],
+     "corners_home": 4.1,
+     "corners_away": 4.2,
+     "gap": 0.1,
+     "games": [
+      6,
+      6
+     ],
+     "tiri_home": 17.5,
+     "tiri_away": 9.4,
+     "tiri_gap": 8.1,
+     "tiri_games": [
+      6,
+      6
+     ],
+     "sot_home": 6.6,
+     "sot_away": 2.5,
+     "sot_gap": 4.1,
+     "sot_games": [
+      6,
+      6
+     ],
+     "falli_home": 14.0,
+     "falli_away": 13.0,
+     "falli_gap": 1.0,
+     "falli_games": [
+      12,
+      12
+     ],
+     "off_home": 1.4,
+     "off_away": 2.1,
+     "off_gap": 0.7,
+     "off_games": [
+      12,
+      12
+     ],
+     "cards": 3.1,
+     "cards_1t": 1.3,
+     "cards_home": 1.4,
+     "cards_away": 1.7,
+     "cards_1t_home": 0.8,
+     "cards_1t_away": 0.6,
+     "games_k": [
+      12,
+      12
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/dd9ed059b3f4a132cfd8357431d608d7280fbd23b4014ea8552a7a411164d901.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/a805183b27f376ca106faf014559528f32f291be0a93b621357697efc173aeeb.webp"
+    },
+    {
+     "id": "m_2QD1uW",
+     "date": "2026-12-12",
+     "time": "2026-12-12",
+     "league": "Serie A",
+     "home": "Como",
+     "away": "Bologna",
+     "non_coperto": [],
+     "corners_home": 5.4,
+     "corners_away": 3.4,
+     "gap": 2.0,
+     "games": [
+      9,
+      7
+     ],
+     "tiri_home": 16.0,
+     "tiri_away": 9.7,
+     "tiri_gap": 6.4,
+     "tiri_games": [
+      9,
+      7
+     ],
+     "sot_home": 5.1,
+     "sot_away": 3.1,
+     "sot_gap": 2.0,
+     "sot_games": [
+      9,
+      7
+     ],
+     "falli_home": 11.5,
+     "falli_away": 12.2,
+     "falli_gap": 0.7,
+     "falli_games": [
+      18,
+      13
+     ],
+     "off_home": 1.5,
+     "off_away": 2.7,
+     "off_gap": 1.2,
+     "off_games": [
+      18,
+      13
+     ],
+     "cards": 3.3,
+     "cards_1t": 1.3,
+     "cards_home": 1.2,
+     "cards_away": 2.1,
+     "cards_1t_home": 0.4,
+     "cards_1t_away": 0.8,
+     "games_k": [
+      18,
+      13
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/35f069058222c070820cbf97102be4379a619b2c9892b41f0ee6c4d1920bdec9.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/666c2362e7fc4aa2380cdb768cfe1a9539333a548feb4268b900ebba19278439.webp"
+    },
+    {
+     "id": "m_11hdwS",
+     "date": "2026-12-12",
+     "time": "2026-12-12",
+     "league": "Bundesliga",
+     "home": "Borussia Dortmund",
+     "away": "Augsburg",
+     "non_coperto": [],
+     "corners_home": 6.5,
+     "corners_away": 3.9,
+     "gap": 2.6,
+     "games": [
+      8,
+      5
+     ],
+     "tiri_home": 20.4,
+     "tiri_away": 12.6,
+     "tiri_gap": 7.7,
+     "tiri_games": [
+      8,
+      5
+     ],
+     "sot_home": 8.0,
+     "sot_away": 4.8,
+     "sot_gap": 3.2,
+     "sot_games": [
+      8,
+      5
+     ],
+     "falli_home": 10.4,
+     "falli_away": 10.2,
+     "falli_gap": 0.2,
+     "falli_games": [
+      16,
+      11
+     ],
+     "off_home": 2.3,
+     "off_away": 1.9,
+     "off_gap": 0.4,
+     "off_games": [
+      16,
+      11
+     ],
+     "cards": 3.4,
+     "cards_1t": 1.9,
+     "cards_home": 1.9,
+     "cards_away": 1.5,
+     "cards_1t_home": 0.9,
+     "cards_1t_away": 1.0,
+     "games_k": [
+      16,
+      11
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/9a049cf470f5e8a1b096c1ac46c7a742944c23a6c82be592fd7f2889aa476de5.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/2095e7ed15bb5cd6a1204fc1f564eb70e835c50ea0943d20a562f1aa36e950d9.webp"
+    }
+   ],
+   "cartellini_1t": [
+    {
+     "id": "m_0Q8rfJ",
+     "date": "2026-12-12",
+     "time": "2026-12-12",
+     "league": "Serie A",
+     "home": "Lecce",
+     "away": "Sassuolo",
+     "non_coperto": [],
+     "corners_home": 7.8,
+     "corners_away": 3.0,
+     "gap": 4.7,
+     "games": [
+      6,
+      6
+     ],
+     "tiri_home": 19.2,
+     "tiri_away": 11.1,
+     "tiri_gap": 8.0,
+     "tiri_games": [
+      6,
+      6
+     ],
+     "sot_home": 7.0,
+     "sot_away": 4.4,
+     "sot_gap": 2.6,
+     "sot_games": [
+      6,
+      6
+     ],
+     "falli_home": 12.6,
+     "falli_away": 9.9,
+     "falli_gap": 2.7,
+     "falli_games": [
+      13,
+      13
+     ],
+     "off_home": 1.2,
+     "off_away": 3.3,
+     "off_gap": 2.1,
+     "off_games": [
+      13,
+      13
+     ],
+     "cards": 3.5,
+     "cards_1t": 0.9,
+     "cards_home": 2.1,
+     "cards_away": 1.4,
+     "cards_1t_home": 0.6,
+     "cards_1t_away": 0.3,
+     "games_k": [
+      13,
+      13
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/fd12bd6e2b68f30eee08cea1fb48d9fb43ce61b3e152f980732e2835fb8be9fd.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/6d1458229c36991186c0335b8d5656e50422806805f2bf064712147162e428c8.webp"
+    },
+    {
+     "id": "m_3IWMkY",
+     "date": "2026-12-12",
+     "time": "2026-12-12",
+     "league": "Ligue 1",
+     "home": "Paris Saint-Germain",
+     "away": "Paris FC",
+     "non_coperto": [],
+     "corners_home": 5.5,
+     "corners_away": 3.0,
+     "gap": 2.5,
+     "games": [
+      8,
+      6
+     ],
+     "tiri_home": 18.7,
+     "tiri_away": 9.5,
+     "tiri_gap": 9.2,
+     "tiri_games": [
+      8,
+      6
+     ],
+     "sot_home": 7.7,
+     "sot_away": 3.1,
+     "sot_gap": 4.6,
+     "sot_games": [
+      8,
+      6
+     ],
+     "falli_home": 10.1,
+     "falli_away": 12.8,
+     "falli_gap": 2.7,
+     "falli_games": [
+      17,
+      12
+     ],
+     "off_home": 1.3,
+     "off_away": 1.9,
+     "off_gap": 0.6,
+     "off_games": [
+      17,
+      12
+     ],
+     "cards": 2.9,
+     "cards_1t": 0.9,
+     "cards_home": 0.8,
+     "cards_away": 2.2,
+     "cards_1t_home": 0.2,
+     "cards_1t_away": 0.7,
+     "games_k": [
+      17,
+      12
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/79197b8594269f02679ffd055d230e2095d99bde56994d5bc4d6b6a01a1ada13.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/b9cad4d256831ccc0a700cc4a5c7f246a0937745dc14fe981517d735f3be7472.webp"
+    },
+    {
+     "id": "m_0chCVz",
+     "date": "2026-12-12",
+     "time": "2026-12-12",
+     "league": "Premier League",
+     "home": "Manchester City",
+     "away": "Chelsea",
+     "non_coperto": [],
+     "corners_home": 6.2,
+     "corners_away": 3.7,
+     "gap": 2.5,
+     "games": [
+      10,
+      6
+     ],
+     "tiri_home": 16.4,
+     "tiri_away": 9.8,
+     "tiri_gap": 6.6,
+     "tiri_games": [
+      10,
+      6
+     ],
+     "sot_home": 6.6,
+     "sot_away": 3.7,
+     "sot_gap": 2.9,
+     "sot_games": [
+      10,
+      6
+     ],
+     "falli_home": 12.0,
+     "falli_away": 11.4,
+     "falli_gap": 0.5,
+     "falli_games": [
+      18,
+      13
+     ],
+     "off_home": 1.7,
+     "off_away": 1.8,
+     "off_gap": 0.1,
+     "off_games": [
+      18,
+      13
+     ],
+     "cards": 3.5,
+     "cards_1t": 1.0,
+     "cards_home": 1.5,
+     "cards_away": 2.0,
+     "cards_1t_home": 0.4,
+     "cards_1t_away": 0.6,
+     "games_k": [
+      18,
+      13
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/a9cf2c0ab02055725d2a2a279706c44e1d375a2d3ec3cd0f67625ba883f0257d.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/a007eabb180fc489edfd1ca2d5cd11da574050ff0abe5cbe2ca4e2bfec082c07.webp"
+    },
+    {
+     "id": "m_1JOwlv",
+     "date": "2026-12-12",
+     "time": "2026-12-12",
+     "league": "Bundesliga",
+     "home": "Paderborn",
+     "away": "Elversberg",
+     "non_coperto": [],
+     "corners_home": 6.4,
+     "corners_away": 4.2,
+     "gap": 2.2,
+     "games": [
+      6,
+      6
+     ],
+     "tiri_home": 20.1,
+     "tiri_away": 11.8,
+     "tiri_gap": 8.4,
+     "tiri_games": [
+      6,
+      6
+     ],
+     "sot_home": 6.2,
+     "sot_away": 3.5,
+     "sot_gap": 2.8,
+     "sot_games": [
+      6,
+      6
+     ],
+     "falli_home": 11.5,
+     "falli_away": 11.4,
+     "falli_gap": 0.2,
+     "falli_games": [
+      11,
+      11
+     ],
+     "off_home": 1.9,
+     "off_away": 1.6,
+     "off_gap": 0.3,
+     "off_games": [
+      11,
+      11
+     ],
+     "cards": 2.6,
+     "cards_1t": 1.0,
+     "cards_home": 1.2,
+     "cards_away": 1.5,
+     "cards_1t_home": 0.5,
+     "cards_1t_away": 0.5,
+     "games_k": [
+      11,
+      11
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/587f916f87bf03b606e1661d39cd8b2d6977c3fa206239cd84549e3f110e88a0.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/98b28fb2c34b0949734eda402fd3becbc6ba1b1c2867e0ec858fbc7a748bfa78.webp"
+    },
+    {
+     "id": "m_146ffC",
+     "date": "2026-12-12",
+     "time": "2026-12-12",
+     "league": "Ligue 1",
+     "home": "Nice",
+     "away": "Lens",
+     "non_coperto": [],
+     "corners_home": 5.4,
+     "corners_away": 4.4,
+     "gap": 1.0,
+     "games": [
+      7,
+      9
+     ],
+     "tiri_home": 14.4,
+     "tiri_away": 12.4,
+     "tiri_gap": 2.1,
+     "tiri_games": [
+      7,
+      9
+     ],
+     "sot_home": 5.8,
+     "sot_away": 4.3,
+     "sot_gap": 1.5,
+     "sot_games": [
+      7,
+      9
+     ],
+     "falli_home": 10.8,
+     "falli_away": 10.6,
+     "falli_gap": 0.1,
+     "falli_games": [
+      12,
+      17
+     ],
+     "off_home": 1.8,
+     "off_away": 1.1,
+     "off_gap": 0.7,
+     "off_games": [
+      12,
+      17
+     ],
+     "cards": 4.1,
+     "cards_1t": 1.0,
+     "cards_home": 2.2,
+     "cards_away": 1.9,
+     "cards_1t_home": 0.4,
+     "cards_1t_away": 0.6,
+     "games_k": [
+      12,
+      17
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/18fbda11f9f4ba7f44d95b49f876fe429a374840433354d9fb1d7b1aee03f666.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/d7424c5e0e5cb6adc67ed5a1119d16f497a63f31ca406127d9563afc29e59d11.webp"
+    }
+   ],
+   "tutte": [
+    {
+     "id": "m_24Iqg9",
+     "date": "2026-12-12",
+     "time": "2026-12-12",
+     "league": "Serie A",
+     "home": "Cagliari",
+     "away": "Venezia",
+     "corners_home": 5.0,
+     "corners_away": 5.0,
+     "gap": 0.0,
+     "games": [
+      6,
+      6
+     ],
+     "tiri_home": 14.8,
+     "tiri_away": 14.0,
+     "tiri_gap": 0.7,
+     "tiri_games": [
+      6,
+      6
+     ],
+     "sot_home": 5.7,
+     "sot_away": 3.9,
+     "sot_gap": 1.8,
+     "sot_games": [
+      6,
+      6
+     ],
+     "falli_home": 11.0,
+     "falli_away": 9.5,
+     "falli_gap": 1.5,
+     "falli_games": [
+      13,
+      13
+     ],
+     "off_home": 2.3,
+     "off_away": 2.0,
+     "off_gap": 0.3,
+     "off_games": [
+      13,
+      13
+     ],
+     "cards": 3.6,
+     "cards_1t": 1.2,
+     "cards_home": 1.6,
+     "cards_away": 2.0,
+     "cards_1t_home": 0.3,
+     "cards_1t_away": 0.9,
+     "games_k": [
+      13,
+      13
+     ]
+    },
+    {
+     "id": "m_0Q8rfJ",
+     "date": "2026-12-12",
+     "time": "2026-12-12",
+     "league": "Serie A",
+     "home": "Lecce",
+     "away": "Sassuolo",
+     "corners_home": 7.8,
+     "corners_away": 3.0,
+     "gap": 4.7,
+     "games": [
+      6,
+      6
+     ],
+     "tiri_home": 19.2,
+     "tiri_away": 11.1,
+     "tiri_gap": 8.0,
+     "tiri_games": [
+      6,
+      6
+     ],
+     "sot_home": 7.0,
+     "sot_away": 4.4,
+     "sot_gap": 2.6,
+     "sot_games": [
+      6,
+      6
+     ],
+     "falli_home": 12.6,
+     "falli_away": 9.9,
+     "falli_gap": 2.7,
+     "falli_games": [
+      13,
+      13
+     ],
+     "off_home": 1.2,
+     "off_away": 3.3,
+     "off_gap": 2.1,
+     "off_games": [
+      13,
+      13
+     ],
+     "cards": 3.5,
+     "cards_1t": 0.9,
+     "cards_home": 2.1,
+     "cards_away": 1.4,
+     "cards_1t_home": 0.6,
+     "cards_1t_away": 0.3,
+     "games_k": [
+      13,
+      13
+     ]
+    },
+    {
+     "id": "m_2QD1uW",
+     "date": "2026-12-12",
+     "time": "2026-12-12",
+     "league": "Serie A",
+     "home": "Como",
+     "away": "Bologna",
+     "corners_home": 5.4,
+     "corners_away": 3.4,
+     "gap": 2.0,
+     "games": [
+      9,
+      7
+     ],
+     "tiri_home": 16.0,
+     "tiri_away": 9.7,
+     "tiri_gap": 6.4,
+     "tiri_games": [
+      9,
+      7
+     ],
+     "sot_home": 5.1,
+     "sot_away": 3.1,
+     "sot_gap": 2.0,
+     "sot_games": [
+      9,
+      7
+     ],
+     "falli_home": 11.5,
+     "falli_away": 12.2,
+     "falli_gap": 0.7,
+     "falli_games": [
+      18,
+      13
+     ],
+     "off_home": 1.5,
+     "off_away": 2.7,
+     "off_gap": 1.2,
+     "off_games": [
+      18,
+      13
+     ],
+     "cards": 3.3,
+     "cards_1t": 1.3,
+     "cards_home": 1.2,
+     "cards_away": 2.1,
+     "cards_1t_home": 0.4,
+     "cards_1t_away": 0.8,
+     "games_k": [
+      18,
+      13
+     ]
+    },
+    {
+     "id": "m_4XztkO",
+     "date": "2026-12-12",
+     "time": "2026-12-12",
+     "league": "Premier League",
+     "home": "Fulham",
+     "away": "Brentford",
+     "corners_home": 5.6,
+     "corners_away": 3.4,
+     "gap": 2.2,
+     "games": [
+      6,
+      6
+     ],
+     "tiri_home": 18.9,
+     "tiri_away": 11.1,
+     "tiri_gap": 7.8,
+     "tiri_games": [
+      6,
+      6
+     ],
+     "sot_home": 6.4,
+     "sot_away": 3.5,
+     "sot_gap": 2.9,
+     "sot_games": [
+      6,
+      6
+     ],
+     "falli_home": 10.4,
+     "falli_away": 10.8,
+     "falli_gap": 0.4,
+     "falli_games": [
+      13,
+      13
+     ],
+     "off_home": 1.9,
+     "off_away": 1.8,
+     "off_gap": 0.0,
+     "off_games": [
+      13,
+      13
+     ],
+     "cards": 4.2,
+     "cards_1t": 1.6,
+     "cards_home": 2.1,
+     "cards_away": 2.1,
+     "cards_1t_home": 1.0,
+     "cards_1t_away": 0.6,
+     "games_k": [
+      13,
+      13
+     ]
+    },
+    {
+     "id": "m_3jkanD",
+     "date": "2026-12-12",
+     "time": "2026-12-12",
+     "league": "Premier League",
+     "home": "Ipswich Town",
+     "away": "Newcastle United",
+     "corners_home": 4.2,
+     "corners_away": 4.4,
+     "gap": 0.2,
+     "games": [
+      6,
+      6
+     ],
+     "tiri_home": 15.4,
+     "tiri_away": 10.6,
+     "tiri_gap": 4.9,
+     "tiri_games": [
+      6,
+      6
+     ],
+     "sot_home": 5.6,
+     "sot_away": 3.9,
+     "sot_gap": 1.7,
+     "sot_games": [
+      6,
+      6
+     ],
+     "falli_home": 11.5,
+     "falli_away": 12.0,
+     "falli_gap": 0.5,
+     "falli_games": [
+      13,
+      13
+     ],
+     "off_home": 1.8,
+     "off_away": 2.0,
+     "off_gap": 0.2,
+     "off_games": [
+      13,
+      13
+     ],
+     "cards": 4.7,
+     "cards_1t": 1.7,
+     "cards_home": 1.8,
+     "cards_away": 2.8,
+     "cards_1t_home": 0.6,
+     "cards_1t_away": 1.1,
+     "games_k": [
+      13,
+      13
+     ]
+    },
+    {
+     "id": "m_2VR7KU",
+     "date": "2026-12-12",
+     "time": "2026-12-12",
+     "league": "Premier League",
+     "home": "Liverpool",
+     "away": "Leeds United",
+     "corners_home": 6.3,
+     "corners_away": 3.5,
+     "gap": 2.8,
+     "games": [
+      9,
+      7
+     ],
+     "tiri_home": 18.2,
+     "tiri_away": 10.1,
+     "tiri_gap": 8.1,
+     "tiri_games": [
+      9,
+      7
+     ],
+     "sot_home": 5.3,
+     "sot_away": 3.0,
+     "sot_gap": 2.3,
+     "sot_games": [
+      9,
+      7
+     ],
+     "falli_home": 12.0,
+     "falli_away": 11.5,
+     "falli_gap": 0.5,
+     "falli_games": [
+      18,
+      13
+     ],
+     "off_home": 2.2,
+     "off_away": 2.4,
+     "off_gap": 0.2,
+     "off_games": [
+      18,
+      13
+     ],
+     "cards": 3.5,
+     "cards_1t": 1.3,
+     "cards_home": 1.7,
+     "cards_away": 1.8,
+     "cards_1t_home": 0.5,
+     "cards_1t_away": 0.8,
+     "games_k": [
+      18,
+      13
+     ]
+    },
+    {
+     "id": "m_0chCVz",
+     "date": "2026-12-12",
+     "time": "2026-12-12",
+     "league": "Premier League",
+     "home": "Manchester City",
+     "away": "Chelsea",
+     "corners_home": 6.2,
+     "corners_away": 3.7,
+     "gap": 2.5,
+     "games": [
+      10,
+      6
+     ],
+     "tiri_home": 16.4,
+     "tiri_away": 9.8,
+     "tiri_gap": 6.6,
+     "tiri_games": [
+      10,
+      6
+     ],
+     "sot_home": 6.6,
+     "sot_away": 3.7,
+     "sot_gap": 2.9,
+     "sot_games": [
+      10,
+      6
+     ],
+     "falli_home": 12.0,
+     "falli_away": 11.4,
+     "falli_gap": 0.5,
+     "falli_games": [
+      18,
+      13
+     ],
+     "off_home": 1.7,
+     "off_away": 1.8,
+     "off_gap": 0.1,
+     "off_games": [
+      18,
+      13
+     ],
+     "cards": 3.5,
+     "cards_1t": 1.0,
+     "cards_home": 1.5,
+     "cards_away": 2.0,
+     "cards_1t_home": 0.4,
+     "cards_1t_away": 0.6,
+     "games_k": [
+      18,
+      13
+     ]
+    },
+    {
+     "id": "m_11hdwS",
+     "date": "2026-12-12",
+     "time": "2026-12-12",
+     "league": "Bundesliga",
+     "home": "Borussia Dortmund",
+     "away": "Augsburg",
+     "corners_home": 6.5,
+     "corners_away": 3.9,
+     "gap": 2.6,
+     "games": [
+      8,
+      5
+     ],
+     "tiri_home": 20.4,
+     "tiri_away": 12.6,
+     "tiri_gap": 7.7,
+     "tiri_games": [
+      8,
+      5
+     ],
+     "sot_home": 8.0,
+     "sot_away": 4.8,
+     "sot_gap": 3.2,
+     "sot_games": [
+      8,
+      5
+     ],
+     "falli_home": 10.4,
+     "falli_away": 10.2,
+     "falli_gap": 0.2,
+     "falli_games": [
+      16,
+      11
+     ],
+     "off_home": 2.3,
+     "off_away": 1.9,
+     "off_gap": 0.4,
+     "off_games": [
+      16,
+      11
+     ],
+     "cards": 3.4,
+     "cards_1t": 1.9,
+     "cards_home": 1.9,
+     "cards_away": 1.5,
+     "cards_1t_home": 0.9,
+     "cards_1t_away": 1.0,
+     "games_k": [
+      16,
+      11
+     ]
+    },
+    {
+     "id": "m_39cjIA",
+     "date": "2026-12-12",
+     "time": "2026-12-12",
+     "league": "Bundesliga",
+     "home": "1. FC Köln",
+     "away": "RB Leipzig",
+     "corners_home": 6.1,
+     "corners_away": 4.9,
+     "gap": 1.2,
+     "games": [
+      6,
+      8
+     ],
+     "tiri_home": 18.1,
+     "tiri_away": 13.6,
+     "tiri_gap": 4.5,
+     "tiri_games": [
+      6,
+      8
+     ],
+     "sot_home": 7.7,
+     "sot_away": 4.7,
+     "sot_gap": 2.9,
+     "sot_games": [
+      6,
+      8
+     ],
+     "falli_home": 10.9,
+     "falli_away": 11.2,
+     "falli_gap": 0.3,
+     "falli_games": [
+      11,
+      16
+     ],
+     "off_home": 2.3,
+     "off_away": 1.2,
+     "off_gap": 1.1,
+     "off_games": [
+      11,
+      16
+     ],
+     "cards": 3.8,
+     "cards_1t": 1.2,
+     "cards_home": 2.3,
+     "cards_away": 1.5,
+     "cards_1t_home": 0.5,
+     "cards_1t_away": 0.7,
+     "games_k": [
+      11,
+      16
+     ]
+    },
+    {
+     "id": "m_1JOwlv",
+     "date": "2026-12-12",
+     "time": "2026-12-12",
+     "league": "Bundesliga",
+     "home": "Paderborn",
+     "away": "Elversberg",
+     "corners_home": 6.4,
+     "corners_away": 4.2,
+     "gap": 2.2,
+     "games": [
+      6,
+      6
+     ],
+     "tiri_home": 20.1,
+     "tiri_away": 11.8,
+     "tiri_gap": 8.4,
+     "tiri_games": [
+      6,
+      6
+     ],
+     "sot_home": 6.2,
+     "sot_away": 3.5,
+     "sot_gap": 2.8,
+     "sot_games": [
+      6,
+      6
+     ],
+     "falli_home": 11.5,
+     "falli_away": 11.4,
+     "falli_gap": 0.2,
+     "falli_games": [
+      11,
+      11
+     ],
+     "off_home": 1.9,
+     "off_away": 1.6,
+     "off_gap": 0.3,
+     "off_games": [
+      11,
+      11
+     ],
+     "cards": 2.6,
+     "cards_1t": 1.0,
+     "cards_home": 1.2,
+     "cards_away": 1.5,
+     "cards_1t_home": 0.5,
+     "cards_1t_away": 0.5,
+     "games_k": [
+      11,
+      11
+     ]
+    },
+    {
+     "id": "m_0CBLpo",
+     "date": "2026-12-12",
+     "time": "2026-12-12",
+     "league": "Bundesliga",
+     "home": "VfB Stuttgart",
+     "away": "Union Berlin",
+     "corners_home": 7.8,
+     "corners_away": 3.0,
+     "gap": 4.8,
+     "games": [
+      7,
+      5
+     ],
+     "tiri_home": 21.7,
+     "tiri_away": 9.1,
+     "tiri_gap": 12.7,
+     "tiri_games": [
+      7,
+      5
+     ],
+     "sot_home": 8.1,
+     "sot_away": 2.5,
+     "sot_gap": 5.7,
+     "sot_games": [
+      7,
+      5
+     ],
+     "falli_home": 10.9,
+     "falli_away": 11.1,
+     "falli_gap": 0.2,
+     "falli_games": [
+      16,
+      11
+     ],
+     "off_home": 1.8,
+     "off_away": 1.6,
+     "off_gap": 0.2,
+     "off_games": [
+      16,
+      11
+     ],
+     "cards": 4.2,
+     "cards_1t": 2.3,
+     "cards_home": 1.7,
+     "cards_away": 2.5,
+     "cards_1t_home": 0.8,
+     "cards_1t_away": 1.5,
+     "games_k": [
+      16,
+      11
+     ]
+    },
+    {
+     "id": "m_1EwoK6",
+     "date": "2026-12-12",
+     "time": "2026-12-12",
+     "league": "Bundesliga",
+     "home": "Borussia Mönchengladbach",
+     "away": "Eintracht Frankfurt",
+     "corners_home": 7.0,
+     "corners_away": 4.4,
+     "gap": 2.6,
+     "games": [
+      5,
+      6
+     ],
+     "tiri_home": 18.8,
+     "tiri_away": 12.2,
+     "tiri_gap": 6.6,
+     "tiri_games": [
+      5,
+      6
+     ],
+     "sot_home": 6.2,
+     "sot_away": 5.1,
+     "sot_gap": 1.1,
+     "sot_games": [
+      5,
+      6
+     ],
+     "falli_home": 13.2,
+     "falli_away": 10.0,
+     "falli_gap": 3.3,
+     "falli_games": [
+      11,
+      11
+     ],
+     "off_home": 1.6,
+     "off_away": 1.8,
+     "off_gap": 0.2,
+     "off_games": [
+      11,
+      11
+     ],
+     "cards": 4.9,
+     "cards_1t": 1.7,
+     "cards_home": 2.8,
+     "cards_away": 2.1,
+     "cards_1t_home": 1.1,
+     "cards_1t_away": 0.6,
+     "games_k": [
+      11,
+      11
+     ]
+    },
+    {
+     "id": "m_4DCoM4",
+     "date": "2026-12-12",
+     "time": "2026-12-12",
+     "league": "LaLiga",
+     "home": "Levante",
+     "away": "Deportivo Alavés",
+     "corners_home": 6.1,
+     "corners_away": 3.6,
+     "gap": 2.5,
+     "games": [
+      7,
+      7
+     ],
+     "tiri_home": 18.4,
+     "tiri_away": 10.8,
+     "tiri_gap": 7.6,
+     "tiri_games": [
+      7,
+      7
+     ],
+     "sot_home": 6.1,
+     "sot_away": 3.8,
+     "sot_gap": 2.3,
+     "sot_games": [
+      7,
+      7
+     ],
+     "falli_home": 12.0,
+     "falli_away": 13.0,
+     "falli_gap": 1.0,
+     "falli_games": [
+      14,
+      14
+     ],
+     "off_home": 1.4,
+     "off_away": 2.5,
+     "off_gap": 1.1,
+     "off_games": [
+      14,
+      14
+     ],
+     "cards": 3.9,
+     "cards_1t": 1.3,
+     "cards_home": 1.6,
+     "cards_away": 2.2,
+     "cards_1t_home": 0.5,
+     "cards_1t_away": 0.8,
+     "games_k": [
+      14,
+      14
+     ]
+    },
+    {
+     "id": "m_03ixj1",
+     "date": "2026-12-12",
+     "time": "2026-12-12",
+     "league": "LaLiga",
+     "home": "Villarreal",
+     "away": "Rayo Vallecano",
+     "corners_home": 8.0,
+     "corners_away": 3.5,
+     "gap": 4.4,
+     "games": [
+      8,
+      7
+     ],
+     "tiri_home": 19.5,
+     "tiri_away": 11.0,
+     "tiri_gap": 8.5,
+     "tiri_games": [
+      8,
+      7
+     ],
+     "sot_home": 6.4,
+     "sot_away": 3.7,
+     "sot_gap": 2.7,
+     "sot_games": [
+      8,
+      7
+     ],
+     "falli_home": 12.4,
+     "falli_away": 12.4,
+     "falli_gap": 0.1,
+     "falli_games": [
+      19,
+      13
+     ],
+     "off_home": 2.0,
+     "off_away": 1.7,
+     "off_gap": 0.3,
+     "off_games": [
+      19,
+      13
+     ],
+     "cards": 5.3,
+     "cards_1t": 1.6,
+     "cards_home": 2.7,
+     "cards_away": 2.5,
+     "cards_1t_home": 0.8,
+     "cards_1t_away": 0.8,
+     "games_k": [
+      19,
+      13
+     ]
+    },
+    {
+     "id": "m_4JNDaw",
+     "date": "2026-12-12",
+     "time": "2026-12-12",
+     "league": "LaLiga",
+     "home": "Málaga",
+     "away": "Barcelona",
+     "corners_home": 5.1,
+     "corners_away": 3.7,
+     "gap": 1.3,
+     "games": [
+      7,
+      10
+     ],
+     "tiri_home": 12.7,
+     "tiri_away": 14.4,
+     "tiri_gap": 1.7,
+     "tiri_games": [
+      7,
+      10
+     ],
+     "sot_home": 5.4,
+     "sot_away": 6.2,
+     "sot_gap": 0.8,
+     "sot_games": [
+      7,
+      10
+     ],
+     "falli_home": 11.6,
+     "falli_away": 10.8,
+     "falli_gap": 0.7,
+     "falli_games": [
+      14,
+      20
+     ],
+     "off_home": 2.9,
+     "off_away": 2.3,
+     "off_gap": 0.6,
+     "off_games": [
+      14,
+      20
+     ],
+     "cards": 3.7,
+     "cards_1t": 1.5,
+     "cards_home": 2.2,
+     "cards_away": 1.4,
+     "cards_1t_home": 1.0,
+     "cards_1t_away": 0.5,
+     "games_k": [
+      14,
+      20
+     ]
+    },
+    {
+     "id": "m_4NxA4l",
+     "date": "2026-12-12",
+     "time": "2026-12-12",
+     "league": "LaLiga",
+     "home": "Real Betis",
+     "away": "Racing Santander",
+     "corners_home": 8.3,
+     "corners_away": 3.4,
+     "gap": 4.9,
+     "games": [
+      9,
+      7
+     ],
+     "tiri_home": 20.5,
+     "tiri_away": 9.9,
+     "tiri_gap": 10.6,
+     "tiri_games": [
+      9,
+      7
+     ],
+     "sot_home": 7.7,
+     "sot_away": 3.9,
+     "sot_gap": 3.8,
+     "sot_games": [
+      9,
+      7
+     ],
+     "falli_home": 12.1,
+     "falli_away": 12.4,
+     "falli_gap": 0.2,
+     "falli_games": [
+      19,
+      14
+     ],
+     "off_home": 2.1,
+     "off_away": 2.0,
+     "off_gap": 0.1,
+     "off_games": [
+      19,
+      14
+     ],
+     "cards": 4.7,
+     "cards_1t": 1.7,
+     "cards_home": 2.1,
+     "cards_away": 2.6,
+     "cards_1t_home": 0.5,
+     "cards_1t_away": 1.2,
+     "games_k": [
+      19,
+      14
+     ]
+    },
+    {
+     "id": "m_3IWMkY",
+     "date": "2026-12-12",
+     "time": "2026-12-12",
+     "league": "Ligue 1",
+     "home": "Paris Saint-Germain",
+     "away": "Paris FC",
+     "corners_home": 5.5,
+     "corners_away": 3.0,
+     "gap": 2.5,
+     "games": [
+      8,
+      6
+     ],
+     "tiri_home": 18.7,
+     "tiri_away": 9.5,
+     "tiri_gap": 9.2,
+     "tiri_games": [
+      8,
+      6
+     ],
+     "sot_home": 7.7,
+     "sot_away": 3.1,
+     "sot_gap": 4.6,
+     "sot_games": [
+      8,
+      6
+     ],
+     "falli_home": 10.1,
+     "falli_away": 12.8,
+     "falli_gap": 2.7,
+     "falli_games": [
+      17,
+      12
+     ],
+     "off_home": 1.3,
+     "off_away": 1.9,
+     "off_gap": 0.6,
+     "off_games": [
+      17,
+      12
+     ],
+     "cards": 2.9,
+     "cards_1t": 0.9,
+     "cards_home": 0.8,
+     "cards_away": 2.2,
+     "cards_1t_home": 0.2,
+     "cards_1t_away": 0.7,
+     "games_k": [
+      17,
+      12
+     ]
+    },
+    {
+     "id": "m_0b7SX2",
+     "date": "2026-12-12",
+     "time": "2026-12-12",
+     "league": "Ligue 1",
+     "home": "Angers",
+     "away": "Strasbourg",
+     "corners_home": 5.9,
+     "corners_away": 3.2,
+     "gap": 2.7,
+     "games": [
+      7,
+      7
+     ],
+     "tiri_home": 16.2,
+     "tiri_away": 12.3,
+     "tiri_gap": 3.9,
+     "tiri_games": [
+      7,
+      7
+     ],
+     "sot_home": 5.2,
+     "sot_away": 4.9,
+     "sot_gap": 0.3,
+     "sot_games": [
+      7,
+      7
+     ],
+     "falli_home": 10.8,
+     "falli_away": 12.5,
+     "falli_gap": 1.7,
+     "falli_games": [
+      12,
+      12
+     ],
+     "off_home": 1.3,
+     "off_away": 1.4,
+     "off_gap": 0.1,
+     "off_games": [
+      12,
+      12
+     ],
+     "cards": 3.5,
+     "cards_1t": 1.2,
+     "cards_home": 1.6,
+     "cards_away": 1.9,
+     "cards_1t_home": 0.5,
+     "cards_1t_away": 0.7,
+     "games_k": [
+      12,
+      12
+     ]
+    },
+    {
+     "id": "m_1FFcXp",
+     "date": "2026-12-12",
+     "time": "2026-12-12",
+     "league": "Ligue 1",
+     "home": "Le Havre",
+     "away": "Le Mans",
+     "corners_home": 6.0,
+     "corners_away": 2.9,
+     "gap": 3.1,
+     "games": [
+      7,
+      6
+     ],
+     "tiri_home": 17.5,
+     "tiri_away": 10.8,
+     "tiri_gap": 6.7,
+     "tiri_games": [
+      7,
+      6
+     ],
+     "sot_home": 6.1,
+     "sot_away": 4.7,
+     "sot_gap": 1.4,
+     "sot_games": [
+      7,
+      6
+     ],
+     "falli_home": 12.9,
+     "falli_away": 14.8,
+     "falli_gap": 1.9,
+     "falli_games": [
+      12,
+      12
+     ],
+     "off_home": 1.9,
+     "off_away": 2.2,
+     "off_gap": 0.4,
+     "off_games": [
+      12,
+      12
+     ],
+     "cards": 4.4,
+     "cards_1t": 1.1,
+     "cards_home": 1.8,
+     "cards_away": 2.6,
+     "cards_1t_home": 0.7,
+     "cards_1t_away": 0.4,
+     "games_k": [
+      12,
+      12
+     ]
+    },
+    {
+     "id": "m_0haaqY",
+     "date": "2026-12-12",
+     "time": "2026-12-12",
+     "league": "Ligue 1",
+     "home": "Brest",
+     "away": "Troyes",
+     "corners_home": 4.1,
+     "corners_away": 4.2,
+     "gap": 0.1,
+     "games": [
+      6,
+      6
+     ],
+     "tiri_home": 17.5,
+     "tiri_away": 9.4,
+     "tiri_gap": 8.1,
+     "tiri_games": [
+      6,
+      6
+     ],
+     "sot_home": 6.6,
+     "sot_away": 2.5,
+     "sot_gap": 4.1,
+     "sot_games": [
+      6,
+      6
+     ],
+     "falli_home": 14.0,
+     "falli_away": 13.0,
+     "falli_gap": 1.0,
+     "falli_games": [
+      12,
+      12
+     ],
+     "off_home": 1.4,
+     "off_away": 2.1,
+     "off_gap": 0.7,
+     "off_games": [
+      12,
+      12
+     ],
+     "cards": 3.1,
+     "cards_1t": 1.3,
+     "cards_home": 1.4,
+     "cards_away": 1.7,
+     "cards_1t_home": 0.8,
+     "cards_1t_away": 0.6,
+     "games_k": [
+      12,
+      12
+     ]
+    },
+    {
+     "id": "m_146ffC",
+     "date": "2026-12-12",
+     "time": "2026-12-12",
+     "league": "Ligue 1",
+     "home": "Nice",
+     "away": "Lens",
+     "corners_home": 5.4,
+     "corners_away": 4.4,
+     "gap": 1.0,
+     "games": [
+      7,
+      9
+     ],
+     "tiri_home": 14.4,
+     "tiri_away": 12.4,
+     "tiri_gap": 2.1,
+     "tiri_games": [
+      7,
+      9
+     ],
+     "sot_home": 5.8,
+     "sot_away": 4.3,
+     "sot_gap": 1.5,
+     "sot_games": [
+      7,
+      9
+     ],
+     "falli_home": 10.8,
+     "falli_away": 10.6,
+     "falli_gap": 0.1,
+     "falli_games": [
+      12,
+      17
+     ],
+     "off_home": 1.8,
+     "off_away": 1.1,
+     "off_gap": 0.7,
+     "off_games": [
+      12,
+      17
+     ],
+     "cards": 4.1,
+     "cards_1t": 1.0,
+     "cards_home": 2.2,
+     "cards_away": 1.9,
+     "cards_1t_home": 0.4,
+     "cards_1t_away": 0.6,
+     "games_k": [
+      12,
+      17
      ]
     }
    ]
