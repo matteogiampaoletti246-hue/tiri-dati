@@ -20,7 +20,7 @@
   ]
  ],
  "doppi_uniti": 0,
- "giocatori_con_partite_aggiunte": 22,
+ "giocatori_con_partite_aggiunte": 0,
  "competizioni_partite_aggiunte": [
   [
    "EFL Cup",
@@ -415,12 +415,12 @@
    1
   ]
  ],
- "hit_rate_con_stagione_passata": 7609,
- "hit_rate_sotto_5": 8874,
- "hit_rate_0_partite": 3591,
+ "hit_rate_con_stagione_passata": 7605,
+ "hit_rate_sotto_5": 8888,
+ "hit_rate_0_partite": 3597,
  "stagione_passata_non_scaricata": [],
  "kv_terze_parti": true,
- "trasferiti": 67,
+ "trasferiti": 65,
  "esempi_trasferiti": [
   [
    "Adam Žulevič",
@@ -746,16 +746,6 @@
    "Ángel Baena",
    "Sabadell",
    "Sabadell"
-  ],
-  [
-   "Rudi Almeida",
-   "Famalicão",
-   "Amarante FC"
-  ],
-  [
-   "Claudio Mendes",
-   "Casa Pia AC",
-   "Penafiel"
   ]
  ],
  "esempi_sotto_5": [
