@@ -1134,6 +1134,7 @@ async function fxAlt(id, q, env) {
     }
   } catch (e) { /* statistiche giocatore facoltative */ }
   try { if (out.hi && out.ai) await lsMerge(out, iso); } catch (e) { /* LiveScore facoltativo */ }
+  try { if ((out.st || out.fin) && out.h && out.a) await s365Ratings(out, iso, hn, an); } catch (e) { /* voti facoltativi */ }
   try { if ((out.st || out.fin) && !(out.sh || []).length) { const sm = await getSm(); const sh = sm ? espnShots(sm, out) : null; if (sh) { out.sh = sh; out.shSrc = "espn"; } } } catch (e) { /* mappa tiri facoltativa */ }
   try { if ((out.st || out.fin) && !(out.sh || []).length) { const sh = await s365Shots(out, iso, hn, an);
     if (sh) {
@@ -1224,6 +1225,39 @@ async function s365Lineups(out, startIso, hn, an, started) {
     out.h = h; out.a = a; out.luSrc = "365scores"; out.ty = conf || started ? "standard" : "predicted";
     if (!h.f || !a.f) out.luList = 1;
   } catch (e) { /* mai rompere /fx */ }
+}
+// ---- Voti dei giocatori da 365Scores (04/12/2026): la formazione di ESPN/diretta/LiveScore non ha voti, 365Scores si' (lineups.members[].ranking, anche live).
+// Si riempie solo la posizione [6] dei giocatori senza voto, abbinando per nome dentro la stessa squadra (nome intero, poi cognome unico). Mai voti inventati.
+async function s365Ratings(out, startIso, hn, an) {
+  const all = (t) => (t ? [...(t.s || []), ...(t.b || [])] : []);
+  if (all(out.h).every((p) => p[6] != null) && all(out.a).every((p) => p[6] != null)) return;
+  const gid = await s365Game(out, startIso, hn, an);
+  if (!gid) return;
+  const j = await s365Get(S365B + "game/?appTypeId=5&langId=1&timezoneName=Europe/Rome&userCountryId=1&gameId=" + gid + "&topBookmaker=0", 8);
+  const gm = j && j.game;
+  if (!gm || !gm.homeCompetitor || !gm.awayCompetitor) return;
+  const flip = dlSim(hn, gm.awayCompetitor.name || "") > dlSim(hn, gm.homeCompetitor.name || "");
+  const mem = {};
+  (gm.members || []).forEach((m) => { mem[String(m.id)] = m; });
+  const nk = (x) => String(x || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+  const fill = (team, comp) => {
+    const L = comp && comp.lineups;
+    if (!team || !L || !Array.isArray(L.members)) return 0;
+    const rows = L.members.filter((m) => typeof m.ranking === "number" && m.ranking > 0 && mem[String(m.id)] && mem[String(m.id)].name).map((m) => ({ k: nk(mem[String(m.id)].name), r: Math.round(m.ranking * 10) / 10 }));
+    const last = (k) => k.split(" ").filter(Boolean).pop() || "";
+    let n = 0;
+    all(team).forEach((p) => {
+      if (p[6] != null) return;
+      const k = nk(p[0]);
+      let hit = rows.find((x) => x.k === k);
+      if (!hit) { const c = rows.filter((x) => last(x.k) === last(k) && last(k).length > 2); if (c.length === 1) hit = c[0]; }
+      if (!hit) { const c = rows.filter((x) => x.k.endsWith(" " + k) || k.endsWith(" " + x.k)); if (c.length === 1) hit = c[0]; }
+      if (hit) { p[6] = hit.r; n += 1; }
+    });
+    return n;
+  };
+  const n = fill(out.h, flip ? gm.awayCompetitor : gm.homeCompetitor) + fill(out.a, flip ? gm.homeCompetitor : gm.awayCompetitor);
+  if (n) out.rSrc = "365scores";
 }
 async function s365Shots(out, startIso, hn, an) {
   const j = await s365Get(S365B + "game/?appTypeId=5&langId=1&timezoneName=Europe/Rome&userCountryId=1&gameId=" + gid + "&topBookmaker=0", 8);
@@ -1594,12 +1628,6 @@ export default {
         const id = u.searchParams.get("id");
         if (!/^(\d{5,10}|dl[A-Za-z0-9]{4,12}_\d{9,11})$/.test(id || "")) return new Response("{}", { status: 400, headers: cors(req) });
         if (u.searchParams.get("dbg") === "1") { const g = await giorniFind(id).catch((e) => "ERR " + e); return new Response(JSON.stringify({ g, mem: [...GIORNI_MEM.entries()].map(([k, v]) => [k, v.m.length]) }), { headers: cors(req) }); }
-        if (u.searchParams.get("dbg") === "rat") { // sonda temporanea (04/12/2026): quali fonti hanno i voti dei giocatori
-          const o = { hi: /^\d+$/.test(u.searchParams.get("hi") || "") ? u.searchParams.get("hi") : null, ai: /^\d+$/.test(u.searchParams.get("ai") || "") ? u.searchParams.get("ai") : null }, res = {};
-          try { const gid = await s365Game(o, u.searchParams.get("k"), u.searchParams.get("h"), u.searchParams.get("a")); res.gid = gid; const j = gid ? await s365Get(S365B + "game/?appTypeId=5&langId=1&timezoneName=Europe/Rome&userCountryId=1&gameId=" + gid + "&topBookmaker=0", 5) : null; const gm = j && j.game; if (gm) { const L = gm.homeCompetitor && gm.homeCompetitor.lineups; res.lmKeys = L && L.members && L.members[0] ? Object.keys(L.members[0]) : null; res.lm0 = L && L.members ? L.members.slice(0, 2) : null; res.gmKeys = (gm.members || [])[0] ? Object.keys(gm.members[0]) : null; res.gm0 = (gm.members || []).slice(0, 2); } } catch (e) { res.e365 = String(e && e.message || e); }
-          try { const d = new Date(u.searchParams.get("k")); const ymd = d.toISOString().slice(0, 10).replace(/-/g, ""); const day = await lsGet(LSB + "date/soccer/" + ymd + "/1?countryCode=GB&locale=en&MD=1", 5); let eid = null; for (const st of (day && day.Stages) || []) { for (const x of st.Events || []) { if (lsIds(x.T1).includes(+o.hi) && lsIds(x.T2).includes(+o.ai)) { eid = x.Eid; break; } } if (eid) break; } res.eid = eid; const ln = eid ? await lsGet(LSB + "lineups/soccer/" + eid + "?locale=en", 5) : null; const t = ln && (ln.Lu || [])[0]; res.lsKeys = t && t.Ps && t.Ps[0] ? Object.keys(t.Ps[0]) : null; res.ls0 = t && t.Ps ? t.Ps.slice(0, 2) : null; } catch (e) { res.eLs = String(e && e.message || e); }
-          return new Response(JSON.stringify(res), { headers: cors(req) });
-        }
         const altQ = { l: u.searchParams.get("l"), s: u.searchParams.get("s"), h: u.searchParams.get("h"), a: u.searchParams.get("a"), k: u.searchParams.get("k"), hi: /^\d+$/.test(u.searchParams.get("hi") || "") ? u.searchParams.get("hi") : null, ai: /^\d+$/.test(u.searchParams.get("ai") || "") ? u.searchParams.get("ai") : null };
         const altGo = async () => { if (!altQ.l && !/^dl/.test(id)) { const g0 = await giorniFind(id, altQ.k).catch(() => null); if (g0 && g0.fm) { altQ.l = String(g0.fm); altQ.k = altQ.k || g0.k; altQ.h = altQ.h || g0.h; altQ.a = altQ.a || g0.a; } } const hitA = ALTMEM.get(id); if (hitA && Date.now() - hitA.t < hitA.ttl) return new Response(hitA.b, { headers: cors(req, { "Cache-Control": "no-store", "X-Fx-Cache": "alt-mem" }) }); let o; try { o = await fxAlt(id, altQ, env); } catch (e) { if (!altQ.l) return new Response(JSON.stringify({ errore: "alt " + e }), { status: 502, headers: cors(req) }); o = null; } if (altQ.l) { const AR = await fxArch(id, altQ).catch(() => null); if (AR) o = fxArchMerge(o, AR); } if (!o) return null; if (o.ht && htEarly(Date.parse(altQ.k || ""))) { o.ht = false; if (o.clk === "HT") o.clk = null; if (o.lc) o.lc = { ...o.lc, ht: 0 }; } const b = JSON.stringify(o); fxPreSave(id, env, ctx, o, { matchTimeUTCDate: altQ.k || "" }, null, b); ALTMEM.delete(id); ALTMEM.set(id, { t: Date.now(), b, ttl: o.st && !o.fin ? 1500 : 20000 }); while (ALTMEM.size > 120) ALTMEM.delete(ALTMEM.keys().next().value); return new Response(b, { headers: cors(req, { "Cache-Control": "no-store", "X-Fx-Cache": "alt" }) }); };
         if (/^dl/.test(id)) { const x = await altGo().catch(() => null); if (x) return x; if (/^dl/.test(id)) return new Response('{"errore":"nessuna fonte"}', { status: 502, headers: cors(req) }); }

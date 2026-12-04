@@ -284,3 +284,6 @@ Il riquadro "Infortunati" (nativo `PartitaLineups.js`, sito `MatchLineupsPanel.j
 
 ## Infortunati: niente "Fuori dai convocati" (04/12/2026, regola fissa)
 Nel riquadro "Infortunati" delle formazioni (`injuredOf` in `MatchLineupsPanel.jsx` e `PartitaLineups.js`) i giocatori con `injuryOf(...).kind === 'abs'` ("Fuori dai convocati da N partite") NON compaiono: restano solo infortunati (e squalificati). Se non resta nessuno il riquadro sparisce.
+
+## Voti dei giocatori: 365Scores quando la fonte della formazione non li ha (04/12/2026, regola fissa)
+- ESPN, diretta.it, PitchAPI e LiveScore non danno i voti (solo FotMob). Con FotMob fermo (401) o formazione presa da un'altra fonte, il worker (`s365Ratings` in `worker/index.js`, dopo `lsMerge` in `fxAlt`) riempie la posizione [6] dei giocatori senza voto con `lineups.members[].ranking` di 365Scores (anche in diretta, titolari e panchinari entrati), abbinando per nome dentro la stessa squadra (nome intero, poi cognome unico). `rSrc: "365scores"`. Mai voti inventati; dove FotMob ha gia' il voto resta il suo. Il sito legge solo [6] (`fotmob.js`, `make`), quindi funziona uguale in sito e nativo.
