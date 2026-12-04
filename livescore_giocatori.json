@@ -1,49 +1,28 @@
 {
  "competizioni": {
-  "Turkish Cup 2026-2027": {
-   "partite_completate": 2,
-   "giocatori": 12,
-   "da_fare": 4
-  },
-  "Liga Portugal 2 2026-2027": {
-   "partite_completate": 1,
-   "giocatori": 19,
-   "da_fare": 1
+  "1. Division 2026-2027": {
+   "partite_completate": 3,
+   "giocatori": 97,
+   "da_fare": 3
   },
   "Cupa României 2026-2027": {
    "partite_completate": 2,
-   "giocatori": 57,
+   "giocatori": 51,
    "da_fare": 3
-  },
-  "Puchar Polski 2026-2027": {
-   "partite_completate": 0,
-   "giocatori": 0,
-   "da_fare": 1
   },
   "Kategoria Superiore 2026-2027": {
-   "partite_completate": 3,
-   "giocatori": 55,
-   "da_fare": 3
-  },
-  "Premier League 2026-2027": {
    "partite_completate": 0,
    "giocatori": 0,
-   "da_fare": 3
-  },
-  "Croatian Cup 2026-2027": {
-   "partite_completate": 1,
-   "giocatori": 34,
-   "da_fare": 1
+   "da_fare": 2
   }
  },
  "codici_it_visti": {
-  "4": 81,
-  "5": 81,
-  "36": 18,
-  "39": 1,
-  "43": 35,
-  "44": 2,
-  "63": 4
+  "4": 47,
+  "5": 47,
+  "36": 9,
+  "37": 5,
+  "43": 24,
+  "45": 1
  },
- "partite_completate_in_questo_giro": 12
+ "partite_completate_in_questo_giro": 7
 }
