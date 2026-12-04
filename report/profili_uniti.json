@@ -1,7 +1,7 @@
 {
 "nota": "unioni di profili doppi (stesso giocatore con piu' id) e collegamenti PitchAPI -> FotMob",
 "doppi_uniti": 1,
-"collegati": 6422,
+"collegati": 6408,
 "unioni": [
 {
 "nome": "Frank Appiah",
