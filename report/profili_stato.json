@@ -1,7 +1,7 @@
 {
  "giocatori": 6481,
- "con_id_fotmob": 6419,
- "senza_id_fotmob": 62,
+ "con_id_fotmob": 6424,
+ "senza_id_fotmob": 57,
  "squadre_pitchapi": 299,
  "squadre_abbinate": 297,
  "squadre_non_abbinate": [
@@ -1088,10 +1088,6 @@
    "Heart of Midlothian"
   ],
   [
-   "Collins Sor",
-   "Amed Sportif"
-  ],
-  [
    "Daniel Paraschiv",
    "Bnei Sakhnin"
   ],
@@ -1212,10 +1208,6 @@
    "Hapoel Jerusalem"
   ],
   [
-   "Naphthalene Frank Appiah",
-   "Zlín"
-  ],
-  [
    "Netanel Shiferaw",
    "Hapoel Jerusalem"
   ],
@@ -1286,18 +1278,6 @@
   [
    "Waheb Habiballah",
    "Hapoel Haifa"
-  ],
-  [
-   "Xayal Əliyev",
-   "Sabah FK"
-  ],
-  [
-   "Łukasz Sekulski",
-   "Wisła Płock"
-  ],
-  [
-   "Łukasz Zjawiński",
-   "Legia Warszawa"
   ]
  ],
  "partite_hit_rate": {
