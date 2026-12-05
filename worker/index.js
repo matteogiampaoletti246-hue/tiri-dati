@@ -811,7 +811,7 @@ async function fxArch(id, q) {
   const lid = String(q.l || "");
   if (!/^\d+$/.test(lid)) return null;
   const y = new Date(q.k || Date.now()).getUTCFullYear() || new Date().getUTCFullYear();
-  const sks = q.s ? [String(q.s)] : [y + "-" + (y + 1), (y - 1) + "-" + y, String(y), String(y - 1)];
+  const sks = q.s ? [String(q.s)] : [y + "-" + (y + 1), (y - 1) + "-" + y, String(y), String(y - 1)].concat(q.k ? [] : [1, 2, 3, 4, 5].flatMap((n) => [(y - n) + "-" + (y - n + 1), String(y - n)]));
   let P = null, rec = null, A = null, sk = null;
   for (const k of sks) {
     const pp = await archJson("partite/" + lid + "/" + k + ".json.gz", true);
@@ -915,10 +915,13 @@ function fxArchMerge(o, A) {
   if (!o) return A;
   const out = { ...o };
   const hasRatings = (t) => !!(t && (t.s || []).some((p) => p && p[6] != null));
-  if (A.h && A.a && (!fxFull(o.h) || !fxFull(o.a) || !hasRatings(o.h) || !out.pl)) { out.h = A.h; out.a = A.a; out.luSrc = "archivio"; out.ty = "standard"; if (A.luList) out.luList = 1; if (A.pl) { out.pl = A.pl; out.plSrc = "archivio"; } }
+  // partita FINITA con statistiche per giocatore nell'archivio (id FotMob, tutte le voci): vince l'archivio anche se ESPN/diretta hanno una formazione completa,
+  // altrimenti la tendina giocatore resta senza numeri (le fonti terze non hanno le statistiche di ogni giocatore con i nostri id) (05/12/2026)
+  const archPl = !!(A.pl && Object.keys(A.pl).length >= 11 && !A.luList);
+  if (A.h && A.a && (archPl || !fxFull(o.h) || !fxFull(o.a) || !hasRatings(o.h) || !out.pl)) { out.h = A.h; out.a = A.a; out.luSrc = "archivio"; out.ty = "standard"; if (A.luList) out.luList = 1; if (A.pl) { out.pl = A.pl; out.plSrc = "archivio"; } }
   const nRows = (x) => (x && x.All ? x.All.reduce((n, g) => n + g[2].length, 0) : 0);
   if (A.stats && nRows(A.stats) > nRows(o.stats)) { out.stats = A.stats; out.stSrc = "archivio"; }
-  if ((A.sh || []).length && !(o.sh || []).length) { out.sh = A.sh; out.shSrc = "archivio"; out.hi = A.hi; out.ai = A.ai; }
+  if ((A.sh || []).length && (A.sh || []).length >= (o.sh || []).length) { out.sh = A.sh; out.shSrc = "archivio"; out.hi = A.hi; out.ai = A.ai; }
   if ((A.ev || []).length && !(o.ev || []).length) out.ev = A.ev;
   if (A.ref && !o.ref) out.ref = A.ref;
   if (A.stad && !o.stad) out.stad = A.stad;

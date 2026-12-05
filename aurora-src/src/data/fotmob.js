@@ -50,7 +50,9 @@ export function fxUrl(id, m) {
   // competizione (id FotMob) e stagione: senza FotMob il worker ricostruisce la partita finita dal nostro archivio (formazioni, voti, statistiche, tiri)
   const lg = m && (m.archive ? m.archive.fm : FM_ID[m.leagueId] || m.fmLg);
   const ex = lg ? `&l=${lg}${m.archive && m.archive.sk ? `&s=${encodeURIComponent(m.archive.sk)}` : ''}` : '';
-  if (!h || !a || !m.ts) return `${WORKER}/fx?id=${id}${ex}`;
+  // senza orario ma con la data (partite passate aperte da liste di squadra/giocatore): la data fa trovare la stagione giusta nell'archivio (05/12/2026)
+  const kd = m && !m.ts && m.date ? `&k=${encodeURIComponent(`${m.date}T12:00:00.000Z`)}` : '';
+  if (!h || !a || !m.ts) return `${WORKER}/fx?id=${id}${kd}${ex}`;
   return `${WORKER}/fx?id=${id}&h=${encodeURIComponent(h.name)}&a=${encodeURIComponent(a.name)}&k=${encodeURIComponent(new Date(m.ts).toISOString())}${m.homeId && m.awayId ? `&hi=${m.homeId}&ai=${m.awayId}` : ''}${ex}`;
 }
 export async function fmDay(iso) {
