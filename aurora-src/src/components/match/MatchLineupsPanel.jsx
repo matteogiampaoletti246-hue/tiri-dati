@@ -79,6 +79,8 @@ function Badge({ v }) {
   return <span className="tnum absolute left-1/2 -translate-x-1/2 rounded-full px-[6px] py-[1px] text-[10.5px] font-extrabold leading-[13px] text-white" style={{ top: '100%', marginTop: 2, background: tone(v), border: '1.5px solid rgba(0,0,0,.4)' }}>{comma(v, 1)}</span>;
 }
 
+// croce rossa: solo infortunati/squalificati veri (non "fuori dai convocati"); mai sui titolari delle formazioni ufficiali (05/12/2026)
+const injuryKind = (id) => { const i = injuryOf(id); return i && i.kind !== 'abs' ? i : null; };
 function PitchNode({ p, team, val, match, compact, mvp, pre }) {
   const size = compact ? 40 : 46;
   const ic = compact ? 14 : 16;
@@ -88,7 +90,7 @@ function PitchNode({ p, team, val, match, compact, mvp, pre }) {
         <Face p={p} team={team} size={size} ring={mvp} />
         <Events p={p} size={ic} mvp={mvp} />
         {pre ? <VoteBadge v={val} /> : <Badge v={val} />}
-        {match.status === 'scheduled' && p.playerId && injuryOf(p.playerId) ? <span className="absolute -left-1 -top-1"><InjuryIcon size={14} /></span> : null}
+        {match.status === 'scheduled' && !match.officialXI && p.playerId && injuryKind(p.playerId) ? <span className="absolute -left-1 -top-1"><InjuryIcon size={14} /></span> : null}
       </span>
       <span className="mt-[24px] max-w-full truncate rounded-full px-1.5 text-center text-[10.5px] font-bold leading-[15px] text-white" style={{ background: 'rgba(0,0,0,.32)', textShadow: '0 1px 2px rgba(0,0,0,.6)' }}>{last(p.name)}</span>
     </PlayerLink>
@@ -383,7 +385,7 @@ export default function MatchLineupsPanel({ match, view, home, away, pre }) {
     let on = true;
     Promise.all(players.map((p) => {
       const pl = plOf(p);
-      return pl && !isOutOn(pl.id, match.date) ? loadPlayerFouls(pl, match.date, FOUL_LINES, stat) : Promise.resolve(null);
+      return pl ? loadPlayerFouls(pl, match.date, FOUL_LINES, stat) : Promise.resolve(null);
     })).then((rows) => {
       if (!on) return;
       const m = {};
@@ -405,7 +407,7 @@ export default function MatchLineupsPanel({ match, view, home, away, pre }) {
         last.current[p.playerId] = v == null ? null : v;
         return v == null ? null : v;
       }
-      const r = playerReliability(pl, match.date, line, false, stat === 'porta' ? 'inPorta' : 'totali');
+      const r = playerReliability(pl, match.date, line, true, stat === 'porta' ? 'inPorta' : 'totali');
       last.current[p.playerId] = r ? r.voto : null;
       return r ? r.voto : null;
     }
@@ -458,7 +460,7 @@ export default function MatchLineupsPanel({ match, view, home, away, pre }) {
               ) : null}
             </div>
           )}
-          <DualPitch lh={lh} la={la} home={home} away={away} valOf={valOf} match={match} mvpId={mvpId} pre={pre} wave={wave} />
+          <DualPitch lh={lh} la={la} home={home} away={away} valOf={valOf} match={official ? { ...match, officialXI: true } : match} mvpId={mvpId} pre={pre} wave={wave} />
           {pre ? null : <p className="mt-2 text-center text-[10.5px]" style={{ color: 'var(--ink-3)' }}>Voto = prestazione in partita</p>}
         </div>
       ) : okList(lh) && okList(la) ? (
@@ -470,7 +472,7 @@ export default function MatchLineupsPanel({ match, view, home, away, pre }) {
         </div>
       ) : null}
 
-      <SidePicker lh={lh} la={la} home={home} away={away} valOf={valOf} match={match} pre={pre} />
+      <SidePicker lh={lh} la={la} home={home} away={away} valOf={valOf} match={official ? { ...match, officialXI: true } : match} pre={pre} />
     </div>
     </div>
   );

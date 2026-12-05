@@ -115,6 +115,8 @@ function Badge({ v, pre, inline }) {
   return <View style={[st, { backgroundColor: bg }, glow]}><Text style={{ color: '#fff', fontSize: inline ? 11 : 10.5, fontWeight: '800' }}>{comma(cur, 1)}</Text></View>;
 }
 
+// croce rossa: solo infortunati/squalificati veri (non "fuori dai convocati"); mai sui titolari delle formazioni ufficiali (05/12/2026)
+const injuryKind = (id) => { const i = injuryOf(id); return i && i.kind !== 'abs' ? i : null; };
 function PitchNode({ C, p, team, val, match, compact, mvp, pre, openRoute }) {
   const size = compact ? 40 : 46;
   const ic = compact ? 14 : 16;
@@ -124,7 +126,7 @@ function PitchNode({ C, p, team, val, match, compact, mvp, pre, openRoute }) {
         <Face C={C} p={p} team={team} size={size} ring={mvp} />
         <Events p={p} size={ic} fs={size} mvp={mvp} />
         <Badge v={val} pre={pre} />
-        {match.status === 'scheduled' && p.playerId && injuryOf(p.playerId) ? <View style={{ position: 'absolute', left: -4, top: -4, width: 14, height: 14, borderRadius: 7, backgroundColor: '#E5484D', alignItems: 'center', justifyContent: 'center' }}><Ionicons name="add" size={11} color="#fff" /></View> : null}
+        {match.status === 'scheduled' && !match.officialXI && p.playerId && injuryKind(p.playerId) ? <View style={{ position: 'absolute', left: -4, top: -4, width: 14, height: 14, borderRadius: 7, backgroundColor: '#E5484D', alignItems: 'center', justifyContent: 'center' }}><Ionicons name="add" size={11} color="#fff" /></View> : null}
       </View>
       <Text numberOfLines={1} style={{ marginTop: 24, maxWidth: '100%', color: '#fff', fontSize: 10.5, fontWeight: '700', backgroundColor: 'rgba(0,0,0,.32)', borderRadius: 999, paddingHorizontal: 6, overflow: 'hidden' }}>{last(p.name)}</Text>
     </PlayerTap>
@@ -381,9 +383,9 @@ export default function Formazioni({ C, match, view, home, away, pre, openRoute 
     const h = InteractionManager.runAfterInteractions(() => {
       tm = setTimeout(() => {
         if (!on) return;
-        const all = players.map((p) => plOf(p, match)).filter((x) => x && !isOutOn(x.id, match.date));
+        const all = players.map((p) => plOf(p, match)).filter((x) => x);
         [lh, la].forEach((l, i) => {
-          const first = l ? (l.xi || []).map((p) => plOf(p, match)).find((x) => x && !isOutOn(x.id, match.date)) : null;
+          const first = l ? (l.xi || []).map((p) => plOf(p, match)).find((x) => x) : null;
           if (first) warmFouls(first, match.date, i === 0 ? all : []);
         });
       }, 350);
@@ -413,7 +415,7 @@ export default function Formazioni({ C, match, view, home, away, pre, openRoute 
             // eslint-disable-next-line no-await-in-loop
             rows.push(...(await Promise.all(players.slice(i, i + 8).map((p) => {
               const pl = plOf(p, match);
-              return pl && !isOutOn(pl.id, match.date) ? loadPlayerFouls(pl, match.date, FOUL_LINES, k).catch(() => null) : Promise.resolve(null);
+              return pl ? loadPlayerFouls(pl, match.date, FOUL_LINES, k).catch(() => null) : Promise.resolve(null);
             }))));
           }
           if (!on) return;
@@ -437,14 +439,13 @@ export default function Formazioni({ C, match, view, home, away, pre, openRoute 
     if (pre) {
       if (!pl) return null;
       if (isF) {
-        if (isOutOn(pl.id, match.date)) return null;
         const tab = fouls[stat];
         if (!tab || !(p.playerId in tab)) return 'load';
         const row = tab[p.playerId];
         const v = row ? row[FOUL_LINES.indexOf(line)] : null;
         return v == null ? null : v;
       }
-      const r = playerReliability(pl, match.date, line, false, stat === 'porta' ? 'inPorta' : 'totali');
+      const r = playerReliability(pl, match.date, line, true, stat === 'porta' ? 'inPorta' : 'totali');
       lastV.current[p.playerId] = r ? r.voto : null;
       return r ? r.voto : null;
     }
@@ -489,7 +490,7 @@ export default function Formazioni({ C, match, view, home, away, pre, openRoute 
               {labels}
             </View>
           )}
-          <DualPitch C={C} lh={lh} la={la} home={home} away={away} valOf={valOf} match={match} mvpId={mvpId} pre={pre} openRoute={openRoute} />
+          <DualPitch C={C} lh={lh} la={la} home={home} away={away} valOf={valOf} match={official ? { ...match, officialXI: true } : match} mvpId={mvpId} pre={pre} openRoute={openRoute} />
           {pre ? null : <Text style={{ color: C.ink3, fontSize: 10.5, textAlign: 'center', marginTop: 8 }}>Voto = prestazione in partita</Text>}
         </View>
       ) : okList(lh) && okList(la) ? (
@@ -501,7 +502,7 @@ export default function Formazioni({ C, match, view, home, away, pre, openRoute 
           </Panel>
         </View>
       ) : null}
-      <SidePicker C={C} lh={lh} la={la} home={home} away={away} valOf={valOf} match={match} pre={pre} openRoute={openRoute} />
+      <SidePicker C={C} lh={lh} la={la} home={home} away={away} valOf={valOf} match={official ? { ...match, officialXI: true } : match} pre={pre} openRoute={openRoute} />
     </View>
   );
 }

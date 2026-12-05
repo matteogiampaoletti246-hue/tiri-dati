@@ -1,10 +1,8 @@
 name: Infortuni giocatori
-# Controllo a tappeto 3 volte al giorno (ore italiane ~5:40, 11:40, 17:40): FotMob + LiveScore, rientrati tolti da soli.
+# Controllo a tappeto ogni 2 ore (FotMob + LiveScore, 05/12/2026): rientrati tolti da soli.
 on:
   schedule:
-    - cron: "40 4 * * *"
-    - cron: "40 10 * * *"
-    - cron: "40 16 * * *"
+    - cron: "40 */2 * * *"
   workflow_dispatch:
   push:
     paths:

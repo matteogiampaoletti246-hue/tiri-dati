@@ -297,3 +297,9 @@ Nel riquadro "Infortunati" delle formazioni (`injuredOf` in `MatchLineupsPanel.j
 
 ## Partite passate: statistiche giocatore sempre (05/12/2026, regola fissa)
 Per ogni partita FINITA che l'archivio (`partite/<lega>/<stagione>.json.gz`) conosce con le statistiche per giocatore (`p`), `/fx` usa SEMPRE formazione, voti, `pl` (tendina giocatore: KPI, mappa tiri, Tiri/Passaggi/Dribbling/Difesa) e tiri dell'archivio (`fxArchMerge`), anche se ESPN/diretta hanno una formazione completa: le fonti terze non hanno le statistiche di ogni giocatore con i nostri id FotMob. Se manca l'orario della partita il client manda la data (`k`) e il worker, senza `k` ne' `s`, prova le ultime 5 stagioni.
+
+## Formazioni: croce infortunati e affidabilita' (05/12/2026, regola fissa)
+- La croce rossa in alto a sinistra compare solo per infortunati/squalificati veri (`injuryKind`: mai per `abs` = "fuori dai convocati da N partite", che sono migliaia e non sono infortuni) e solo a partita non iniziata.
+- Titolari di una formazione UFFICIALE: mai la croce (`match.officialXI`). A partita iniziata nessuna croce.
+- L'affidabilita' (voto) si mostra SEMPRE, anche per chi e' segnato infortunato (`playerReliability(..., keepInjured=true)`; falli senza filtro `isOutOn`); gli infortunati restano esclusi solo da Migliori Giocatori/Matchup.
+- `infortuni.yml` gira ogni 2 ore (prima 3 volte al giorno), FotMob + LiveScore.
