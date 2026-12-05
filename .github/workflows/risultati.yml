@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   schedule:
     - cron: "*/10 * * * *"   # ieri, oggi e domani
-    - cron: "23 */3 * * *"   # anche i 7 giorni successivi (orari e rinvii)
+    - cron: "23 */3 * * *"   # anche i 21 giorni successivi (calendari, orari e rinvii)
   push:
     branches: [main]   # i dati si scrivono solo su main (niente copie divergenti su dev da unire)
     paths:
@@ -22,7 +22,7 @@ jobs:
       # solo libreria standard: basta il python3 gia' presente nel runner (niente setup a ogni giro, 144 giri al giorno)
       - name: Scarica
         run: |
-          if [ "${{ github.event.schedule }}" = "23 */3 * * *" ] || [ "${{ github.event_name }}" != "schedule" ]; then export DAYS="-2..7"; else export DAYS="-1..1"; fi
+          if [ "${{ github.event.schedule }}" = "23 */3 * * *" ] || [ "${{ github.event_name }}" != "schedule" ]; then export DAYS="-2..21"; else export DAYS="-1..1"; fi
           python3 risultati.py
       - name: Salva
         run: |
