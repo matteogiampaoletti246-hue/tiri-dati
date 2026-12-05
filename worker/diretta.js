@@ -300,7 +300,9 @@ export async function dlClock(g2, stt) {
   if (ac === "38") return { ht: true, s: null };
   if ((ac !== "12" && ac !== "13") || !ao) return null;
   const s = Math.floor((ac === "13" ? 45 * 60 : 0) + (Date.now() / 1000 - ao));
-  return s >= (ac === "13" ? 45 * 60 : 0) ? { ht: false, s } : null;
+  // `BX` = minuti di recupero annunciati dall'arbitro (-1 o vuoto = non ancora annunciati); solo se il tempo e' arrivato al 45'/90'
+  const bx = Number(g("BX")), ad = Number.isFinite(bx) && g("BX") !== "" && bx > 0 && bx < 20 && s >= (ac === "13" ? 90 : 45) * 60 - 60 ? bx : 0;
+  return s >= (ac === "13" ? 45 * 60 : 0) ? { ht: false, s, ad } : null;
 }
 
 // Punteggio ed eventi (gol, assist, cartellini) di diretta.it: appena li scrivono sono qui (feed `df_sui_1_<id>` verificato il 16/11/2026 su Kazakhstan-Slovakia).

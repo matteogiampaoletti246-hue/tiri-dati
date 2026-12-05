@@ -1,7 +1,7 @@
 import { matchColors } from '@/lib/tint';
 import { goBack } from '@/lib/carousel';
 import { useNavigate } from 'react-router-dom';
-import { ChevronLeft, Share2 } from 'lucide-react';
+import { ChevronLeft, Share2, Timer } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import Crest from './Crest';
 import FormDots from './FormDots';
@@ -57,7 +57,12 @@ function LiveClock({ match, minute }) {
   }, [c]);
   const v = clockView(c);
   if (!v) return <>{minute}&apos;</>;
-  return <span className="tnum">{v.text}{v.added ? <span style={{ color: 'var(--ink-3)', marginLeft: 6 }}>+{v.added}</span> : null}</span>;
+  // recupero annunciato (stile diretta.it): riquadro con orologio e +N accanto ai minuti che scorrono
+  return (
+    <span className="tnum inline-flex items-center">{v.text}
+      {v.added ? <span className="inline-flex items-center gap-1 rounded-[7px] px-1.5 py-[2px] text-[10.5px] font-extrabold" style={{ marginLeft: 8, color: 'var(--live)', background: 'var(--live-soft)' }}><Timer size={11} strokeWidth={2.2} />+{v.added}</span> : null}
+    </span>
+  );
 }
 
 export default function MatchHero({ match, view, league, home, away, pending = false }) {

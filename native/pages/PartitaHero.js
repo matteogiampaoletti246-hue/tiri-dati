@@ -90,10 +90,15 @@ function LiveClock({ C, match, minute }) {
   const v = clockView(c);
   if (!v) return <Text style={{ color: C.live, fontSize: 11.5, fontWeight: '700' }}>{/^\d/.test(String(minute)) ? `${minute}'` : 'LIVE'}</Text>;
   return (
-    <Text style={{ color: C.live, fontSize: 11.5, fontWeight: '700', fontVariant: ['tabular-nums'] }}>
-      {v.text}
-      {v.added ? <Text style={{ color: C.ink3, fontWeight: '800' }}>{`  +${v.added}`}</Text> : null}
-    </Text>
+    <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+      <Text style={{ color: C.live, fontSize: 11.5, fontWeight: '700', fontVariant: ['tabular-nums'] }}>{v.text}</Text>
+      {v.added ? (
+        <View style={{ flexDirection: 'row', alignItems: 'center', marginLeft: 8, paddingHorizontal: 6, paddingVertical: 2, borderRadius: 7, backgroundColor: C.liveSoft || 'rgba(229,72,77,.16)' }}>
+          <Ionicons name="stopwatch-outline" size={11} color={C.live} />
+          <Text style={{ color: C.live, fontSize: 10.5, fontWeight: '800', marginLeft: 3, fontVariant: ['tabular-nums'] }}>{`+${v.added}`}</Text>
+        </View>
+      ) : null}
+    </View>
   );
 }
 

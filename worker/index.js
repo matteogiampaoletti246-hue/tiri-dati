@@ -1149,7 +1149,7 @@ async function fxAlt(id, q, env) {
     const pEnd = (dk && dk.s != null && dk.s >= 45 * 60) || /^(4[6-9]|[5-9]\d|\d{3})/.test(String(out.clk || "")) ? 90 : 45;
     if (dk && dk.ht && !htEarly(Date.parse(iso))) out.ht = true;
     const cs = dk && dk.s != null ? dk.s : null;
-    if (cs != null || out.ht) out.lc = { s: cs, mx: pEnd, ad: 0, ht: out.ht ? 1 : 0, src: "dl" };
+    if (cs != null || out.ht) out.lc = { s: cs, mx: pEnd, ad: (dk && dk.ad) || 0, ht: out.ht ? 1 : 0, src: "dl" };
   }
   return out;
 }
@@ -1855,7 +1855,7 @@ export default {
             }
             // anche il minuto semplice (pagina partita, scheda giocatore) segue il cronometro corretto, con lo stesso formato di FotMob (45+2’)
             if (cs != null && src !== "fm" && !out.ht) { const mn = Math.floor(cs / 60) + 1; out.clk = (mn > pEnd ? pEnd + "+" + (mn - pEnd) : mn) + "\u2019"; }
-            if (cs != null || out.ht) out.lc = { s: cs, mx: pEnd, ad: aev ? Number(aev.minutesAddedInput) || 0 : 0, ht: out.ht ? 1 : 0, src };
+            if (cs != null || out.ht) out.lc = { s: cs, mx: pEnd, ad: aev ? Number(aev.minutesAddedInput) || 0 : (dk && dk.ad) || 0, ht: out.ht ? 1 : 0, src };
           }
           if (out.h || out.a) [out.h, out.a] = await Promise.all([out.h ? linkMissing(out.h, out.hi) : out.h, out.a ? linkMissing(out.a, out.ai) : out.a]);
           // REGOLA FISSA (utente 21/11/2026): "Formazione ufficiale" solo da 1h15 prima del fischio in poi. Prima di allora qualunque fonte
