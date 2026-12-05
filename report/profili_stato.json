@@ -232,7 +232,7 @@
   ],
   [
    "First Division A",
-   367
+   366
   ],
   [
    "Süper Lig",
@@ -411,12 +411,12 @@
    1
   ]
  ],
- "hit_rate_con_stagione_passata": 7542,
- "hit_rate_sotto_5": 8864,
- "hit_rate_0_partite": 3580,
+ "hit_rate_con_stagione_passata": 7537,
+ "hit_rate_sotto_5": 8879,
+ "hit_rate_0_partite": 3587,
  "stagione_passata_non_scaricata": [],
  "kv_terze_parti": true,
- "trasferiti": 69,
+ "trasferiti": 72,
  "esempi_trasferiti": [
   [
    "Adam Žulevič",
@@ -747,6 +747,21 @@
    "Cian Barrett",
    "Waterford FC",
    "Shamrock Rovers"
+  ],
+  [
+   "Yool Heo",
+   "Ulsan HD FC",
+   "Gimcheon Sangmu"
+  ],
+  [
+   "Jun-Seok Song",
+   "Gangwon FC",
+   "Gimcheon Sangmu"
+  ],
+  [
+   "Tae-Hwan Kim",
+   "Gimcheon Sangmu",
+   "Jeju SK"
   ],
   [
    "Jong-Beom Baek",
@@ -39837,32 +39852,7 @@
     53
    ]
   ],
-  "p_1Xw2Fx": [
-   [
-    "2026-05-09",
-    69
-   ],
-   [
-    "2026-04-25",
-    69
-   ],
-   [
-    "2026-02-21",
-    69
-   ],
-   [
-    "2026-02-10",
-    69
-   ],
-   [
-    "2026-02-07",
-    69
-   ],
-   [
-    "2026-02-03",
-    164
-   ]
-  ],
+  "p_1Xw2Fx": [],
   "p_1GcZaI": [
    [
     "2026-12-04",
