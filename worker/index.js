@@ -1490,6 +1490,7 @@ async function dlPlayerStats(out, g2, stt, id) {
     mine.forEach((p) => {
       const q = pick.get(p);
       if (!q) return;
+      if (q.r != null && (p[6] == null || out.luSrc === "diretta")) { p[6] = Math.round(q.r * 10) / 10; out.rSrc = "diretta"; } // voto in formazione da diretta (05/12/2026): prima di 365Scores
       const by = {};
       DLK.forEach(([k, ty, tot, fm]) => {
         const v = ty === "@R" ? q.r : q.v[ty];
