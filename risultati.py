@@ -123,7 +123,106 @@ def fallback_day(d, old):
     return rows
 
 
+def fix_times(first=-2, last=10):
+    """Orari sbagliati (05/12/2026): con FotMob giu' restano gli orari del calendario archiviato (segnaposto 00:00, ora locale scritta come UTC,
+    giorno scorso). Per le righe NON iniziate si prende l'orario di diretta.it (worker `/f`, stesso orario di ESPN) se differisce di almeno 90
+    minuti o cade in un altro giorno (ora di Roma); la riga passa nel file del giorno giusto. Mai per partite iniziate/finite."""
+    today = datetime.datetime.now(ROME).date()
+    ds = [today + datetime.timedelta(days=i) for i in range(first, last + 1)]
+    files = {}
+    for d in ds:
+        p = "giorni/%s.json" % d.isoformat()
+        if os.path.exists(p):
+            try:
+                files[d.isoformat()] = json.load(open(p, encoding="utf-8")).get("m") or []
+            except Exception:
+                pass
+    fb = {}
+    for d in ds:
+        j = get("%s/f?date=%s&all=1" % (WORKER, d.strftime("%Y%m%d")))
+        for x in (j or {}).get("m") or []:
+            if x.get("t"):
+                fb[str(x.get("id")) + "|" + x["t"]] = x
+    fb = list(fb.values())
+    if not fb:
+        return 0
+    moved = {}
+    changed = set()
+    fixes = []
+    for day, rows in list(files.items()):
+        keep = []
+        for r in rows:
+            r = list(r)
+            t0 = iso_ts(r[2])
+            best = None
+            if r[8] == "n" and t0 is not None:
+                for x in fb:
+                    t1 = iso_ts(x["t"])
+                    if t1 is None or abs(t1 - t0) > 40 * 3600:
+                        continue
+                    a, b = _sim(r[5], x.get("h")), _sim(r[6], x.get("a"))
+                    if a >= 0.7 and b >= 0.7 and (best is None or a + b > best[0]):
+                        best = (a + b, x)
+            if best:
+                t1 = iso_ts(best[1]["t"])
+                nd = datetime.datetime.fromtimestamp(t1, ROME).date().isoformat()
+                if abs(t1 - t0) >= 5400 or nd != day:
+                    r[2] = best[1]["t"]
+                    fixes.append((str(r[1]), str(r[0]), r[2]))
+                    changed.add(day)
+                    if nd != day:
+                        moved.setdefault(nd, []).append(r)
+                        changed.add(nd)
+                        continue
+            keep.append(r)
+        files[day] = keep
+    for nd, rs in moved.items():
+        if nd not in files:
+            p = "giorni/%s.json" % nd
+            try:
+                files[nd] = json.load(open(p, encoding="utf-8")).get("m") if os.path.exists(p) else []
+            except Exception:
+                files[nd] = []
+        have = {str(r[0]) for r in files[nd]}
+        files[nd] += [r for r in rs if str(r[0]) not in have]
+    for day in changed:
+        files[day].sort(key=lambda r: (r[2] or "", r[1], r[0]))
+        dump("giorni/%s.json" % day, {"t": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), "m": files[day]})
+    # stesso orario nel calendario archiviato (schede squadra, partite precedenti)
+    try:
+        idx = json.load(open("arch/index.json", encoding="utf-8"))
+    except Exception:
+        idx = {}
+    by = {}
+    for fm, i, t in fixes:
+        by.setdefault(fm, {})[i] = t
+    for fm, m in by.items():
+        e = idx.get(fm)
+        if not isinstance(e, dict) or not e.get("s"):
+            continue
+        p = "arch/%s/%s.json" % (fm, sorted(e["s"])[-1])
+        if not os.path.exists(p):
+            continue
+        try:
+            dat = json.load(open(p, encoding="utf-8"))
+        except Exception:
+            continue
+        ch = 0
+        for row in dat.get("fix") or []:
+            if str(row[0]) in m and len(row) > 4 and row[4] != m[str(row[0])]:
+                row[4] = m[str(row[0])]
+                ch += 1
+        if ch:
+            with open(p, "w", encoding="utf-8") as f:
+                json.dump(dat, f, ensure_ascii=False, separators=(",", ":"))
+    return len(changed)
+
+
 def main():
+    try:
+        fix_times()
+    except Exception as e:
+        print("fix_times:", e)
     idx = json.load(open("arch/index.json", encoding="utf-8"))
     cur = {fm: sorted(e["s"])[-1] for fm, e in idx.items() if isinstance(e, dict) and e.get("s")}
     seen = {}  # fm -> {id: riga}

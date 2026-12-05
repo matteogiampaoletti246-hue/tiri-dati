@@ -176,6 +176,15 @@ export default function Home() {
   const [iso, setIso] = useState(keep ? KEEP.iso : ISO_LIST[TODAY_INDEX]);
   const [filter, setFilter] = useState(keep ? KEEP.filter : 'all');
   KEEP.stamp = isoDate(new Date());
+  // mezzanotte (orologio del telefono): la striscia dei giorni e "Oggi" si ricalcolano da soli (la pagina si ricarica solo se il giorno e' cambiato)
+  useEffect(() => {
+    const day0 = isoDate(new Date());
+    const chk = () => { if (isoDate(new Date()) !== day0) window.location.reload(); };
+    const n = new Date();
+    const t = setTimeout(chk, new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1, 0, 0, 2).getTime() - n.getTime());
+    document.addEventListener('visibilitychange', chk);
+    return () => { clearTimeout(t); document.removeEventListener('visibilitychange', chk); };
+  }, []);
   KEEP.iso = iso;
   KEEP.filter = filter;
   const dayIdx = ISO_LIST.indexOf(iso);

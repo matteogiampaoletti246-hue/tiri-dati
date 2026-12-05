@@ -70,14 +70,16 @@ const WORKER = 'https://scalperlab-live.matteo-giampaoletti04.workers.dev';
 const NAMES = META.names || {};
 const nm = (id, n) => NAMES[String(id)] || n;
 const EL_FM = 73; // Europa League: coppa disegnata (bianca di notte, nera di giorno) come nel sito
-const _n = new Date(); const TODAY_MID = new Date(_n.getFullYear(), _n.getMonth(), _n.getDate());
+const _n = new Date(); let TODAY_MID = new Date(_n.getFullYear(), _n.getMonth(), _n.getDate()); // si aggiorna a mezzanotte (orologio del telefono): vedi useDayRollover
 const NOKEYS = [];
 const WEEK = ['Dom', 'Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab'];
 const MONTHS = ['gen', 'feb', 'mar', 'apr', 'mag', 'giu', 'lug', 'ago', 'set', 'ott', 'nov', 'dic'];
 const OFFSETS = [-7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7];
 const TODAY_INDEX = 7;
-const FMT_DAY = (() => { try { return new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Rome' }); } catch (e) { return null; } })();
-const FMT_HM = (() => { try { return new Intl.DateTimeFormat('it-IT', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Rome' }); } catch (e) { return null; } })();
+// giorno e orari: fuso del TELEFONO (Oggi cambia alla mezzanotte di chi usa l'app); se il sistema non lo dice, Roma
+const DEV_TZ = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'Europe/Rome'; } catch (e) { return 'Europe/Rome'; } })();
+const FMT_DAY = (() => { try { return new Intl.DateTimeFormat('sv-SE', { timeZone: DEV_TZ }); } catch (e) { return null; } })();
+const FMT_HM = (() => { try { return new Intl.DateTimeFormat('it-IT', { hour: '2-digit', minute: '2-digit', timeZone: DEV_TZ }); } catch (e) { return null; } })();
 const rome = (d) => { try { return FMT_DAY.format(d); } catch (e) { return d.toISOString().slice(0, 10); } };
 const HM_CACHE = {};
 const LIVE_MEM = new Map(); // id partita -> ultimo { st, score, lt, t } letto da /fx
@@ -1310,6 +1312,25 @@ function Screen({ onTheme, onReset, themePref }) {
   const dates = view ? view.dates : NOKEYS;
   const N = OFFSETS.length;
   const todayKey = rome(new Date());
+  // mezzanotte (orologio del telefono): Oggi passa al giorno dopo da solo; chi guardava Oggi resta su Oggi, chi guardava un altro giorno resta su quella data
+  const rollRef = useRef(null); const dayRef = useRef(rome(new Date()));
+  const [dayTick, setDayTick] = useState(0);
+  useEffect(() => {
+    let t = null;
+    const roll = () => {
+      const k = rome(new Date());
+      if (k === dayRef.current) return;
+      const wasToday = keys[curRef.current] === dayRef.current;
+      dayRef.current = k;
+      const n0 = new Date(); TODAY_MID = new Date(n0.getFullYear(), n0.getMonth(), n0.getDate());
+      rollRef.current = center === 0 ? (wasToday ? TODAY_INDEX : curRef.current - 1) : null;
+      setDayTick((v) => v + 1);
+    };
+    const arm = () => { const n = new Date(); const ms = new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1, 0, 0, 1).getTime() - n.getTime(); t = setTimeout(() => { roll(); arm(); }, Math.min(Math.max(ms, 1000), 2147483000)); };
+    arm();
+    const sub = AppState.addEventListener('change', (st) => { if (st === 'active') roll(); });
+    return () => { if (t) clearTimeout(t); sub.remove(); };
+  }, [keys, center]);
   const eff = filter === 'live' && keys[cur] === todayKey ? 'live' : 'all';
   // Live toccato da un altro giorno: si scorre a Oggi e li' si attiva il filtro (wantLive)
   const [wantLive, setWantLive] = useState(false);
@@ -1331,12 +1352,14 @@ function Screen({ onTheme, onReset, themePref }) {
     const base = new Date(); base.setDate(base.getDate() + center);
     const ds = OFFSETS.map((o) => { const d = new Date(base); d.setDate(d.getDate() + o); return d; });
     const ks = ds.map(rome);
+    const nb = (k, n) => { const d = new Date(k + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+    const fks = [nb(ks[0], -1), ...ks, nb(ks[ks.length - 1], 1)]; // il giorno del telefono puo' cadere a cavallo di due file (file = giorno di Roma)
     // la richiesta del live di oggi parte insieme ai file del giorno: all'apertura risultati e minuti sono quelli veri, non quelli dell'ultima volta
     const ti = ks.indexOf(rome(new Date()));
     const fPre = ti >= 0 ? getF(`${WORKER}/f?date=${ks[ti].replace(/-/g, '')}&all=1`) : null;
     if (fPre) fPre.catch(() => {});
     (async () => {
-      const files = await Promise.all(ks.map((k) => getJ(`giorni/${k}.json`).catch(() => getJ(`giorni_arch/${k}.json`)).catch(() => ({ m: [] }))));
+      const files = await Promise.all(fks.map((k) => getJ(`giorni/${k}.json`).catch(() => getJ(`giorni_arch/${k}.json`)).catch(() => ({ m: [] }))));
       const seen = new Set(); const by = {};
       files.forEach((f) => (f.m || []).forEach((m) => {
         if (seen.has(m[0]) || m[8] === 'c' || !m[5] || !m[6] || !m[2]) return; seen.add(m[0]);
@@ -1357,10 +1380,12 @@ function Screen({ onTheme, onReset, themePref }) {
       }); });
       if (!on) return;
       if (lastCenter.current !== center) { lastCenter.current = center; cancelAnimation(x); x.value = TODAY_INDEX; setCur(TODAY_INDEX); }
+      else if (rollRef.current != null) { const ni = Math.max(0, Math.min(N - 1, rollRef.current)); cancelAnimation(x); x.value = ni; setCur(ni); }
+      rollRef.current = null;
       setView({ dates: ds, keys: ks, data: ks.map((k) => by[k] || []) });
     })();
     return () => { on = false; };
-  }, [center, x]);
+  }, [center, x, dayTick]);
 
   // stato, risultato e minuto live veri (come la Home web): /f del giorno per top campionati e coppe europee, /fx per le altre partite
   // iniziate da meno di 5 ore, giorni/<data>.json per quelle piu' vecchie. Mai "live" per una partita finita.
