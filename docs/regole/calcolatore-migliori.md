@@ -302,3 +302,4 @@ Testo completo delle regole fisse di quest'area (indice in CLAUDE.md). Valgono p
 
 ## Migliori Giocatori: coppe nazionali solo con una squadra top (regola fissa, 3/12/2026)
 - Le coppe nazionali (`NAT_CUP_KEYS`: Coppa Italia, DFB-Pokal, EFL Cup, FA Cup) entrano in Migliori Giocatori (tiri, tiri in porta, falli) SOLO se almeno una delle due squadre della partita e' di un top campionato (`TOP5`: Serie A, Premier, LaLiga, Bundesliga, Ligue 1): `topSide` in `data/topPlayers.js`. Coppa tra due squadre non top = nessun giocatore. Migliori Matchup non cambia.
+- **Hit Rate: stemma e partita sempre toccabili (05/12/2026)**: sotto ogni colonna, un tocco su stemma/"vs Squadra" apre la partita con la scheda del giocatore gia' aperta su quella partita (route `/match/<id>/g/<idFotMob>/<nome>` letta da `Partita.js`, `who` in `HitChart.js`). Una colonna senza avversario risolto (`gamesFor`/`useHitGames`) resta da correggere alla fonte: mai stemma inventato.

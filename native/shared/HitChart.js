@@ -77,7 +77,7 @@ function okP(v, ln, lt, hasLine, under) {
   return Math.min(1, Math.max(0, d / 0.5));
 }
 
-export default function HitChart({ C, pages, line, under, statLabel, openRoute, headRight }) {
+export default function HitChart({ C, pages, line, under, statLabel, openRoute, headRight, who }) {
   const [sel, setSel] = useState(null); // 'pagina:indice'
   const [pg, setPg] = useState(0);
   const [W, setW] = useState(0);
@@ -115,7 +115,12 @@ export default function HitChart({ C, pages, line, under, statLabel, openRoute, 
   const yOf = (v) => (v / max) * PLOT_H;
   const hit = (v) => (under ? v < line : v > line);
   const cur = list[Math.min(pg, list.length - 1)];
-  const goMatch = (m) => { if (!m || !m.matchId || !openRoute) return; TAB_MEM.set(String(m.matchId), 'lineups'); openRoute(`/match/${m.matchId}`); };
+  // la partita si apre con la scheda del giocatore gia' aperta su quella partita (route `/match/<id>/g/<idFotMob>/<nome>`, letta da Partita.js)
+  const goMatch = (m) => {
+    if (!m || !m.matchId || !openRoute) return;
+    if (who && who.name) { TAB_MEM.delete(String(m.matchId)); openRoute(`/match/${m.matchId}/g/${who.fm || ''}/${encodeURIComponent(who.name)}`); return; }
+    TAB_MEM.set(String(m.matchId), 'lineups'); openRoute(`/match/${m.matchId}`);
+  };
   const dim = sel != null;
   const onScroll = (e) => { if (W > 0) { const i = Math.round(e.nativeEvent.contentOffset.x / W); if (i !== pg) { setPg(i); setSel(null); } } };
   const release = () => { pagerTouch.value = 0; };
@@ -182,7 +187,7 @@ export default function HitChart({ C, pages, line, under, statLabel, openRoute, 
                           const m = p.games[i] || null;
                           const on = sel === `${pi}:${i}`;
                           return (
-                            <Pressable key={i} onPress={() => (on ? goMatch(m) : setSel(`${pi}:${i}`))} disabled={!m} style={{ width: itemW, alignItems: 'center', gap: 3, opacity: dim && !on ? 0.28 : 1 }}>
+                            <Pressable key={i} onPress={() => (m && m.matchId ? goMatch(m) : setSel(`${pi}:${i}`))} disabled={!m} style={{ width: itemW, alignItems: 'center', gap: 3, opacity: dim && !on ? 0.28 : 1 }}>
                               {m && m.team ? <TeamCrest team={m.team} size={on ? 24 : 20} C={C} /> : null}
                               {m ? <Text numberOfLines={2} style={{ color: on ? C.ink : C.ink2, fontSize: 9.5, fontWeight: on ? '800' : '600', textAlign: 'center', lineHeight: 11 }}>vs {m.label || m.opp}</Text> : null}
                               {on && m && m.matchId ? <Text style={{ color: C.accent, fontSize: 9, fontWeight: '800', marginTop: 1 }}>Partita ›</Text> : null}

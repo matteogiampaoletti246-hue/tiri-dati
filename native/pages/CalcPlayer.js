@@ -642,11 +642,13 @@ function HitPanel({ C, player, vals, mins, key2, line, under, label, openRoute, 
   const extra = useCompGames(player, key2);
   const oppFix = useRecOpp(player, key2);
   const compPages = useCompPages(player, key2);
+  const [pidFm, setPidFm] = useState(null);
+  useEffect(() => { let on = true; resolvePid(player).then((x) => on && setPidFm(x || null)).catch(() => {}); return () => { on = false; }; }, [player && player.id]); // eslint-disable-line react-hooks/exhaustive-deps
   const pages = useMemo(() => hitPages(player, key2, vals, mins, comp, games, extra, oppFix, compPages), [player, key2, vals.join(','), mins.join(','), comp, games, extra, oppFix, compPages]); // eslint-disable-line react-hooks/exhaustive-deps
   const head = hitSel ? <View><Dropdown C={C} slim options={[{ value: '', label: 'Nessuna' }, ...HIT_OPTIONS]} value={hitSel.value} onChange={hitSel.onChange} placeholder="Nessuna" pillKey="label" labelKey="label" width={150} /></View> : null;
   return (
     <View>
-      <Panel ring C={C}><HitChart C={C} pages={pages} line={line} under={under} statLabel={label} openRoute={openRoute} headRight={head} /></Panel>
+      <Panel ring C={C}><HitChart C={C} pages={pages} line={line} under={under} statLabel={label} openRoute={openRoute} headRight={head} who={player ? { name: player.name, fm: pidFm } : null} /></Panel>
     </View>
   );
 }
