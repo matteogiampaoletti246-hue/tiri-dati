@@ -499,6 +499,7 @@ export async function dlDebug(koIso, hn, an, midForce) {
   const c = findCands(txt, Math.floor(koMs / 1000));
   out.cands = c.map((x) => ({ mid: x.mid, h: x.h, a: x.a, dt: x.dt, sh: +sim(hn, x.h).toFixed(2), sa: +sim(an, x.a).toFixed(2) })).slice(0, 12);
   out.mid = midForce || pick(c, hn, an);
+  { const i = out.mid ? txt.indexOf("~AA÷" + out.mid + "¬") : -1; if (i >= 0) { const e = txt.indexOf("~", i + 1); out.seg = txt.slice(i, e < 0 ? undefined : e); } } // record grezzo (cerca il campo del recupero annunciato)
   if (out.mid) {
     for (const [k, key] of [["dlie2", "lineup"], ["dplie", "predictedLineup"]]) {
       const o = await jget(GQL + k + "&eventId=" + out.mid, GQL_H, 6000);
