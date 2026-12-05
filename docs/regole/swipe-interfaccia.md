@@ -96,3 +96,6 @@ Testo completo delle regole fisse di quest'area (indice in CLAUDE.md). Valgono p
 - **Riquadri in evidenza** (Gol/Tiri/Tiri in porta): `Panel vivid` = interno liquid glass sfumato nel colore del banner squadra, contorno dello stesso colore ma vivo (`F2`).
 - **Formazioni**: campo centrato (segni con flex, non con percentuali); meta' casa allineata in alto nelle righe, meta' ospite in basso, cosi' bordi, centro e fronte sono simmetrici.
 - **Calcolatore**: il colore del giocatore (banner, bordo, pannelli) segue la competizione: nazionali = colore bandiera (`playerColor`), club = colore del club.
+
+## Tendina giocatore: mai rimasta aperta (05/12/2026, regola fissa)
+Lo stato della tendina giocatore (`data/playerSheet.js`) e' condiviso: cambiando pagina (sito: `SheetCloseGuard` in `App.jsx`; nativo: `openRoute`) o tornando da un background oltre 10 minuti si chiude con `closePlayer()`. Prima restava aperta sopra le partite aperte dopo.

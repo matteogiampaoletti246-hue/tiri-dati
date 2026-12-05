@@ -12,6 +12,7 @@ import { installBackSnaps } from '@/lib/carousel';
 import { installPrefetch } from '@/lib/prefetch';
 import ScrollToTop from '@/components/ScrollToTop';
 import PlayerSheetHost from '@/components/match/PlayerSheet';
+import { closePlayer } from '@/data/playerSheet';
 import PlayerPanelHost from '@/components/player/PlayerPanel';
 import { applyTheme, getTheme } from '@/lib/theme';
 import Guidelines from '@/pages/Guidelines';
@@ -55,6 +56,13 @@ function NavGuard() {
 // App nativa: dice all'app quale pagina e' appena stata disegnata (`route:<percorso>`), cosi' la rotella di caricamento sparisce nel momento giusto.
 // Doppio fotogramma = dopo il primo disegno; il timer copre il caso in cui la pagina fuori schermo non disegni.
 // il Calcolatore ricorda giocatore e valori finche' non si cambia zona dell'app (Home, Migliori giocatori, Migliori matchup)
+// la tendina giocatore e' stato condiviso: cambiando pagina si chiude, mai rimasta aperta sopra un'altra partita (05/12/2026)
+function SheetCloseGuard() {
+  const { pathname } = useLocation();
+  useEffect(() => { closePlayer(); }, [pathname]);
+  return null;
+}
+
 function CalcKeepGuard() {
   const { pathname } = useLocation();
   useEffect(() => { if (/^\/(migliori-giocatori|migliori-matchup|linee-guida)?$/.test(pathname)) resetCalcKeep(); }, [pathname]);
@@ -93,6 +101,7 @@ export default function App() {
       <NavGuard />
       <NativeSignal ready={ready} />
       <CalcKeepGuard />
+      <SheetCloseGuard />
       <ScrollToTop />
       <PlayerSheetHost />
       <PlayerPanelHost />

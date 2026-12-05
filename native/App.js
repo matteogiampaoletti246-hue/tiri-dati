@@ -1415,7 +1415,7 @@ function Screen({ onTheme, onReset, themePref }) {
       bgAt.current = 0;
       bootShared().catch(() => {}); // dati condivisi a meta' (file non arrivato all'avvio): si ricaricano al ritorno nell'app
       edgeOn.value = 0; setEpoch((n) => n + 1); // gesti ricreati: dopo il background un gesto fermo a meta' lasciava lo scroll vivo e i tasti morti
-      if (gap > 10 * 60 * 1000) { try { Image.clearMemoryCache(); } catch (e) { /* ignora */ } if (onReset) onReset(); }
+      if (gap > 10 * 60 * 1000) { closePlayer(); try { Image.clearMemoryCache(); } catch (e) { /* ignora */ } if (onReset) onReset(); }
     });
     const mw = AppState.addEventListener('memoryWarning', () => { if (justResumed()) return; /* l'avviso arriva al rientro (memoria presa dall'altra app, ora libera): svuotare ora faceva ricaricare tutti gli stemmi a tocco morto */ try { Image.clearMemoryCache(); } catch (e) { /* ignora */ } });
     return () => { sub.remove(); mw.remove(); };
@@ -1425,6 +1425,7 @@ function Screen({ onTheme, onReset, themePref }) {
     const path0 = route.split('?')[0];
     if (!nativeOf(path0)) return; // pagina senza versione nativa (mai usata dall'app)
     try { Keyboard.dismiss(); } catch (e) { /* ignora */ } // una pagina aperta da un campo in modifica (Calcolatore) non deve tenere la tastiera
+    closePlayer(); // aprire un'altra pagina chiude la tendina giocatore rimasta aperta (05/12/2026)
     const st = natStackRef.current;
     const TABI = (p) => TABS.findIndex(([, , x]) => x && String(p || '').startsWith(x));
     if (openRef.current && st.length === 1 && !natHiddenRef.current && isTabRoute(path0) && isTabRoute(st[0]) && st[0] !== path0 && !tsOn.value) { // voce del dock -> altra voce: carosello
