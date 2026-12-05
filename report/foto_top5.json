@@ -1,7 +1,9 @@
 {
- "giocatori_top5_senza_foto_fotmob": 9,
- "trovate": {},
- "chiamate_api_football": 4,
+ "giocatori_top5_senza_foto_fotmob": 24,
+ "trovate": {
+  "diretta": 15
+ },
+ "chiamate_api_football": 5,
  "senza_foto": [
   "Sevilla: ibrahima sow (1555045)",
   "Levante: manel usedo (2141152)",
@@ -13,5 +15,5 @@
   "Troyes: idrissa soukouna (2155239)",
   "Le Havre: bocar wade (2470057)"
  ],
- "nuove_totali": 0
+ "nuove_totali": 15
 }
