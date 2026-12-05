@@ -934,25 +934,6 @@ function xyPos(t, src) {
                 const rows = (t.s || []).map((p) => { const q = (src.s || []).find((x) => x[2] != null && samePerson(x[0], p[0])); return q ? [p[0], p[1] != null ? p[1] : q[1], q[2], q[3], p[4] || q[4], p[5] || q[5], p[6] || q[6], p[7] || q[7], p[8] != null ? p[8] : q[8]] : null; });
                 return rows.length === 11 && rows.every(Boolean) ? { ...t, f: t.f || src.f, s: rows } : null;
 }
-              // 27/11/2026: se nessuna fonte ha gli STESSI 11, si usa il modulo della fonte piu' vicina (almeno 7 giocatori uguali): chi coincide prende
-              // il suo posto, gli altri ufficiali prendono i posti rimasti liberi (di chi non gioca), nell'ordine del ruolo (portiere per primo).
-              function xyNear(t, src) {
-                if (!t || !src || xyNo(src) || (src.s || []).length !== 11) return null;
-                const free = (src.s || []).filter((x) => !(t.s || []).some((p) => samePerson(x[0], p[0])));
-                const same = (t.s || []).filter((p) => (src.s || []).some((x) => samePerson(x[0], p[0])));
-                if (same.length < 7) return null;
-                const gkFree = free.filter((x) => x[8] === 0 || x[2] === 0), outF = free.filter((x) => !(x[8] === 0 || x[2] === 0)).sort((a, b) => (a[2] - b[2]) || (a[3] - b[3]));
-                const rest = (t.s || []).filter((p) => !same.includes(p));
-                const restGk = rest.filter((p) => p[8] === 0), restO = rest.filter((p) => p[8] !== 0);
-                const slots = [...gkFree, ...outF];
-                const order = [...restGk, ...restO];
-                if (slots.length !== order.length) return null;
-                const rows = (t.s || []).map((p) => {
-                  const q = (src.s || []).find((x) => samePerson(x[0], p[0])) || slots[order.indexOf(p)];
-                  return q ? [p[0], p[1] != null ? p[1] : q[1], q[2], q[3], p[4], p[5] || ((src.s || []).find((x) => samePerson(x[0], p[0])) || [])[5], p[6], p[7] || ((src.s || []).find((x) => samePerson(x[0], p[0])) || [])[7], p[8] != null ? p[8] : q[8]] : null;
-                });
-                return rows.every(Boolean) ? { ...t, f: src.f, s: rows } : null;
-}
               
 async function fxAlt(id, q, env) {
   // anche con i nomi in mano si cercano gli id FotMob delle squadre: servono per collegare giocatori e foto
@@ -1044,17 +1025,37 @@ async function fxAlt(id, q, env) {
     const noXY = (t) => !t || (t.s || []).some((p) => p[2] == null);
     const full = (t) => !!(t && (t.s || []).length >= 11);
     const dl = await dlLineups(g2, stt, String(id), env).catch(() => null);
-    if (dl && dl.official && full(dl.h) && full(dl.a)) {
+    // luDl (05/12/2026): 0 = diretta non ha la partita, 1 = diretta c'e' ma non ha ancora la SUA formazione ufficiale con modulo e posti (probabile o solo elenco
+    // verticale), 2 = diretta ha l'ufficiale ruolo per ruolo. Con 1 l'app continua a chiedere ogni 5 s (anche dopo che un'altra fonte ha dato la formazione).
+    out.luDl = dl ? (dl.official && dl.h && dl.h.f && dl.a && dl.a.f ? 2 : 1) : 0;
+    const isOff = (x) => !!x && /^(standard|official|confirm)/i.test(String(x.ty || ""));
+    const dlOff = !!(dl && dl.official && full(dl.h) && full(dl.a));
+    if (dlOff) {
       [out.h, out.a] = await Promise.all([dlFill(dl.h, null, out.hi), dlFill(dl.a, null, out.ai)]);
       out.luSrc = "diretta"; out.ty = "standard";
     }
     if (!(full(out.h) && full(out.a)) || noXY(out.h) || noXY(out.a)) {
       const [aE, aP, aL, a3] = [{ hi: out.hi, ai: out.ai }, { hi: out.hi, ai: out.ai }, { hi: out.hi, ai: out.ai }, { hi: out.hi, ai: out.ai }];
       await Promise.all([espnLineups(aE, g2), pitchLineups(aP, id, env), lsLineups(aL, iso, !!(g2.started || g2.finished)), s365Lineups(a3, iso, hn, an, !!(g2.started || g2.finished))]);
-      const alt = aE.h ? aE : aP.h ? aP : aL.h ? aL : a3.h ? a3 : null;
-      if (alt && alt.h && alt.a) {
-        const keepNames = full(out.h) && full(out.a) && noXY(out.h);
-        if (!keepNames) { out.h = alt.h; out.a = alt.a; out.luSrc = alt.luSrc; out.ty = alt.ty || "standard"; }
+      const srcs = [aE, aP, aL, a3].filter((x) => x.h && x.a);
+      // REGOLA FISSA (05/12/2026): la prima fonte che pubblica l'ufficiale CON i posti in campo (ruolo per ruolo) vale subito; un elenco verticale (diretta senza modulo,
+      // LiveScore a soli nomi) non e' una formazione "messa bene": i ruoli non si indovinano mai, si prendono da una fonte che li ha davvero.
+      const withXY = srcs.find((x) => isOff(x) && !noXY(x.h) && !noXY(x.a));
+      if (dlOff) {
+        // diretta ufficiale in solo elenco: posti in campo dalla prima fonte ufficiale che li ha (stessi 11 = nomi e id di diretta, altrimenti vale quella fonte);
+        // senza nessuna fonte resta l'elenco, mai ruoli inventati
+        if (noXY(out.h) || noXY(out.a)) {
+          if (withXY) {
+            const H = xyPos(out.h, withXY.h), A = xyPos(out.a, withXY.a);
+            if (H && A) { out.h = H; out.a = A; } else { out.h = withXY.h; out.a = withXY.a; out.luSrc = withXY.luSrc; out.ty = withXY.ty || "standard"; }
+          }
+        }
+      } else {
+        const alt = withXY || srcs.find((x) => isOff(x)) || srcs[0] || null;
+        if (alt && alt.h && alt.a) {
+          const keepNames = full(out.h) && full(out.a) && noXY(out.h);
+          if (!keepNames) { out.h = alt.h; out.a = alt.a; out.luSrc = alt.luSrc; out.ty = alt.ty || "standard"; }
+        }
       }
     }
     // formazione PROBABILE di diretta.it davanti a ogni altra probabile (ESPN/PitchAPI/LiveScore/ultima), come nel percorso FotMob; cede solo a una
@@ -1081,12 +1082,11 @@ async function fxAlt(id, q, env) {
       if ((lh || la) && full(out.h) && full(out.a) && (!out.ty || out.ty === "unavailable")) { out.ty = "lastStarting11"; out.luSrc = "ultima"; }
     }
     // 2/12/2026 (Brentford-Arsenal: formazioni sparite): diretta da' l'ufficiale SENZA posti in campo (modulo e coordinate nulli) e l'app non la mostrava.
-    // Come nel percorso FotMob: posti dalla probabile di diretta o dall'ultima formazione dell'archivio (stessi 11, o almeno 7 uguali); altrimenti elenco (l:1).
-    if (full(out.h) && full(out.a) && (xyNo(out.h) || xyNo(out.a)) && !g2.started && !g2.finished) {
-      const fmId2 = q.fm || ((await giorniFind(id).catch(() => null)) || {}).fm;
-      const [lh, la] = await Promise.all([archLastXI(fmId2, out.hi, iso, env).catch(() => null), archLastXI(fmId2, out.ai, iso, env).catch(() => null)]);
-      const H = xyPos(out.h, dl && dl.ph) || xyPos(out.h, lh) || xyNear(out.h, dl && dl.ph) || xyNear(out.h, lh);
-      const A = xyPos(out.a, dl && dl.pa) || xyPos(out.a, la) || xyNear(out.a, dl && dl.pa) || xyNear(out.a, la);
+    // 05/12/2026: i posti NON si indovinano piu' (niente "almeno 7 uguali", niente ultima formazione dell'archivio): solo i posti della probabile di diretta se sono
+    // gli STESSI 11 (dato vero), altrimenti elenco (l:1) finche' una fonte pubblica i ruoli ruolo per ruolo; l'app continua a chiedere.
+    if (full(out.h) && full(out.a) && (xyNo(out.h) || xyNo(out.a)) && !g2.finished) {
+      const H = xyNo(out.h) ? xyPos(out.h, dl && dl.ph) : out.h;
+      const A = xyNo(out.a) ? xyPos(out.a, dl && dl.pa) : out.a;
       if (H && A) { out.h = H; out.a = A; }
       else { [out.h, out.a] = await Promise.all([rosaMark(out.h, out.hi), rosaMark(out.a, out.ai)]); out.luList = 1; out.h = { ...out.h, l: 1 }; out.a = { ...out.a, l: 1 }; }
     }
@@ -1727,6 +1727,7 @@ export default {
           const needAlt = noXY(out.h) || noXY(out.a) || (!fmOfficial && !g2.started);
           const altP = needAlt ? (async () => { const [aE, aP, aL] = [mkAlt(), mkAlt(), mkAlt()]; await Promise.all([espnLineups(aE, g2), pitchLineups(aP, id, env), lsLineups(aL, g2.matchTimeUTCDate || stt.utcTime, !!(g2.started || g2.finished))]); return aE.h ? aE : aP.h ? aP : aL.h ? aL : mkAlt(); })() : null;
           const dl = await dlLineups(g2, stt, id, env);
+          out.luDl = dl ? (dl.official && dl.h && dl.h.f && dl.a && dl.a.f ? 2 : 1) : 0; // vedi fxAlt
           let dlDone = false;
           if (dl && dl.official && !fmReady) { // ufficiale: vale la prima fonte che la mostra; FotMob con i posti in campo gia' completa resta com'e'
             [out.h, out.a] = await Promise.all([dlFill(dl.h, fm0.h, out.hi), dlFill(dl.a, fm0.a, out.ai)]);
@@ -1739,26 +1740,7 @@ export default {
                 const rows = (t.s || []).map((p) => { const q = (src.s || []).find((x) => x[2] != null && samePerson(x[0], p[0])); return q ? [p[0], p[1] != null ? p[1] : q[1], q[2], q[3], p[4] || q[4], p[5] || q[5], p[6] || q[6], p[7] || q[7], p[8] != null ? p[8] : q[8]] : null; });
                 return rows.length === 11 && rows.every(Boolean) ? { ...t, f: t.f || src.f, s: rows } : null;
               };
-              // 27/11/2026: se nessuna fonte ha gli STESSI 11, si usa il modulo della fonte piu' vicina (almeno 7 giocatori uguali): chi coincide prende
-              // il suo posto, gli altri ufficiali prendono i posti rimasti liberi (di chi non gioca), nell'ordine del ruolo (portiere per primo).
-              const near = (t, src) => {
-                if (!t || !src || noXY(src) || (src.s || []).length !== 11) return null;
-                const free = (src.s || []).filter((x) => !(t.s || []).some((p) => samePerson(x[0], p[0])));
-                const same = (t.s || []).filter((p) => (src.s || []).some((x) => samePerson(x[0], p[0])));
-                if (same.length < 7) return null;
-                const gkFree = free.filter((x) => x[8] === 0 || x[2] === 0), outF = free.filter((x) => !(x[8] === 0 || x[2] === 0)).sort((a, b) => (a[2] - b[2]) || (a[3] - b[3]));
-                const rest = (t.s || []).filter((p) => !same.includes(p));
-                const restGk = rest.filter((p) => p[8] === 0), restO = rest.filter((p) => p[8] !== 0);
-                const slots = [...gkFree, ...outF];
-                const order = [...restGk, ...restO];
-                if (slots.length !== order.length) return null;
-                const rows = (t.s || []).map((p) => {
-                  const q = (src.s || []).find((x) => samePerson(x[0], p[0])) || slots[order.indexOf(p)];
-                  return q ? [p[0], p[1] != null ? p[1] : q[1], q[2], q[3], p[4], p[5] || ((src.s || []).find((x) => samePerson(x[0], p[0])) || [])[5], p[6], p[7] || ((src.s || []).find((x) => samePerson(x[0], p[0])) || [])[7], p[8] != null ? p[8] : q[8]] : null;
-                });
-                return rows.every(Boolean) ? { ...t, f: src.f, s: rows } : null;
-              };
-              const H = pos(out.h, dl.ph) || pos(out.h, fm0.h) || pos(out.h, alt && alt.h) || near(out.h, dl.ph) || near(out.h, fm0.h) || near(out.h, alt && alt.h), A = pos(out.a, dl.pa) || pos(out.a, fm0.a) || pos(out.a, alt && alt.a) || near(out.a, dl.pa) || near(out.a, fm0.a) || near(out.a, alt && alt.a);
+              const H = pos(out.h, dl.ph) || pos(out.h, fm0.h) || pos(out.h, alt && alt.h) , A = pos(out.a, dl.pa) || pos(out.a, fm0.a) || pos(out.a, alt && alt.a);
               if (H && A) { out.h = H; out.a = A; }
               else { [out.h, out.a] = await Promise.all([rosaMark(out.h, out.hi), rosaMark(out.a, out.ai)]); out.luList = 1; }
             }

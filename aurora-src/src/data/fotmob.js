@@ -396,6 +396,7 @@ export function applyFm(m, d, playerLookup) {
   if (d.stad && !m.stadium) m.stadium = d.stad;
   m.lineupType = d.ty || null;
   m.lineupList = !!d.luList; // ufficiale in solo elenco (senza posti in campo): si continua ad aggiornare finche' arrivano
+  m.lineupDlPend = d.luDl === 1; // diretta c'e' ma non ha ancora la sua formazione ruolo per ruolo: si continua a chiedere (regola 05/12/2026)
   renameEvents(m);
   m.detail = true;
   m.fm = true;

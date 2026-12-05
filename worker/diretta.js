@@ -237,9 +237,12 @@ export async function dlLineups(g2, stt, fmId, env) {
     if (!rec && kv) { try { rec = await kv.get(key, "json"); } catch (e) { rec = null; } }
     const out = (r) => (r && r.h && r.a ? { official: !!r.c, h: r.h, a: r.a, ph: r.ph, pa: r.pa } : null);
     // ufficiale in solo elenco: si continua a rileggere finche' diretta non mette il modulo
-    if (rec && (rec.k || (rec.c && !started && rec.h && rec.h.f))) { memSet(MEM, fmId, { t: (memo && memo.t) || now, d: memo && memo.d, rec }); return out(rec); }
+    // 05/12/2026 (regola utente): anche dopo il fischio si continua a rileggere finche' la formazione di diretta e' solo un elenco verticale (senza modulo e posti):
+    // appena arriva ruolo per ruolo vale quella (con i voti live). Pre-partita ogni 5 s, a partita in corso ogni 15 s.
+    const listOnly = !!(rec && rec.c && rec.h && !rec.h.f);
+    if (rec && ((rec.k && !listOnly) || (rec.c && !started && rec.h && rec.h.f))) { memSet(MEM, fmId, { t: (memo && memo.t) || now, d: memo && memo.d, rec }); return out(rec); }
     // oltre 1h26: ogni 2 ore; dentro la finestra: ogni 5 secondi; al fischio: una lettura nuova
-    const ttl = started ? 0 : to > DL_WINDOW_MS ? EARLY_MS : BEAT_MS;
+    const ttl = started ? (listOnly ? 15000 : 0) : to > DL_WINDOW_MS ? EARLY_MS : BEAT_MS;
     // lettura fallita (null): si riprova dopo al massimo 2 minuti, non dopo 2 ore (22/11/2026)
     if (memo && memo.d !== undefined && now - memo.t < (memo.d ? ttl : Math.min(ttl, 120000))) return memo.d;
     const hn = g2.homeTeam && g2.homeTeam.name, an = g2.awayTeam && g2.awayTeam.name;
