@@ -1,7 +1,7 @@
 {
- "updated_at": "2026-12-05T18:58:53Z",
- "giocatori": 7039,
- "letti_fotmob": 5779,
+ "updated_at": "2026-12-05T22:16:01Z",
+ "giocatori": 7043,
+ "letti_fotmob": 5783,
  "squadre": 308,
  "prossime_fotmob": 0,
  "livescore": {
@@ -11,15 +11,15 @@
  "solo_fotmob": {
   "inj": 388,
   "sus": 11,
-  "abs": 1383,
-  "rientrati": 2,
+  "abs": 1397,
+  "rientrati": 0,
   "dubbi": 0
  },
  "completo": {
-  "inj": 452,
+  "inj": 448,
   "sus": 20,
-  "abs": 299,
-  "rientrati": 40,
+  "abs": 302,
+  "rientrati": 42,
   "dubbi": 2
  },
  "kv_scritto": true,
