@@ -607,7 +607,7 @@ function scoreboard(j, lg) {
     const c = (e.competitions || [{}])[0], t = e.status && e.status.type || {};
     const cp = (c.competitors || []).reduce((a, x) => { a[x.homeAway] = x; return a; }, {});
     return {
-      lg, id: e.id, d: e.date, st: t.state, nm: t.name, det: t.shortDetail, clk: e.status && e.status.displayClock,
+      lg, id: e.id, d: e.date, st: (t.name === "STATUS_DELAYED" && !(e.status && e.status.clock > 0)) ? "pre" : t.state, nm: t.name, det: t.shortDetail, clk: e.status && e.status.displayClock,
       hl: cp.home && cp.home.team && cp.home.team.logo, al: cp.away && cp.away.team && cp.away.team.logo,
       h: cp.home && cp.home.team && cp.home.team.displayName, a: cp.away && cp.away.team && cp.away.team.displayName,
       sh: cp.home && cp.home.score, sa: cp.away && cp.away.score,
@@ -973,7 +973,7 @@ async function fxAlt(id, q, env) {
   if (em && em.ev) {
     const c = ((em.ev.competitions || [])[0] || {}).competitors || [], H = c.find((x) => x.homeAway === "home"), A = c.find((x) => x.homeAway === "away");
     const ty = (em.ev.status && em.ev.status.type) || {};
-    const live = ty.state === "in", fin = ty.state === "post" && ty.completed !== false, h = parseInt(H && H.score, 10), a = parseInt(A && A.score, 10);
+    const live = ty.state === "in" && !(ty.name === "STATUS_DELAYED" && !((em.ev.status || {}).clock > 0)), fin = ty.state === "post" && ty.completed !== false, h = parseInt(H && H.score, 10), a = parseInt(A && A.score, 10);
     if (live || fin) {
       if (!out.st) { out.st = true; out.started = true; out.src = "espn"; }
       if (fin && !out.fin) { out.fin = true; out.clk = "FT"; }
