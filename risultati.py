@@ -111,6 +111,8 @@ def fallback_day(d, old):
             a, b = _sim(r[5], x.get("h")), _sim(r[6], x.get("a"))
             if a >= 0.6 and b >= 0.6 and (best is None or a + b > best[0]):
                 best = (a + b, x)
+        if best and r[8] == "f" and best[1].get("s") and not best[1].get("f") and best[0] >= 9.0:
+            r[8], r[7] = "l", best[1].get("sc") or None  # segnata finita per errore (partita iniziata in ritardo e abbinata a un'altra): la fonte la da' in corso
         if best and r[8] in ("n", "l"):
             x = best[1]
             if x.get("f") and x.get("sc"):

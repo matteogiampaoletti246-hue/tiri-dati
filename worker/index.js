@@ -677,7 +677,7 @@ async function fbDayList(dt) {
     G.forEach((r) => {
       if (used.has(r[0])) return;
       const t1 = Date.parse(r[2]);
-      if (!Number.isFinite(t1) || Math.abs(t1 - x.ts * 1000) > 5400000) return;
+      if (!Number.isFinite(t1) || Math.abs(t1 - x.ts * 1000) > 14400000) return; // fino a 4 ore: partite iniziate in ritardo (Man United-Coventry 05/12/2026: 95 minuti) si abbinano alla loro riga, non a un'altra partita allo stesso minuto
       const a = dlSim(x.h, r[5]), b = dlSim(x.a, r[6]);
       if (a >= 0.6 && b >= 0.6 && a + b > bs) { bs = a + b; g = r; }
     });
