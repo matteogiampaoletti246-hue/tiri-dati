@@ -503,6 +503,7 @@ export async function dlDebug(koIso, hn, an, midForce) {
   out.mid = midForce || pick(c, hn, an);
   out.live = txt.split("~AA÷").slice(1).filter((x) => x.includes("¬AB÷2¬")).map((x) => { const g = (k) => { const m = x.split("~")[0].match(new RegExp("¬" + k + "÷([^¬]*)")); return m ? m[1] : ""; }; return { mid: x.slice(0, x.indexOf("¬")), h: g("AE"), a: g("AF"), ac: g("AC"), bx: g("BX"), ao: g("AO"), min: Math.floor((Date.now() / 1000 - Number(g("AO"))) / 60) }; }).slice(0, 40);
   { const i = out.mid ? txt.indexOf("~AA÷" + out.mid + "¬") : -1; if (i >= 0) { const e = txt.indexOf("~", i + 1); out.seg = txt.slice(i, e < 0 ? undefined : e); } } // record grezzo (cerca il campo del recupero annunciato)
+  if (out.mid && globalThis.__rawNames) { out.raw = {}; for (const n of globalThis.__rawNames) { try { const r = await fetch(FEED + n + out.mid, { headers: FEED_H }); const t = r.ok ? await r.text() : ""; out.raw[n] = r.status + ":" + t.length + ":" + t.slice(0, 700); } catch (e) { out.raw[n] = "err"; } } }
   if (out.mid) {
     try { const r = await fetch(FEED + "df_sui_1_" + out.mid, { headers: FEED_H }); const t = r.ok ? await r.text() : ""; out.suiLen = t.length; out.sui = t.replace(/¬(IM|IU|IR)÷[^¬]*/g, "").slice(0, 3500); } catch (e) { out.suiErr = String(e).slice(0, 80); }
     for (const [k, key] of [["dlie2", "lineup"], ["dplie", "predictedLineup"]]) {
