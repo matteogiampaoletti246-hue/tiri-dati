@@ -126,7 +126,7 @@ def fallback_day(d, old):
 def fix_times(first=-2, last=10):
     """Orari sbagliati (05/12/2026): con FotMob giu' restano gli orari del calendario archiviato (segnaposto 00:00, ora locale scritta come UTC,
     giorno scorso). Per le righe NON iniziate si prende l'orario di diretta.it (worker `/f`, stesso orario di ESPN) se differisce di almeno 90
-    minuti o cade in un altro giorno (ora di Roma); la riga passa nel file del giorno giusto. Mai per partite iniziate/finite."""
+    minuti o cade in un altro giorno (ora di Roma); la riga passa nel file del giorno giusto. Finite: solo se finite anche nella fonte; mai per le live."""
     today = datetime.datetime.now(ROME).date()
     ds = [today + datetime.timedelta(days=i) for i in range(first, last + 1)]
     files = {}
@@ -155,12 +155,14 @@ def fix_times(first=-2, last=10):
             r = list(r)
             t0 = iso_ts(r[2])
             best = None
-            if r[8] == "n" and t0 is not None:
+            if r[8] in ("n", "f") and t0 is not None:
                 for x in fb:
                     t1 = iso_ts(x["t"])
                     if t1 is None or abs(t1 - t0) > 40 * 3600:
                         continue
                     a, b = _sim(r[5], x.get("h")), _sim(r[6], x.get("a"))
+                    if r[8] == "f" and not x.get("f"):
+                        continue  # finita: si corregge solo con una partita finita anche nella fonte
                     if a >= 0.7 and b >= 0.7 and (best is None or a + b > best[0]):
                         best = (a + b, x)
             if best:
