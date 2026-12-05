@@ -1,0 +1,115 @@
+catalogo LiveScore: 639 campionati in 102 paesi
+crawl: 639 campionati LiveScore, 2156 stemmi
+NO Albania/Kategoria Superiore
+OK algeria/ligue-1: 12 squadre, 369 giocatori
+OK argentina/primera-division-2024: 10 squadre, 359 giocatori
+NO Argentina/Primera B Nacional
+OK argentina/primera-division-2023: 15 squadre, 559 giocatori
+NO Armenia/Premier League
+OK australia/a-league-22-23: 12 squadre, 369 giocatori
+OK austria/bundesliga-23-24: 12 squadre, 349 giocatori
+OK azerbaijan/premier-league: 10 squadre, 294 giocatori
+NO Belarus/Premier League
+OK belgium/belgian-pro-league: 10 squadre, 325 giocatori
+OK belgium/challenger-pro-league: 12 squadre, 403 giocatori
+OK belgium/cup: 12 squadre, 384 giocatori
+NO Bolivia/Primera Division
+NO Bosnia-Herzegovina/Premier League
+OK brazil/serie-a: 20 squadre, 832 giocatori
+OK brazil/serie-b: 14 squadre, 564 giocatori
+OK bulgaria/parva-liga: 10 squadre, 285 giocatori
+NO Canada/Premier League
+OK chile/primera-division: 16 squadre, 547 giocatori
+OK china/super-league: 15 squadre, 587 giocatori
+OK colombia/primera-a-clausura-2023: 11 squadre, 382 giocatori
+OK italy/serie-a: 10 squadre, 303 giocatori
+OK italy/serie-b: 14 squadre, 450 giocatori
+OK italy/serie-c: 33 squadre, 1143 giocatori
+OK italy/serie-a-2020-2021: 14 squadre, 431 giocatori
+OK england/premier-league: 17 squadre, 468 giocatori
+OK england/championship: 22 squadre, 640 giocatori
+OK england/league-1: 24 squadre, 712 giocatori
+OK england/league-2: 24 squadre, 728 giocatori
+OK england/fa-cup: 29 squadre, 873 giocatori
+OK england/national-league: 19 squadre, 616 giocatori
+OK spain/laliga: 14 squadre, 367 giocatori
+OK spain/laliga-2: 14 squadre, 434 giocatori
+OK spain/copa-del-rey: 19 squadre, 540 giocatori
+OK germany/bundesliga: 15 squadre, 457 giocatori
+OK germany/2-bundesliga: 14 squadre, 436 giocatori
+OK germany/3-liga: 16 squadre, 515 giocatori
+OK germany/2-bundesliga-23-24: 18 squadre, 565 giocatori
+OK france/ligue-1: 15 squadre, 431 giocatori
+OK france/ligue-2: 17 squadre, 508 giocatori
+OK portugal/primeira-liga-2022-2023: 15 squadre, 451 giocatori
+OK portugal/segunda-liga: 11 squadre, 344 giocatori
+OK portugal/portugal-cup: 20 squadre, 638 giocatori
+OK netherlands/eredivisie: 13 squadre, 407 giocatori
+OK netherlands/eerste-divisie: 18 squadre, 733 giocatori
+OK turkiye/super-lig: 10 squadre, 305 giocatori
+OK turkiye/1st-lig: 15 squadre, 685 giocatori
+OK scotland/premiership: 12 squadre, 354 giocatori
+OK scotland/championship: 10 squadre, 257 giocatori
+OK scotland/scottish-cup: 45 squadre, 1133 giocatori
+OK scotland/league-1: 9 squadre, 266 giocatori
+OK usa/major-league-soccer: 19 squadre, 581 giocatori
+OK usa/usl-cup: 24 squadre, 736 giocatori
+NO Mexico/Liga MX
+NO Mexico/Liga de Expansión MX
+NO Colombia/Primera B
+OK uruguay/primera-division-clausura: 10 squadre, 387 giocatori
+OK switzerland/super-league-2022-2023: 10 squadre, 322 giocatori
+OK switzerland/challenge-league-2023-2024: 10 squadre, 365 giocatori
+OK greece/super-league-26-27: 13 squadre, 432 giocatori
+OK greece/super-league-25-26: 10 squadre, 354 giocatori
+NO Russia/Premier League
+OK ukraine/premier-league: 9 squadre, 308 giocatori
+OK denmark/superliga-23-24: 12 squadre, 316 giocatori
+OK denmark/1-division: 11 squadre, 304 giocatori
+OK sweden/allsvenskan-2023: 16 squadre, 448 giocatori
+NO Sweden/Superettan
+OK norway/eliteserien-2024: 16 squadre, 443 giocatori
+OK poland/ekstraklasa: 13 squadre, 394 giocatori
+OK poland/i-liga: 12 squadre, 454 giocatori
+OK czech-republic/1st-league: 12 squadre, 415 giocatori
+NO Czechia/FNL
+NO Croatia/HNL
+NO Croatia/Croatian Cup
+NO Serbia/Super Liga
+NO Serbia/Kup Srbije
+OK romania/liga-1: 11 squadre, 388 giocatori
+OK romania/romanian-cup: 12 squadre, 390 giocatori
+NO Costa Rica/Primera Division
+OK cyprus/1-division: 11 squadre, 415 giocatori
+NO Ecuador/Serie A
+OK egypt/premier-league: 14 squadre, 504 giocatori
+NO El Salvador/Primera Division
+NO Estonia/Regular Season
+NO Faroe Islands/Premier League
+OK finland/veikkausliiga-2023: 13 squadre, 409 giocatori
+NO Georgia/Erovnuli Liga
+OK hungary/nb-i: 10 squadre, 346 giocatori
+NO Iceland/Besta deildin
+OK ireland/league-of-ireland-premier-division: 10 squadre, 334 giocatori
+NO Israel/Ligat ha'Al
+OK japan/j-league: 20 squadre, 716 giocatori
+NO Kazakhstan/Premier League
+NO Latvia/Virsliga
+OK lithuania/a-lyga-2023: 10 squadre, 350 giocatori
+NO Luxembourg/National Division
+NO North Macedonia/Prva Liga
+NO Moldova/National Division
+NO Montenegro/1. CFL
+OK northern-ireland/premiership: 12 squadre, 450 giocatori
+NO Panama/LPF
+NO Paraguay/Division Profesional
+NO Peru/Liga 1
+OK saudi-arabia/saudi-professional-league: 12 squadre, 413 giocatori
+OK slovakia/super-liga: 12 squadre, 408 giocatori
+NO Slovenia/Prva Liga
+NO Slovenia/Slovenia Cup
+OK republic-of-korea/k-league-1: 12 squadre, 468 giocatori
+NO Venezuela/Primera Division
+OK wales/cymru-premier: 16 squadre, 430 giocatori
+mappa: 244 campionati, 2104 squadre
+totale OK 74 NO 37
