@@ -291,10 +291,6 @@
    276
   ],
   [
-   "Ligat ha'Al",
-   269
-  ],
-  [
    "Swiss Cup",
    258
   ],
@@ -411,9 +407,9 @@
    1
   ]
  ],
- "hit_rate_con_stagione_passata": 7576,
- "hit_rate_sotto_5": 8907,
- "hit_rate_0_partite": 3614,
+ "hit_rate_con_stagione_passata": 7573,
+ "hit_rate_sotto_5": 8910,
+ "hit_rate_0_partite": 3617,
  "stagione_passata_non_scaricata": [],
  "kv_terze_parti": true,
  "trasferiti": 65,
