@@ -499,7 +499,7 @@ export async function dlDebug(koIso, hn, an, midForce) {
   const c = findCands(txt, Math.floor(koMs / 1000));
   out.cands = c.map((x) => ({ mid: x.mid, h: x.h, a: x.a, dt: x.dt, sh: +sim(hn, x.h).toFixed(2), sa: +sim(an, x.a).toFixed(2) })).slice(0, 12);
   out.mid = midForce || pick(c, hn, an);
-  out.live = txt.split("~AA÷").slice(1).filter((x) => x.includes("¬AB÷2¬")).map((x) => { const g = (k) => { const m = x.split("~")[0].match(new RegExp("¬" + k + "÷([^¬]*)")); return m ? m[1] : ""; }; return { h: g("AE"), a: g("AF"), ac: g("AC"), bx: g("BX"), ao: g("AO"), min: Math.floor((Date.now() / 1000 - Number(g("AO"))) / 60) }; }).slice(0, 40);
+  out.live = txt.split("~AA÷").slice(1).filter((x) => x.includes("¬AB÷2¬")).map((x) => { const g = (k) => { const m = x.split("~")[0].match(new RegExp("¬" + k + "÷([^¬]*)")); return m ? m[1] : ""; }; return { mid: x.slice(0, x.indexOf("¬")), h: g("AE"), a: g("AF"), ac: g("AC"), bx: g("BX"), ao: g("AO"), min: Math.floor((Date.now() / 1000 - Number(g("AO"))) / 60) }; }).slice(0, 40);
   { const i = out.mid ? txt.indexOf("~AA÷" + out.mid + "¬") : -1; if (i >= 0) { const e = txt.indexOf("~", i + 1); out.seg = txt.slice(i, e < 0 ? undefined : e); } } // record grezzo (cerca il campo del recupero annunciato)
   if (out.mid) {
     for (const [k, key] of [["dlie2", "lineup"], ["dplie", "predictedLineup"]]) {
