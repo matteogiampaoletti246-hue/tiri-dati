@@ -917,7 +917,10 @@ function fxArchMerge(o, A) {
   const hasRatings = (t) => !!(t && (t.s || []).some((p) => p && p[6] != null));
   // partita FINITA con statistiche per giocatore nell'archivio (id FotMob, tutte le voci): vince l'archivio anche se ESPN/diretta hanno una formazione completa,
   // altrimenti la tendina giocatore resta senza numeri (le fonti terze non hanno le statistiche di ogni giocatore con i nostri id) (05/12/2026)
-  const archPl = !!(A.pl && Object.keys(A.pl).length >= 11 && !A.luList);
+  // ...ma solo se l'archivio e' piu' ricco della fonte viva (una partita appena finita puo' avere nell'archivio un'istantanea parziale: pochi giocatori, poche voci)
+  const plRows = (x) => Object.keys(x || {}).reduce((n, k) => n + (x[k][3] || []).reduce((m, g) => m + (g[2] || []).length, 0), 0);
+  const archPl = !!(A.pl && Object.keys(A.pl).length >= 11 && !A.luList && plRows(A.pl) >= plRows(o.pl));
+  if (!archPl && A.pl && o.pl) { out.pl = { ...o.pl }; Object.keys(A.pl).forEach((k) => { if (!out.pl[k] || plRows({ x: [0, 0, 0, A.pl[k][3]] }) > plRows({ x: [0, 0, 0, out.pl[k][3]] })) out.pl[k] = A.pl[k]; }); }
   if (A.h && A.a && (archPl || !fxFull(o.h) || !fxFull(o.a) || !hasRatings(o.h) || !out.pl)) { out.h = A.h; out.a = A.a; out.luSrc = "archivio"; out.ty = "standard"; if (A.luList) out.luList = 1; if (A.pl) { out.pl = A.pl; out.plSrc = "archivio"; } }
   const nRows = (x) => (x && x.All ? x.All.reduce((n, g) => n + g[2].length, 0) : 0);
   if (A.stats && nRows(A.stats) > nRows(o.stats)) { out.stats = A.stats; out.stSrc = "archivio"; }
