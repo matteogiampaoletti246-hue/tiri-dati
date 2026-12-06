@@ -1429,9 +1429,11 @@ function espnShots(sm, out) {
     const lp = team ? [...(team.s || []), ...(team.b || [])].find((p) => p && samePerson(raw, p[0])) : null;
     const text = String(c.text || "").toLowerCase();
     const [x, y] = xy(pl.fieldPositionX, pl.fieldPositionY);
-    const [tipo, inPorta] = ESPN_TIRO[t];
+    let [tipo, inPorta] = ESPN_TIRO[t];
     let bx = null, by = null;
     if (tipo === "Blocked" && typeof pl.fieldPosition2X === "number" && typeof pl.fieldPosition2Y === "number") [bx, by] = xy(pl.fieldPosition2X, pl.fieldPosition2Y);
+    // ESPN chiama "blocked" anche la parata del portiere: se il punto d'arresto sta sulla linea di porta, dentro i pali (30,3-37,7 m), e' un tiro in porta parato (6/12/2026, Milan-Parma: diretta 1 in porta, ESPN 0)
+    if (tipo === "Blocked" && bx != null && by != null && bx >= 104 && by >= 29.8 && by <= 38.2) { tipo = "AttemptSaved"; inPorta = 1; bx = by = null; }
     // porta: posizione orizzontale vera (0-100 sulla larghezza del campo), altezza dal testo
     let gy = null, gz = null;
     if (tipo !== "Blocked" && !B && typeof pl.goalPositionY === "number") {

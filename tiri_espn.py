@@ -95,6 +95,9 @@ def tiri_partita(summ, m, nomi):
         bx = by = None
         if tipo == "Blocked" and isinstance(pl.get("fieldPosition2X"), (int, float)) and isinstance(pl.get("fieldPosition2Y"), (int, float)):
             bx, by = xy(pl["fieldPosition2X"], pl["fieldPosition2Y"])
+            # "blocked" ESPN con arresto sulla linea di porta dentro i pali = parata del portiere = tiro in porta (6/12/2026)
+            if bx >= 104 and 29.8 <= by <= 38.2:
+                tipo, inporta, bx, by = "AttemptSaved", 1, None, None
         mn = re.match(r"(\d+)'(?:\s*\+\s*(\d+))?", (c.get("time") or {}).get("displayValue") or "")
         minuto, extra = (int(mn.group(1)), int(mn.group(2)) if mn.group(2) else None) if mn else (0, None)
         testo = c.get("text") or ""
