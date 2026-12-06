@@ -1,23 +1,7 @@
 {
- "competizioni": {
-  "J. League 2026-2027": {
-   "partite_completate": 1,
-   "giocatori": 32,
-   "da_fare": 1
-  },
-  "LPF 2026": {
-   "partite_completate": 1,
-   "giocatori": 17,
-   "da_fare": 1
-  },
-  "K League 1 2026": {
-   "partite_completate": 3,
-   "giocatori": 81,
-   "da_fare": 3
-  }
- },
- "partite_completate": 5,
- "giocatori": 130,
+ "competizioni": {},
+ "partite_completate": 0,
+ "giocatori": 0,
  "senza_abbinamento": 0,
  "senza_formazioni_diretta": 0
 }

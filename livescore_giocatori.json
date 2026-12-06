@@ -6,62 +6,26 @@
    "da_fare": 1
   },
   "FA Cup 2026-2027": {
-   "partite_completate": 29,
-   "giocatori": 876,
-   "da_fare": 29
+   "partite_completate": 28,
+   "giocatori": 845,
+   "da_fare": 28
   },
   "Belgian Cup 2026-2027": {
-   "partite_completate": 14,
-   "giocatori": 392,
-   "da_fare": 14
-  },
-  "Turkish Cup 2026-2027": {
-   "partite_completate": 38,
-   "giocatori": 516,
-   "da_fare": 42
-  },
-  "Liga Portugal 2 2026-2027": {
-   "partite_completate": 88,
-   "giocatori": 2078,
-   "da_fare": 89
-  },
-  "Puchar Polski 2026-2027": {
-   "partite_completate": 41,
-   "giocatori": 701,
-   "da_fare": 41
-  },
-  "3. Liga 2026-2027": {
-   "partite_completate": 3,
-   "giocatori": 90,
-   "da_fare": 3
-  },
-  "Prva Liga 2026-2027": {
-   "partite_completate": 0,
-   "giocatori": 0,
-   "da_fare": 1
-  },
-  "Premier League 2026-2027": {
-   "partite_completate": 50,
-   "giocatori": 1506,
-   "da_fare": 51
-  },
-  "Croatian Cup 2026-2027": {
-   "partite_completate": 5,
-   "giocatori": 162,
-   "da_fare": 5
+   "partite_completate": 12,
+   "giocatori": 334,
+   "da_fare": 12
   }
  },
  "codici_it_visti": {
-  "4": 2921,
-  "5": 2921,
-  "36": 772,
-  "37": 71,
-  "38": 7,
-  "39": 15,
-  "43": 1317,
-  "44": 28,
-  "45": 40,
-  "63": 262
+  "4": 359,
+  "5": 359,
+  "36": 125,
+  "37": 8,
+  "38": 2,
+  "43": 141,
+  "44": 1,
+  "45": 3,
+  "63": 71
  },
- "partite_completate_in_questo_giro": 314
+ "partite_completate_in_questo_giro": 41
 }
