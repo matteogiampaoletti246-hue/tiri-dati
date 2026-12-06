@@ -8296,7 +8296,7 @@
     "competizioni": [
      "MLS 2026"
     ],
-    "motivo": "nessuna partita giocata nella stagione in corso"
+    "motivo": "partite giocate ma l'archivio non ha formazioni, minuti, classifiche giocatori ne' marcatori della squadra"
    },
    {
     "squadra": "Norway/England",
@@ -9265,7 +9265,7 @@
   "squadre": 3174,
   "prima": 2367,
   "dopo": 639,
-  "giocate_dopo": 559,
+  "giocate_dopo": 560,
   "elenco": [
    {
     "squadra": "1. BFK Frýdlant nad Ostravici",
@@ -12009,7 +12009,7 @@
      "MLS 2026"
     ],
     "motivo": [
-     "0 giocatori: FotMob non ha la rosa e nessuna partita giocata nella stagione in corso"
+     "0 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 0"
     ]
    },
    {
@@ -17544,8 +17544,8 @@
   "mancanti_dopo": []
  },
  "forma": {
-  "squadre_senza_forma_prima": 1973,
-  "squadre_senza_forma_dopo": 92,
+  "squadre_senza_forma_prima": 1972,
+  "squadre_senza_forma_dopo": 91,
   "motivo_dopo": "nessuna partita giocata nella stagione in corso: niente riquadro"
  }
 }
