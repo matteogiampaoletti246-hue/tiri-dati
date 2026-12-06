@@ -152,6 +152,13 @@ const split = (team, leagueKey, field, side) => {
   return { casa: e[side][1] ? e[side][1][0] : null, trasferta: e[side][2] ? e[side][2][0] : null };
 };
 
+// split casa / trasferta di una competizione da squadre_ex.json (coppe europee): [[totale,partite],[casa],[trasferta]] per fatti (0) e subiti (1)
+const splitEx = (team, compKey, field, side) => {
+  const e = RAW.squadreEx && RAW.squadreEx.lg && RAW.squadreEx.lg[compKey] && RAW.squadreEx.lg[compKey][team] && RAW.squadreEx.lg[compKey][team][field];
+  if (!e || !e[side]) return null;
+  return { casa: e[side][1] ? e[side][1][0] : null, trasferta: e[side][2] ? e[side][2][0] : null };
+};
+
 // Statistiche di una squadra per il calcolo, nel campionato scelto.
 export function teamShots(teamId, leagueId) {
   const team = teamById(teamId);
@@ -165,10 +172,13 @@ export function teamShots(teamId, leagueId) {
   const dom = domesticKey(name);
   const domCup = !!LD[leagueId].dom;
   const own = LD[leagueId].cup || domCup ? dom : leagueId;
-  const sTot = own ? split(name, own, 'sh', 0) : null;
-  const sSot = own ? split(name, own, 'st', 0) : null;
-  const aSplitTot = own ? split(name, own, 'sh', 1) : null;
-  const aSplitSot = own ? split(name, own, 'st', 1) : null;
+  // Casa / Trasferta della COMPETIZIONE scelta (06/12/2026, richiesta utente): in Champions / Europa League vengono dalle partite di coppa (squadre_ex.json,
+  // stesse partite delle medie); se la squadra non ha ancora partite in quel lato il riquadro non si mostra. Le altre competizioni restano come prima.
+  const cupSplit = CUPS.includes(leagueId);
+  const sTot = cupSplit ? splitEx(name, leagueId, 'total_shots', 0) : own ? split(name, own, 'sh', 0) : null;
+  const sSot = cupSplit ? splitEx(name, leagueId, 'ShotsOnTarget', 0) : own ? split(name, own, 'st', 0) : null;
+  const aSplitTot = cupSplit ? splitEx(name, leagueId, 'total_shots', 1) : own ? split(name, own, 'sh', 1) : null;
+  const aSplitSot = cupSplit ? splitEx(name, leagueId, 'ShotsOnTarget', 1) : own ? split(name, own, 'st', 1) : null;
   const cup = LD[leagueId].cup || domCup;
   // coppa nazionale: posizione e dimensione sono quelle del campionato della squadra (nella coppa le squadre hanno 1-3 partite)
   const rl = domCup && dom ? dom : leagueId;
