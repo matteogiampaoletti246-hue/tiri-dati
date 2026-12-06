@@ -1,33 +1,23 @@
 {
  "competizioni": {
-  "Belgian Cup 2026-2027": {
-   "partite_completate": 2,
-   "giocatori": 64,
-   "da_fare": 2
-  },
-  "First Professional League 2026-2027": {
+  "J. League 2026-2027": {
    "partite_completate": 1,
-   "giocatori": 27,
+   "giocatori": 32,
    "da_fare": 1
   },
-  "Liga de Primera 2026": {
+  "LPF 2026": {
    "partite_completate": 1,
-   "giocatori": 23,
+   "giocatori": 17,
    "da_fare": 1
   },
-  "Serie A 2026": {
-   "partite_completate": 2,
-   "giocatori": 44,
-   "da_fare": 2
-  },
-  "1. CFL 2026-2027": {
-   "partite_completate": 0,
-   "giocatori": 0,
-   "da_fare": 1
+  "K League 1 2026": {
+   "partite_completate": 3,
+   "giocatori": 81,
+   "da_fare": 3
   }
  },
- "partite_completate": 6,
- "giocatori": 158,
+ "partite_completate": 5,
+ "giocatori": 130,
  "senza_abbinamento": 0,
- "senza_formazioni_diretta": 1
+ "senza_formazioni_diretta": 0
 }
