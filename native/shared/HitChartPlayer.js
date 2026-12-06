@@ -8,7 +8,7 @@
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { View, Text, Pressable } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import Animated, { useSharedValue, useAnimatedStyle, useAnimatedScrollHandler, withTiming, withDelay, cancelAnimation, interpolateColor, Easing } from 'react-native-reanimated';
+import Animated, { useSharedValue, useAnimatedStyle, useAnimatedScrollHandler, withTiming, withDelay, cancelAnimation, runOnJS, interpolateColor, Easing } from 'react-native-reanimated';
 import { scoreColorSmooth } from '@/lib/calc';
 import { useInView } from './inView';
 import { TeamCrest, CompLogo } from './ui';
@@ -99,6 +99,49 @@ function RoundBtn({ sel, ring, onPress, C, children }) {
   );
 }
 
+// Lista orizzontale fatta a mano (ScrollView con larghezza esatta, colonne in posizione assoluta, solo quelle vicine sono montate):
+// la larghezza scorrevole e' sempre n * larghezza colonna, quindi la prima e l'ultima partita si raggiungono SEMPRE per intero.
+function ColList({ items, itemW, W, cw, scrollable, sx, snaps, renderCol, release }) {
+  const n = items.length;
+  const start = scrollable ? Math.max(0, cw - W) : 0; // la partita piu' recente sta a destra
+  const [first, setFirst] = useState(Math.floor(start / itemW));
+  const iw = useSharedValue(itemW);
+  const lastF = useSharedValue(Math.floor(start / itemW));
+  const ref = useRef(null);
+  useLayoutEffect(() => { iw.value = itemW; if (scrollable && ref.current) ref.current.scrollTo({ x: start, y: 0, animated: false }); sx.value = start; }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  const onScroll = useAnimatedScrollHandler((e) => {
+    sx.value = e.contentOffset.x;
+    const f = Math.floor(e.contentOffset.x / iw.value);
+    if (f !== lastF.value) { lastF.value = f; runOnJS(setFirst)(f); }
+  });
+  const a = Math.max(0, first - 5);
+  const b = Math.min(n, first + 13);
+  const left = scrollable ? 0 : Math.max(0, Math.floor((W - cw) / 2));
+  return (
+    <Animated.ScrollView
+      ref={ref}
+      horizontal
+      showsHorizontalScrollIndicator={false}
+      scrollEnabled={scrollable}
+      bounces={scrollable}
+      snapToOffsets={snaps}
+      decelerationRate="fast"
+      contentOffset={{ x: start, y: 0 }}
+      onScroll={onScroll}
+      scrollEventThrottle={16}
+      onTouchStart={() => { if (scrollable) { pagerTouch.value = Date.now(); innerPagerTouch.value = 1; } }}
+      onTouchEnd={() => { release(); innerPagerTouch.value = 0; }}
+      onTouchCancel={() => { release(); innerPagerTouch.value = 0; }}
+      onScrollEndDrag={release}
+      onMomentumScrollEnd={() => { innerPagerTouch.value = 0; release(); }}
+      style={{ overflow: 'hidden' }}
+      contentContainerStyle={{ width: scrollable ? cw : W, height: PLOT_H + 8 + LABEL_H }}
+    >
+      {items.slice(a, b).map((it, k) => <View key={it.k} style={{ position: 'absolute', left: left + (a + k) * itemW, top: 0, width: itemW }}>{renderCol(it, a + k)}</View>)}
+    </Animated.ScrollView>
+  );
+}
+
 export default function HitChartPlayer({ C, comps, line, under, statLabel, openRoute, who, teamColor, statKey }) {
   const [ci, setCi] = useState(0);
   const [cnt, setCnt] = useState(5); // 5..10 oppure 'all'
@@ -106,7 +149,6 @@ export default function HitChartPlayer({ C, comps, line, under, statLabel, openR
   const [sel, setSel] = useState(null);
   const [W, setW] = useState(0);
   const plotRef = useRef(null);
-  const listRef = useRef(null);
   const { vis, check } = useInView(plotRef, 0.5);
   const ci0 = Math.min(ci, comps.length - 1);
   const cur = comps[ci0];
@@ -149,14 +191,9 @@ export default function HitChartPlayer({ C, comps, line, under, statLabel, openR
   const cw = n * itemW;
   const scrollable = W > 0 && cw > W + 2;
   const sx = useSharedValue(0);
-  const onScroll = useAnimatedScrollHandler((e) => { sx.value = e.contentOffset.x; });
   const trackW = Math.max(40, W - 100); // barra tra le scritte Vecchie / Recenti
   const thumbW = scrollable ? Math.max(24, (W * trackW) / cw) : 0;
   const thumb = useAnimatedStyle(() => ({ transform: [{ translateX: scrollable ? Math.min(1, Math.max(0, sx.value / Math.max(1, cw - W))) * (trackW - thumbW) : 0 }] }), [scrollable, cw, W, thumbW, trackW]);
-  // la partita piu' recente sta a destra: a ogni nuova lista si va in fondo (prima del primo disegno visibile: le colonne partono da altezza 0)
-  useLayoutEffect(() => {
-    if (scrollable && listRef.current) listRef.current.scrollToOffset({ offset: Math.max(0, cw - W), animated: false });
-  }, [sig, scrollable, cw, W]); // eslint-disable-line react-hooks/exhaustive-deps
   const release = useCallback(() => { pagerTouch.value = 0; }, []);
 
   const goMatch = useCallback((m) => {
@@ -170,12 +207,11 @@ export default function HitChartPlayer({ C, comps, line, under, statLabel, openR
   const ticks = [];
   for (let t = 0; t <= max; t += step) ticks.push(t);
   const dim = sel != null;
-  const renderItem = useCallback(({ item, index }) => (
-    <Col it={item} i={index} n={n} go={vis} on={sel === item.k} dim={dim} dot={teamCol} itemW={itemW} barW={barW} max={max} mx={mx} ln={ln} lt={lt} hasLine={hasLine} under={!!under} C={C} onSel={onSel} onOpen={goMatch} />
+  const renderCol = useCallback((item, index) => (
+    <Col key={item.k} it={item} i={index} n={n} go={vis} on={sel === item.k} dim={dim} dot={teamCol} itemW={itemW} barW={barW} max={max} mx={mx} ln={ln} lt={lt} hasLine={hasLine} under={!!under} C={C} onSel={onSel} onOpen={goMatch} />
   ), [n, vis, sel, dim, teamCol, itemW, barW, max, hasLine, under, C, onSel, goMatch]); // eslint-disable-line react-hooks/exhaustive-deps
   // si ferma sempre allineata a una colonna, e la prima/ultima partita si vedono intere (mai tagliate a riposo)
   const snaps = useMemo(() => { if (!scrollable) return undefined; const o = []; for (let k = 0; k <= n - 7; k += 1) o.push(k * itemW); o.push(Math.max(0, cw - W)); return o; }, [scrollable, n, itemW, cw, W]);
-  const getLayout = useCallback((_, index) => ({ length: itemW, offset: itemW * index, index }), [itemW]);
 
   const pill = hasLine && n > 0 ? `${hits}/${n}` : null;
   // colore della pillola = voto dell'Hit rate sulla scala dei voti (100% = azzurro, come sopra 9,1; poi verde, giallo, arancio, rosso)
@@ -213,35 +249,7 @@ export default function HitChartPlayer({ C, comps, line, under, statLabel, openR
         <View ref={plotRef} collapsable={false} style={{ flex: 1, height: PLOT_H + 8 + LABEL_H }} onLayout={(e) => { setW(Math.round(e.nativeEvent.layout.width)); setTimeout(check, 80); }}>
           {ticks.map((t) => <TickLine key={t} v={t} mx={mx} C={C} />)}
           {W > 0 && n > 0 ? (
-            <Animated.FlatList
-              key={sig}
-              ref={listRef}
-              data={items}
-              keyExtractor={(x) => x.k}
-              renderItem={renderItem}
-              getItemLayout={getLayout}
-              horizontal
-              showsHorizontalScrollIndicator={false}
-              initialScrollIndex={scrollable ? Math.max(0, n - 7) : undefined}
-              snapToOffsets={snaps}
-              decelerationRate="fast"
-              onLayout={(e) => { const w = Math.round(e.nativeEvent.layout.width); if (w > 0 && w !== W) setW(w); }}
-              initialNumToRender={9}
-              maxToRenderPerBatch={6}
-              windowSize={5}
-              scrollEnabled={scrollable}
-              bounces={scrollable}
-              onScroll={onScroll}
-              scrollEventThrottle={16}
-              extraData={sel}
-              contentContainerStyle={{ flexGrow: 1, justifyContent: 'center' }}
-              onTouchStart={() => { if (scrollable) { pagerTouch.value = Date.now(); innerPagerTouch.value = 1; } }}
-              onTouchEnd={() => { release(); innerPagerTouch.value = 0; }}
-              onTouchCancel={() => { release(); innerPagerTouch.value = 0; }}
-              onScrollEndDrag={release}
-              onMomentumScrollEnd={() => { innerPagerTouch.value = 0; release(); }}
-              style={{ overflow: 'hidden' }}
-            />
+            <ColList key={sig} items={items} itemW={itemW} W={W} cw={cw} scrollable={scrollable} sx={sx} snaps={snaps} renderCol={renderCol} release={release} />
           ) : null}
           {hasLine ? (
             <>
