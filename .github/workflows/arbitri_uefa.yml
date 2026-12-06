@@ -21,6 +21,6 @@ jobs:
       - run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add arbitri_uefa.json
+          git add arbitri_uefa.json refcc.json
           git diff --staged --quiet || git commit -m "Arbitri UEFA"
           for i in 1 2 3 4 5; do git pull --rebase && git push && break; sleep $((i*4)); done

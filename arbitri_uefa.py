@@ -45,11 +45,27 @@ def person_name(p):
     return tr.get("EN") or p.get("name") or next(iter(tr.values()), "") or " ".join(x for x in (p.get("firstName"), p.get("lastName")) if x)
 
 
+CC = {}  # nome arbitro -> codice paese a 3 lettere letto dalla UEFA (06/12/2026: FotMob 401, `update_ref_cc.py` non legge piu' la nazionalita')
+
+
+def _cc_of(p):
+    for k in ("countryCode", "nationalityCode", "country", "nationality"):
+        v = p.get(k)
+        if isinstance(v, dict):
+            v = v.get("code") or v.get("countryCode") or v.get("id")
+        if isinstance(v, str) and re.fullmatch(r"[A-Z]{3}", v.strip()):
+            return v.strip()
+    return None
+
+
 def referee_of(m):
     for r in m.get("referees") or []:
         if str(r.get("role", "")).upper() == "REFEREE":
             n = person_name(r.get("person") or {}).strip()
             if n:
+                cc = _cc_of(r.get("person") or {}) or _cc_of(r)
+                if cc:
+                    CC[n] = cc
                 return n
     return None
 
@@ -128,6 +144,17 @@ def main():
         print("la UEFA non ha dato partite: file invariato")
         sys.exit(1)
     json.dump(out, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    # nazionalita' degli arbitri (refcc.json, la legge l'app): nomi nuovi o senza paese, mai sovrascritti se gia' noti
+    try:
+        rc = json.load(open("refcc.json", encoding="utf-8")) if os.path.exists("refcc.json") else {}
+        r = rc.setdefault("r", {})
+        add = {n: c for n, c in CC.items() if not r.get(n)}
+        if add:
+            r.update(add)
+            json.dump(rc, open("refcc.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+        print(f"nazionalita' arbitri dalla UEFA: {len(CC)} lette, {len(add)} nuove")
+    except Exception as ex:
+        print("refcc non aggiornato:", str(ex)[:100])
     print(f"{OUT}: {len(out)} arbitri su {seen} partite UEFA; senza abbinamento: {len(nomatch)}")
     for x in nomatch[:30]:
         print("  senza abbinamento:", x)
