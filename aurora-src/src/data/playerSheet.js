@@ -81,9 +81,19 @@ export function sameAbbr(ev, full) {
   const a = nk2(ev), b = nk2(full);
   if (!a || !b) return false;
   if (a === b) return true;
-  const m = a.match(/^([a-z]) (.+)$/);
-  if (m) return (' ' + b).endsWith(' ' + m[2]) && b[0] === m[1];
-  return (' ' + b).endsWith(' ' + a);
+  // iniziali ("S. Pontisso", "J. P. van Hecke", "E. J. Kroupi"): cognome in coda uguale e una delle iniziali = prima lettera del nome completo
+  const m = a.match(/^((?:[a-z] )+)(.+)$/);
+  if (m) return (' ' + b).endsWith(' ' + m[2]) && m[1].split(' ').includes(b[0]);
+  if ((' ' + b).endsWith(' ' + a)) return true;
+  const ta = a.split(' '), tb = b.split(' ');
+  // un solo nome ("Nico", "Alysson"): e' una parola del nome completo
+  if (ta.length === 1) return ta[0].length >= 3 && tb.includes(ta[0]);
+  if (tb.length < 2) return false;
+  // 07/12/2026: nome di battesimo accorciato dalla fonte ("Benja Dominguez" / "Benjamin Dominguez", "Li. Martinez" / "Lisandro Martinez"): stesso cognome
+  // (almeno una parola dopo il nome in comune) e nome che inizia allo stesso modo; senza questo il cambio (SubStrip) non compariva per alcuni giocatori.
+  if (!ta.slice(1).some((w) => w.length > 2 && tb.slice(1).includes(w))) return false;
+  const [x, y] = ta[0].length <= tb[0].length ? [ta[0], tb[0]] : [tb[0], ta[0]];
+  return x.length >= 2 && y.startsWith(x);
 }
 export function subPartner(match, roster, name) {
   const evs = (match && match.events) || [];
