@@ -155,6 +155,14 @@ Testo completo delle regole fisse di quest'area (indice in CLAUDE.md). Valgono p
 - **Partite scaricate troppo presto**: se FotMob non ha ancora minuti e tiri dei giocatori, `partite.py` (`incompleta`) riscarica la partita ai giri successivi (al massimo `MAX_RT` volte); senza, l'Hit Rate dei falli di quei giocatori perdeva la partita piu' recente.
 - Prova: "calcolatore: Nations League, falli e hit rate nazionale" in `preview.mjs` (Camavinga).
 
+## Hit Rate nella scheda giocatore (Affidabilita'): scelta partite, titolari, tasti competizione (07/12/2026, concept A, regola fissa)
+- SOLO nella pagina Affidabilita' del giocatore (`CalcPlayer` con `embedId`, grafico `native/shared/HitChartPlayer.js`); il Calcolatore usa sempre `HitChart.js`. Nessun calcolo cambia: `form.hitRate`, Hit Rate delle ultime 5 e pesi restano quelli di prima, il grafico e' solo la vista.
+- Partite: TUTTE le presenze della stagione in corso (titolare e subentrato, da 1'), dall'archivio per competizione (`useCompPages`, campo `all`: `v`, `min`, `st`, `date`, `matchId`, `game`); le stagioni passate entrano solo per arrivare a 5. Tasti 5-10 e "Stagione completa"; la piu' recente a destra, le altre scorrendo a sinistra (6 colonne intere + meta' della settima).
+- Interruttore "Solo da titolare" (spento = tutte; acceso = solo `st === true`). Con l'interruttore spento un pallino sullo stemma dell'avversario segna le partite da titolare (legenda "Titolare"); se nessuna partita ha il dato, l'interruttore e' spento e non agisce.
+- Pillola "x/N" in alto a destra: solo lettura, conta le colonne del grafico sopra la linea (sotto con "under") su quelle mostrate; niente "+".
+- Competizioni: tasti rotondi (niente piu' swipe tra competizioni). "Tutte" = due trofei sovrapposti, bordo nel colore della squadra del giocatore (`teamCol`); le altre = logo con bordo nel colore della competizione (il piu' chiaro dei due colori di `calcComp`).
+- Fluidita': lista virtualizzata (`Animated.FlatList`, `getItemLayout`), altezze fisse (niente salti), barra di avanzamento sul thread UI, la lista riparte (colonne che salgono) solo quando cambia una scelta, mai scorrendo. Scheletro `RichSk` (visibile dopo 150 ms) mentre arrivano i dati; senza dati per competizione (solo PitchAPI) resta il grafico di sempre.
+
 ## Hit Rate a colonne (nativo, concept B)
 - Calcolatore giocatore: al posto delle pillole "Tiri e minuti ultime 5" c'e' `HitChart` (`native/shared/HitChart.js`): una colonna per partita (la piu' vecchia a sinistra), verde se supera la linea (rossa se no; Under al contrario), linea dorata sull'asse y, numeri sull'asse e sopra le colonne, sotto "vs Avversario" con stemma.
 - Tocco su colonna o avversario: la colonna risalta, le altre si scuriscono; secondo tocco sull'avversario apre la partita sulla scheda Formazioni (`TAB_MEM` in `shared/tabMem.js`). Senza giocatore scelto restano le pillole manuali.
