@@ -260,16 +260,18 @@ def main():
             stk = f"{fm}|{sk}"
             tried = set(state.get(stk) or [])
             tried2 = set(state.get(stk + "|v2") or [])
+            tried3 = set(state.get(stk + "|v3") or [])   # v3: partite di diretta.it gia' scritte senza i giocatori senza id FotMob (id interno negativo), si rifanno una volta
             # partite gia' scritte da diretta.it solo con i minuti (senza tiri): si rifanno una volta con i tiri del worker
             def senza_tiri(mid):
                 e2 = kv.get(mid) or {}
                 return e2.get("px") == "diretta" and e2.get("p") and not any("total_shots" in v for v in e2["p"].values())
             todo = [r for r in rec if (not (kv.get(str(r[0])) or {}).get("p") and str(r[0]) not in tried)
-                    or (senza_tiri(str(r[0])) and str(r[0]) not in tried2)]
+                    or (senza_tiri(str(r[0])) and str(r[0]) not in tried2)
+                    or ((kv.get(str(r[0])) or {}).get("px") == "diretta" and str(r[0]) not in tried3)]
             if not todo:
                 continue
             teams = arch.get("teams") or {}
-            tidx = team_index(fm, sk, d, arch)
+            tidx = team_index(fm, sk, d, arch, neg=True)
             n_ok = n_pl = 0
             for r in todo:
                 if (time.time() - T0) / 60 > MAX_MIN:
@@ -279,11 +281,11 @@ def main():
                 hn, an = teams.get(str(r[2])) or "", teams.get(str(r[3])) or ""
                 seg = find_mid(ts, hn, an) if ts else None
                 if not seg:
-                    rep["senza_abbinamento"] += 1; tried.add(mid); tried2.add(mid); continue
+                    rep["senza_abbinamento"] += 1; tried.add(mid); tried2.add(mid); tried3.add(mid); continue
                 P = build(seg["AA"])
                 time.sleep(0.3)
                 if not P:
-                    rep["senza_formazioni_diretta"] += 1; tried.add(mid); tried2.add(mid); continue
+                    rep["senza_formazioni_diretta"] += 1; tried.add(mid); tried2.add(mid); tried3.add(mid); continue
                 m = d["m"].get(mid) or {}
                 hidx = {**tidx.get(str(r[2]), {}), **lineup_index(m.get("h") or {})}
                 aidx = {**tidx.get(str(r[3]), {}), **lineup_index(m.get("a") or {})}
@@ -316,8 +318,8 @@ def main():
                     if not m.get("h") or not m.get("a"):
                         kv[mid]["pn"] = pn
                     n_ok += 1; n_pl += len(out)
-                tried.add(mid); tried2.add(mid)
-            state[stk] = sorted(tried); state[stk + "|v2"] = sorted(tried2)
+                tried.add(mid); tried2.add(mid); tried3.add(mid)
+            state[stk] = sorted(tried); state[stk + "|v2"] = sorted(tried2); state[stk + "|v3"] = sorted(tried3)
             if n_ok and not kvstats.save([(fm, sk, kv)]):
                 print("scrittura KV fallita", fm, sk); sys.exit(1)
             if n_ok or todo:

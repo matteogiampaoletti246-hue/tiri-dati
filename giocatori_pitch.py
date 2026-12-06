@@ -93,13 +93,19 @@ def find_player(name, idx):
     return None
 
 
-def team_index(fm, sk, d, arch):
-    """id squadra FotMob -> {nome normalizzato: id FotMob}: da tutte le formazioni FotMob della stagione, dalle classifiche stagionali e dalla rosa (solo id FotMob veri)."""
+def team_index(fm, sk, d, arch, neg=False):
+    """id squadra FotMob -> {nome normalizzato: id FotMob}: da tutte le formazioni FotMob della stagione, dalle classifiche stagionali e dalla rosa (solo id FotMob veri).
+    Con neg=True i giocatori della rosa senza id FotMob (id negativo) entrano solo se il nome non ha gia' un id FotMob vero (mai al posto di un omonimo con id vero)."""
     out = {}
     def add(tid, name, pid):
-        if tid is None or pid is None or not name or int(pid) < 0:
+        if tid is None or pid is None or not name:
             return
-        out.setdefault(str(tid), {})[" ".join(norm(name))] = str(pid)
+        k = " ".join(norm(name))
+        if int(pid) < 0:
+            if neg:
+                out.setdefault(str(tid), {}).setdefault(k, str(pid))
+            return
+        out.setdefault(str(tid), {})[k] = str(pid)
     for m in (d.get("m") or {}).values():
         for side in ("h", "a"):
             sd = m.get(side) or {}
