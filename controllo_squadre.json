@@ -6487,7 +6487,7 @@
  "squadre_controllate": 1533,
  "rose": {
   "squadre": 3174,
-  "senza_rosa_prima": 2275,
+  "senza_rosa_prima": 2274,
   "senza_rosa_dopo": 345,
   "senza_rosa": [
    {
@@ -14093,19 +14093,6 @@
     ]
    },
    {
-    "squadra": "Boca Juniors/Gimnasia LP",
-    "id": "2",
-    "giocatori": 2,
-    "competizioni": [
-     "Liga Profesional 2026 - Clausura",
-     "Série B 2026",
-     "Copa do Brasil 2026"
-    ],
-    "motivo": [
-     "2 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 2"
-    ]
-   },
-   {
     "squadra": "Bourges Foot 18",
     "id": "293293",
     "giocatori": 2,
@@ -14464,6 +14451,19 @@
     "giocatori": 3,
     "competizioni": [
      "Slovak Cup 2026-2027"
+    ],
+    "motivo": [
+     "3 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 3"
+    ]
+   },
+   {
+    "squadra": "Boca Juniors/Gimnasia LP",
+    "id": "2",
+    "giocatori": 3,
+    "competizioni": [
+     "Liga Profesional 2026 - Clausura",
+     "Série B 2026",
+     "Copa do Brasil 2026"
     ],
     "motivo": [
      "3 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 3"
@@ -16331,10 +16331,10 @@
   "coppie_squadra_competizione": 12541,
   "con_frase_prima": 4689,
   "squadre_con_frase_prima": 2177,
-  "con_frase_e_dati_ora_visibili": 3189,
+  "con_frase_e_dati_ora_visibili": 3190,
   "con_frase_dopo": 0,
-  "competizioni_senza_dati_tolte_dalla_tendina": 6492,
-  "squadre_senza_scheda_giocatori": 4838,
+  "competizioni_senza_dati_tolte_dalla_tendina": 6491,
+  "squadre_senza_scheda_giocatori": 4837,
   "senza_scheda": [
    {
     "squadra": "Esperanca de Lagos",
