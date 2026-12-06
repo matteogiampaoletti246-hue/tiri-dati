@@ -41,6 +41,7 @@ import { mixHex, SedeButtonsN, Panel, PanelTitle, Segmented, FieldRow, NumInput,
 import Dropdown from '../shared/Dropdown';
 import FullPicker from '../shared/FullPicker';
 import HitChart from '../shared/HitChart';
+import HitChartPlayer, { RICH_H } from '../shared/HitChartPlayer';
 import PlayerSearch from '../shared/PlayerSearch';
 import StatIconN from '../shared/StatIconN';
 import ResultCard from '../shared/ResultCard';
@@ -481,7 +482,9 @@ function useCompPages(player, key2) {
             const inA = x.a && [...(x.a.st || []), ...(x.a.sb || [])].some((r) => String(r[0]) === String(pid));
             if (!inH && !inA) return;
             const oppId = inH ? aid : hid;
-            got.push({ date: String(f[4]), min: mn, v: Number(pl[field]) || 0, opp: se.teams[oppId] || String(oppId), oppId, matchId: `a-${fm}-${sk}-${mid}`, cur });
+            const isSt = [x.h, x.a].some((sd) => sd && (sd.st || []).some((r) => String(r[0]) === String(pid)));
+            const isSb = [x.h, x.a].some((sd) => sd && (sd.sb || []).some((r) => String(r[0]) === String(pid)));
+            got.push({ date: String(f[4]), min: mn, v: Number(pl[field]) || 0, opp: se.teams[oppId] || String(oppId), oppId, matchId: `a-${fm}-${sk}-${mid}`, cur, st: isSt ? true : isSb ? false : undefined });
           });
           if (got.length >= 5 && got.some((g) => g.cur)) break;
         }
@@ -490,13 +493,21 @@ function useCompPages(player, key2) {
         if (!top.some((g) => g.cur)) continue; // eslint-disable-line no-continue
         const lid = LID_BY_FM[fm];
         const meta = lid ? calcComp(lid) : null;
-        out.push({ key: `fm-${fm}`, fm, last: top[0].date, name: (meta && meta.name) || ent.n, logo: (meta && meta.logo) || `https://images.fotmob.com/image_resources/logo/leaguelogo/${logoFm(fm)}.png`, values: top.map((m) => m.v).reverse(), minutes: top.map((m) => m.min).reverse(), games: top.map((m) => gameOf(m)).reverse() });
+        // scheda giocatore (Affidabilita'): TUTTE le presenze della stagione in corso (piu' le passate solo per arrivare a 5), dalla piu' recente
+        const byDate = (a, b) => b.date.localeCompare(a.date);
+        const curAll = got.filter((g) => g.cur).sort(byDate);
+        const all = [...curAll, ...got.filter((g) => !g.cur).sort(byDate).slice(0, Math.max(0, 5 - curAll.length))].sort(byDate)
+          .map((g) => ({ v: g.v, min: g.min, st: g.st, date: g.date, matchId: g.matchId, game: gameOf(g) }));
+        const cc = meta && Array.isArray(meta.colors) ? meta.colors.slice(0, 2).filter((c) => /^#[0-9a-f]{6}$/i.test(c)) : [];
+        const lumOf = (h) => 0.299 * parseInt(h.slice(1, 3), 16) + 0.587 * parseInt(h.slice(3, 5), 16) + 0.114 * parseInt(h.slice(5, 7), 16);
+        const color = cc.length ? cc.reduce((a, b) => (lumOf(b) > lumOf(a) ? b : a)) : null; // il piu' chiaro dei due colori: si vede anche sul fondo scuro
+        out.push({ key: `fm-${fm}`, fm, last: top[0].date, all, color, name: (meta && meta.name) || ent.n, logo: (meta && meta.logo) || `https://images.fotmob.com/image_resources/logo/leaguelogo/${logoFm(fm)}.png`, values: top.map((m) => m.v).reverse(), minutes: top.map((m) => m.min).reverse(), games: top.map((m) => gameOf(m)).reverse() });
       }
       // ordine: campionato di club per primo, poi per partita piu' recente
       const dom = (hitProf(player) || {}).domFm;
       out.sort((a, b) => (a.fm === dom ? -1 : b.fm === dom ? 1 : b.last.localeCompare(a.last)));
       if (on) setPages(out);
-    })().catch(() => { if (on) setPages(null); });
+    })().catch(() => { if (on) setPages([]); });
     return () => { on = false; };
   }, [id, key2]); // eslint-disable-line react-hooks/exhaustive-deps
   return pages;
@@ -636,8 +647,30 @@ function hitPages(player, key2, vals, mins, comp, g, extra, oppFix, compPages) {
   return out;
 }
 
+// scheletro del grafico della scheda giocatore: stessa altezza del grafico vero (niente salti all'arrivo dei dati), visibile dopo 150 ms
+function RichSk({ C }) {
+  const [on, setOn] = useState(false);
+  useEffect(() => { const t = setTimeout(() => setOn(true), 150); return () => clearTimeout(t); }, []);
+  const hs = [70, 120, 90, 150, 100, 60];
+  return (
+    <View style={{ height: RICH_H, paddingHorizontal: 16, paddingTop: 16, opacity: on ? 1 : 0 }}>
+      <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', height: 30, marginBottom: 12 }}>
+        <View style={{ width: 150, height: 16, borderRadius: 8, backgroundColor: C.skBase }} />
+        <View style={{ width: 56, height: 30, borderRadius: 15, backgroundColor: C.skBase }} />
+      </View>
+      <View style={{ flexDirection: 'row', justifyContent: 'center', gap: 10, height: 46 }}>{[0, 1, 2, 3].map((i) => <View key={i} style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: C.skBase }} />)}</View>
+      <View style={{ height: 24 }} />
+      <View style={{ height: 264, flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-around', paddingLeft: 26 }}>
+        {hs.map((h, i) => <View key={i} style={{ width: 32, height: h, borderTopLeftRadius: 12, borderTopRightRadius: 12, borderBottomLeftRadius: 4, borderBottomRightRadius: 4, backgroundColor: C.skBase, marginBottom: 74 }} />)}
+      </View>
+      <View style={{ height: 11 }} />
+      <View style={{ flexDirection: 'row', gap: 6, height: 30, marginBottom: 14 }}>{[0, 1, 2, 3, 4, 5].map((i) => <View key={i} style={{ flex: 1, borderRadius: 15, backgroundColor: C.skBase }} />)}<View style={{ flex: 3.3, borderRadius: 15, backgroundColor: C.skBase }} /></View>
+    </View>
+  );
+}
+
 // Hit Rate a colonne al posto delle pillole: una colonna per partita (la piu' vecchia a sinistra), una pagina per competizione
-function HitPanel({ C, player, vals, mins, key2, line, under, label, openRoute, comp, hitSel }) {
+function HitPanel({ C, player, vals, mins, key2, line, under, label, openRoute, comp, hitSel, embedded, teamCol }) {
   const games = useHitGames(player, key2, vals, mins);
   const extra = useCompGames(player, key2);
   const oppFix = useRecOpp(player, key2);
@@ -646,9 +679,23 @@ function HitPanel({ C, player, vals, mins, key2, line, under, label, openRoute, 
   useEffect(() => { let on = true; resolvePid(player).then((x) => on && setPidFm(x || null)).catch(() => {}); return () => { on = false; }; }, [player && player.id]); // eslint-disable-line react-hooks/exhaustive-deps
   const pages = useMemo(() => hitPages(player, key2, vals, mins, comp, games, extra, oppFix, compPages), [player, key2, vals.join(','), mins.join(','), comp, games, extra, oppFix, compPages]); // eslint-disable-line react-hooks/exhaustive-deps
   const head = hitSel ? <View><Dropdown C={C} slim options={[{ value: '', label: 'Nessuna' }, ...HIT_OPTIONS]} value={hitSel.value} onChange={hitSel.onChange} placeholder="Nessuna" pillKey="label" labelKey="label" width={150} /></View> : null;
+  // scheda giocatore: grafico con scelta delle partite (5-10 / stagione completa), interruttore titolare e tasti rotondi delle competizioni.
+  // Il Calcolatore resta sul grafico di sempre; senza dati per competizione (solo PitchAPI) anche la scheda usa il grafico di sempre.
+  const rich = useMemo(() => {
+    if (!embedded || !compPages || !compPages.length) return null;
+    const cs = compPages.filter((p) => p.all && p.all.length);
+    if (!cs.length) return null;
+    const merged = cs.flatMap((p) => p.all).sort((a, b) => b.date.localeCompare(a.date));
+    return [{ key: 'tutte', name: 'Tutte le competizioni', logo: null, items: merged }, ...cs.map((p) => ({ key: p.key, name: p.name, logo: p.logo, color: p.color, items: p.all }))];
+  }, [embedded, compPages]);
+  if (embedded && compPages === null) return <View><Panel ring C={C}><RichSk C={C} /></Panel></View>;
   return (
     <View>
-      <Panel ring C={C}><HitChart C={C} pages={pages} line={line} under={under} statLabel={label} openRoute={openRoute} headRight={head} who={player ? { name: player.name, fm: pidFm } : null} /></Panel>
+      <Panel ring C={C}>
+        {rich
+          ? <HitChartPlayer C={C} comps={rich} line={line} under={under} statLabel={label} openRoute={openRoute} who={player ? { name: player.name, fm: pidFm } : null} teamColor={teamCol} statKey={key2} />
+          : <HitChart C={C} pages={pages} line={line} under={under} statLabel={label} openRoute={openRoute} headRight={head} who={player ? { name: player.name, fm: pidFm } : null} />}
+      </Panel>
     </View>
   );
 }
@@ -1128,7 +1175,7 @@ export default function CalcPlayer({ C, openRoute, embedId }) {
       <Gap />
       {fouls ? (
         <>
-          {player && parseDash(f.last5).length ? <HitPanel C={C} player={player} vals={parseDash(f.last5)} mins={parseDash(f.min5)} key2={form.stat === 'fs' ? 'fs' : 'fc'} line={parseNum(form.line)} under={form.lineType === 'under'} label={statTitle} openRoute={openRoute} comp={form.competizione} hitSel={{ value: f.hitRate, onChange: (v) => setF({ hitRate: v }) }} /> : <Last5 C={C} title={statTitle} shots={f.last5} minutes={f.min5} onShots={(v) => setF({ last5: v })} onMinutes={(v) => setF({ min5: v })} />}
+          {player && parseDash(f.last5).length ? <HitPanel C={C} player={player} vals={parseDash(f.last5)} mins={parseDash(f.min5)} key2={form.stat === 'fs' ? 'fs' : 'fc'} line={parseNum(form.line)} under={form.lineType === 'under'} label={statTitle} openRoute={openRoute} comp={form.competizione} hitSel={{ value: f.hitRate, onChange: (v) => setF({ hitRate: v }) }} embedded={!!embedId} teamCol={teamCol} /> : <Last5 C={C} title={statTitle} shots={f.last5} minutes={f.min5} onShots={(v) => setF({ last5: v })} onMinutes={(v) => setF({ min5: v })} />}
           {embedId ? null : <>
           <Gap />
           <SeasonPanel C={C} season={f.season} onChange={(k, patch) => setF({ season: { ...f.season, [k]: { ...f.season[k], ...patch } } })} rate90={result.rate90} label={form.stat === 'fc' ? 'Commessi' : 'Subiti'} player={player} comp={form.competizione} />
@@ -1143,7 +1190,7 @@ export default function CalcPlayer({ C, openRoute, embedId }) {
         </>
       ) : (
         <>
-          {player && parseDash(form.shots5).length ? <HitPanel C={C} player={player} vals={parseDash(form.shots5)} mins={parseDash(form.minutes5)} key2={form.tipoTiri === 'inPorta' ? 'sot' : 'shots'} line={parseNum(form.line)} under={form.lineType === 'under'} label={form.tipoTiri === 'inPorta' ? 'Tiri in porta' : 'Tiri'} openRoute={openRoute} comp={form.competizione} hitSel={{ value: form.hitRate, onChange: (v) => set('hitRate', v) }} /> : <Last5 C={C} title="Tiri" shots={form.shots5} minutes={form.minutes5} onShots={(v) => set('shots5', v)} onMinutes={(v) => set('minutes5', v)} />}
+          {player && parseDash(form.shots5).length ? <HitPanel C={C} player={player} vals={parseDash(form.shots5)} mins={parseDash(form.minutes5)} key2={form.tipoTiri === 'inPorta' ? 'sot' : 'shots'} line={parseNum(form.line)} under={form.lineType === 'under'} label={form.tipoTiri === 'inPorta' ? 'Tiri in porta' : 'Tiri'} openRoute={openRoute} comp={form.competizione} hitSel={{ value: form.hitRate, onChange: (v) => set('hitRate', v) }} embedded={!!embedId} teamCol={teamCol} /> : <Last5 C={C} title="Tiri" shots={form.shots5} minutes={form.minutes5} onShots={(v) => set('shots5', v)} onMinutes={(v) => set('minutes5', v)} />}
           {embedId ? null : <>
           <Gap />
           <SeasonPanel C={C} season={form.season} onChange={setSeason} rate90={result.rate90} label="Tiri" player={player} comp={form.competizione} />

@@ -1,0 +1,275 @@
+// Hit rate della scheda giocatore (pagina Affidabilita', concept A, 07/12/2026). Solo li': il Calcolatore usa sempre `HitChart.js`.
+// - Quante partite: 5-10 oppure "Stagione completa"; interruttore "Solo titolare" (spento = tutte le partite giocate, un pallino sullo stemma segna le titolari).
+// - Competizioni: tasti rotondi (Tutte = due trofei, bordo del colore della squadra; le altre col logo e il bordo del colore della competizione).
+// - Oltre 6 colonne: scorrimento laterale (la settima spunta a sinistra), barra di avanzamento sotto; la partita piu' recente sta a destra.
+// - Pillola "x/N" non toccabile: partite del grafico sopra la linea su partite del grafico. Nessun calcolo cambia: e' solo la vista.
+// Fluidita': lista virtualizzata (solo le colonne vicine sono montate), altezze fisse (niente salti), animazioni sul thread UI,
+// la lista riparte (colonne che salgono) solo quando cambia scelta, mai durante lo scorrimento.
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { View, Text, Pressable } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import Animated, { useSharedValue, useAnimatedStyle, useAnimatedScrollHandler, withTiming, withDelay, cancelAnimation, interpolateColor, Easing } from 'react-native-reanimated';
+import { useInView } from './inView';
+import { TeamCrest, CompLogo } from './ui';
+import { TAB_MEM } from './tabMem';
+import { pagerTouch, innerPagerTouch } from './backGate';
+import { GFill, TickLbl, TickLine, ValTxt, okP, PLOT_H, AXIS_W, LINE_MS } from './HitChart';
+
+const LABEL_H = 66; // stemma + nome + "Partita ›" (altezza fissa: scegliere una colonna non sposta nulla)
+const PEEK = 6.5; // 6 colonne intere e meta' della settima
+const COUNTS = [5, 6, 7, 8, 9, 10];
+export const RICH_H = 499; // altezza di tutto il riquadro (serve allo scheletro mentre arrivano i dati)
+
+const hexN = (c) => { if (typeof c !== 'string' || !/^#[0-9a-f]{3,8}$/i.test(c)) return null; return c.length === 4 ? `#${c[1]}${c[1]}${c[2]}${c[2]}${c[3]}${c[3]}` : c.slice(0, 7); };
+const lum = (h) => { const x = hexN(h); if (!x) return 0; const r = parseInt(x.slice(1, 3), 16); const g = parseInt(x.slice(3, 5), 16); const b = parseInt(x.slice(5, 7), 16); return 0.299 * r + 0.587 * g + 0.114 * b; };
+const alpha = (h, a) => { const x = hexN(h); return x ? `${x}${Math.round(a * 255).toString(16).padStart(2, '0')}` : h; };
+
+// colonna: sale dal basso quando entra nel grafico (stessa curva e stesso bagliore del grafico del Calcolatore)
+const Col = React.memo(function Col({ it, i, n, go, on, dim, itemW, barW, max, mx, ln, lt, hasLine, under, C, onSel, onOpen }) {
+  const instant = i < n - 7; // fuori dalla prima vista: nessuna animazione mentre si scorre
+  const p = useSharedValue(instant ? 1 : 0);
+  useEffect(() => {
+    if (go && p.value < 1) p.value = withDelay(Math.max(0, i - (n - 7)) * 55, withTiming(1, { duration: 600, easing: Easing.linear }));
+  }, [go]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => () => cancelAnimation(p), []); // eslint-disable-line react-hooks/exhaustive-deps
+  const v = it.v;
+  const so = on ? 0.95 : 0.5;
+  const bar = useAnimatedStyle(() => {
+    const q = p.value;
+    const bh = Math.max(3, (v / mx.value) * PLOT_H);
+    const ok = okP(v, ln.value, lt.value, hasLine, under);
+    return { height: bh * (1 - Math.pow(1 - q, 3)), shadowOpacity: q < 0.88 ? 0 : so * Math.min(1, (q - 0.88) / 0.12), shadowColor: interpolateColor(ok, [0, 1], [C.bad, C.good]) };
+  }, [v, so, hasLine, under, C.good, C.bad]);
+  const fade = useAnimatedStyle(() => ({ opacity: Math.min(1, Math.max(0, (p.value - 0.25) / 0.5)) }), []);
+  const lab = useAnimatedStyle(() => ({ opacity: Math.min(1, Math.max(0, (p.value - 0.1) / 0.5)) }), []);
+  const mn = it.min != null ? Math.round(it.min) : null;
+  const short = Math.max(3, (v / max) * PLOT_H) < 24;
+  const sub = mn != null && mn < 90;
+  const g = it.game;
+  const rad = { borderTopLeftRadius: 12, borderTopRightRadius: 12, borderBottomLeftRadius: 4, borderBottomRightRadius: 4 };
+  return (
+    <View style={{ width: itemW, opacity: dim && !on ? 0.28 : 1 }}>
+      <Pressable onPress={() => onSel(it.k)} style={{ height: PLOT_H, alignItems: 'center', justifyContent: 'flex-end' }}>
+        {mn != null && short ? <Animated.View style={fade}><Text style={{ color: sub ? C.warn || '#ffb454' : C.ink3, fontSize: 9.5, fontWeight: '800', marginBottom: 1 }}>{mn}'</Text></Animated.View> : null}
+        <Animated.View style={fade}><ValTxt v={v} ln={ln} lt={lt} hasLine={hasLine} under={under} C={C} size={on ? 17 : 14} /></Animated.View>
+        <Animated.View style={[{ width: on ? barW + 4 : barW, ...rad, shadowRadius: on ? 16 : 10, shadowOffset: { width: 0, height: 0 }, borderWidth: on ? 1.5 : 0, borderColor: '#FFFFFF88' }, bar]}>
+          <GFill v={v} ln={ln} lt={lt} hasLine={hasLine} under={under} C={C} radius={rad} />
+          {mn != null && !short ? <Animated.View style={[{ position: 'absolute', left: 0, right: 0, bottom: 4 }, fade]}><Text style={{ textAlign: 'center', fontSize: 9.5, fontWeight: '900', color: sub ? '#FFFFFF' : 'rgba(5,30,18,.78)' }}>{mn}'</Text></Animated.View> : null}
+        </Animated.View>
+      </Pressable>
+      <Animated.View style={lab}>
+        <Pressable onPress={() => (g && it.matchId ? onOpen(it) : onSel(it.k))} style={{ height: LABEL_H, marginTop: 8, alignItems: 'center', paddingHorizontal: 1 }}>
+          <View style={{ width: 24, height: 24, alignItems: 'center', justifyContent: 'center' }}>
+            {g && g.team ? <TeamCrest team={g.team} size={on ? 24 : 20} C={C} /> : null}
+            {it.st ? <View style={{ position: 'absolute', top: -1, right: 0, width: 9, height: 9, borderRadius: 5, backgroundColor: C.accent, borderWidth: 1.5, borderColor: C.card2 }} /> : null}
+          </View>
+          {g ? <Text numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.8} style={{ marginTop: 3, color: on ? C.ink : C.ink2, fontSize: 9.5, fontWeight: on ? '800' : '600', textAlign: 'center', lineHeight: 11 }}>vs {g.label || g.opp}</Text> : null}
+          {on && g && it.matchId ? <Text style={{ color: C.accent, fontSize: 9, fontWeight: '800', marginTop: 2 }}>Partita ›</Text> : null}
+        </Pressable>
+      </Animated.View>
+    </View>
+  );
+});
+
+// interruttore piccolo: spento = tutte le partite, acceso = solo da titolare
+function Switch2({ on, onChange, C, color }) {
+  const x = useSharedValue(on ? 1 : 0);
+  useEffect(() => { x.value = withTiming(on ? 1 : 0, { duration: 180, easing: Easing.out(Easing.cubic) }); }, [on]); // eslint-disable-line react-hooks/exhaustive-deps
+  const knob = useAnimatedStyle(() => ({ transform: [{ translateX: x.value * 16 }] }), []);
+  const track = useAnimatedStyle(() => ({ backgroundColor: interpolateColor(x.value, [0, 1], [C.hair, color]) }), [color, C.hair]);
+  return (
+    <Pressable onPress={() => onChange(!on)} hitSlop={10} accessibilityRole="switch" accessibilityState={{ checked: on }}>
+      <Animated.View style={[{ width: 38, height: 22, borderRadius: 11, padding: 2 }, track]}>
+        <Animated.View style={[{ width: 18, height: 18, borderRadius: 9, backgroundColor: '#FFFFFF', shadowColor: '#000', shadowOpacity: 0.3, shadowRadius: 2, shadowOffset: { width: 0, height: 1 } }, knob]} />
+      </Animated.View>
+    </Pressable>
+  );
+}
+
+// tasto rotondo: Tutte (due trofei) o logo della competizione, bordo nel colore
+function RoundBtn({ sel, ring, onPress, C, children }) {
+  return (
+    <Pressable onPress={onPress} hitSlop={4} style={{ width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: C.card2, borderWidth: sel ? 3 : 2, borderColor: sel ? ring : alpha(ring, 0.5), opacity: sel ? 1 : 0.8, shadowColor: ring, shadowOpacity: sel ? 0.6 : 0, shadowRadius: 8, shadowOffset: { width: 0, height: 0 } }}>
+      {children}
+    </Pressable>
+  );
+}
+
+export default function HitChartPlayer({ C, comps, line, under, statLabel, openRoute, who, teamColor, statKey }) {
+  const [ci, setCi] = useState(0);
+  const [cnt, setCnt] = useState(5); // 5..10 oppure 'all'
+  const [only, setOnly] = useState(false); // solo titolare
+  const [sel, setSel] = useState(null);
+  const [W, setW] = useState(0);
+  const plotRef = useRef(null);
+  const listRef = useRef(null);
+  const { vis, check } = useInView(plotRef, 0.5);
+  const ci0 = Math.min(ci, comps.length - 1);
+  const cur = comps[ci0];
+  const teamCol = hexN(teamColor) || C.accent;
+  const hasLine = Number.isFinite(line);
+
+  // partite mostrate: dalla piu' recente, solo titolari se l'interruttore e' acceso; in ordine "la piu' vecchia a sinistra"
+  const canOnly = useMemo(() => cur.items.some((x) => x.st === true), [cur]);
+  const onlyEff = only && canOnly;
+  const items = useMemo(() => {
+    const src = onlyEff ? cur.items.filter((x) => x.st === true) : cur.items;
+    const cut = cnt === 'all' ? src : src.slice(0, cnt);
+    return cut.map((x, i) => ({ ...x, k: `${x.matchId || x.date}:${i}` })).reverse();
+  }, [cur, onlyEff, cnt]);
+  const avail = useMemo(() => (onlyEff ? cur.items.filter((x) => x.st === true).length : cur.items.length), [cur, onlyEff]);
+  const n = items.length;
+  const hits = hasLine ? items.filter((x) => (under ? x.v < line : x.v > line)).length : 0;
+
+  const top = Math.max(0, ...items.map((x) => x.v), hasLine ? line : 0);
+  const max = Math.max(4, Math.ceil(top + 0.5));
+  const tgt = hasLine ? line : 0;
+  const mx = useSharedValue(max);
+  const ln = useSharedValue(tgt);
+  const lt = useSharedValue(tgt);
+  const sig = `${statKey}|${cur.key}|${onlyEff ? 1 : 0}|${cnt}|${n}`; // la lista riparte solo quando cambia una scelta
+  const prevSig = useRef(null);
+  useLayoutEffect(() => {
+    lt.value = tgt;
+    if (prevSig.current !== sig) { prevSig.current = sig; cancelAnimation(ln); cancelAnimation(mx); ln.value = tgt; mx.value = max; setSel(null); return; }
+    const cfg = { duration: LINE_MS, easing: Easing.inOut(Easing.cubic) };
+    ln.value = withTiming(tgt, cfg);
+    mx.value = withTiming(max, cfg);
+  }, [tgt, max, sig]); // eslint-disable-line react-hooks/exhaustive-deps
+  const lineSt = useAnimatedStyle(() => ({ top: PLOT_H - (ln.value / mx.value) * PLOT_H - 1 }), []);
+  const tagSt = useAnimatedStyle(() => ({ top: PLOT_H - (ln.value / mx.value) * PLOT_H - 9 }), []);
+
+  // scorrimento: barra di avanzamento sul thread UI (nessun re-render mentre si scorre)
+  const itemW = W > 0 ? Math.floor(W / PEEK) : 50;
+  const barW = Math.min(34, itemW - 12);
+  const cw = n * itemW;
+  const scrollable = W > 0 && cw > W + 2;
+  const sx = useSharedValue(0);
+  const onScroll = useAnimatedScrollHandler((e) => { sx.value = e.contentOffset.x; });
+  const thumbW = scrollable ? Math.max(28, (W * W) / cw) : 0;
+  const thumb = useAnimatedStyle(() => ({ transform: [{ translateX: scrollable ? Math.min(1, Math.max(0, sx.value / Math.max(1, cw - W))) * (W - thumbW) : 0 }] }), [scrollable, cw, W, thumbW]);
+  // la partita piu' recente sta a destra: a ogni nuova lista si va in fondo (prima del primo disegno visibile: le colonne partono da altezza 0)
+  useLayoutEffect(() => {
+    if (scrollable && listRef.current) listRef.current.scrollToOffset({ offset: Math.max(0, cw - W), animated: false });
+  }, [sig, scrollable, cw, W]); // eslint-disable-line react-hooks/exhaustive-deps
+  const release = useCallback(() => { pagerTouch.value = 0; }, []);
+
+  const goMatch = useCallback((m) => {
+    if (!m || !m.matchId || !openRoute) return;
+    if (who && who.name) { TAB_MEM.delete(String(m.matchId)); openRoute(`/match/${m.matchId}/g/${who.fm || ''}/${encodeURIComponent(who.name)}`); return; }
+    TAB_MEM.set(String(m.matchId), 'lineups'); openRoute(`/match/${m.matchId}`);
+  }, [openRoute, who && who.name, who && who.fm]); // eslint-disable-line react-hooks/exhaustive-deps
+  const onSel = useCallback((k) => setSel((c) => (c === k ? null : k)), []);
+
+  const step = max > 14 ? 5 : max > 8 ? 2 : 1;
+  const ticks = [];
+  for (let t = 0; t <= max; t += step) ticks.push(t);
+  const dim = sel != null;
+  const renderItem = useCallback(({ item, index }) => (
+    <Col it={item} i={index} n={n} go={vis} on={sel === item.k} dim={dim} itemW={itemW} barW={barW} max={max} mx={mx} ln={ln} lt={lt} hasLine={hasLine} under={!!under} C={C} onSel={onSel} onOpen={goMatch} />
+  ), [n, vis, sel, dim, itemW, barW, max, hasLine, under, C, onSel, goMatch]); // eslint-disable-line react-hooks/exhaustive-deps
+  const getLayout = useCallback((_, index) => ({ length: itemW, offset: itemW * index, index }), [itemW]);
+
+  const pill = hasLine && n > 0 ? `${hits}/${n}` : null;
+  return (
+    <View style={{ paddingHorizontal: 14, paddingTop: 16, paddingBottom: 14 }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12, paddingHorizontal: 2, gap: 10, minHeight: 30 }}>
+        <Text numberOfLines={1} style={{ flexShrink: 1, color: C.ink, fontSize: 15, fontWeight: '800' }}>Hit rate · {statLabel}</Text>
+        {pill ? <View style={{ minWidth: 54, height: 30, paddingHorizontal: 12, borderRadius: 15, alignItems: 'center', justifyContent: 'center', backgroundColor: alpha(teamCol, 0.18) }}><Text style={{ color: C.ink, fontSize: 14, fontWeight: '900', fontVariant: ['tabular-nums'] }}>{pill}</Text></View> : null}
+      </View>
+
+      <View style={{ flexDirection: 'row', justifyContent: 'center', gap: 10, marginBottom: 6, flexWrap: 'wrap' }}>
+        {comps.map((c, i) => {
+          const on = i === ci0;
+          const isAll = c.key === 'tutte';
+          const col = isAll ? teamCol : (c.color || C.accent);
+          return (
+            <RoundBtn key={c.key} sel={on} ring={col} C={C} onPress={() => { setCi(i); }}>
+              {isAll ? (
+                <View style={{ width: 28, height: 26 }}>
+                  <Ionicons name="trophy" size={15} color={C.gold} style={{ position: 'absolute', left: 1, top: 0, opacity: 0.55 }} />
+                  <Ionicons name="trophy" size={19} color={C.gold} style={{ position: 'absolute', left: 8, top: 6 }} />
+                </View>
+              ) : <CompLogo uri={c.logo} size={22} C={C} />}
+            </RoundBtn>
+          );
+        })}
+      </View>
+      <Text numberOfLines={1} style={{ height: 16, textAlign: 'center', color: C.ink2, fontSize: 12, fontWeight: '800', marginBottom: 8 }}>{cur.name}</Text>
+
+      <View style={{ flexDirection: 'row' }}>
+        <View style={{ width: AXIS_W, height: PLOT_H }}>
+          {ticks.map((t) => <TickLbl key={t} v={t} mx={mx} C={C} />)}
+        </View>
+        <View ref={plotRef} collapsable={false} style={{ flex: 1, height: PLOT_H + 8 + LABEL_H }} onLayout={(e) => { setW(Math.round(e.nativeEvent.layout.width)); setTimeout(check, 80); }}>
+          {ticks.map((t) => <TickLine key={t} v={t} mx={mx} C={C} />)}
+          {W > 0 && n > 0 ? (
+            <Animated.FlatList
+              key={sig}
+              ref={listRef}
+              data={items}
+              keyExtractor={(x) => x.k}
+              renderItem={renderItem}
+              getItemLayout={getLayout}
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              initialScrollIndex={scrollable ? Math.max(0, n - 6) : undefined}
+              initialNumToRender={9}
+              maxToRenderPerBatch={6}
+              windowSize={5}
+              scrollEnabled={scrollable}
+              bounces={scrollable}
+              onScroll={onScroll}
+              scrollEventThrottle={16}
+              extraData={sel}
+              contentContainerStyle={{ flexGrow: 1, justifyContent: 'center' }}
+              onTouchStart={() => { if (scrollable) { pagerTouch.value = Date.now(); innerPagerTouch.value = 1; } }}
+              onTouchEnd={() => { release(); innerPagerTouch.value = 0; }}
+              onTouchCancel={() => { release(); innerPagerTouch.value = 0; }}
+              onScrollEndDrag={release}
+              onMomentumScrollEnd={() => { innerPagerTouch.value = 0; release(); }}
+              style={{ overflow: 'hidden' }}
+            />
+          ) : null}
+          {hasLine ? (
+            <>
+              <Animated.View pointerEvents="none" style={[{ position: 'absolute', left: 0, right: 0, height: 2, backgroundColor: C.gold, shadowColor: C.gold, shadowOpacity: 0.8, shadowRadius: 6, shadowOffset: { width: 0, height: 0 } }, lineSt]} />
+              <Animated.View pointerEvents="none" style={[{ position: 'absolute', left: -30, height: 18, minWidth: 26, paddingHorizontal: 5, borderRadius: 6, alignItems: 'center', justifyContent: 'center', backgroundColor: C.gold }, tagSt]}><Text style={{ color: '#2b2000', fontSize: 10, fontWeight: '900' }}>{String(line).replace('.', ',')}</Text></Animated.View>
+            </>
+          ) : null}
+        </View>
+      </View>
+
+      <View style={{ height: 3, marginLeft: AXIS_W, marginTop: 8, borderRadius: 2, backgroundColor: scrollable ? C.hair : 'transparent', overflow: 'hidden' }}>
+        {scrollable ? <Animated.View style={[{ width: thumbW, height: 3, borderRadius: 2, backgroundColor: teamCol }, thumb]} /> : null}
+      </View>
+
+      <View style={{ flexDirection: 'row', gap: 6, marginTop: 14 }}>
+        {COUNTS.map((k) => {
+          const on = cnt === k;
+          return (
+            <Pressable key={k} onPress={() => setCnt(k)} style={{ flex: 1, height: 30, borderRadius: 15, alignItems: 'center', justifyContent: 'center', backgroundColor: on ? C.accent : C.hair, opacity: !on && k > avail ? 0.4 : 1 }}>
+              <Text style={{ color: on ? '#fff' : C.ink2, fontSize: 12.5, fontWeight: '800' }}>{k}</Text>
+            </Pressable>
+          );
+        })}
+        <Pressable onPress={() => setCnt('all')} style={{ flex: 3.3, height: 30, borderRadius: 15, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4, backgroundColor: cnt === 'all' ? C.accent : C.hair }}>
+          <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8} style={{ color: cnt === 'all' ? '#fff' : C.ink2, fontSize: 11.5, fontWeight: '800' }}>Stagione completa</Text>
+        </Pressable>
+      </View>
+
+      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 14, paddingHorizontal: 2, height: 24 }}>
+        <Pressable onPress={() => canOnly && setOnly((v) => !v)} hitSlop={8} style={{ flexDirection: 'row', alignItems: 'center', gap: 10, opacity: canOnly ? 1 : 0.4 }}>
+          <Switch2 on={onlyEff} onChange={(v) => canOnly && setOnly(v)} C={C} color={teamCol} />
+          <Text style={{ color: C.ink2, fontSize: 12.5, fontWeight: '700' }}>Solo da titolare</Text>
+        </Pressable>
+        {!onlyEff && items.some((x) => x.st) ? (
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+            <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: C.accent }} />
+            <Text style={{ color: C.ink3, fontSize: 11, fontWeight: '700' }}>Titolare</Text>
+          </View>
+        ) : null}
+      </View>
+    </View>
+  );
+}

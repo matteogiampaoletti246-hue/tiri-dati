@@ -35,7 +35,7 @@ function GBox({ t, D, i, v, mx, ln, lt, hasLine, under, C, style, children }) {
   return <Animated.View style={[style, st]}>{children}</Animated.View>;
 }
 // strato verde sopra lo strato rosso: l'opacita' del verde e' la sfumatura da rosso a verde
-function GFill({ v, ln, lt, hasLine, under, C, radius }) {
+export function GFill({ v, ln, lt, hasLine, under, C, radius }) {
   const st = useAnimatedStyle(() => ({ opacity: okP(v, ln.value, lt.value, hasLine, under) }), [v, hasLine, under]);
   return (
     <>
@@ -45,15 +45,15 @@ function GFill({ v, ln, lt, hasLine, under, C, radius }) {
   );
 }
 // numeri e righe della scala seguono la scala animata; quelli oltre il massimo che sta scorrendo restano nascosti
-function TickLbl({ v, mx, C }) {
+export function TickLbl({ v, mx, C }) {
   const st = useAnimatedStyle(() => ({ bottom: (v / mx.value) * PLOT_H - 7, opacity: v <= mx.value + 1e-3 ? 1 : 0 }), [v]);
   return <Animated.Text style={[{ position: 'absolute', right: 6, color: C.ink3, fontSize: 10.5, fontVariant: ['tabular-nums'] }, st]}>{v}</Animated.Text>;
 }
-function TickLine({ v, mx, C }) {
+export function TickLine({ v, mx, C }) {
   const st = useAnimatedStyle(() => ({ top: PLOT_H - (v / mx.value) * PLOT_H, opacity: v <= mx.value + 1e-3 ? 1 : 0 }), [v]);
   return <Animated.View pointerEvents="none" style={[{ position: 'absolute', left: 0, right: 0, height: 1, backgroundColor: C.hair }, st]} />;
 }
-function ValTxt({ v, ln, lt, hasLine, under, C, size }) {
+export function ValTxt({ v, ln, lt, hasLine, under, C, size }) {
   const st = useAnimatedStyle(() => ({ color: interpolateColor(okP(v, ln.value, lt.value, hasLine, under), [0, 1], [C.bad, C.good]) }), [v, hasLine, under, C.good, C.bad]);
   return <Animated.Text style={[{ fontSize: size, fontWeight: '800', marginBottom: 4 }, st]}>{v}</Animated.Text>;
 }
@@ -62,14 +62,14 @@ function GFade({ t, D, i, style, children }) {
   return <Animated.View style={[style, st]}>{children}</Animated.View>;
 }
 
-const PLOT_H = 190;
-const AXIS_W = 26;
-const LINE_MS = 420;
+export const PLOT_H = 190;
+export const AXIS_W = 26;
+export const LINE_MS = 420;
 
 // Cambio linea (13/11/2026): la linea gialla, la scala e i colori delle colonne seguono un unico valore animato (`ln`).
 // Una colonna passa da rossa a verde (o viceversa) mentre la linea le passa sopra, in una finestra di 0,5 sulla distanza dalla linea;
 // a animazione finita (`ln` = `lt`, la linea di arrivo) vale solo l'esito vero (> linea, o < linea con "under"), mai un colore a meta'.
-function okP(v, ln, lt, hasLine, under) {
+export function okP(v, ln, lt, hasLine, under) {
   'worklet';
   if (!hasLine) return 1;
   const d = under ? ln - v : v - ln;
