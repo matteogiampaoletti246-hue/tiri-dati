@@ -1,21 +1,21 @@
 {
  "competizioni": {
-  "Premier League 2026-2027": {
+  "Kategoria Superiore 2026-2027": {
    "con_statistiche": 1,
-   "da_fare": 8
+   "da_fare": 7
   },
-  "Turkish Cup 2026-2027": {
-   "con_statistiche": 4,
-   "da_fare": 15
-  },
-  "Prva Liga 2026-2027": {
+  "Erovnuli Liga 2026": {
    "con_statistiche": 1,
-   "da_fare": 5
+   "da_fare": 7
   },
-  "Liga Portugal 2 2026-2027": {
+  "Ligue 1 2026-2027": {
    "con_statistiche": 1,
-   "da_fare": 10
+   "da_fare": 7
+  },
+  "K League 1 2026": {
+   "con_statistiche": 3,
+   "da_fare": 3
   }
  },
- "partite_in_questo_giro": 233
+ "partite_in_questo_giro": 226
 }
