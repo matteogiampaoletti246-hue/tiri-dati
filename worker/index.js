@@ -209,7 +209,10 @@ async function dlFill(t, fm, tid) {
     const f = byNum || uniq(fmRows, name, (q) => q[0]);
     if (f && f[7]) return [f[0], num != null ? num : f[1], p[2], p[3], p[4] || f[4], f[5], f[6], f[7], f[8]];
     const R = await loadRosa();
-    const r = uniq(R, name, (q) => q[1]) || solo(R, name, (q) => q[1]) || loose(R, name, (q) => q[1]) || byShirt(R, name, num, (q) => q[1], (q) => q[3]);
+    // 06/12/2026: prima le righe con id FotMob (foto e scheda vere); le righe con id interno (negativo) solo se nessuna FotMob corrisponde.
+    // Senza questo ordine "Cucho Hernandez" (id interno) e "Juan Hernandez" (FotMob), la stessa persona in due righe, non erano piu' univoci e il giocatore restava senza foto e profilo.
+    const find = (L) => uniq(L, name, (q) => q[1]) || solo(L, name, (q) => q[1]) || loose(L, name, (q) => q[1]) || byShirt(L, name, num, (q) => q[1], (q) => q[3]);
+    const r = find(R.filter((q) => q[0] > 0)) || find(R);
     // id negativo = giocatore della rosa senza id FotMob (05/12/2026, W. Olvera di LDU de Quito: restava senza statistiche): vale come chiave per voto e scheda, niente foto
     if (r) return [r[1], num != null ? num : r[3], p[2], p[3], p[4], r[0] > 0 ? ph(r[0]) : null, null, r[0], r[2] === "GK" ? 0 : null];
     const Z = await loadSquad();
