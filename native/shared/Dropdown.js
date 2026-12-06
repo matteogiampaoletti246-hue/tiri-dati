@@ -13,7 +13,7 @@ const INOUT = Easing.bezier(0.65, 0, 0.25, 1);
 const ROW = 46;
 const RROW = 66;
 const okHex = (c) => (typeof c === 'string' && /^#[0-9a-f]{6}$/i.test(c) ? c : null);
-export default function Dropdown({ C, options, value, onChange, side = 'right', icon, width = 222, minWidth, labelKey = 'label', pillKey = 'short', compact, fill, placeholder, style, slim }) {
+export default function Dropdown({ C, options, value, onChange, side = 'right', icon, width = 222, minWidth, labelKey = 'label', pillKey = 'short', compact, fill, placeholder, style, slim, center, hug }) {
   const ref = useRef(null);
   const [pos, setPos] = useState(null);
   const [picked, setPicked] = useState(null);
@@ -62,7 +62,7 @@ export default function Dropdown({ C, options, value, onChange, side = 'right', 
   const want = options.length * (rich ? RROW + 6 : ROW) + 14;
   let listH = Math.min(320, want);
   if (pos) {
-    left = fill ? pos.x + pos.w - wid : side === 'left' ? pos.x : pos.x + pos.w - wid;
+    left = hug ? pos.x : fill ? pos.x + pos.w - wid : side === 'left' ? pos.x : pos.x + pos.w - wid;
     left = Math.max(12, Math.min(W - wid - 12, left));
     top = pos.y + pos.h + 6;
     const below = H - top - 24; // spazio sotto la pillola
@@ -84,11 +84,12 @@ export default function Dropdown({ C, options, value, onChange, side = 'right', 
       <Pressable ref={ref} onPress={open} style={({ pressed }) => pressed && { opacity: 0.75 }}>
         <Animated.View style={flipSt}>
         <RingBox C={C} radius={fill ? 20 : 999} style={{ height: 41 }}>
-          <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: slim ? 5 : 8, paddingLeft: slim ? 10 : compact || fill ? 14 : 10, paddingRight: slim ? 9 : 12 }}>
+          <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: center ? 'center' : undefined, gap: slim ? 5 : 8, paddingLeft: center ? 34 : slim ? 10 : compact || fill ? 14 : 10, paddingRight: center ? 34 : slim ? 9 : 12 }}>
             {icon && disp ? icon(disp, C.ink) : null}
-            <Text numberOfLines={1} style={{ flexShrink: slim ? 0 : 1, color: disp ? C.ink : C.ink3, fontSize: fill ? 15 : slim ? 12.5 : 13.5, fontWeight: fill ? '600' : '800' }}>{label || '—'}</Text>
-            <Ionicons name={pos ? 'chevron-up' : 'chevron-down'} size={14} color={C.ink2} />
+            <Text numberOfLines={1} ellipsizeMode="tail" style={{ flexShrink: slim && !hug ? 0 : 1, color: disp ? C.ink : C.ink3, fontSize: fill ? 15 : slim ? 12.5 : 13.5, fontWeight: fill ? '600' : '800' }}>{label || '—'}</Text>
+            {center ? null : <Ionicons name={pos ? 'chevron-up' : 'chevron-down'} size={14} color={C.ink2} />}
           </View>
+          {center ? <View pointerEvents="none" style={{ position: 'absolute', right: 14, top: 0, bottom: 0, justifyContent: 'center' }}><Ionicons name={pos ? 'chevron-up' : 'chevron-down'} size={14} color={C.ink2} /></View> : null}
         </RingBox>
         <Animated.View pointerEvents="none" style={[{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, borderRadius: fill ? 20 : 999, backgroundColor: C.accent }, flashSt]} />
         <Animated.View pointerEvents="none" style={[{ position: 'absolute', left: -2, right: -2, top: -2, bottom: -2, borderRadius: fill ? 22 : 999, borderWidth: 2, borderColor: C.accent }, glowSt]} />

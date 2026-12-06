@@ -82,7 +82,7 @@ export function Affidabilita({ C, player: club, comp }) {
         </View>
         {opp ? <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}><Text style={{ color: C.ink2, fontSize: 12 }}>VS</Text><TeamCrest team={opp} size={18} C={C} /><Text numberOfLines={1} style={{ color: C.ink2, fontSize: 12, maxWidth: 110 }}>{opp.name}</Text></View> : null}
       </View>
-      <View style={{ marginBottom: 12, flexDirection: 'row' }}><Dropdown C={C} options={TOP_STATS} value={stat} onChange={setStat} side="right" width={222} fill style={{ flex: 1 }} icon={(o, col) => <StatIconN k={o.icon} size={17} color={col} />} /></View>
+      <View style={{ marginBottom: 12, flexDirection: 'row' }}><Dropdown C={C} options={TOP_STATS} value={stat} onChange={setStat} side="right" width={222} fill center style={{ flex: 1 }} icon={(o, col) => <StatIconN k={o.icon} size={17} color={col} />} /></View>
       <View style={{ flexDirection: 'row', gap: 10 }}>
         {REL_LINES.map(([k], i) => {
           const v = vals[i];

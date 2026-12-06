@@ -124,7 +124,7 @@ function ChipList({ C, value, onChange, max = 5 }) {
 }
 
 // tendina a scelta (valore linea, hit rate, competizione): si apre sotto la pillola
-function Select({ C, value, options, onChange, placeholder }) {
+function Select({ C, value, options, onChange, placeholder, hug }) {
   const rich = options.some((o) => o.comp);
   // onWhite = logo dentro il cerchio bianco delle voci della tendina: versione originale per sfondo chiaro (Champions, Europa League, Premier... scure, mai bianche);
   // sulla pillola (sfondo scuro) resta la versione chiara "bare"
@@ -132,7 +132,7 @@ function Select({ C, value, options, onChange, placeholder }) {
     ? <CompLogo uri={o.comp.logo} size={size} C={onWhite ? { ...C, dark: false } : C} bare={!onWhite} />
     : <Text style={{ color: onWhite ? '#0B1A3A' : o.color || '#fff', fontSize: 11, fontWeight: '700' }}>{String(o.label).slice(0, 2).toUpperCase()}</Text>);
   const opts = rich ? options.map((o) => ({ ...o, logoNode: logo(o, 28, true) })) : options;
-  return <Dropdown C={C} fill options={opts} value={value} onChange={onChange} placeholder={placeholder || '—'} pillKey="label"
+  return <Dropdown C={C} fill hug={hug} options={opts} value={value} onChange={onChange} placeholder={placeholder || '—'} pillKey="label"
     icon={options.some((o) => o.ic) ? (o, col) => (o.ic ? <StatIconN k={o.ic} size={20} color={col} /> : null) : rich ? (o) => logo(o, 24) : undefined} />;
 }
 
@@ -237,7 +237,9 @@ function PlayerPick({ embedded, C, form, set, player, onSelectPlayer, stat, onSt
   if (embedded) {
     return (
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-        <View style={{ flex: 1, minWidth: 0 }}><Select C={C} title="Statistiche" value={stat} options={STATS} onChange={onStat} /></View>
+        {/* tasto statistica: largo quanto il testo, al massimo lo spazio che aveva (poi "Tiri in Po…"); il resto resta a destra */}
+        <View style={{ flexShrink: 1, minWidth: 0 }}><Select hug C={C} title="Statistiche" value={stat} options={STATS} onChange={onStat} /></View>
+        <View style={{ flex: 1 }} />
         <View style={{ flexShrink: 0 }}><Segmented hug="start" pad={9} C={C} options={LINE_OPTIONS} value={form.lineType} onChange={(v) => set('lineType', v)} /></View>
         <View style={{ width: 76, flexShrink: 0 }}><Select C={C} title="Valore linea" value={form.line} options={LINES.map((x) => ({ value: x, label: x }))} onChange={(v) => set('line', v)} /></View>
       </View>
