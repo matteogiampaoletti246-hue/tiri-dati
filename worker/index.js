@@ -164,7 +164,7 @@ async function dlFill(t, fm, tid) {
   const loadRosa = () => rosP || (rosP = (async () => {
     try {
       const r = await fetch(SITE + "rosa/" + (Number(tid) % 100) + ".json", { cf: { cacheTtl: 3600, cacheEverything: true } });
-      if (r.ok) return ((((await r.json()) || {})[String(tid)] || {}).p || []).filter((q) => q[0] > 0);
+      if (r.ok) return ((((await r.json()) || {})[String(tid)] || {}).p || []).filter((q) => q[0]);
     } catch (e) { /* senza rosa si passa alla fonte dopo */ }
     return [];
   })());
@@ -210,7 +210,8 @@ async function dlFill(t, fm, tid) {
     if (f && f[7]) return [f[0], num != null ? num : f[1], p[2], p[3], p[4] || f[4], f[5], f[6], f[7], f[8]];
     const R = await loadRosa();
     const r = uniq(R, name, (q) => q[1]) || solo(R, name, (q) => q[1]) || loose(R, name, (q) => q[1]) || byShirt(R, name, num, (q) => q[1], (q) => q[3]);
-    if (r && r[0] > 0) return [r[1], num != null ? num : r[3], p[2], p[3], p[4], ph(r[0]), null, r[0], r[2] === "GK" ? 0 : null];
+    // id negativo = giocatore della rosa senza id FotMob (05/12/2026, W. Olvera di LDU de Quito: restava senza statistiche): vale come chiave per voto e scheda, niente foto
+    if (r) return [r[1], num != null ? num : r[3], p[2], p[3], p[4], r[0] > 0 ? ph(r[0]) : null, null, r[0], r[2] === "GK" ? 0 : null];
     const Z = await loadSquad();
     const z = uniq(Z, name, (q) => q.name) || solo(Z, name, (q) => q.name) || loose(Z, name, (q) => q.name) || byShirt(Z, name, num, (q) => q.name, (q) => q.num);
     if (z) return [z.name, num != null ? num : z.num, p[2], p[3], p[4], ph(z.id), null, z.id, null];
@@ -330,7 +331,10 @@ async function linkMissing(t, tid) {
 // Competizioni FotMob -> ESPN controllate una per una; si aggiungono solo dopo aver visto le formazioni vere.
 // 14/11/2026: non piu' solo queste 4. Per ogni altra competizione si cerca la partita nel tabellone generale di ESPN ("all": nazionali, amichevoli,
 // Nations League, qualificazioni, coppe e campionati), per orario + nomi; la formazione si legge solo se ESPN ha gia' i 11 titolari (starter).
-const ESPN_LU = { 9682: "concacaf.central.american.cup", 137: "sco.tennents", 179: "sco.challenge", 9906: "mex.w.1" };
+const ESPN_LU0 = { 9682: "concacaf.central.american.cup", 137: "sco.tennents", 179: "sco.challenge", 9906: "mex.w.1" };
+// 05/12/2026: mappa tiri e statistiche live anche per le competizioni che l'archivio gia' legge da ESPN (stesso elenco di `tiri_espn.py`, id FotMob -> codice ESPN;
+// es. LigaPro Ecuador 246 = ecu.1, assente dal tabellone generale "all"). Se nella lega non si trova la partita si ripiega su "all" (espnMatch0).
+const ESPN_LU = { 111: "ned.2", 140: "esp.2", 86: "ita.2", 274: "col.1", 8814: "bra.2", 110: "fra.2", 273: "chi.1", 120: "chn.1", 268: "bra.1", 63: "rus.1", 71: "tur.1", 109: "eng.4", 131: "per.1", 112: "arg.1", 299: "conmebol.sudamericana", 85: "den.1", 135: "gre.1", 223: "jpn.1", 536: "ksa.1", 146: "ger.2", 48: "eng.2", 108: "eng.3", 9441: "usa.open", 189: "rou.1", 130: "usa.1", 230: "mex.1", 9067: "bra.copa_do_brazil", 87: "esp.1", 55: "ita.1", 47: "eng.1", 61: "por.1", 54: "ger.1", 53: "fra.1", 45: "conmebol.libertadores", 59: "nor.1", 57: "ned.1", 40: "bel.1", 9305: "arg.copa", 73: "uefa.europa", 235: "ned.cup", 38: "aut.1", 114: "fifa.friendly", 209: "ger.dfb_pokal", 132: "eng.fa", 138: "esp.copa_del_rey", 10199: "fifa.worldq.conmebol", 10198: "fifa.worldq.concacaf", 134: "fra.coupe_de_france", 42: "uefa.champions", 289: "caf.nations", 133: "eng.league_cup", 141: "ita.coppa_italia", 10196: "fifa.worldq.caf", 123: "sco.2", 67: "swe.1", 113: "aus.1", 142: "eng.trophy", 10197: "fifa.worldq.afc", 10607: "uefa.euroq", 126: "irl.1", 246: "ecu.1", 199: "par.1", 144: "bol.1", 339: "ven.1", 127: "isr.1", 69: "sui.1", 9080: "kor.1", 77: "fifa.world", ...ESPN_LU0 };
 // profondita' dal ruolo ESPN (G, CD-L, LB, DM, CM, LM, AM, F, CF-R...), lato da L/R: stesse coordinate 0-1 di FotMob
 function espnXY(ab) {
   const a = String(ab || "").toUpperCase();
@@ -353,7 +357,11 @@ async function espnMatch(g2) {
   return v;
 }
 async function espnMatch0(g2) {
-  const lg = ESPN_LU[g2.parentLeagueId] || ESPN_LU[g2.leagueId] || "all";
+  const lg0 = ESPN_LU[g2.parentLeagueId] || ESPN_LU[g2.leagueId] || "all";
+  const r0 = await espnMatch1(g2, lg0);
+  return r0 || (lg0 !== "all" ? await espnMatch1(g2, "all") : null);
+}
+async function espnMatch1(g2, lg) {
   const when = g2.matchTimeUTCDate ? new Date(g2.matchTimeUTCDate) : null;
   if (!when || isNaN(when.getTime())) return null;
   const E = "https://site.api.espn.com/apis/site/v2/sports/soccer/" + lg + "/";
@@ -953,7 +961,7 @@ async function fxAlt(id, q, env) {
   if (dm) { ts = Number(dm[2]); rec = await dlFind(dm[1], ts); if (rec) { hn = rec.h; an = rec.a; } }
   if (!ts || !hn || !an) return null;
   const iso = new Date(ts * 1000).toISOString();
-  const g2 = { matchId: String(id), matchTimeUTCDate: iso, homeTeam: { name: hn }, awayTeam: { name: an }, started: false, finished: false };
+  const g2 = { matchId: String(id), matchTimeUTCDate: iso, homeTeam: { name: hn }, awayTeam: { name: an }, started: false, finished: false, ...(/^\d+$/.test(String(q.l || "")) ? { leagueId: Number(q.l) } : {}) };
   const stt = { utcTime: iso };
   if (!rec) { // abbinamento per orario e nomi nel feed del giorno
     const list = await dlDay(new Date(ts * 1000 + 3600000).toISOString().slice(0, 10).replace(/-/g, ""));

@@ -220,6 +220,49 @@ def fix_times(first=-2, last=10):
     return len(changed)
 
 
+def arch_rows(d, cur, idx):
+    """06/12/2026: con FotMob giu' (401) i file giorni/ restavano fermi ai 7 giorni scaricati prima del blocco (Home vuota oltre martedi').
+    Il calendario di ogni competizione e' gia' in arch/<fm>/<stagione in corso>.json: le partite non finite di quel giorno (Roma) diventano righe del feed
+    (stesso formato di FotMob, stato n/l/f/c). Ritorna {id: riga}. Mai partite inventate: solo quelle del calendario."""
+    out = {}
+    day = d.isoformat()
+    for fm, sk in cur.items():
+        p = "arch/%s/%s.json" % (fm, sk)
+        if not os.path.exists(p):
+            continue
+        try:
+            dat = json.load(open(p, encoding="utf-8"))
+        except Exception:
+            continue
+        teams = dat.get("teams") or {}
+        for m in dat.get("fix") or []:
+            if len(m) < 9 or not m[4] or not m[2] or not m[3]:
+                continue
+            t = iso_ts(m[4])
+            if t is None or datetime.datetime.fromtimestamp(t, ROME).date().isoformat() != day:
+                continue
+            st = "c" if m[8] else "f" if m[6] else "l" if m[7] else "n"
+            hn, an = teams.get(str(m[2])), teams.get(str(m[3]))
+            if not hn or not an:
+                continue
+            if is_women_comp(fm, idx[fm].get("n")) or is_women_name(hn) or is_women_name(an):
+                hn, an = women_name(hn), women_name(an)
+            try:
+                hid, aid = int(m[2]), int(m[3])
+            except Exception:
+                hid, aid = m[2], m[3]
+            out[str(m[0])] = [str(m[0]), int(fm), m[4], hid, aid, hn, an, m[5] if st == "f" else None, st, m[9] if len(m) > 9 else None]
+    return out
+
+
+def merge_arch(rows, d, cur, idx):
+    """aggiunge alle righe del giorno quelle del calendario che mancano (per id, o stessa coppia di squadre nello stesso giorno)"""
+    have = {str(r[0]) for r in rows}
+    pairs = {(str(r[3]), str(r[4])) for r in rows}
+    add = [r for k, r in arch_rows(d, cur, idx).items() if k not in have and (str(r[3]), str(r[4])) not in pairs]
+    return sorted(list(rows) + add, key=lambda r: (r[2] or "", r[1], r[0]))
+
+
 def main():
     try:
         fix_times()
@@ -229,8 +272,11 @@ def main():
     cur = {fm: sorted(e["s"])[-1] for fm, e in idx.items() if isinstance(e, dict) and e.get("s")}
     seen = {}  # fm -> {id: riga}
     ok = 0
+    fm_fail = 0
     for d in days():
-        j = get("https://www.fotmob.com/api/data/matches?date=%s&timezone=Europe%%2FRome&ccode3=ITA" % d.strftime("%Y%m%d"))
+        # FotMob giu': dopo 2 giorni di fila senza risposta non si insiste (ogni tentativo costa decine di secondi: con 24 giorni il lavoro superava il tempo)
+        j = None if fm_fail >= 2 else get("https://www.fotmob.com/api/data/matches?date=%s&timezone=Europe%%2FRome&ccode3=ITA" % d.strftime("%Y%m%d"))
+        fm_fail = 0 if j else fm_fail + 1
         p = "giorni/%s.json" % d.isoformat()
         if not j:
             # ripiego (diretta.it): aggiorna stato e risultato delle righe del giorno gia' note; appena FotMob risponde torna lui
@@ -240,6 +286,9 @@ def main():
                 old0 = None
             rows = fallback_day(d, old0)
             if rows is None:
+                rows = [list(r) for r in (old0 or [])]  # niente diretta (o niente file): si parte dalle righe note e dal calendario
+            rows = merge_arch(rows, d, cur, idx)
+            if not rows:
                 continue
             ok += 1
             for r in rows:
