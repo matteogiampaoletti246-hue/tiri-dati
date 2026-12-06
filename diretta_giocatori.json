@@ -1,7 +1,178 @@
 {
- "competizioni": {},
- "partite_completate": 0,
- "giocatori": 0,
- "senza_abbinamento": 0,
- "senza_formazioni_diretta": 0
+ "competizioni": {
+  "Kategoria Superiore 2026-2027": {
+   "partite_completate": 0,
+   "giocatori": 0,
+   "da_fare": 2
+  },
+  "Premier League 2026-2027": {
+   "partite_completate": 2,
+   "giocatori": 51,
+   "da_fare": 2
+  },
+  "Bundesliga 2026-2027": {
+   "partite_completate": 1,
+   "giocatori": 28,
+   "da_fare": 1
+  },
+  "First Division B 2026-2027": {
+   "partite_completate": 1,
+   "giocatori": 28,
+   "da_fare": 1
+  },
+  "Belgian Cup 2026-2027": {
+   "partite_completate": 1,
+   "giocatori": 22,
+   "da_fare": 1
+  },
+  "First Professional League 2026-2027": {
+   "partite_completate": 3,
+   "giocatori": 81,
+   "da_fare": 3
+  },
+  "Serie A 2026-2027": {
+   "partite_completate": 1,
+   "giocatori": 30,
+   "da_fare": 1
+  },
+  "Serie B 2026-2027": {
+   "partite_completate": 2,
+   "giocatori": 59,
+   "da_fare": 2
+  },
+  "FA Cup 2026-2027": {
+   "partite_completate": 2,
+   "giocatori": 60,
+   "da_fare": 2
+  },
+  "LaLiga 2026-2027": {
+   "partite_completate": 1,
+   "giocatori": 26,
+   "da_fare": 1
+  },
+  "LaLiga2 2026-2027": {
+   "partite_completate": 1,
+   "giocatori": 31,
+   "da_fare": 1
+  },
+  "Primera Federación 2026-2027": {
+   "partite_completate": 4,
+   "giocatori": 82,
+   "da_fare": 4
+  },
+  "3. Liga 2026-2027": {
+   "partite_completate": 2,
+   "giocatori": 57,
+   "da_fare": 2
+  },
+  "Ligue 1 2026-2027": {
+   "partite_completate": 1,
+   "giocatori": 29,
+   "da_fare": 1
+  },
+  "Liga Portugal 2026-2027": {
+   "partite_completate": 2,
+   "giocatori": 59,
+   "da_fare": 2
+  },
+  "Liga Portugal 2 2026-2027": {
+   "partite_completate": 2,
+   "giocatori": 46,
+   "da_fare": 2
+  },
+  "Eerste Divisie 2026-2027": {
+   "partite_completate": 2,
+   "giocatori": 59,
+   "da_fare": 2
+  },
+  "Süper Lig 2026-2027": {
+   "partite_completate": 1,
+   "giocatori": 29,
+   "da_fare": 1
+  },
+  "1. Lig 2026-2027": {
+   "partite_completate": 1,
+   "giocatori": 26,
+   "da_fare": 1
+  },
+  "Super League 2026-2027": {
+   "partite_completate": 2,
+   "giocatori": 56,
+   "da_fare": 2
+  },
+  "Super League 1 2026-2027": {
+   "partite_completate": 3,
+   "giocatori": 93,
+   "da_fare": 3
+  },
+  "Superligaen 2026-2027": {
+   "partite_completate": 0,
+   "giocatori": 0,
+   "da_fare": 1
+  },
+  "1. Division 2026-2027": {
+   "partite_completate": 0,
+   "giocatori": 0,
+   "da_fare": 1
+  },
+  "Eliteserien 2026": {
+   "partite_completate": 3,
+   "giocatori": 70,
+   "da_fare": 3
+  },
+  "1. Liga 2026-2027": {
+   "partite_completate": 1,
+   "giocatori": 29,
+   "da_fare": 1
+  },
+  "HNL 2026-2027": {
+   "partite_completate": 1,
+   "giocatori": 29,
+   "da_fare": 1
+  },
+  "Super Liga 2026-2027": {
+   "partite_completate": 3,
+   "giocatori": 83,
+   "da_fare": 4
+  },
+  "Liga I 2026-2027": {
+   "partite_completate": 1,
+   "giocatori": 29,
+   "da_fare": 1
+  },
+  "Primera Division 2026-2027 - Apertura": {
+   "partite_completate": 0,
+   "giocatori": 0,
+   "da_fare": 2
+  },
+  "Nemzeti Bajnokság I 2026-2027": {
+   "partite_completate": 1,
+   "giocatori": 26,
+   "da_fare": 1
+  },
+  "National Division 2026-2027": {
+   "partite_completate": 0,
+   "giocatori": 0,
+   "da_fare": 8
+  },
+  "Prva Liga 2026-2027": {
+   "partite_completate": 0,
+   "giocatori": 0,
+   "da_fare": 1
+  },
+  "1. CFL 2026-2027": {
+   "partite_completate": 0,
+   "giocatori": 0,
+   "da_fare": 1
+  },
+  "1. liga 2026-2027": {
+   "partite_completate": 1,
+   "giocatori": 30,
+   "da_fare": 1
+  }
+ },
+ "partite_completate": 52,
+ "giocatori": 1379,
+ "senza_abbinamento": 3,
+ "senza_formazioni_diretta": 20
 }
