@@ -124,3 +124,4 @@ else:
 res["pitchapi"] = pit
 json.dump(res, open("diag_momentum.json", "w"), ensure_ascii=False, indent=1)
 print(json.dumps(res, ensure_ascii=False)[:3000])
+# run
