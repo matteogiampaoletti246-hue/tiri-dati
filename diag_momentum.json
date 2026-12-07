@@ -1,0 +1,234 @@
+{
+ "adesso_utc": "2026-12-07T20:14:58.047362+00:00",
+ "espn": {
+  "lega": "ita.1",
+  "partita": "Sassuolo at Venezia",
+  "http": 200,
+  "chiavi": [
+   "boxscore",
+   "format",
+   "gameInfo",
+   "lastFiveGames",
+   "leaders",
+   "broadcasts",
+   "pickcenter",
+   "odds",
+   "hasOdds",
+   "rosters",
+   "news",
+   "videos",
+   "header",
+   "seasonseries",
+   "keyEvents",
+   "commentary",
+   "wallclockAvailable",
+   "meta",
+   "standings"
+  ],
+  "serie": []
+ },
+ "s365": {
+  "partita": "Real CD Espana - Estrella Roja",
+  "http": 200,
+  "chiavi": [
+   "lineTypesIds",
+   "id",
+   "sportId",
+   "competitionId",
+   "statusId",
+   "seasonNum",
+   "stageNum",
+   "groupNum",
+   "legNum",
+   "stageName",
+   "competitionDisplayName",
+   "startTime",
+   "statusGroup",
+   "statusText",
+   "shortStatusText",
+   "gameTimeAndStatusDisplayType",
+   "justEnded",
+   "gameTime",
+   "gameTimeDisplay",
+   "preciseGameTime",
+   "hasLineups",
+   "hasFieldPositions",
+   "aggregateText",
+   "shortAggregateText",
+   "homeCompetitor",
+   "awayCompetitor",
+   "stages",
+   "events",
+   "hasBetsTeaser",
+   "isHomeAwayInverted",
+   "hasStats",
+   "hasStandings",
+   "standingsName",
+   "hasBrackets",
+   "hasPreviousMeetings",
+   "hasRecentMatches",
+   "hasVideo",
+   "hasBets",
+   "hasPlayerBets",
+   "hasPointByPoint",
+   "video",
+   "venue",
+   "officials",
+   "members",
+   "widgets",
+   "promotedPredictions",
+   "relatedGames",
+   "gameStageHasTable",
+   "hasTrends",
+   "hasTopTrends"
+  ],
+  "serie": [
+   [
+    ".game.promotedPredictions.predictions[].odds.options[].trend",
+    "int",
+    null,
+    "2"
+   ],
+   [
+    ".game.hasTrends",
+    "bool",
+    null,
+    "true"
+   ],
+   [
+    ".game.hasTopTrends",
+    "bool",
+    null,
+    "false"
+   ]
+  ],
+  "altri": {
+   "games/stats/": {
+    "http": 404,
+    "serie": null,
+    "chiavi": null
+   },
+   "game/stats/": {
+    "http": 500,
+    "serie": null,
+    "chiavi": null
+   },
+   "games/chart/": {
+    "http": 404,
+    "serie": null,
+    "chiavi": null
+   },
+   "game/chart/": {
+    "http": 404,
+    "serie": null,
+    "chiavi": null
+   },
+   "game/trends/": {
+    "http": 404,
+    "serie": null,
+    "chiavi": null
+   },
+   "game/statistics/": {
+    "http": 404,
+    "serie": null,
+    "chiavi": null
+   },
+   "game/events/": {
+    "http": 404,
+    "serie": null,
+    "chiavi": null
+   },
+   "game/momentum/": {
+    "http": 404,
+    "serie": null,
+    "chiavi": null
+   },
+   "game/shotchart/": {
+    "http": 404,
+    "serie": null,
+    "chiavi": null
+   }
+  }
+ },
+ "livescore": {
+  "eid": "1785465",
+  "esiti": {
+   "scoreboard": {
+    "http": 200,
+    "serie": [],
+    "chiavi": [
+     "Eid",
+     "Pids",
+     "Sids",
+     "Media",
+     "Tr1",
+     "Tr2",
+     "Trh1",
+     "Trh2",
+     "Tr1OR",
+     "Tr2OR",
+     "T1",
+     "T2",
+     "Venue",
+     "Eps",
+     "Esid",
+     "Epr",
+     "Ecov",
+     "ErnInf",
+     "Ewt",
+     "Et"
+    ]
+   },
+   "incidents": {
+    "http": 200,
+    "serie": [],
+    "chiavi": [
+     "Eid",
+     "Tr1",
+     "Tr2",
+     "Trh1",
+     "Trh2",
+     "Tr1OR",
+     "Tr2OR",
+     "Incs"
+    ]
+   },
+   "statistics": {
+    "http": 200,
+    "serie": [],
+    "chiavi": [
+     "Eid",
+     "Stat",
+     "shotsMap",
+     "PStat"
+    ]
+   },
+   "commentary": {
+    "http": 404,
+    "serie": null,
+    "chiavi": null
+   },
+   "momentum": {
+    "http": 404,
+    "serie": null,
+    "chiavi": null
+   },
+   "graph": {
+    "http": 404,
+    "serie": null,
+    "chiavi": null
+   }
+  }
+ },
+ "pitchapi": {
+  "lega": "1. Division",
+  "http": 200,
+  "chiavi": [
+   "match_id",
+   "points"
+  ],
+  "n_punti": 0,
+  "esempio": "[]",
+  "stato_esempio": "finished"
+ }
+}
