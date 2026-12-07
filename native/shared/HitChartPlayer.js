@@ -12,6 +12,7 @@ import Animated, { useSharedValue, useAnimatedStyle, useAnimatedScrollHandler, w
 import { scoreColorSmooth } from '@/lib/calc';
 import { useInView } from './inView';
 import { TeamCrest, CompLogo } from './ui';
+import Dropdown from './Dropdown';
 import { TAB_MEM } from './tabMem';
 import { pagerTouch, innerPagerTouch } from './backGate';
 import { GFill, TickLbl, TickLine, ValTxt, okP, PLOT_H, AXIS_W, LINE_MS } from './HitChart';
@@ -142,15 +143,15 @@ function ColList({ items, itemW, W, cw, scrollable, sx, snaps, renderCol, releas
   );
 }
 
-export default function HitChartPlayer({ C, comps, line, under, statLabel, openRoute, who, teamColor, statKey }) {
-  const [ci, setCi] = useState(0);
+export default function HitChartPlayer({ C, comps, line, under, statLabel, openRoute, who, teamColor, statKey, seasons, season, onSeason }) {
+  const [ck, setCk] = useState('tutte'); // competizione scelta (per chiave: cambiando stagione resta la stessa se c'e')
   const [cnt, setCnt] = useState(5); // 5..10 oppure 'all'
   const [only, setOnly] = useState(false); // solo titolare
   const [sel, setSel] = useState(null);
   const [W, setW] = useState(0);
   const plotRef = useRef(null);
   const { vis, check } = useInView(plotRef, 0.5);
-  const ci0 = Math.min(ci, comps.length - 1);
+  const ci0 = Math.max(0, comps.findIndex((c) => c.key === ck));
   const cur = comps[ci0];
   const teamCol = vivid(teamColor, C.accent);
   const hasLine = Number.isFinite(line);
@@ -219,8 +220,11 @@ export default function HitChartPlayer({ C, comps, line, under, statLabel, openR
   return (
     <View style={{ paddingHorizontal: 14, paddingTop: 16, paddingBottom: 14 }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12, paddingHorizontal: 2, gap: 10, minHeight: 34 }}>
-        <Text numberOfLines={1} style={{ flexShrink: 1, color: C.ink, fontSize: 15, fontWeight: '800' }}>Hit rate · {statLabel}</Text>
-        {pill ? <View style={{ minWidth: 64, height: 34, paddingHorizontal: 14, borderRadius: 17, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: pcol, backgroundColor: alpha(pcol, 0.16), shadowColor: pcol, shadowOpacity: 0.5, shadowRadius: 9, shadowOffset: { width: 0, height: 0 } }}><Text style={{ color: pcol, fontSize: 16, fontWeight: '900', fontVariant: ['tabular-nums'] }}>{pill}</Text></View> : null}
+        <Text numberOfLines={1} style={{ flexShrink: 1, color: C.ink, fontSize: 15, fontWeight: '800' }}>{statLabel}</Text>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+          {seasons && seasons.length > 1 ? <Dropdown C={C} slim options={seasons} value={season} onChange={onSeason} pillKey="label" labelKey="label" width={120} /> : null}
+          {pill ? <View style={{ minWidth: 64, height: 34, paddingHorizontal: 14, borderRadius: 17, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: pcol, backgroundColor: alpha(pcol, 0.16), shadowColor: pcol, shadowOpacity: 0.5, shadowRadius: 9, shadowOffset: { width: 0, height: 0 } }}><Text style={{ color: pcol, fontSize: 16, fontWeight: '900', fontVariant: ['tabular-nums'] }}>{pill}</Text></View> : null}
+        </View>
       </View>
 
       <View style={{ flexDirection: 'row', justifyContent: 'center', gap: 10, marginBottom: 6, flexWrap: 'wrap' }}>
@@ -229,7 +233,7 @@ export default function HitChartPlayer({ C, comps, line, under, statLabel, openR
           const isAll = c.key === 'tutte';
           const col = isAll ? teamCol : (c.color || C.accent);
           return (
-            <RoundBtn key={c.key} sel={on} ring={col} C={C} onPress={() => { setCi(i); }}>
+            <RoundBtn key={c.key} sel={on} ring={col} C={C} onPress={() => { setCk(c.key); }}>
               {isAll ? (
                 <View style={{ width: 28, height: 26 }}>
                   <Ionicons name="trophy" size={15} color={C.gold} style={{ position: 'absolute', left: 1, top: 0, opacity: 0.55 }} />
