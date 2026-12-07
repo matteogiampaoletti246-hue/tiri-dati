@@ -6476,7 +6476,7 @@
  "squadre_controllate": 1533,
  "rose": {
   "squadre": 3174,
-  "senza_rosa_prima": 2273,
+  "senza_rosa_prima": 2272,
   "senza_rosa_dopo": 344,
   "senza_rosa": [
    {
@@ -9244,9 +9244,9 @@
  },
  "rose_per_ruolo": {
   "squadre": 3174,
-  "prima": 2366,
-  "dopo": 639,
-  "giocate_dopo": 562,
+  "prima": 2365,
+  "dopo": 638,
+  "giocate_dopo": 561,
   "elenco": [
    {
     "squadra": "1. BFK Frýdlant nad Ostravici",
@@ -14588,17 +14588,6 @@
     "giocatori": 3,
     "competizioni": [
      "Slovak Cup 2026-2027"
-    ],
-    "motivo": [
-     "3 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 3"
-    ]
-   },
-   {
-    "squadra": "RC Deportivo Fabril",
-    "id": "161745",
-    "giocatori": 3,
-    "competizioni": [
-     "Primera Federación 2026-2027"
     ],
     "motivo": [
      "3 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 3"
