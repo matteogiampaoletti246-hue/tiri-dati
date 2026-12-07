@@ -1,6 +1,9 @@
 name: Sonda momentum
 on:
   workflow_dispatch:
+  push:
+    branches: [fix/momentum]
+    paths: ['sonda_momentum.py']
 permissions:
   contents: write
 jobs:
