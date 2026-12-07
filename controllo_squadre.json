@@ -98,17 +98,6 @@
    "lega": "mls",
    "fm": 130,
    "stagione": "2026",
-   "squadra": "San Jose Earthquakes/Houston Dynamo FC",
-   "id": "2488937",
-   "motivo": [
-    "Statistiche: nessuna partita archiviata",
-    "Giocatori: nessuna partita archiviata"
-   ]
-  },
-  {
-   "lega": "mls",
-   "fm": 130,
-   "stagione": "2026",
    "squadra": "Winner QF 1",
    "id": "1526513",
    "motivo": [
@@ -6487,8 +6476,8 @@
  "squadre_controllate": 1533,
  "rose": {
   "squadre": 3174,
-  "senza_rosa_prima": 2274,
-  "senza_rosa_dopo": 345,
+  "senza_rosa_prima": 2273,
+  "senza_rosa_dopo": 344,
   "senza_rosa": [
    {
     "squadra": "1A",
@@ -8611,14 +8600,6 @@
     "motivo": "partite giocate ma l'archivio non ha formazioni, minuti, classifiche giocatori ne' marcatori della squadra"
    },
    {
-    "squadra": "San Jose Earthquakes/Houston Dynamo FC",
-    "id": "2488937",
-    "competizioni": [
-     "MLS 2026"
-    ],
-    "motivo": "nessuna partita giocata nella stagione in corso"
-   },
-   {
     "squadra": "Seyssinet Pariset",
     "id": "2520",
     "competizioni": [
@@ -8712,7 +8693,7 @@
     "competizioni": [
      "MLS 2026"
     ],
-    "motivo": "nessuna partita giocata nella stagione in corso"
+    "motivo": "partite giocate ma l'archivio non ha formazioni, minuti, classifiche giocatori ne' marcatori della squadra"
    },
    {
     "squadra": "Stade Castelbourgeois",
@@ -9263,9 +9244,9 @@
  },
  "rose_per_ruolo": {
   "squadre": 3174,
-  "prima": 2367,
+  "prima": 2366,
   "dopo": 639,
-  "giocate_dopo": 560,
+  "giocate_dopo": 562,
   "elenco": [
    {
     "squadra": "1. BFK Frýdlant nad Ostravici",
@@ -12504,7 +12485,7 @@
      "MLS 2026"
     ],
     "motivo": [
-     "0 giocatori: FotMob non ha la rosa e nessuna partita giocata nella stagione in corso"
+     "0 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 0"
     ]
    },
    {
@@ -12683,7 +12664,7 @@
      "MLS 2026"
     ],
     "motivo": [
-     "0 giocatori: FotMob non ha la rosa e nessuna partita giocata nella stagione in corso"
+     "0 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 0"
     ]
    },
    {
@@ -17544,8 +17525,8 @@
   "mancanti_dopo": []
  },
  "forma": {
-  "squadre_senza_forma_prima": 1972,
-  "squadre_senza_forma_dopo": 91,
+  "squadre_senza_forma_prima": 1970,
+  "squadre_senza_forma_dopo": 89,
   "motivo_dopo": "nessuna partita giocata nella stagione in corso: niente riquadro"
  }
 }
