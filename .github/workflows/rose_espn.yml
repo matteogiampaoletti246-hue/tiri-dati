@@ -26,11 +26,13 @@ jobs:
       - run: python rose_espn.py
         env:
           ESPN_MIN: "70"
+      - name: Collega i giocatori senza id FotMob (nome + paese/eta', senza rete)
+        run: python rosa_collega.py
       - name: Salva
         if: always()
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add rose.json rosa espn report/rose_espn_stato.json 2>/dev/null || true
+          git add rose.json rosa espn report/rose_espn_stato.json report/rosa_collega_stato.json 2>/dev/null || true
           git diff --staged --quiet || git commit -m "Rose completate con ESPN"
           for i in 1 2 3 4 5; do git pull --rebase -X theirs && git push && break; sleep $((i*4)); done

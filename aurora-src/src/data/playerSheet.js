@@ -6,6 +6,7 @@ import { norm } from './util';
 import { FM_ID, curSeasonSync } from './archive';
 import { archiveId } from './archivePlayer';
 import { roseOf } from './rose';
+import { sameNameRow } from './playerPid';
 import { RAW } from './load';
 import { setSheetActive } from './sheetTick';
 
@@ -50,7 +51,8 @@ export function ourPlayerId(match, name, fmId) {
   if (!pid) {
     for (const t of teams) {
       const ro = roseOf(t);
-      const r = ro && (ro.p || []).find((x) => norm(x[1]) === n);
+      let r = ro && (ro.p || []).find((x) => norm(x[1]) === n);
+      if (!r && ro) { const c = (ro.p || []).filter((x) => x[0] > 0 && sameNameRow(name, x[1])); if (c.length === 1) r = c[0]; }
       if (r) { pid = String(r[0]); break; }
     }
   }

@@ -509,9 +509,27 @@ async function lsLineups(out, startIso, started) {
 // Portiere segnato (p[8] = 0) solo se tra gli 11 ce n'e' esattamente uno con ruolo GK; numero solo se la fonte non lo da'. Mai indovinati.
 const SITE = "https://matteogiampaoletti246-hue.github.io/tiri-dati/";
 const nKey = (s) => String(s || "").replace(/ł/gi, "l").replace(/ø/gi, "o").replace(/æ/gi, "ae").replace(/ß/g, "ss").replace(/[đð]/gi, "d").replace(/ı/g, "i").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z ]/g, " ").split(/\s+/).filter(Boolean);
+// "Delprato" = "Enrico Del Prato", "Ndicka" = "Evan N'Dicka": il nome corto e' l'ultima parte del nome intero con gli spazi tolti (07/12/2026).
+// Almeno 5 lettere; con iniziale ("E. Delprato") deve coincidere con quella del nome intero.
+function tailMatch(a, b) {
+  let x = nKey(a);
+  const y = nKey(b);
+  if (!x.length || y.length < 2) return false;
+  let ini = null;
+  if (x.length > 1 && x[0].length === 1) { ini = x[0]; x = x.slice(1); }
+  const s = x.join("");
+  if (s.length < 5) return false;
+  for (let i = y.length - 1; i >= 1; i--) {
+    const t = y.slice(i).join("");
+    if (t === s) return !ini || y[0][0] === ini;
+    if (t.length > s.length) break;
+  }
+  return false;
+}
 function samePerson(a, b) {
   const x = nKey(a), y = nKey(b);
   if (!x.length || !y.length) return false;
+  if (tailMatch(a, b) || tailMatch(b, a)) return true;
   const X = new Set(x), Y = new Set(y);
   const inn = (A, B) => [...A].every((t) => B.has(t));
   if ((inn(X, Y) || inn(Y, X)) && Math.min(X.size, Y.size) >= 2) return true;
