@@ -124,4 +124,55 @@ else:
 res["pitchapi"] = pit
 json.dump(res, open("diag_momentum.json", "w"), ensure_ascii=False, indent=1)
 print(json.dumps(res, ensure_ascii=False)[:3000])
-# run
+
+# ---- 2a passata: PitchAPI sulle leghe grandi, ESPN commentary, LiveScore shotsMap
+res2 = {}
+if KEY:
+    H = {"X-API-KEY": KEY, "User-Agent": "tiri-dati/1.0"}
+    B = "https://api.pitchapi.com"
+    try:
+        from update_data import BASE as B2
+        B = B2
+    except Exception:
+        pass
+    st, lg = get(B + "/v1/leagues", H)
+    L = ((lg or {}).get("data") or {}).get("leagues", [])
+    want = [l for l in L if str(l.get("name")) in ("Serie A", "Premier League", "La Liga", "LaLiga", "Bundesliga", "Ligue 1", "Champions League", "Eredivisie", "Serie B")]
+    pp = []
+    for l in want[:8]:
+        s3, j = get(f"{B}/v1/leagues/{l['id']}/matches?season=2026%2F2027", H)
+        M = ((j or {}).get("data") or {}).get("matches", [])
+        fin = [m for m in M if str(m.get("status")).lower() in ("finished", "ft", "full_time", "ended")][-3:]
+        for m in fin:
+            s4, mo = get(f"{B}/v1/matches/{m['id']}/momentum", H)
+            d = (mo or {}).get("data", mo)
+            pts = (d or {}).get("points") if isinstance(d, dict) else None
+            pp.append([l.get("name"), s4, len(pts) if isinstance(pts, list) else None, json.dumps(pts[:3], default=str)[:200] if pts else None])
+    res2["pitchapi_leghe"] = pp
+# ESPN commentary
+for lg in ("ita.1", "eng.1", "esp.1", "ger.1"):
+    done = False
+    for dd in days:
+        st, j = get(f"https://site.api.espn.com/apis/site/v2/sports/soccer/{lg}/scoreboard?dates={dd:%Y%m%d}")
+        fin = [e for e in (j or {}).get("events", []) if (e.get("status") or {}).get("type", {}).get("state") == "post"]
+        if fin:
+            st2, sm = get(f"https://site.api.espn.com/apis/site/v2/sports/soccer/{lg}/summary?event={fin[0]['id']}")
+            cm = (sm or {}).get("commentary") or []
+            ke = (sm or {}).get("keyEvents") or []
+            from collections import Counter
+            tipi = Counter(str((c.get("play") or {}).get("type", {}).get("text") or c.get("type") or "?") for c in cm)
+            res2["espn_commentary"] = {"lega": lg, "partita": fin[0].get("name"), "n_comm": len(cm), "n_key": len(ke), "chiavi_comm": list(cm[0].keys()) if cm else None, "chiavi_play": list((cm[0].get("play") or {}).keys()) if cm else None,
+                                       "tipi": tipi.most_common(30), "esempio": json.dumps(cm[5], ensure_ascii=False, default=str)[:700] if len(cm) > 5 else None}
+            done = True
+            break
+    if done:
+        break
+# LiveScore shotsMap
+if ls.get("eid"):
+    s3, jj = get(f"{LS}statistics/soccer/{ls['eid']}?locale=en")
+    sm = (jj or {}).get("shotsMap")
+    res2["livescore_shotsMap"] = {"tipo": type(sm).__name__, "n": len(sm) if sm else 0, "esempio": json.dumps(sm[:2] if isinstance(sm, list) else sm, ensure_ascii=False, default=str)[:600] if sm else None}
+res["passata2"] = res2
+json.dump(res, open("diag_momentum.json", "w"), ensure_ascii=False, indent=1)
+print(json.dumps(res2, ensure_ascii=False)[:3000])
+# run2
