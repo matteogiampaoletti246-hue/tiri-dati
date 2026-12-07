@@ -20,7 +20,7 @@
   ]
  ],
  "doppi_uniti": 21,
- "giocatori_con_partite_aggiunte": 33,
+ "giocatori_con_partite_aggiunte": 0,
  "competizioni_partite_aggiunte": [
   [
    "EFL Cup",
@@ -424,7 +424,7 @@
  "hit_rate_0_partite": 3618,
  "stagione_passata_non_scaricata": [],
  "kv_terze_parti": true,
- "trasferiti": 80,
+ "trasferiti": 78,
  "esempi_trasferiti": [
   [
    "Ademola Ola-Adebomi",
@@ -752,14 +752,9 @@
    "Sabadell"
   ],
   [
-   "Rudi Almeida",
-   "Famalicão",
-   "Amarante FC"
-  ],
-  [
-   "Claudio Mendes",
-   "Casa Pia AC",
-   "Penafiel"
+   "Jorge Delgado",
+   "Real Valladolid",
+   "Cultural Leonesa"
   ],
   [
    "Jorge Delgado",
