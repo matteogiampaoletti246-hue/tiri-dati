@@ -18,7 +18,7 @@
   },
   "Copa Libertadores 2026": {
    "partite_con_eventi": 0,
-   "da_fare": 0
+   "da_fare": 1
   },
   "Superligaen 2026-2027": {
    "partite_con_eventi": 0,
@@ -29,16 +29,16 @@
    "da_fare": 0
   },
   "Championship 2026-2027": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
+   "partite_con_eventi": 1,
+   "da_fare": 1
   },
   "Veikkausliiga 2026": {
    "partite_con_eventi": 0,
    "da_fare": 0
   },
   "Ligue 1 2026-2027": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
+   "partite_con_eventi": 3,
+   "da_fare": 9
   },
   "Serie A 2026-2027": {
    "partite_con_eventi": 0,
@@ -57,8 +57,8 @@
    "da_fare": 0
   },
   "Premiership 2026-2027": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
+   "partite_con_eventi": 4,
+   "da_fare": 5
   },
   "Allsvenskan 2026": {
    "partite_con_eventi": 0,
@@ -89,16 +89,16 @@
    "da_fare": 0
   },
   "1. Division 2026-2027": {
-   "partite_con_eventi": 3,
-   "da_fare": 3
+   "partite_con_eventi": 0,
+   "da_fare": 0
   },
   "Serie B 2026-2027": {
    "partite_con_eventi": 0,
    "da_fare": 0
   },
   "LaLiga 2026-2027": {
-   "partite_con_eventi": 1,
-   "da_fare": 2
+   "partite_con_eventi": 0,
+   "da_fare": 0
   },
   "League One 2026-2027": {
    "partite_con_eventi": 0,
@@ -113,8 +113,8 @@
    "da_fare": 0
   },
   "Eerste Divisie 2026-2027": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
+   "partite_con_eventi": 3,
+   "da_fare": 4
   },
   "Liga Profesional 2026 - Clausura": {
    "partite_con_eventi": 0,
@@ -125,12 +125,12 @@
    "da_fare": 0
   },
   "Friendlies 2026": {
-   "partite_con_eventi": 0,
-   "da_fare": 4
+   "partite_con_eventi": 19,
+   "da_fare": 84
   },
   "Cymru Premier 2026-2027": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
+   "partite_con_eventi": 3,
+   "da_fare": 3
   },
   "Super League 2026": {
    "partite_con_eventi": 0,
@@ -138,23 +138,23 @@
   },
   "Primera Division 2026-2027": {
    "partite_con_eventi": 0,
-   "da_fare": 0
+   "da_fare": 1
   },
   "1. Liga 2026-2027": {
-   "partite_con_eventi": 1,
-   "da_fare": 1
+   "partite_con_eventi": 0,
+   "da_fare": 0
   },
   "Premier Division 2026": {
    "partite_con_eventi": 0,
    "da_fare": 0
   },
   "Ligat ha'Al 2026-2027": {
-   "partite_con_eventi": 1,
-   "da_fare": 1
+   "partite_con_eventi": 2,
+   "da_fare": 2
   },
   "MLS 2026": {
-   "partite_con_eventi": 1,
-   "da_fare": 1
+   "partite_con_eventi": 0,
+   "da_fare": 0
   },
   "Liga 1 2026": {
    "partite_con_eventi": 0,
@@ -169,20 +169,20 @@
    "da_fare": 0
   },
   "Coupe de France 2026-2027": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
+   "partite_con_eventi": 83,
+   "da_fare": 300
   },
   "Super League 1 2026-2027": {
    "partite_con_eventi": 0,
    "da_fare": 0
   },
   "Scottish Cup 2026-2027": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
+   "partite_con_eventi": 2,
+   "da_fare": 32
   },
   "Copa del Rey 2026-2027": {
-   "partite_con_eventi": 11,
-   "da_fare": 12
+   "partite_con_eventi": 3,
+   "da_fare": 23
   },
   "Supercopa de España 2025-2026": {
    "partite_con_eventi": 0,
@@ -193,40 +193,40 @@
    "da_fare": 0
   },
   "Coppa Italia 2026-2027": {
-   "partite_con_eventi": 1,
-   "da_fare": 1
-  },
-  "EFL Trophy 2026-2027": {
    "partite_con_eventi": 0,
    "da_fare": 0
+  },
+  "EFL Trophy 2026-2027": {
+   "partite_con_eventi": 2,
+   "da_fare": 3
   },
   "Primera Division 2026": {
    "partite_con_eventi": 0,
-   "da_fare": 0
+   "da_fare": 1
   },
   "Greece Cup 2026-2027": {
-   "partite_con_eventi": 6,
-   "da_fare": 8
+   "partite_con_eventi": 1,
+   "da_fare": 2
   },
   "2. Bundesliga 2026-2027": {
    "partite_con_eventi": 0,
    "da_fare": 0
   },
   "Serie C 2026-2027": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
+   "partite_con_eventi": 41,
+   "da_fare": 45
   },
   "Belgian Cup 2026-2027": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
+   "partite_con_eventi": 2,
+   "da_fare": 2
   },
   "Turkish Cup 2026-2027": {
-   "partite_con_eventi": 14,
-   "da_fare": 15
+   "partite_con_eventi": 6,
+   "da_fare": 7
   },
   "Liga AUF Uruguaya 2026": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
+   "partite_con_eventi": 3,
+   "da_fare": 3
   },
   "Challenge League 2026-2027": {
    "partite_con_eventi": 0,
@@ -234,7 +234,7 @@
   },
   "Swiss Cup 2026-2027": {
    "partite_con_eventi": 4,
-   "da_fare": 5
+   "da_fare": 19
   },
   "1. Lig 2026-2027": {
    "partite_con_eventi": 0,
@@ -245,20 +245,20 @@
    "da_fare": 0
   },
   "Prva Liga 2026-2027": {
-   "partite_con_eventi": 2,
+   "partite_con_eventi": 0,
    "da_fare": 4
   },
   "Slovenia Cup 2026-2027": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
+   "partite_con_eventi": 1,
+   "da_fare": 1
   },
   "1. liga 2026-2027": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
+   "partite_con_eventi": 1,
+   "da_fare": 1
   },
   "Slovak Cup 2026-2027": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
+   "partite_con_eventi": 2,
+   "da_fare": 3
   },
   "League Cup 2026-2027": {
    "partite_con_eventi": 0,
@@ -269,32 +269,32 @@
    "da_fare": 0
   },
   "Super Liga 2026-2027": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
+   "partite_con_eventi": 1,
+   "da_fare": 2
   },
   "Kup Srbije 2025-2026": {
    "partite_con_eventi": 0,
    "da_fare": 0
   },
   "Liga Portugal 2 2026-2027": {
-   "partite_con_eventi": 2,
-   "da_fare": 2
+   "partite_con_eventi": 9,
+   "da_fare": 10
   },
   "Taça de Portugal 2026-2027": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
+   "partite_con_eventi": 1,
+   "da_fare": 1
   },
   "Super Cup 2025-2026": {
    "partite_con_eventi": 0,
    "da_fare": 0
   },
   "Liga I 2026-2027": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
+   "partite_con_eventi": 2,
+   "da_fare": 2
   },
   "Cupa României 2026-2027": {
-   "partite_con_eventi": 2,
-   "da_fare": 3
+   "partite_con_eventi": 4,
+   "da_fare": 4
   },
   "Supercupa 2025-2026": {
    "partite_con_eventi": 0,
@@ -305,28 +305,28 @@
    "da_fare": 0
   },
   "Puchar Polski 2026-2027": {
-   "partite_con_eventi": 3,
-   "da_fare": 3
+   "partite_con_eventi": 22,
+   "da_fare": 39
   },
   "Division Profesional 2026 - Clausura": {
-   "partite_con_eventi": 1,
-   "da_fare": 1
+   "partite_con_eventi": 0,
+   "da_fare": 0
   },
   "Trophée des champions 2025-2026": {
    "partite_con_eventi": 0,
    "da_fare": 0
   },
   "3. Liga 2026-2027": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
+   "partite_con_eventi": 1,
+   "da_fare": 1
   },
   "DFB Pokal 2026-2027": {
-   "partite_con_eventi": 3,
-   "da_fare": 4
-  },
-  "Nemzeti Bajnokság I 2026-2027": {
    "partite_con_eventi": 0,
    "da_fare": 0
+  },
+  "Nemzeti Bajnokság I 2026-2027": {
+   "partite_con_eventi": 1,
+   "da_fare": 1
   },
   "Besta deildin 2026": {
    "partite_con_eventi": 0,
@@ -334,7 +334,7 @@
   },
   "FAI Cup 2026": {
    "partite_con_eventi": 0,
-   "da_fare": 0
+   "da_fare": 2
   },
   "Supercoppa 2025-2026": {
    "partite_con_eventi": 0,
@@ -350,51 +350,51 @@
   },
   "Virsliga 2026": {
    "partite_con_eventi": 0,
-   "da_fare": 0
+   "da_fare": 1
   },
   "Toplyga 2026": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
+   "partite_con_eventi": 11,
+   "da_fare": 15
   },
   "National Division 2026-2027": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
+   "partite_con_eventi": 1,
+   "da_fare": 9
   },
   "Liga MX 2026-2027 - Apertura": {
    "partite_con_eventi": 0,
    "da_fare": 0
   },
   "1. CFL 2026-2027": {
+   "partite_con_eventi": 14,
+   "da_fare": 19
+  },
+  "KNVB Cup 2026-2027": {
    "partite_con_eventi": 0,
    "da_fare": 0
   },
-  "KNVB Cup 2026-2027": {
+  "Serie A 2026": {
+   "partite_con_eventi": 1,
+   "da_fare": 1
+  },
+  "Regular Season 2026": {
+   "partite_con_eventi": 14,
+   "da_fare": 14
+  },
+  "HNL 2026-2027": {
    "partite_con_eventi": 3,
    "da_fare": 3
   },
-  "Serie A 2026": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
-  },
-  "Regular Season 2026": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
-  },
-  "HNL 2026-2027": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
-  },
   "FNL 2026-2027": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
+   "partite_con_eventi": 15,
+   "da_fare": 18
   },
   "Czech Cup 2026-2027": {
    "partite_con_eventi": 0,
    "da_fare": 1
   },
   "Kategoria Superiore 2026-2027": {
-   "partite_con_eventi": 3,
-   "da_fare": 3
+   "partite_con_eventi": 1,
+   "da_fare": 5
   },
   "First Division B 2026-2027": {
    "partite_con_eventi": 0,
@@ -409,20 +409,20 @@
    "da_fare": 0
   },
   "Liga de Primera 2026": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
-  },
-  "Primera A 2026 - Clausura": {
    "partite_con_eventi": 2,
    "da_fare": 2
   },
-  "Croatian Cup 2026-2027": {
-   "partite_con_eventi": 1,
-   "da_fare": 1
-  },
-  "Austrian Cup 2026-2027": {
+  "Primera A 2026 - Clausura": {
    "partite_con_eventi": 0,
    "da_fare": 0
+  },
+  "Croatian Cup 2026-2027": {
+   "partite_con_eventi": 2,
+   "da_fare": 19
+  },
+  "Austrian Cup 2026-2027": {
+   "partite_con_eventi": 1,
+   "da_fare": 1
   },
   "Africa Cup of Nations 2025": {
    "partite_con_eventi": 0,
@@ -433,12 +433,12 @@
    "da_fare": 0
   },
   "Primera Division 2026-2027 - Apertura": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
+   "partite_con_eventi": 10,
+   "da_fare": 15
   },
   "Erovnuli Liga 2026": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
+   "partite_con_eventi": 10,
+   "da_fare": 18
   },
   "Saudi Pro League 2026-2027": {
    "partite_con_eventi": 0,
@@ -449,12 +449,12 @@
    "da_fare": 0
   },
   "Primera B Nacional 2026": {
-   "partite_con_eventi": 2,
-   "da_fare": 2
-  },
-  "Primera Federación 2026-2027": {
    "partite_con_eventi": 0,
    "da_fare": 0
+  },
+  "Primera Federación 2026-2027": {
+   "partite_con_eventi": 15,
+   "da_fare": 18
   },
   "Liga de Expansión MX 2026-2027": {
    "partite_con_eventi": 0,
@@ -462,27 +462,27 @@
   },
   "LPF 2026": {
    "partite_con_eventi": 0,
-   "da_fare": 0
+   "da_fare": 14
   },
   "Copa do Brasil 2026": {
    "partite_con_eventi": 0,
    "da_fare": 0
   },
   "K League 1 2026": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
+   "partite_con_eventi": 1,
+   "da_fare": 1
   },
   "Primera B 2026": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
+   "partite_con_eventi": 3,
+   "da_fare": 3
   },
   "FA Trophy 2026-2027": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
+   "partite_con_eventi": 32,
+   "da_fare": 72
   },
   "Copa Argentina 2026": {
    "partite_con_eventi": 0,
-   "da_fare": 1
+   "da_fare": 0
   },
   "Supercopa Argentina 2026": {
    "partite_con_eventi": 0,
@@ -493,12 +493,12 @@
    "da_fare": 0
   },
   "Open Cup 2026": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
+   "partite_con_eventi": 1,
+   "da_fare": 3
   },
   "Copa Colombia 2026": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
+   "partite_con_eventi": 1,
+   "da_fare": 3
   },
   "UEFA Nations League A 2026-2027": {
    "partite_con_eventi": 0,
@@ -526,15 +526,15 @@
   },
   "World Cup Qualification CAF 2023-2025": {
    "partite_con_eventi": 0,
-   "da_fare": 4
+   "da_fare": 0
   },
   "World Cup Qualification AFC 2023-2025": {
    "partite_con_eventi": 0,
-   "da_fare": 1
+   "da_fare": 0
   },
   "World Cup Qualification CONCACAF 2024-2025": {
    "partite_con_eventi": 0,
-   "da_fare": 1
+   "da_fare": 0
   },
   "World Cup Qualification CONMEBOL 2023-2025": {
    "partite_con_eventi": 0,
@@ -561,12 +561,12 @@
    "da_fare": 0
   },
   "Africa Cup of Nations Qualification 2026-2027": {
-   "partite_con_eventi": 0,
-   "da_fare": 1
+   "partite_con_eventi": 2,
+   "da_fare": 14
   },
   "Asian Cup Qualification Playoff 2025-2026": {
    "partite_con_eventi": 0,
-   "da_fare": 0
+   "da_fare": 5
   },
   "FIFA Intercontinental Cup 2026": {
    "partite_con_eventi": 0,
@@ -610,7 +610,7 @@
   },
   "Premier League 2025-2026": {
    "partite_con_eventi": 0,
-   "da_fare": 0
+   "da_fare": 11
   },
   "Championship 2025-2026": {
    "partite_con_eventi": 0,
@@ -626,7 +626,7 @@
   },
   "Ligue 1 2025-2026": {
    "partite_con_eventi": 0,
-   "da_fare": 0
+   "da_fare": 1
   },
   "Serie A 2025-2026": {
    "partite_con_eventi": 0,
@@ -645,8 +645,8 @@
    "da_fare": 0
   },
   "Premiership 2025-2026": {
-   "partite_con_eventi": 0,
-   "da_fare": 8
+   "partite_con_eventi": 3,
+   "da_fare": 3
   },
   "Allsvenskan 2025": {
    "partite_con_eventi": 0,
@@ -654,7 +654,7 @@
   },
   "Super League 2025-2026": {
    "partite_con_eventi": 0,
-   "da_fare": 0
+   "da_fare": 1
   },
   "Süper Lig 2025-2026": {
    "partite_con_eventi": 0,
@@ -713,8 +713,8 @@
    "da_fare": 0
   },
   "Cymru Premier 2025-2026": {
-   "partite_con_eventi": 0,
-   "da_fare": 12
+   "partite_con_eventi": 4,
+   "da_fare": 4
   },
   "Super League 2025": {
    "partite_con_eventi": 0,
@@ -734,7 +734,7 @@
   },
   "Ligat ha'Al 2025-2026": {
    "partite_con_eventi": 0,
-   "da_fare": 1
+   "da_fare": 0
   },
   "MLS 2025": {
    "partite_con_eventi": 0,
@@ -754,7 +754,7 @@
   },
   "Coupe de France 2025-2026": {
    "partite_con_eventi": 0,
-   "da_fare": 0
+   "da_fare": 302
   },
   "Super League 1 2025-2026": {
    "partite_con_eventi": 0,
@@ -762,11 +762,11 @@
   },
   "Scottish Cup 2025-2026": {
    "partite_con_eventi": 0,
-   "da_fare": 0
+   "da_fare": 31
   },
   "Copa del Rey 2025-2026": {
    "partite_con_eventi": 0,
-   "da_fare": 0
+   "da_fare": 1
   },
   "Supercopa de España 2024-2025": {
    "partite_con_eventi": 0,
@@ -778,15 +778,15 @@
   },
   "Coppa Italia 2025-2026": {
    "partite_con_eventi": 0,
-   "da_fare": 0
+   "da_fare": 1
   },
   "EFL Trophy 2025-2026": {
    "partite_con_eventi": 0,
-   "da_fare": 0
+   "da_fare": 1
   },
   "Primera Division 2025": {
    "partite_con_eventi": 0,
-   "da_fare": 2
+   "da_fare": 0
   },
   "Greece Cup 2025-2026": {
    "partite_con_eventi": 0,
@@ -797,16 +797,16 @@
    "da_fare": 0
   },
   "Serie C 2025-2026": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
+   "partite_con_eventi": 2,
+   "da_fare": 86
   },
   "Belgian Cup 2025-2026": {
    "partite_con_eventi": 0,
    "da_fare": 0
   },
   "Turkish Cup 2025-2026": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
+   "partite_con_eventi": 2,
+   "da_fare": 4
   },
   "Liga AUF Uruguaya 2025": {
    "partite_con_eventi": 0,
@@ -814,15 +814,15 @@
   },
   "Challenge League 2025-2026": {
    "partite_con_eventi": 0,
-   "da_fare": 0
+   "da_fare": 10
   },
   "Swiss Cup 2025-2026": {
    "partite_con_eventi": 0,
-   "da_fare": 0
+   "da_fare": 20
   },
   "1. Lig 2025-2026": {
    "partite_con_eventi": 0,
-   "da_fare": 0
+   "da_fare": 23
   },
   "Super Cup 2024-2025": {
    "partite_con_eventi": 0,
@@ -834,7 +834,7 @@
   },
   "Prva Liga 2025-2026": {
    "partite_con_eventi": 0,
-   "da_fare": 14
+   "da_fare": 0
   },
   "Slovenia Cup 2025-2026": {
    "partite_con_eventi": 0,
@@ -862,7 +862,7 @@
   },
   "Kup Srbije 2024-2025": {
    "partite_con_eventi": 0,
-   "da_fare": 1
+   "da_fare": 0
   },
   "Liga Portugal 2 2025-2026": {
    "partite_con_eventi": 0,
@@ -870,7 +870,7 @@
   },
   "Taça de Portugal 2025-2026": {
    "partite_con_eventi": 0,
-   "da_fare": 0
+   "da_fare": 4
   },
   "Liga I 2025-2026": {
    "partite_con_eventi": 0,
@@ -890,288 +890,8 @@
   },
   "Puchar Polski 2025-2026": {
    "partite_con_eventi": 0,
-   "da_fare": 0
-  },
-  "Division Profesional 2026 - Apertura": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
-  },
-  "Trophée des champions 2024-2025": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
-  },
-  "3. Liga 2025-2026": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
-  },
-  "DFB Pokal 2025-2026": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
-  },
-  "Nemzeti Bajnokság I 2025-2026": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
-  },
-  "Besta deildin 2025": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
-  },
-  "FAI Cup 2025": {
-   "partite_con_eventi": 0,
-   "da_fare": 1
-  },
-  "Supercoppa 2024-2025": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
-  },
-  "J. League 2026": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
-  },
-  "Premier League 2025": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
-  },
-  "Virsliga 2025": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
-  },
-  "Toplyga 2025": {
-   "partite_con_eventi": 0,
-   "da_fare": 13
-  },
-  "National Division 2025-2026": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
-  },
-  "Liga MX 2025-2026 - Clausura": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
-  },
-  "1. CFL 2025-2026": {
-   "partite_con_eventi": 0,
-   "da_fare": 17
-  },
-  "KNVB Cup 2025-2026": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
-  },
-  "Serie A 2025": {
-   "partite_con_eventi": 0,
-   "da_fare": 1
-  },
-  "Regular Season 2025": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
-  },
-  "HNL 2025-2026": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
-  },
-  "FNL 2025-2026": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
-  },
-  "Czech Cup 2025-2026": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
-  },
-  "Kategoria Superiore 2025-2026": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
-  },
-  "First Division B 2025-2026": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
-  },
-  "Série A 2025": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
-  },
-  "First Professional League 2025-2026": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
-  },
-  "Liga de Primera 2025": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
-  },
-  "Primera A 2026 - Apertura": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
-  },
-  "Croatian Cup 2025-2026": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
-  },
-  "Austrian Cup 2025-2026": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
-  },
-  "Africa Cup of Nations 2023": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
-  },
-  "Copa Sudamericana 2025": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
-  },
-  "Primera Division 2025-2026 - Clausura": {
-   "partite_con_eventi": 0,
-   "da_fare": 1
-  },
-  "Erovnuli Liga 2025": {
-   "partite_con_eventi": 0,
-   "da_fare": 9
-  },
-  "Saudi Pro League 2025-2026": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
-  },
-  "Série B 2025": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
-  },
-  "Primera B Nacional 2025": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
-  },
-  "Primera Federación 2025-2026": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
-  },
-  "Liga de Expansión MX 2025-2026": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
-  },
-  "LPF 2025": {
-   "partite_con_eventi": 0,
-   "da_fare": 20
-  },
-  "Copa do Brasil 2025": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
-  },
-  "K League 1 2025": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
-  },
-  "Primera B 2025": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
-  },
-  "FA Trophy 2025-2026": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
-  },
-  "Copa Argentina 2025": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
-  },
-  "Supercopa Argentina 2024": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
-  },
-  "African Nations Championship 2022": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
-  },
-  "Open Cup 2025": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
-  },
-  "Copa Colombia 2025": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
-  },
-  "UEFA Nations League A 2024-2025": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
-  },
-  "UEFA Nations League B 2024-2025": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
-  },
-  "UEFA Nations League C 2024-2025": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
-  },
-  "UEFA Nations League D 2024-2025": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
-  },
-  "Supercopa do Brasil 2024": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
-  },
-  "World Cup Qualification UEFA 2021-2022": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
-  },
-  "World Cup Qualification CAF 2019-2022": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
-  },
-  "World Cup Qualification AFC 2019-2022": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
-  },
-  "World Cup Qualification CONCACAF 2021-2022": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
-  },
-  "World Cup Qualification CONMEBOL 2020-2022": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
-  },
-  "World Cup Qualification OFC 2022": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
-  },
-  "World Cup Qualification Inter-confederation 2021-2022": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
-  },
-  "Conference League 2025-2026": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
-  },
-  "Finalissima 2022": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
-  },
-  "EURO Qualification 2022-2023": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
-  },
-  "Africa Cup of Nations Qualification 2024-2025": {
-   "partite_con_eventi": 0,
-   "da_fare": 9
-  },
-  "Asian Cup Qualification Playoff 2024": {
-   "partite_con_eventi": 0,
-   "da_fare": 1
-  },
-  "FIFA Intercontinental Cup 2025": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
-  },
-  "UEFA Nations League A Qualification 2024-2025": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
-  },
-  "UEFA Nations League B Qualification 2024-2025": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
-  },
-  "Supercoppa Italiana 2025-2026": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
-  },
-  "MLS All-Star Game 2025": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
+   "da_fare": 33
   }
  },
- "partite_in_questo_giro": 239
+ "partite_in_questo_giro": 1500
 }
