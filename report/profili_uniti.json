@@ -1,7 +1,7 @@
 {
 "nota": "unioni di profili doppi (stesso giocatore con piu' id) e collegamenti PitchAPI -> FotMob",
 "doppi_uniti": 37,
-"collegati": 6452,
+"collegati": 6466,
 "unioni": [
 {
 "nome": "Boyd Reith",
