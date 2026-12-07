@@ -1,7 +1,7 @@
 {
 "nota": "unioni di profili doppi (stesso giocatore con piu' id) e collegamenti PitchAPI -> FotMob",
 "doppi_uniti": 21,
-"collegati": 6452,
+"collegati": 6467,
 "unioni": [
 {
 "nome": "Liam Smith",
@@ -1939,7 +1939,7 @@
 "fm:956576"
 ],
 "tenuto": "p_0hDOl0",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -2115,7 +2115,7 @@
 "fm:1531880"
 ],
 "tenuto": "p_1i2uJO",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (stesse parole del nome + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -2522,7 +2522,7 @@
 "fm:1042107"
 ],
 "tenuto": "p_259BEC",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -4359,7 +4359,7 @@
 "fm:492157"
 ],
 "tenuto": "p_2hpBWX",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome contenuto + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -5382,7 +5382,7 @@
 "fm:703529"
 ],
 "tenuto": "p_1CC6fW",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 50%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -5639,6 +5639,17 @@
 "tipo": "collegato"
 },
 {
+"nome": "Ante Jurič",
+"squadra": "Rijeka",
+"id_uniti": [
+"p_40Y7H3",
+"fm:1516401"
+],
+"tenuto": "p_40Y7H3",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
 "nome": "Ante Kavelj",
 "squadra": "HNK Gorica",
 "id_uniti": [
@@ -5657,7 +5668,7 @@
 "fm:464334"
 ],
 "tenuto": "p_2n8eYn",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 50%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -6350,7 +6361,7 @@
 "fm:857618"
 ],
 "tenuto": "p_1Q5ldj",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 94%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -7714,17 +7725,6 @@
 "fm:210683"
 ],
 "tenuto": "p_3plEee",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
-"tipo": "collegato"
-},
-{
-"nome": "Babatunde Akinsola",
-"squadra": "Cercle Brugge",
-"id_uniti": [
-"p_3BvvBZ",
-"fm:1284404"
-],
-"tenuto": "p_3BvvBZ",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
@@ -9375,7 +9375,7 @@
 "fm:1645684"
 ],
 "tenuto": "p_0pPSXm",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 50%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -9584,7 +9584,7 @@
 "fm:861642"
 ],
 "tenuto": "p_20vwtt",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 91%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -10838,7 +10838,7 @@
 "fm:2232994"
 ],
 "tenuto": "p_1L4ffk",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -12609,7 +12609,7 @@
 "fm:1367049"
 ],
 "tenuto": "p_22741M",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 91%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -12653,7 +12653,7 @@
 "fm:1427857"
 ],
 "tenuto": "p_1WU9ZA",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 50%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -13907,7 +13907,7 @@
 "fm:1995424"
 ],
 "tenuto": "p_4MwWfM",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -15579,7 +15579,7 @@
 "fm:1186606"
 ],
 "tenuto": "p_3ZA2cl",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 94%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -16041,7 +16041,7 @@
 "fm:873557"
 ],
 "tenuto": "p_0o7ctl",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 94%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -21123,7 +21123,7 @@
 "fm:1402931"
 ],
 "tenuto": "p_4RVBkN",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 91%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -23532,7 +23532,7 @@
 "fm:1597917"
 ],
 "tenuto": "p_3q5MuI",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -26139,7 +26139,7 @@
 "fm:1240398"
 ],
 "tenuto": "p_2cI0E2",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 50%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -26975,7 +26975,7 @@
 "fm:2064336"
 ],
 "tenuto": "p_2bjsUa",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome contenuto + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -27041,7 +27041,7 @@
 "fm:1439356"
 ],
 "tenuto": "p_1zcpb4",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome contenuto + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -27173,7 +27173,7 @@
 "fm:905438"
 ],
 "tenuto": "p_0wDmVt",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -27338,7 +27338,7 @@
 "fm:1284461"
 ],
 "tenuto": "p_1khbeQ",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 50%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -28141,7 +28141,7 @@
 "fm:308350"
 ],
 "tenuto": "p_3RVBls",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 50%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -29604,7 +29604,7 @@
 "fm:1184358"
 ],
 "tenuto": "p_2dGIHT",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -32255,7 +32255,7 @@
 "fm:344093"
 ],
 "tenuto": "p_15Qzvm",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 94%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -32332,7 +32332,7 @@
 "fm:1405862"
 ],
 "tenuto": "p_3hZkRv",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -32860,7 +32860,7 @@
 "fm:1216019"
 ],
 "tenuto": "p_2QtMCb",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome contenuto + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -33619,7 +33619,7 @@
 "fm:652962"
 ],
 "tenuto": "p_3FGH5F",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 50%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -39273,7 +39273,7 @@
 "fm:1679949"
 ],
 "tenuto": "p_1ruvaK",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -39570,7 +39570,7 @@
 "fm:688297"
 ],
 "tenuto": "p_33ThkR",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 93%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -39702,7 +39702,7 @@
 "fm:1358149"
 ],
 "tenuto": "p_4gTp9P",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 94%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -39735,7 +39735,7 @@
 "fm:1665130"
 ],
 "tenuto": "p_2b3yuH",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -39746,7 +39746,7 @@
 "fm:1589322"
 ],
 "tenuto": "p_2WsGkY",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -39834,7 +39834,7 @@
 "fm:1254292"
 ],
 "tenuto": "p_2RPQTN",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 94%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -41176,7 +41176,7 @@
 "fm:1508335"
 ],
 "tenuto": "p_0vVrgX",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -42925,7 +42925,7 @@
 "fm:445243"
 ],
 "tenuto": "p_2JtsEN",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -43970,7 +43970,7 @@
 "fm:2410170"
 ],
 "tenuto": "p_1crFpV",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -44839,7 +44839,7 @@
 "fm:1628516"
 ],
 "tenuto": "p_0iTS3g",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 93%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -46907,7 +46907,7 @@
 "fm:396949"
 ],
 "tenuto": "p_3rrAwR",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 92%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -47523,7 +47523,7 @@
 "fm:184595"
 ],
 "tenuto": "p_2V7b12",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 93%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -47589,7 +47589,7 @@
 "fm:1093756"
 ],
 "tenuto": "p_3mX3ih",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 50%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -47908,7 +47908,7 @@
 "fm:1073012"
 ],
 "tenuto": "p_3GRb2T",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 50%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -48110,6 +48110,17 @@
 "tipo": "collegato"
 },
 {
+"nome": "Moreno Živković",
+"squadra": "Rijeka",
+"id_uniti": [
+"p_1hZ6HH",
+"fm:1505885"
+],
+"tenuto": "p_1hZ6HH",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
 "nome": "Morgan Costarelli",
 "squadra": "Cambuur",
 "id_uniti": [
@@ -48172,7 +48183,7 @@
 "fm:1494521"
 ],
 "tenuto": "p_06Ruzv",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 94%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -54816,7 +54827,7 @@
 "fm:2434558"
 ],
 "tenuto": "p_156Jgu",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -59612,7 +59623,7 @@
 "fm:1251988"
 ],
 "tenuto": "p_2rZ6KX",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 50%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -60184,7 +60195,7 @@
 "fm:551805"
 ],
 "tenuto": "p_4NB15S",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 89%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -60657,7 +60668,7 @@
 "fm:1445400"
 ],
 "tenuto": "p_1pPXBj",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -60811,7 +60822,7 @@
 "fm:1665435"
 ],
 "tenuto": "p_30L9Ol",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 94%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -64309,7 +64320,7 @@
 "fm:955554"
 ],
 "tenuto": "p_2r5Ltk",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 50%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -65640,7 +65651,7 @@
 "fm:1300358"
 ],
 "tenuto": "p_4FkGsO",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 50%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -69050,7 +69061,7 @@
 "fm:1804095"
 ],
 "tenuto": "p_2ktYyK",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome contenuto + date 100%)",
 "tipo": "collegato"
 },
 {
