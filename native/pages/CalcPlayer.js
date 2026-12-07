@@ -406,6 +406,7 @@ function useCompGames(player, key2) {
         const got = [];
         for (const sk of ent.s.slice(0, 2)) {
           const [se, det] = await Promise.all([loadSeason(fm, sk), loadSeasonFouls(fm, sk)]); // eslint-disable-line no-await-in-loop
+          if (!on) return;
           if (!se || !det || !det.m) continue;
           const fx = {};
           (se.fix || []).forEach((m) => { fx[m[0]] = m; });
@@ -447,11 +448,57 @@ const CUR_CUT = () => { const d = new Date(); return d.getMonth() >= 6 ? d.getFu
 const isCurSk = (sk) => (String(sk).includes('-') ? parseInt(String(sk).slice(0, 4), 10) >= CUR_CUT() : parseInt(String(sk).slice(0, 4), 10) === new Date().getFullYear());
 // amichevoli (nazionali, di club, femminili, U21): mai nel grafico Hit Rate ne' nel calcolo (regola fissa 07/12/2026)
 const FRIENDLY_FMS = new Set([114, 489, 293, 344]);
-// stagione = dal 1 agosto al 30 giugno (anno d'inizio sy); luglio non appartiene a nessuna
-const inSeasonDate = (ymd, sy) => { const d = String(ymd).replace(/-/g, '').slice(0, 8); return d >= `${sy}0801` && d <= `${sy + 1}0630`; };
-const skInSeason = (sk, sy) => { const y = parseInt(String(sk).slice(0, 4), 10); return String(sk).includes('-') ? y === sy : y === sy || y === sy + 1; };
+// Stagione del giocatore (scheda Affidabilita'): va dalla PRIMA giornata del suo campionato di club alla prima giornata della stagione dopo (meno un giorno):
+// dentro ci stanno finali di coppa dopo l'ultima giornata, supercoppa e tornei estivi delle nazionali; amichevoli sempre fuori. Campionati in anno
+// solare (MLS, Brasile...) = da gennaio a dicembre, perche' la prima giornata dell'anno dopo chiude la stagione.
+const ymdOf = (d) => String(d).replace(/-/g, '').slice(0, 8);
+const skYear = (sk) => parseInt(String(sk).slice(0, 4), 10);
+const domMemo = {};
+async function domSeasons(player) {
+  const pid = await resolvePid(player);
+  if (!pid) return null;
+  if (domMemo[pid]) return domMemo[pid];
+  const rows = (await loadPidx(pid)).filter((r) => r[3] > 0 && !FRIENDLY_FMS.has(Number(r[0])));
+  if (!rows.length) return null;
+  const idx = await archIndex();
+  const dd = Number((hitProf(player) || {}).domFm);
+  const mins = {};
+  rows.forEach((r) => { mins[r[0]] = (mins[r[0]] || 0) + (r[4] || 0); });
+  const byMin = Object.keys(mins).sort((x, y) => mins[y] - mins[x]).map(Number);
+  const fm = rows.some((r) => Number(r[0]) === dd) ? dd : byMin[0];
+  const ent = idx && idx[String(fm)];
+  if (!ent || !ent.s) return null;
+  const sks = [...new Set(rows.filter((r) => Number(r[0]) === fm).map((r) => r[1]))].filter((sk) => ent.s.includes(sk)).sort((x, y) => String(y).localeCompare(String(x)));
+  const out = { pid, rows, fm, sks, all: [...ent.s].sort() };
+  domMemo[pid] = out;
+  return out;
+}
+const startMemo = {};
+async function seasonStart(fm, sk) { // prima giornata della stagione `sk` del campionato `fm` (AAAAMMGG)
+  const k = `${fm}|${sk}`;
+  if (k in startMemo) return startMemo[k];
+  const se = await loadSeason(fm, sk);
+  const ds = ((se && se.fix) || []).map((m) => ymdOf(m[4])).filter((d) => /^\d{8}$/.test(d)).sort();
+  startMemo[k] = ds[0] || null;
+  return startMemo[k];
+}
+// stagioni del campionato di club e finestra di date della scelta (`sk` vuoto = la piu' recente)
+async function seasonWindow(player, sk0) {
+  const dom = await domSeasons(player);
+  if (!dom) return null;
+  const sk = sk0 && dom.sks.includes(sk0) ? sk0 : dom.sks[0];
+  if (!sk) return null;
+  const from = await seasonStart(dom.fm, sk);
+  const nx = dom.all[dom.all.indexOf(sk) + 1];
+  const nextStart = nx ? await seasonStart(dom.fm, nx) : null;
+  const ys = skYear(sk); const hy = String(sk).includes('-');
+  const okSk = (k) => { const y = skYear(k); const h = String(k).includes('-'); return hy ? (h ? y === ys : (y === ys || y === ys + 1)) : (h ? (y === ys - 1 || y === ys) : y === ys); };
+  const lo = from || (hy ? `${ys}0701` : `${ys}0101`);
+  const hi = nextStart ? String(Number(nextStart) - 1) : '99999999';
+  return { dom, sk, lo, hi, okSk };
+}
 const STAT_OF = { sot: 'ShotsOnTarget', fc: 'fouls', fs: 'was_fouled' };
-// sy: anno d'inizio della stagione scelta (scheda giocatore: dal 1 agosto al 30 giugno, solo quella stagione, niente amichevoli); null = Calcolatore (come sempre)
+// sy: stagione scelta (scheda giocatore, vedi seasonWindow; '' = la piu' recente, niente amichevoli); null = Calcolatore (come sempre)
 function useCompPages(player, key2, sy = null) {
   const [pages, setPages] = useState(null);
   const id = player && player.id;
@@ -467,7 +514,10 @@ function useCompPages(player, key2, sy = null) {
       if (!pid || !on) return;
       const rows = await loadPidx(pid); // [fm, stagione, idSquadra, presenze, minuti]
       const idx = await archIndex();
-      const okSk = (sk) => (sy == null ? isCurSk(sk) : skInSeason(sk, sy));
+      const win = sy == null ? null : await seasonWindow(player, sy);
+      if (sy != null && !win) { if (on) setPages([]); return; }
+      if (!on) return;
+      const okSk = (sk) => (win ? win.okSk(sk) : isCurSk(sk));
       const fms = [...new Set(rows.filter((r) => okSk(r[1]) && r[3] > 0 && !FRIENDLY_FMS.has(Number(r[0]))).map((r) => r[0]))];
       if (!fms.length || !idx) { if (on) setPages([]); return; }
       const field = STAT_OF[key2] || 'total_shots';
@@ -488,7 +538,7 @@ function useCompPages(player, key2, sy = null) {
             const f = fx[mid];
             const mn = pl && Number(pl.minutes_played);
             if (!pl || !f || !(mn >= (cur || sy != null ? 1 : 50))) return;
-            if (sy != null && !inSeasonDate(String(f[4]), sy)) return;
+            if (win && !(ymdOf(f[4]) >= win.lo && ymdOf(f[4]) <= win.hi)) return;
             const hid = String((x.h && x.h.id) || f[2]);
             const aid = String((x.a && x.a.id) || f[3]);
             const inH = x.h && [...(x.h.st || []), ...(x.h.sb || [])].some((r) => String(r[0]) === String(pid));
@@ -689,17 +739,8 @@ function useSeasonList(player) {
   useEffect(() => {
     let on = true;
     (async () => {
-      const pid = await resolvePid(player);
-      const rows = pid ? await loadPidx(pid) : [];
-      const ys = new Set();
-      rows.forEach((r) => {
-        if (!(r[3] > 0) || FRIENDLY_FMS.has(Number(r[0]))) return;
-        const y = parseInt(String(r[1]).slice(0, 4), 10);
-        if (!Number.isFinite(y)) return;
-        if (String(r[1]).includes('-')) ys.add(y); else { ys.add(y); ys.add(y - 1); }
-      });
-      const cut = CUR_CUT();
-      const arr = [...ys].filter((y) => y <= cut).sort((a, b) => b - a).map((y) => ({ value: y, label: `${y}/${String((y + 1) % 100).padStart(2, '0')}` }));
+      const dom = await domSeasons(player);
+      const arr = dom ? dom.sks.map((sk) => { const y = skYear(sk); return { value: sk, label: String(sk).includes('-') ? `${y}/${String((y + 1) % 100).padStart(2, '0')}` : String(y) }; }) : [];
       if (on) setList(arr);
     })().catch(() => {});
     return () => { on = false; };
@@ -712,10 +753,10 @@ function HitPanel({ C, player, vals, mins, key2, line, under, label, openRoute, 
   const games = useHitGames(player, key2, vals, mins);
   const extra = useCompGames(player, key2);
   const oppFix = useRecOpp(player, key2);
-  const [season, setSeason] = useState(CUR_CUT());
+  const [season, setSeason] = useState(''); // '' = la stagione piu' recente
   const seasons = useSeasonList(player);
   const compPages = useCompPages(player, key2, embedded ? season : null);
-  useEffect(() => { if (embedded && season !== CUR_CUT() && compPages && !compPages.length) setSeason(CUR_CUT()); }, [compPages]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (embedded && season && compPages && !compPages.length) setSeason(''); }, [compPages]); // eslint-disable-line react-hooks/exhaustive-deps
   const [pidFm, setPidFm] = useState(null);
   useEffect(() => { let on = true; resolvePid(player).then((x) => on && setPidFm(x || null)).catch(() => {}); return () => { on = false; }; }, [player && player.id]); // eslint-disable-line react-hooks/exhaustive-deps
   const pages = useMemo(() => hitPages(player, key2, vals, mins, comp, games, extra, oppFix, compPages), [player, key2, vals.join(','), mins.join(','), comp, games, extra, oppFix, compPages]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -734,7 +775,7 @@ function HitPanel({ C, player, vals, mins, key2, line, under, label, openRoute, 
     <View>
       <Panel ring C={C}>
         {rich
-          ? <HitChartPlayer C={C} comps={rich} line={line} under={under} statLabel={label} openRoute={openRoute} who={player ? { name: player.name, fm: pidFm } : null} teamColor={teamCol} statKey={key2} seasons={seasons} season={season} onSeason={setSeason} />
+          ? <HitChartPlayer C={C} comps={rich} line={line} under={under} statLabel={label} openRoute={openRoute} who={player ? { name: player.name, fm: pidFm } : null} teamColor={teamCol} statKey={key2} seasons={seasons} season={season || (seasons[0] && seasons[0].value)} onSeason={setSeason} />
           : <HitChart C={C} pages={pages} line={line} under={under} statLabel={label} openRoute={openRoute} headRight={head} who={player ? { name: player.name, fm: pidFm } : null} />}
       </Panel>
     </View>
