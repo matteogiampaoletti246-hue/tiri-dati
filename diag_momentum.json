@@ -1,5 +1,5 @@
 {
- "adesso_utc": "2026-12-07T20:14:58.047362+00:00",
+ "adesso_utc": "2026-12-07T20:19:01.126112+00:00",
  "espn": {
   "lega": "ita.1",
   "partita": "Sassuolo at Venezia",
@@ -230,5 +230,241 @@
   "n_punti": 0,
   "esempio": "[]",
   "stato_esempio": "finished"
+ },
+ "passata2": {
+  "pitchapi_leghe": [
+   [
+    "Bundesliga",
+    200,
+    94,
+    "[{\"minute\": 0, \"value\": 0}, {\"minute\": 1, \"value\": 5}, {\"minute\": 2, \"value\": 5}]"
+   ],
+   [
+    "Bundesliga",
+    200,
+    94,
+    "[{\"minute\": 0, \"value\": 0}, {\"minute\": 1, \"value\": -5}, {\"minute\": 2, \"value\": -5}]"
+   ],
+   [
+    "Bundesliga",
+    200,
+    94,
+    "[{\"minute\": 0, \"value\": 0}, {\"minute\": 1, \"value\": -8}, {\"minute\": 2, \"value\": -3}]"
+   ],
+   [
+    "Bundesliga",
+    200,
+    94,
+    "[{\"minute\": 0, \"value\": 0}, {\"minute\": 1, \"value\": -49}, {\"minute\": 2, \"value\": -46}]"
+   ],
+   [
+    "Bundesliga",
+    200,
+    94,
+    "[{\"minute\": 0, \"value\": 0}, {\"minute\": 1, \"value\": 11}, {\"minute\": 2, \"value\": 11}]"
+   ],
+   [
+    "Bundesliga",
+    200,
+    94,
+    "[{\"minute\": 0, \"value\": 0}, {\"minute\": 1, \"value\": -22}, {\"minute\": 2, \"value\": -16}]"
+   ],
+   [
+    "Champions League",
+    200,
+    94,
+    "[{\"minute\": 0, \"value\": 0}, {\"minute\": 1, \"value\": 22}, {\"minute\": 2, \"value\": 79}]"
+   ],
+   [
+    "Champions League",
+    200,
+    94,
+    "[{\"minute\": 0, \"value\": 0}, {\"minute\": 1, \"value\": -19}, {\"minute\": 2, \"value\": -35}]"
+   ],
+   [
+    "Champions League",
+    200,
+    94,
+    "[{\"minute\": 0, \"value\": 0}, {\"minute\": 1, \"value\": -14}, {\"minute\": 2, \"value\": -19}]"
+   ],
+   [
+    "Eredivisie",
+    200,
+    94,
+    "[{\"minute\": 0, \"value\": 0}, {\"minute\": 1, \"value\": -19}, {\"minute\": 2, \"value\": -24}]"
+   ],
+   [
+    "Eredivisie",
+    200,
+    94,
+    "[{\"minute\": 0, \"value\": 0}, {\"minute\": 1, \"value\": 22}, {\"minute\": 2, \"value\": 22}]"
+   ],
+   [
+    "Eredivisie",
+    200,
+    94,
+    "[{\"minute\": 0, \"value\": 0}, {\"minute\": 1, \"value\": 14}, {\"minute\": 2, \"value\": 19}]"
+   ],
+   [
+    "LaLiga",
+    200,
+    94,
+    "[{\"minute\": 0, \"value\": 0}, {\"minute\": 1, \"value\": 5}, {\"minute\": 2, \"value\": 27}]"
+   ],
+   [
+    "LaLiga",
+    200,
+    94,
+    "[{\"minute\": 0, \"value\": 0}, {\"minute\": 1, \"value\": -11}, {\"minute\": 2, \"value\": -19}]"
+   ],
+   [
+    "LaLiga",
+    200,
+    94,
+    "[{\"minute\": 0, \"value\": 0}, {\"minute\": 1, \"value\": 0}, {\"minute\": 2, \"value\": -3}]"
+   ],
+   [
+    "Ligue 1",
+    200,
+    94,
+    "[{\"minute\": 0, \"value\": 0}, {\"minute\": 1, \"value\": -38}, {\"minute\": 2, \"value\": -41}]"
+   ],
+   [
+    "Ligue 1",
+    200,
+    94,
+    "[{\"minute\": 0, \"value\": 0}, {\"minute\": 1, \"value\": 0}, {\"minute\": 2, \"value\": 16}]"
+   ],
+   [
+    "Ligue 1",
+    200,
+    94,
+    "[{\"minute\": 0, \"value\": 0}, {\"minute\": 1, \"value\": 16}, {\"minute\": 2, \"value\": 38}]"
+   ],
+   [
+    "Premier League",
+    200,
+    94,
+    "[{\"minute\": 0, \"value\": 0}, {\"minute\": 1, \"value\": 0}, {\"minute\": 2, \"value\": 16}]"
+   ],
+   [
+    "Premier League",
+    200,
+    94,
+    "[{\"minute\": 0, \"value\": 0}, {\"minute\": 1, \"value\": 16}, {\"minute\": 2, \"value\": 27}]"
+   ],
+   [
+    "Premier League",
+    200,
+    94,
+    "[{\"minute\": 0, \"value\": 0}, {\"minute\": 1, \"value\": 0}, {\"minute\": 2, \"value\": 5}]"
+   ],
+   [
+    "Premier League",
+    200,
+    94,
+    "[{\"minute\": 0, \"value\": 0}, {\"minute\": 1, \"value\": -5}, {\"minute\": 2, \"value\": -22}]"
+   ],
+   [
+    "Premier League",
+    200,
+    94,
+    "[{\"minute\": 0, \"value\": 0}, {\"minute\": 1, \"value\": -22}, {\"minute\": 2, \"value\": -22}]"
+   ],
+   [
+    "Premier League",
+    200,
+    94,
+    "[{\"minute\": 0, \"value\": 0}, {\"minute\": 1, \"value\": -5}, {\"minute\": 2, \"value\": 5}]"
+   ]
+  ],
+  "espn_commentary": {
+   "lega": "ita.1",
+   "partita": "Sassuolo at Venezia",
+   "n_comm": 146,
+   "n_key": 53,
+   "chiavi_comm": [
+    "sequence",
+    "time",
+    "text"
+   ],
+   "chiavi_play": [],
+   "tipi": [
+    [
+     "Foul",
+     50
+    ],
+    [
+     "Shot Blocked",
+     18
+    ],
+    [
+     "Shot Off Target",
+     14
+    ],
+    [
+     "Corner Awarded",
+     11
+    ],
+    [
+     "Substitution",
+     10
+    ],
+    [
+     "Start Delay",
+     7
+    ],
+    [
+     "Yellow Card",
+     7
+    ],
+    [
+     "?",
+     6
+    ],
+    [
+     "End Delay",
+     6
+    ],
+    [
+     "Shot On Target",
+     5
+    ],
+    [
+     "Offside",
+     5
+    ],
+    [
+     "Goal",
+     2
+    ],
+    [
+     "VAR - Referee decision cancelled",
+     1
+    ],
+    [
+     "Red Card",
+     1
+    ],
+    [
+     "Halftime",
+     1
+    ],
+    [
+     "Start 2nd Half",
+     1
+    ],
+    [
+     "Goal - Header",
+     1
+    ]
+   ],
+   "esempio": "{\"sequence\": 5, \"time\": {\"value\": 186.0, \"displayValue\": \"4'\"}, \"text\": \"Matías Moreno (Venezia) wins a free kick in the defensive half.\", \"play\": {\"id\": \"56198439\", \"type\": {\"id\": \"66\", \"text\": \"Foul\", \"type\": \"foul\"}, \"text\": \"Matías Moreno (Venezia) wins a free kick in the defensive half.\", \"shortText\": \"Kieron Bowie Foul\", \"period\": {\"number\": 1}, \"clock\": {\"value\": 186.0, \"displayValue\": \"4'\"}, \"team\": {\"displayName\": \"Sassuolo\"}, \"participants\": [{\"athlete\": {\"displayName\": \"Kieron Bowie\"}}, {\"athlete\": {\"displayName\": \"Matías Moreno\"}}], \"source\": {\"id\": \"38\", \"description\": \"SA.ENVOY\"}, \"wallclock\": \"2026-12-07T17:34:22Z\", \"fieldPositionX\": 66.0, \"fieldPositionY\": 79.2}}"
+  },
+  "livescore_shotsMap": {
+   "tipo": "dict",
+   "n": 2,
+   "esempio": "{\"1\": [{\"Tnb\": \"1\", \"shots\": [{\"ST\": 1, \"Aid\": \"7636\", \"x\": \"82.0\", \"y\": \"67.3\"}, {\"ST\": 1, \"Aid\": \"15748\", \"x\": \"90.4\", \"y\": \"47.4\"}, {\"ST\": 2, \"Aid\": \"15748\", \"x\": \"85.6\", \"y\": \"60.3\"}, {\"ST\": 2, \"Aid\": \"40074\", \"x\": \"88.3\", \"y\": \"35.2\"}, {\"ST\": 2, \"Aid\": \"40074\", \"x\": \"98.4\", \"y\": \"52.3\"}, {\"ST\": 2, \"Aid\": \"40074\", \"x\": \"89.8\", \"y\": \"48.1\"}, {\"ST\": 2, \"Aid\": \"15748\", \"x\": \"86.3\", \"y\": \"51.6\"}, {\"ST\": 2, \"Aid\": \"2083\", \"x\": \"94.5\", \"y\": \"40.8\"}, {\"ST\": 2, \"Aid\": \"2083\", \"x\": \"72.9\", \"y\": \"38.5\"}, {\"ST\": 2, \"Aid\": \"67981\", \"x\": \"70.5\", \"y\": \"38.2\"}, {\"ST\": 2, \"Aid\": \"19032\", \"x\": \"86.8\", \"y\":"
+  }
  }
 }
