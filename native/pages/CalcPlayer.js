@@ -445,12 +445,21 @@ function useCompGames(player, key2) {
 // colonne, completate con le stagioni passate (solo da almeno 48'). Avversario per ID dell'archivio.
 const CUR_CUT = () => { const d = new Date(); return d.getMonth() >= 6 ? d.getFullYear() : d.getFullYear() - 1; };
 const isCurSk = (sk) => (String(sk).includes('-') ? parseInt(String(sk).slice(0, 4), 10) >= CUR_CUT() : parseInt(String(sk).slice(0, 4), 10) === new Date().getFullYear());
+// amichevoli (nazionali, di club, femminili, U21): mai nel grafico Hit Rate ne' nel calcolo (regola fissa 07/12/2026)
+const FRIENDLY_FMS = new Set([114, 489, 293, 344]);
+// stagione = dal 1 agosto al 30 giugno (anno d'inizio sy); luglio non appartiene a nessuna
+const inSeasonDate = (ymd, sy) => { const d = String(ymd).replace(/-/g, '').slice(0, 8); return d >= `${sy}0801` && d <= `${sy + 1}0630`; };
+const skInSeason = (sk, sy) => { const y = parseInt(String(sk).slice(0, 4), 10); return String(sk).includes('-') ? y === sy : y === sy || y === sy + 1; };
 const STAT_OF = { sot: 'ShotsOnTarget', fc: 'fouls', fs: 'was_fouled' };
-function useCompPages(player, key2) {
+// sy: anno d'inizio della stagione scelta (scheda giocatore: dal 1 agosto al 30 giugno, solo quella stagione, niente amichevoli); null = Calcolatore (come sempre)
+function useCompPages(player, key2, sy = null) {
   const [pages, setPages] = useState(null);
   const id = player && player.id;
+  const lastK = useRef('');
   useEffect(() => {
-    setPages(null);
+    const kk = `${id}|${key2}`;
+    if (sy == null || lastK.current !== kk) setPages(null); // cambio di sola stagione: resta il grafico vecchio finche' arriva il nuovo
+    lastK.current = kk;
     if (!player || !key2) return undefined;
     let on = true;
     (async () => {
@@ -458,14 +467,15 @@ function useCompPages(player, key2) {
       if (!pid || !on) return;
       const rows = await loadPidx(pid); // [fm, stagione, idSquadra, presenze, minuti]
       const idx = await archIndex();
-      const fms = [...new Set(rows.filter((r) => isCurSk(r[1]) && r[3] > 0).map((r) => r[0]))];
+      const okSk = (sk) => (sy == null ? isCurSk(sk) : skInSeason(sk, sy));
+      const fms = [...new Set(rows.filter((r) => okSk(r[1]) && r[3] > 0 && !FRIENDLY_FMS.has(Number(r[0]))).map((r) => r[0]))];
       if (!fms.length || !idx) { if (on) setPages([]); return; }
       const field = STAT_OF[key2] || 'total_shots';
       const out = [];
       for (const fm of fms) {
         const ent = idx[String(fm)];
         if (!ent || !ent.s) continue; // eslint-disable-line no-continue
-        const sks = [...new Set(rows.filter((r) => r[0] === fm).map((r) => r[1]))].filter((sk) => ent.s.includes(sk)).sort((a, b) => String(b).localeCompare(String(a)));
+        const sks = [...new Set(rows.filter((r) => r[0] === fm && (sy == null || okSk(r[1]))).map((r) => r[1]))].filter((sk) => ent.s.includes(sk)).sort((a, b) => String(b).localeCompare(String(a)));
         const got = [];
         for (const sk of sks) {
           const cur = isCurSk(sk);
@@ -477,7 +487,8 @@ function useCompPages(player, key2) {
             const pl = x.p && x.p[pid];
             const f = fx[mid];
             const mn = pl && Number(pl.minutes_played);
-            if (!pl || !f || !(mn >= (cur ? 1 : 50))) return;
+            if (!pl || !f || !(mn >= (cur || sy != null ? 1 : 50))) return;
+            if (sy != null && !inSeasonDate(String(f[4]), sy)) return;
             const hid = String((x.h && x.h.id) || f[2]);
             const aid = String((x.a && x.a.id) || f[3]);
             const inH = x.h && [...(x.h.st || []), ...(x.h.sb || [])].some((r) => String(r[0]) === String(pid));
@@ -488,17 +499,17 @@ function useCompPages(player, key2) {
             const isSb = [x.h, x.a].some((sd) => sd && (sd.sb || []).some((r) => String(r[0]) === String(pid)));
             got.push({ date: String(f[4]), min: mn, v: Number(pl[field]) || 0, opp: se.teams[oppId] || String(oppId), oppId, matchId: `a-${fm}-${sk}-${mid}`, cur, st: isSt ? true : isSb ? false : undefined });
           });
-          if (got.length >= 5 && got.some((g) => g.cur)) break;
+          if (sy == null && got.length >= 5 && got.some((g) => g.cur)) break;
         }
         got.sort((a, b) => (a.cur === b.cur ? b.date.localeCompare(a.date) : a.cur ? -1 : 1));
         const top = got.slice(0, 5).sort((a, b) => b.date.localeCompare(a.date));
-        if (!top.some((g) => g.cur)) continue; // eslint-disable-line no-continue
+        if (sy == null ? !top.some((g) => g.cur) : !got.length) continue; // eslint-disable-line no-continue
         const lid = LID_BY_FM[fm];
         const meta = lid ? calcComp(lid) : null;
         // scheda giocatore (Affidabilita'): TUTTE le presenze della stagione in corso (piu' le passate solo per arrivare a 5), dalla piu' recente
         const byDate = (a, b) => b.date.localeCompare(a.date);
         const curAll = got.filter((g) => g.cur).sort(byDate);
-        const all = [...curAll, ...got.filter((g) => !g.cur).sort(byDate).slice(0, Math.max(0, 5 - curAll.length))].sort(byDate)
+        const all = (sy == null ? [...curAll, ...got.filter((g) => !g.cur).sort(byDate).slice(0, Math.max(0, 5 - curAll.length))] : [...got].sort(byDate)).sort(byDate)
           .map((g) => ({ v: g.v, min: g.min, st: g.st, date: g.date, matchId: g.matchId, game: gameOf(g) }));
         const cc = meta && Array.isArray(meta.colors) ? meta.colors.slice(0, 2).filter((c) => /^#[0-9a-f]{6}$/i.test(c)) : [];
         const lumOf = (h) => 0.299 * parseInt(h.slice(1, 3), 16) + 0.587 * parseInt(h.slice(3, 5), 16) + 0.114 * parseInt(h.slice(5, 7), 16);
@@ -511,7 +522,7 @@ function useCompPages(player, key2) {
       if (on) setPages(out);
     })().catch(() => { if (on) setPages([]); });
     return () => { on = false; };
-  }, [id, key2]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [id, key2, sy]); // eslint-disable-line react-hooks/exhaustive-deps
   return pages;
 }
 
@@ -671,12 +682,40 @@ function RichSk({ C }) {
   );
 }
 
+// stagioni giocate dal giocatore (indice giocatori, senza amichevoli), dalla piu' recente: [{ value: annoInizio, label: '2025/26' }]
+function useSeasonList(player) {
+  const [list, setList] = useState([]);
+  const id = player && player.id;
+  useEffect(() => {
+    let on = true;
+    (async () => {
+      const pid = await resolvePid(player);
+      const rows = pid ? await loadPidx(pid) : [];
+      const ys = new Set();
+      rows.forEach((r) => {
+        if (!(r[3] > 0) || FRIENDLY_FMS.has(Number(r[0]))) return;
+        const y = parseInt(String(r[1]).slice(0, 4), 10);
+        if (!Number.isFinite(y)) return;
+        if (String(r[1]).includes('-')) ys.add(y); else { ys.add(y); ys.add(y - 1); }
+      });
+      const cut = CUR_CUT();
+      const arr = [...ys].filter((y) => y <= cut).sort((a, b) => b - a).map((y) => ({ value: y, label: `${y}/${String((y + 1) % 100).padStart(2, '0')}` }));
+      if (on) setList(arr);
+    })().catch(() => {});
+    return () => { on = false; };
+  }, [id]); // eslint-disable-line react-hooks/exhaustive-deps
+  return list;
+}
+
 // Hit Rate a colonne al posto delle pillole: una colonna per partita (la piu' vecchia a sinistra), una pagina per competizione
 function HitPanel({ C, player, vals, mins, key2, line, under, label, openRoute, comp, hitSel, embedded, teamCol }) {
   const games = useHitGames(player, key2, vals, mins);
   const extra = useCompGames(player, key2);
   const oppFix = useRecOpp(player, key2);
-  const compPages = useCompPages(player, key2);
+  const [season, setSeason] = useState(CUR_CUT());
+  const seasons = useSeasonList(player);
+  const compPages = useCompPages(player, key2, embedded ? season : null);
+  useEffect(() => { if (embedded && season !== CUR_CUT() && compPages && !compPages.length) setSeason(CUR_CUT()); }, [compPages]); // eslint-disable-line react-hooks/exhaustive-deps
   const [pidFm, setPidFm] = useState(null);
   useEffect(() => { let on = true; resolvePid(player).then((x) => on && setPidFm(x || null)).catch(() => {}); return () => { on = false; }; }, [player && player.id]); // eslint-disable-line react-hooks/exhaustive-deps
   const pages = useMemo(() => hitPages(player, key2, vals, mins, comp, games, extra, oppFix, compPages), [player, key2, vals.join(','), mins.join(','), comp, games, extra, oppFix, compPages]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -695,7 +734,7 @@ function HitPanel({ C, player, vals, mins, key2, line, under, label, openRoute, 
     <View>
       <Panel ring C={C}>
         {rich
-          ? <HitChartPlayer C={C} comps={rich} line={line} under={under} statLabel={label} openRoute={openRoute} who={player ? { name: player.name, fm: pidFm } : null} teamColor={teamCol} statKey={key2} />
+          ? <HitChartPlayer C={C} comps={rich} line={line} under={under} statLabel={label} openRoute={openRoute} who={player ? { name: player.name, fm: pidFm } : null} teamColor={teamCol} statKey={key2} seasons={seasons} season={season} onSeason={setSeason} />
           : <HitChart C={C} pages={pages} line={line} under={under} statLabel={label} openRoute={openRoute} headRight={head} who={player ? { name: player.name, fm: pidFm } : null} />}
       </Panel>
     </View>
