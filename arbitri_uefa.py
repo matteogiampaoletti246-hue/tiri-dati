@@ -5,7 +5,7 @@ nazionali europee, Champions/Europa/Conference League (anche femminili e giovani
 (arch/<fm>/<stagione>.json) con lo stesso orario di inizio e squadre con lo stesso nome (nomi uguali, o tutte le parole di uno dentro l'altro, o
 stesso inizio di parola: mai "Niger"/"Nigeria"). Scrive arbitri_uefa.json = {id partita FotMob: {n: arbitro, src: 'uefa', at}}.
 Mai nomi inventati: senza arbitro UEFA (ruolo REFEREE) o senza abbinamento sicuro la partita resta fuori. Se la UEFA non risponde il file non si tocca."""
-import json, os, re, sys, unicodedata, urllib.request
+import html as htmlmod, json, os, re, sys, unicodedata, urllib.request
 from datetime import datetime, timedelta, timezone
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -21,8 +21,15 @@ def get(url):
     return json.load(urllib.request.urlopen(urllib.request.Request(url, headers=HDR), timeout=40))
 
 
+# nomi che FotMob e UEFA scrivono in modo diverso (PSG / Paris Saint-Germain, Man United / Manchester United, Slavia Prague / Praha)
+ALIAS = [(r"\bpsg\b", "paris saint germain"), (r"\bman\b", "manchester"), (r"\butd\b", "united"), (r"\bprague\b", "praha")]
+
+
 def words(s):
     s = unicodedata.normalize("NFKD", str(s or "")).encode("ascii", "ignore").decode().lower()
+    s = re.sub(r"[^a-z0-9]+", " ", s)
+    for a, b in ALIAS:
+        s = re.sub(a, b, s)
     return [w for w in re.sub(r"[^a-z0-9]+", " ", s).split() if w and w not in STOP]
 
 
@@ -68,6 +75,37 @@ def referee_of(m):
                     CC[n] = cc
                 return n
     return None
+
+
+# Pagina ufficiale "Chi e' l'arbitro?" della UEFA: elenca TUTTE le partite della giornata insieme, spesso ore prima che l'API match.uefa.com
+# mostri il ruolo REFEREE (07/12/2026: Aston Villa-PSG, Man United-Leipzig, Bayern-Slavia e Slovan-Shakhtar mancavano nell'API ma erano in pagina).
+PAGES = ["https://www.uefa.com/uefachampionsleague/news/02a9-218880e7a2aa-96adf63aa534-1000--who-is-the-referee-which-officials-are-in-charge-of-the-uefa/"]
+MONTHS = {m: i + 1 for i, m in enumerate("january february march april may june july august september october november december".split())}
+DAYRE = re.compile(r"(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\s+(\d{1,2})\s+([A-Za-z]+)(?:\s+(\d{4}))?")
+LINERE = re.compile(r"([^\n|()]+?)\s+vs\.?\s+([^\n|()]+?)(?:\s[\u2013\u2014-]\s|:\s)\s*([^\n|()]+?)\s*\(([A-Z]{3})\)")
+
+
+def page_refs(url, year):
+    """[(data 'YYYY-MM-DD' del titolo, casa, ospite, arbitro, paese)] letti dalla pagina; [] se non risponde o il formato cambia."""
+    req = urllib.request.Request(url, headers={**HDR, "Accept": "text/html"})
+    raw = urllib.request.urlopen(req, timeout=40).read().decode("utf-8", "ignore")
+    raw = re.sub(r"(?is)<(script|style)\b.*?</\1>", " ", raw)
+    raw = re.sub(r"(?i)<br\s*/?>|</(p|li|h\d|div|tr|section|article)>", "\n", raw)
+    txt = htmlmod.unescape(re.sub(r"<[^>]+>", " ", raw)).replace("\xa0", " ")
+    txt = re.sub(r"[ \t]+", " ", txt)
+    heads = list(DAYRE.finditer(txt))
+    out = []
+    for i, h in enumerate(heads):
+        mo = MONTHS.get(h.group(2).lower())
+        if not mo:
+            continue
+        seg = txt[h.end(): heads[i + 1].start() if i + 1 < len(heads) else len(txt)]
+        day = f"{int(h.group(3) or year):04d}-{mo:02d}-{int(h.group(1)):02d}"
+        for m in LINERE.finditer(seg):
+            hn, an, ref, cc = (x.strip(" \n-\u2013\u2014") for x in m.groups())
+            if hn and an and ref:
+                out.append((day, hn, an, ref, cc))
+    return out
 
 
 def uefa_matches(day):
@@ -143,6 +181,30 @@ def main():
     if not seen:
         print("la UEFA non ha dato partite: file invariato")
         sys.exit(1)
+    # completa con la pagina ufficiale: arbitri che l'API non mostra ancora (mai sovrascrive quelli gia' letti dall'API)
+    try:
+        added = 0
+        for url in PAGES:
+            rows = page_refs(url, today.year)
+            print(f"pagina UEFA: {len(rows)} arbitri letti")
+            for day, hn, an, ref, cc in rows:
+                d0 = datetime.strptime(day, "%Y-%m-%d").date()
+                near = {str(d0 + timedelta(days=k)) for k in (-1, 0, 1)}
+                hits = [c for t, mid, h, a in fx for c in [(mid, h, a)] if t[:10] in near and same_team(hn, h) and same_team(an, a)]
+                if len(hits) != 1:
+                    if lo <= day <= hi:
+                        nomatch.append(f"{day} pagina {hn}-{an} ({len(hits)} abbinamenti)")
+                    continue
+                mid = hits[0][0]
+                if mid in out:
+                    continue
+                prev = old.get(mid)
+                out[mid] = {"n": ref, "src": "uefa", "at": (prev or {}).get("at") if prev and prev.get("n") == ref else datetime.now(timezone.utc).isoformat(timespec="seconds")}
+                CC.setdefault(ref, cc)
+                added += 1
+        print(f"aggiunti dalla pagina UEFA: {added}")
+    except Exception as ex:
+        print("pagina UEFA non letta:", str(ex)[:120])
     json.dump(out, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     # nazionalita' degli arbitri (refcc.json, la legge l'app): nomi nuovi o senza paese, mai sovrascritti se gia' noti
     try:
