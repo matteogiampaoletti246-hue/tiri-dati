@@ -445,6 +445,8 @@ function useCompGames(player, key2) {
 // colonne, completate con le stagioni passate (solo da almeno 48'). Avversario per ID dell'archivio.
 const CUR_CUT = () => { const d = new Date(); return d.getMonth() >= 6 ? d.getFullYear() : d.getFullYear() - 1; };
 const isCurSk = (sk) => (String(sk).includes('-') ? parseInt(String(sk).slice(0, 4), 10) >= CUR_CUT() : parseInt(String(sk).slice(0, 4), 10) === new Date().getFullYear());
+// amichevoli (nazionali, di club, femminili, U21): mai nel grafico Hit Rate ne' nel calcolo (regola fissa 07/12/2026)
+const FRIENDLY_FMS = new Set([114, 489, 293, 344]);
 const STAT_OF = { sot: 'ShotsOnTarget', fc: 'fouls', fs: 'was_fouled' };
 function useCompPages(player, key2) {
   const [pages, setPages] = useState(null);
@@ -458,7 +460,7 @@ function useCompPages(player, key2) {
       if (!pid || !on) return;
       const rows = await loadPidx(pid); // [fm, stagione, idSquadra, presenze, minuti]
       const idx = await archIndex();
-      const fms = [...new Set(rows.filter((r) => isCurSk(r[1]) && r[3] > 0).map((r) => r[0]))];
+      const fms = [...new Set(rows.filter((r) => isCurSk(r[1]) && r[3] > 0 && !FRIENDLY_FMS.has(Number(r[0]))).map((r) => r[0]))];
       if (!fms.length || !idx) { if (on) setPages([]); return; }
       const field = STAT_OF[key2] || 'total_shots';
       const out = [];
