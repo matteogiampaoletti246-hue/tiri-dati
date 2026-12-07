@@ -432,6 +432,14 @@ async function espnLineups(out, g2) {
 
 // ---- Formazioni da PitchAPI (14/11/2026): il worker non ha la chiave, le scrive il workflow `formazioni.yml` (formazioni_kv.py) su Cloudflare KV
 // `idx:lu/<id partita FotMob>` = { c: 1 se ufficiali, h, a } nello stesso formato di /fx (coordinate PitchAPI = quelle FotMob, verificato il 14/11/2026).
+// Momentum (7/12/2026, FotMob fermo): la serie arriva da PitchAPI via KV `idx:mo/<id partita FotMob>` (workflow momentum.yml), stesso formato di FotMob [{minute, value}]; positivo = casa.
+async function moKv(o, id, env) {
+  try {
+    if (!o || (o.mo && o.mo.length) || !env || !env.ROSE || !id) return;
+    const v = await env.ROSE.get("idx:mo/" + id, "json");
+    if (v && Array.isArray(v.p) && v.p.length > 3) o.mo = v.p.map((q) => ({ minute: q[0], value: q[1] }));
+  } catch (e) { /* mai rompere /fx */ }
+}
 async function pitchLineups(out, fmId, env) {
   try {
     if (!env || !env.ROSE || !fmId) return;
@@ -1667,7 +1675,7 @@ export default {
         if (!/^(\d{5,10}|dl[A-Za-z0-9]{4,12}_\d{9,11})$/.test(id || "")) return new Response("{}", { status: 400, headers: cors(req) });
         if (u.searchParams.get("dbg") === "1") { const g = await giorniFind(id).catch((e) => "ERR " + e); return new Response(JSON.stringify({ g, mem: [...GIORNI_MEM.entries()].map(([k, v]) => [k, v.m.length]) }), { headers: cors(req) }); }
         const altQ = { l: u.searchParams.get("l"), s: u.searchParams.get("s"), h: u.searchParams.get("h"), a: u.searchParams.get("a"), k: u.searchParams.get("k"), hi: /^\d+$/.test(u.searchParams.get("hi") || "") ? u.searchParams.get("hi") : null, ai: /^\d+$/.test(u.searchParams.get("ai") || "") ? u.searchParams.get("ai") : null };
-        const altGo = async () => { if (!altQ.l && !/^dl/.test(id)) { const g0 = await giorniFind(id, altQ.k).catch(() => null); if (g0 && g0.fm) { altQ.l = String(g0.fm); altQ.k = altQ.k || g0.k; altQ.h = altQ.h || g0.h; altQ.a = altQ.a || g0.a; } } const hitA = ALTMEM.get(id); if (hitA && Date.now() - hitA.t < hitA.ttl) return new Response(hitA.b, { headers: cors(req, { "Cache-Control": "no-store", "X-Fx-Cache": "alt-mem" }) }); let o; try { o = await fxAlt(id, altQ, env); } catch (e) { if (!altQ.l) return new Response(JSON.stringify({ errore: "alt " + e }), { status: 502, headers: cors(req) }); o = null; } if (altQ.l) { const AR = await fxArch(id, altQ).catch(() => null); if (AR) o = fxArchMerge(o, AR); } if (!o) return null; if (o.ht && htEarly(Date.parse(altQ.k || ""))) { o.ht = false; if (o.clk === "HT") o.clk = null; if (o.lc) o.lc = { ...o.lc, ht: 0 }; } const b = JSON.stringify(o); fxPreSave(id, env, ctx, o, { matchTimeUTCDate: altQ.k || "" }, null, b); ALTMEM.delete(id); ALTMEM.set(id, { t: Date.now(), b, ttl: o.st && !o.fin ? 1500 : 20000 }); while (ALTMEM.size > 120) ALTMEM.delete(ALTMEM.keys().next().value); return new Response(b, { headers: cors(req, { "Cache-Control": "no-store", "X-Fx-Cache": "alt" }) }); };
+        const altGo = async () => { if (!altQ.l && !/^dl/.test(id)) { const g0 = await giorniFind(id, altQ.k).catch(() => null); if (g0 && g0.fm) { altQ.l = String(g0.fm); altQ.k = altQ.k || g0.k; altQ.h = altQ.h || g0.h; altQ.a = altQ.a || g0.a; } } const hitA = ALTMEM.get(id); if (hitA && Date.now() - hitA.t < hitA.ttl) return new Response(hitA.b, { headers: cors(req, { "Cache-Control": "no-store", "X-Fx-Cache": "alt-mem" }) }); let o; try { o = await fxAlt(id, altQ, env); } catch (e) { if (!altQ.l) return new Response(JSON.stringify({ errore: "alt " + e }), { status: 502, headers: cors(req) }); o = null; } if (altQ.l) { const AR = await fxArch(id, altQ).catch(() => null); if (AR) o = fxArchMerge(o, AR); } if (!o) return null; await moKv(o, id, env); if (o.ht && htEarly(Date.parse(altQ.k || ""))) { o.ht = false; if (o.clk === "HT") o.clk = null; if (o.lc) o.lc = { ...o.lc, ht: 0 }; } const b = JSON.stringify(o); fxPreSave(id, env, ctx, o, { matchTimeUTCDate: altQ.k || "" }, null, b); ALTMEM.delete(id); ALTMEM.set(id, { t: Date.now(), b, ttl: o.st && !o.fin ? 1500 : 20000 }); while (ALTMEM.size > 120) ALTMEM.delete(ALTMEM.keys().next().value); return new Response(b, { headers: cors(req, { "Cache-Control": "no-store", "X-Fx-Cache": "alt" }) }); };
         if (/^dl/.test(id)) { const x = await altGo().catch(() => null); if (x) return x; if (/^dl/.test(id)) return new Response('{"errore":"nessuna fonte"}', { status: 502, headers: cors(req) }); }
         // partite lontane dal fischio (oltre 1h26): risposta tenuta 5 minuti nella cache di Cloudflare (18/11/2026: con molte partite aperte insieme
         // il worker andava oltre i 10 s e le formazioni sparivano). Dentro la finestra, live e partite finite: sempre fresca.
@@ -1920,6 +1928,7 @@ export default {
           if (pre0 && pre0.lu && !(fxFull(out.h) && fxFull(out.a))) { out.h = pre0.lu.h; out.a = pre0.lu.a; out.ty = pre0.lu.ty; out.luSrc = pre0.lu.luSrc; out.luKeep = 1; }
           if (out.luList && out.h && out.a) { out.h = { ...out.h, l: 1 }; out.a = { ...out.a, l: 1 }; } // elenco senza posti in campo: l'app lo mostra in colonna (mai scheda sparita)
         { const ko0 = Date.parse(g2.matchTimeUTCDate || stt.utcTime || ""); if (out.ht && htEarly(ko0)) { out.ht = false; if (out.clk === "HT") out.clk = null; if (out.lc) out.lc = { ...out.lc, ht: 0 }; } }
+        await moKv(out, id, env);
         const body = JSON.stringify(out);
           fxPreSave(id, env, ctx, out, g2, stt, body);
           const ko = Date.parse(g2.matchTimeUTCDate || stt.utcTime || "");

@@ -1,0 +1,40 @@
+name: Momentum (PitchAPI -> KV)
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+    inputs:
+      giorni:
+        description: "Giorni indietro (storico: 40)"
+        default: "2"
+  push:
+    branches: [fix/momentum]
+    paths: ['momentum_kv.py']
+permissions:
+  contents: write
+concurrency:
+  group: momentum-kv
+  cancel-in-progress: false
+jobs:
+  momentum:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python momentum_kv.py
+        env:
+          PITCHAPI_KEY: ${{ secrets.PITCHAPI_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT: 344b4f68fd540269085abbf16851253c
+          CF_NAMESPACE: 02759a8a953d423dbd19c58fb8241c34
+          GIORNI: ${{ github.event.inputs.giorni || (github.event_name == 'push' && '40') || '2' }}
+      - name: Salva
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add momentum_stato.json 2>/dev/null || true
+          git diff --staged --quiet || git commit -m "Momentum: stato"
+          for i in 1 2 3 4 5; do git pull --rebase && git push && break; sleep $((i*4)); done
