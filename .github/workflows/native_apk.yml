@@ -1,0 +1,77 @@
+name: App nativa (Expo) - APK Android per amici
+# Crea un APK installabile (EAS Build, profilo preview) con la stessa app che va su Expo Go.
+# L'APK segue gli aggiornamenti del ramo EAS "main" (canale "preview"): chi lo installa riceve le novita' da solo.
+# Serve il secret EXPO_TOKEN (gia' presente). Il link da mandare finisce nel riepilogo del job e nel ramo native-out (apk.txt).
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: native-apk
+  cancel-in-progress: false
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Controlla il token
+        run: |
+          if [ -z "$EXPO_TOKEN" ]; then echo "EXPO_TOKEN mancante" ; exit 1; fi
+      - name: Crea il progetto Expo con l'ultimo SDK e copia la Home di prova
+        run: |
+          npx --yes create-expo-app@latest app --template blank --no-install
+          node native/tools/gen_meta.mjs aurora-src/src app/meta.json
+          (cd native/tools && npm install sharp --no-save --no-audit --no-fund)
+          node native/tools/gen_flags.mjs app/meta.json native-link/flags
+          cp native/App.js app/App.js
+          printf '{"sha":"%s"}' "$GITHUB_SHA" > app/build.json
+          cp -r native/pages app/pages
+          cp -r native/shared app/shared && cp aurora-src/stadi/mappa.json app/shared/stadiMappa.json
+          cp native/metro.config.js app/metro.config.js
+          mkdir -p app/src/components/calc && cp -r aurora-src/src/data aurora-src/src/lib app/src/ && cp aurora-src/src/components/calc/calcComp.js app/src/components/calc/ && mkdir -p app/src/components/player app/src/hooks && cp aurora-src/src/components/player/playerCalc.js app/src/components/player/ && cp aurora-src/src/hooks/useAsync.js aurora-src/src/hooks/useArchFresh.js aurora-src/src/hooks/useNextMatch.js app/src/hooks/
+          cd app
+          npm install --no-audit --no-fund
+          npm install fflate --no-audit --no-fund
+          npx expo install expo-updates expo-image @react-native-async-storage/async-storage expo-linear-gradient react-native-safe-area-context @expo/vector-icons react-native-gesture-handler react-native-reanimated expo-blur react-native-svg
+          if [ "$(node -p "parseInt(require('react-native-reanimated/package.json').version)")" -ge 4 ]; then npx expo install react-native-worklets; fi
+          node -e "const f='app.json',j=require('./'+f);j.expo.owner='lozellatos-team';require('fs').writeFileSync(f,JSON.stringify(j,null,2))"
+          npx --yes eas-cli@latest whoami
+          npx --yes eas-cli@latest init --non-interactive --force
+          npx --yes eas-cli@latest update:configure --non-interactive || true
+      - name: Prepara APK (pacchetto Android, eas.json, canale)
+        run: |
+          cd app
+          node -e "
+          const fs=require('fs');
+          const j=require('./app.json');
+          j.expo.android=Object.assign({},j.expo.android,{package:'com.lozellatos.scalperlab'});
+          fs.writeFileSync('app.json',JSON.stringify(j,null,2));
+          fs.writeFileSync('eas.json',JSON.stringify({cli:{appVersionSource:'remote'},build:{preview:{distribution:'internal',channel:'preview',android:{buildType:'apk'}}}},null,2));
+          "
+          npx --yes eas-cli@latest channel:create preview --non-interactive || true
+          npx --yes eas-cli@latest channel:edit preview --branch main --non-interactive || true
+      - name: Build Android (APK)
+        run: |
+          cd app
+          npx --yes eas-cli@latest build -p android --profile preview --non-interactive --wait --json 2>&1 | tee /tmp/build.txt
+      - name: Link da mandare
+        if: always()
+        run: |
+          mkdir -p /tmp/no
+          grep -Eo 'https://expo.dev/[^" ]+' /tmp/build.txt | sort -u > /tmp/no/apk.txt || true
+          grep -Eo '"buildUrl": *"[^"]+"' /tmp/build.txt >> /tmp/no/apk.txt || true
+          grep -Eo '"artifacts": *\{[^}]*\}' /tmp/build.txt >> /tmp/no/apk.txt || true
+          cat /tmp/no/apk.txt
+          { echo "### Link APK"; cat /tmp/no/apk.txt; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Salva nel ramo native-out
+        if: always()
+        run: |
+          mkdir -p /tmp/no && cp /tmp/build.txt /tmp/no/apk-log.txt 2>/dev/null || true
+          cd /tmp/no && git init -q -b native-out && git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
+          git add -A && git commit -qm "APK $GITHUB_SHA" && git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" native-out
