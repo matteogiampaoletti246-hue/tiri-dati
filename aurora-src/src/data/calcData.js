@@ -14,6 +14,8 @@ export const CALC_KEYS = ['serie-a', 'premier-league', 'bundesliga', 'la-liga', 
 // Nations League (leghe A-D): le squadre sono nazionali, il giocatore di club ha un profilo collegato con le sole statistiche della nazionale
 export const NATIONS_KEYS = ['fm-9806', 'fm-9807', 'fm-9808', 'fm-9809', 'fm-114'];
 export const CUPS = ['champions-league', 'europa-league'];
+// handicap del campionato di una squadra (null = nessuno): serve alle Previste delle partite di coppa (08/12/2026)
+export const leagueHcap = (key) => (key && LD[key] && LD[key].hcap) || null;
 // Coppe nazionali che entrano in Migliori Giocatori e Migliori Matchup (02/12/2026): Coppa Italia, DFB Pokal, EFL Cup, FA Cup. Copa del Rey fuori (turni con squadre di serie bassissime senza statistiche)
 export const NAT_CUP_KEYS = ['coppa-italia', 'dfb-pokal', 'efl-cup', 'fm-132'];
 export const DOMESTIC_KEYS = CALC_KEYS.filter((k) => !CUPS.includes(k));

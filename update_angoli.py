@@ -302,12 +302,15 @@ def main():
         # angoli e tiri: fatti + subiti delle due squadre, casa / trasferta. In coppa europea: coppa + campionato (con handicap per i minori);
         # in campionato nessun handicap (come il Calcolatore). Falli e fuorigiochi: fatti + subiti dell'avversaria, senza handicap.
         ex = (lambda kf, ka: expect_cup(u, kf, ka, True, True)) if u.get("cup") else (lambda kf, ka: expect(u, kf, ka, True))
+        # tiri e tiri in porta (08/12/2026): medie TOTALI (casa + trasferta) di tutte le partite, poi fattore casa +15% / -15%; le medie solo casa / solo trasferta
+        # hanno gia' il vantaggio di casa dentro e il fattore lo contava due volte. L'handicap resta solo in Champions/Europa League (campionato: mai).
+        ex_tot = (lambda kf, ka: expect_cup(u, kf, ka, False, True)) if u.get("cup") else (lambda kf, ka: expect(u, kf, ka, False))
         hfac = lambda r: (r[0] * HOME_F, r[1] * AWAY_F, r[2], r[3]) if r else r
         r = hfac(ex("cf", "ca"))                             # angoli: casa / trasferta + fattore casa
         if r:
             e.update(corners_home=round(r[0], 1), corners_away=round(r[1], 1), gap=round(abs(r[0] - r[1]), 1), games=[r[2], r[3]])
-        for tag, kf, ka in (("tiri", "sf", "sa"), ("sot", "tf", "ta")):    # tiri: casa / trasferta + handicap
-            r = hfac(ex(kf, ka))
+        for tag, kf, ka in (("tiri", "sf", "sa"), ("sot", "tf", "ta")):    # tiri: medie totali + fattore casa (+ handicap in coppa europea)
+            r = hfac(ex_tot(kf, ka))
             if r:
                 e.update({tag + "_home": round(r[0], 1), tag + "_away": round(r[1], 1),
                           tag + "_gap": round(abs(r[0] - r[1]), 1), tag + "_games": [r[2], r[3]]})
