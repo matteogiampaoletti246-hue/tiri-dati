@@ -1,24 +1,8 @@
 {
  "competizioni": {
-  "Serie A 2026-2027": {
-   "con_statistiche": 1,
-   "da_fare": 1
-  },
-  "Ligue 2 2026-2027": {
-   "con_statistiche": 1,
-   "da_fare": 1
-  },
   "Cymru Premier 2026-2027": {
    "con_statistiche": 1,
-   "da_fare": 9
-  },
-  "FA Cup 2026-2027": {
-   "con_statistiche": 1,
-   "da_fare": 1
-  },
-  "Serie C 2026-2027": {
-   "con_statistiche": 1,
-   "da_fare": 1
+   "da_fare": 3
   },
   "Turkish Cup 2026-2027": {
    "con_statistiche": 6,
@@ -26,20 +10,16 @@
   },
   "Kategoria Superiore 2026-2027": {
    "con_statistiche": 2,
-   "da_fare": 7
+   "da_fare": 5
   },
   "Erovnuli Liga 2026": {
-   "con_statistiche": 2,
-   "da_fare": 7
+   "con_statistiche": 1,
+   "da_fare": 6
   },
   "Ligue 1 2026-2027": {
-   "con_statistiche": 1,
+   "con_statistiche": 2,
    "da_fare": 8
-  },
-  "Primera Federación 2026-2027": {
-   "con_statistiche": 3,
-   "da_fare": 25
   }
  },
- "partite_in_questo_giro": 257
+ "partite_in_questo_giro": 211
 }
