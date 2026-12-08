@@ -1,229 +1,8 @@
 {
 "nota": "unioni di profili doppi (stesso giocatore con piu' id) e collegamenti PitchAPI -> FotMob",
-"doppi_uniti": 22,
-"collegati": 6470,
-"unioni": [
-{
-"nome": "Liam Smith",
-"squadra": "St. Johnstone",
-"id_uniti": [
-"p_0Gekxq",
-"fm~64~2026-2027~158818"
-],
-"tenuto": "p_0Gekxq",
-"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
-},
-{
-"nome": "Matty Foulds",
-"squadra": "St. Johnstone",
-"id_uniti": [
-"p_2Rx5rt",
-"fm~64~2026-2027~662391"
-],
-"tenuto": "p_2Rx5rt",
-"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
-},
-{
-"nome": "Logan Chalmers",
-"squadra": "St. Johnstone",
-"id_uniti": [
-"p_4OHhwb",
-"fm~64~2026-2027~865952"
-],
-"tenuto": "p_4OHhwb",
-"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
-},
-{
-"nome": "Jakob Schöller",
-"squadra": "Rapid Wien",
-"id_uniti": [
-"p_1AbXoI",
-"fm~38~2026-2027~1388160"
-],
-"tenuto": "p_1AbXoI",
-"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
-},
-{
-"nome": "Ivan Dolček",
-"squadra": "Osijek",
-"id_uniti": [
-"p_0wDmVt",
-"fm~252~2026-2027~905438"
-],
-"tenuto": "p_0wDmVt",
-"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
-},
-{
-"nome": "Senad Mustafić",
-"squadra": "Osijek",
-"id_uniti": [
-"p_1pPXBj",
-"fm~252~2026-2027~1445400"
-],
-"tenuto": "p_1pPXBj",
-"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
-},
-{
-"nome": "Ivano Kolarik",
-"squadra": "Osijek",
-"id_uniti": [
-"p_2Al1qx",
-"fm~252~2026-2027~1643961"
-],
-"tenuto": "p_2Al1qx",
-"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
-},
-{
-"nome": "David Kalem",
-"squadra": "Osijek",
-"id_uniti": [
-"p_4MwWfM",
-"fm~252~2026-2027~1995424"
-],
-"tenuto": "p_4MwWfM",
-"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
-},
-{
-"nome": "Álex Cantero",
-"squadra": "Osijek",
-"id_uniti": [
-"p_259BEC",
-"fm~252~2026-2027~1042107"
-],
-"tenuto": "p_259BEC",
-"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
-},
-{
-"nome": "Luka Tunjić",
-"squadra": "Osijek",
-"id_uniti": [
-"p_2b3yuH",
-"fm~252~2026-2027~1665130"
-],
-"tenuto": "p_2b3yuH",
-"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
-},
-{
-"nome": "Adrian Sæther",
-"squadra": "Kristiansund",
-"id_uniti": [
-"p_0RPgP4",
-"fm~59~2026~1280650"
-],
-"tenuto": "p_0RPgP4",
-"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
-},
-{
-"nome": "Jakob Nyland Ørsahl",
-"squadra": "Aalesund",
-"id_uniti": [
-"p_17tl8b",
-"fm~59~2026~1050658"
-],
-"tenuto": "p_17tl8b",
-"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
-},
-{
-"nome": "Magnus Rugland Ree",
-"squadra": "Aalesund",
-"id_uniti": [
-"p_2v9w0Q",
-"fm~59~2026~1272324"
-],
-"tenuto": "p_2v9w0Q",
-"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
-},
-{
-"nome": "Cédric Kipré",
-"squadra": "Ipswich Town",
-"id_uniti": [
-"p_31V8k0",
-"fm~133~2026-2027~760398"
-],
-"tenuto": "p_31V8k0",
-"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
-},
-{
-"nome": "Dimitri Foulquier",
-"squadra": "Valencia",
-"id_uniti": [
-"p_2GoMMV",
-"fm~138~2026-2027~261609"
-],
-"tenuto": "p_2GoMMV",
-"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
-},
-{
-"nome": "Thiago Romano",
-"squadra": "OFI Crete",
-"id_uniti": [
-"p_0iUQnO",
-"fm~145~2026-2027~1668460"
-],
-"tenuto": "p_0iUQnO",
-"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
-},
-{
-"nome": "Vangelis Manganas",
-"squadra": "Kifisia FC",
-"id_uniti": [
-"fm~135~2026-2027~2143832",
-"fm~145~2026-2027~2143832"
-],
-"tenuto": "fm~135~2026-2027~2143832",
-"motivo": "stesso id FotMob in due campionati aggiunti (trasferimento): resta la squadra della partita piu' recente"
-},
-{
-"nome": "Matias Zogu",
-"squadra": "Asteras Tripolis",
-"id_uniti": [
-"fm~135~2026-2027~2209521",
-"fm~145~2026-2027~2209521"
-],
-"tenuto": "fm~135~2026-2027~2209521",
-"motivo": "stesso id FotMob in due campionati aggiunti (trasferimento): resta la squadra della partita piu' recente"
-},
-{
-"nome": "Erik Palmer-Brown",
-"squadra": "Panathinaikos",
-"id_uniti": [
-"fm~135~2026-2027~525133",
-"fm~145~2026-2027~525133"
-],
-"tenuto": "fm~135~2026-2027~525133",
-"motivo": "stesso id FotMob in due campionati aggiunti (trasferimento): resta la squadra della partita piu' recente"
-},
-{
-"nome": "Alexandros Garavelas",
-"squadra": "NFC Volos",
-"id_uniti": [
-"fm~135~2026-2027~2139580",
-"fm~145~2026-2027~2139580"
-],
-"tenuto": "fm~135~2026-2027~2139580",
-"motivo": "stesso id FotMob in due campionati aggiunti (trasferimento): resta la squadra della partita piu' recente"
-},
-{
-"nome": "Sebastián Pérez-Bouquet",
-"squadra": "Casa Pia AC",
-"id_uniti": [
-"fm~61~2026-2027~1327605",
-"fm~230~2026-2027 - Apertura~1327605"
-],
-"tenuto": "fm~61~2026-2027~1327605",
-"motivo": "stesso id FotMob in due campionati aggiunti (trasferimento): resta la squadra della partita piu' recente"
-},
-{
-"nome": "Julián Martínez",
-"squadra": "Alverca",
-"id_uniti": [
-"fm~61~2026-2027~1447414",
-"fm~10198~2024-2025~1447414"
-],
-"tenuto": "fm~61~2026-2027~1447414",
-"motivo": "stesso id FotMob in due campionati aggiunti (trasferimento): resta la squadra della partita piu' recente"
-}
-],
+"doppi_uniti": 0,
+"collegati": 6456,
+"unioni": [],
 "collegamenti": [
 {
 "nome": "Aaron Bibout",
@@ -7420,17 +7199,6 @@
 "tipo": "collegato"
 },
 {
-"nome": "Aviv Salem",
-"squadra": "Maccabi Petah Tikva",
-"id_uniti": [
-"p_18P3Vn",
-"fm:1219390"
-],
-"tenuto": "p_18P3Vn",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
-"tipo": "collegato"
-},
-{
 "nome": "Axel Camblan",
 "squadra": "Estoril",
 "id_uniti": [
@@ -8120,17 +7888,6 @@
 "fm:1347371"
 ],
 "tenuto": "p_1B9Ht8",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
-"tipo": "collegato"
-},
-{
-"nome": "Bashar Abdach",
-"squadra": "Maccabi Petah Tikva",
-"id_uniti": [
-"p_04nefW",
-"fm:1893924"
-],
-"tenuto": "p_04nefW",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
@@ -16330,17 +16087,6 @@
 "tipo": "collegato"
 },
 {
-"nome": "Dor Hevron",
-"squadra": "Maccabi Petah Tikva",
-"id_uniti": [
-"p_1UrRYR",
-"fm:1661170"
-],
-"tenuto": "p_1UrRYR",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
-"tipo": "collegato"
-},
-{
 "nome": "Dor Peretz",
 "squadra": "Maccabi Tel Aviv",
 "id_uniti": [
@@ -17254,17 +17000,6 @@
 "tipo": "collegato"
 },
 {
-"nome": "Eitan Tibi",
-"squadra": "Maccabi Petah Tikva",
-"id_uniti": [
-"p_1EwCxn",
-"fm:174225"
-],
-"tenuto": "p_1EwCxn",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
-"tipo": "collegato"
-},
-{
 "nome": "Eivind Helland",
 "squadra": "Bologna",
 "id_uniti": [
@@ -17636,17 +17371,6 @@
 ],
 "tenuto": "p_1Zrhmr",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
-"tipo": "collegato"
-},
-{
-"nome": "Eloge Koffi Yao Guy",
-"squadra": "Maccabi Petah Tikva",
-"id_uniti": [
-"p_0sFgiJ",
-"fm:665326"
-],
-"tenuto": "p_0sFgiJ",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome contenuto + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -24151,28 +23875,6 @@
 "tipo": "collegato"
 },
 {
-"nome": "Guy Amos Deznet",
-"squadra": "Maccabi Petah Tikva",
-"id_uniti": [
-"p_4ExXDt",
-"fm:1599483"
-],
-"tenuto": "p_4ExXDt",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 100%)",
-"tipo": "collegato"
-},
-{
-"nome": "Guy Hadida",
-"squadra": "Maccabi Petah Tikva",
-"id_uniti": [
-"p_2TsPf9",
-"fm:716877"
-],
-"tenuto": "p_2TsPf9",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
-"tipo": "collegato"
-},
-{
 "nome": "Guy Mizrahi",
 "squadra": "Hapoel Beer Sheva",
 "id_uniti": [
@@ -26028,17 +25730,6 @@
 "fm:1408177"
 ],
 "tenuto": "p_3a5RqY",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
-"tipo": "collegato"
-},
-{
-"nome": "Ido Cohen",
-"squadra": "Maccabi Petah Tikva",
-"id_uniti": [
-"p_0xGHwg",
-"fm:1664214"
-],
-"tenuto": "p_0xGHwg",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
@@ -32533,17 +32224,6 @@
 "tipo": "collegato"
 },
 {
-"nome": "José Ricardo Cortés",
-"squadra": "Maccabi Petah Tikva",
-"id_uniti": [
-"p_4PTcxH",
-"fm:1031317"
-],
-"tenuto": "p_4PTcxH",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 100%)",
-"tipo": "collegato"
-},
-{
 "nome": "José Salinas",
 "squadra": "Málaga",
 "id_uniti": [
@@ -36559,17 +36239,6 @@
 "tipo": "collegato"
 },
 {
-"nome": "Kyle Cameron Walter Spence",
-"squadra": "Maccabi Petah Tikva",
-"id_uniti": [
-"p_05ZTqC",
-"fm:578427"
-],
-"tenuto": "p_05ZTqC",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 100%)",
-"tipo": "collegato"
-},
-{
 "nome": "Kylian Kaïboué",
 "squadra": "Iraklis",
 "id_uniti": [
@@ -38128,28 +37797,6 @@
 "fm:1477921"
 ],
 "tenuto": "p_3dZRfe",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
-"tipo": "collegato"
-},
-{
-"nome": "Lior Kasa",
-"squadra": "Maccabi Petah Tikva",
-"id_uniti": [
-"p_2UqvfU",
-"fm:1618922"
-],
-"tenuto": "p_2UqvfU",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
-"tipo": "collegato"
-},
-{
-"nome": "Liran Hazan",
-"squadra": "Maccabi Petah Tikva",
-"id_uniti": [
-"p_4Ugowy",
-"fm:1607439"
-],
-"tenuto": "p_4Ugowy",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
@@ -59648,17 +59295,6 @@
 "tipo": "collegato"
 },
 {
-"nome": "Samuel Kwame Owusu",
-"squadra": "Maccabi Petah Tikva",
-"id_uniti": [
-"p_0vtiKa",
-"fm:683748"
-],
-"tenuto": "p_0vtiKa",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 100%)",
-"tipo": "collegato"
-},
-{
 "nome": "Samuel Lavrinčík",
 "squadra": "Ružomberok",
 "id_uniti": [
@@ -69577,17 +69213,6 @@
 "fm:913574"
 ],
 "tenuto": "p_4O1Qvo",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
-"tipo": "collegato"
-},
-{
-"nome": "Yoav Koren",
-"squadra": "Maccabi Petah Tikva",
-"id_uniti": [
-"p_3m4HCQ",
-"fm:1737605"
-],
-"tenuto": "p_3m4HCQ",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
