@@ -1,43 +1,7 @@
 {
- "competizioni": {
-  "Kategoria Superiore 2026-2027": {
-   "partite_completate": 0,
-   "giocatori": 0,
-   "da_fare": 3
-  },
-  "Premier League 2026-2027": {
-   "partite_completate": 2,
-   "giocatori": 50,
-   "da_fare": 2
-  },
-  "First Professional League 2026-2027": {
-   "partite_completate": 1,
-   "giocatori": 31,
-   "da_fare": 1
-  },
-  "Primera Federación 2026-2027": {
-   "partite_completate": 1,
-   "giocatori": 21,
-   "da_fare": 1
-  },
-  "Liga Portugal 2 2026-2027": {
-   "partite_completate": 1,
-   "giocatori": 24,
-   "da_fare": 1
-  },
-  "HNL 2026-2027": {
-   "partite_completate": 0,
-   "giocatori": 0,
-   "da_fare": 1
-  },
-  "1. Division 2026-2027": {
-   "partite_completate": 0,
-   "giocatori": 0,
-   "da_fare": 3
-  }
- },
- "partite_completate": 7,
- "giocatori": 161,
- "senza_abbinamento": 1,
- "senza_formazioni_diretta": 6
+ "competizioni": {},
+ "partite_completate": 0,
+ "giocatori": 0,
+ "senza_abbinamento": 0,
+ "senza_formazioni_diretta": 0
 }
