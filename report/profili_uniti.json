@@ -1,19 +1,8 @@
 {
 "nota": "unioni di profili doppi (stesso giocatore con piu' id) e collegamenti PitchAPI -> FotMob",
-"doppi_uniti": 23,
+"doppi_uniti": 22,
 "collegati": 6456,
 "unioni": [
-{
-"nome": "Rubén García",
-"squadra": "Osasuna",
-"id_uniti": [
-"p_0xRVjE",
-"p_4KzVO9",
-"fm:384413"
-],
-"tenuto": "p_0xRVjE",
-"motivo": "stesso id FotMob (nome uguale + date 100%; cognome e iniziale + date 100%): PitchAPI aveva due profili"
-},
 {
 "nome": "Liam Smith",
 "squadra": "St. Johnstone",

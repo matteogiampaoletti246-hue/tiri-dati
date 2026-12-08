@@ -19,8 +19,8 @@
    ]
   ]
  ],
- "doppi_uniti": 23,
- "giocatori_con_partite_aggiunte": 1,
+ "doppi_uniti": 22,
+ "giocatori_con_partite_aggiunte": 0,
  "competizioni_partite_aggiunte": [
   [
    "EFL Cup",
@@ -424,7 +424,7 @@
  "hit_rate_0_partite": 3568,
  "stagione_passata_non_scaricata": [],
  "kv_terze_parti": true,
- "trasferiti": 69,
+ "trasferiti": 67,
  "esempi_trasferiti": [
   [
    "Ademola Ola-Adebomi",
@@ -745,16 +745,6 @@
    "Ángel Baena",
    "Sabadell",
    "Sabadell"
-  ],
-  [
-   "Rudi Almeida",
-   "Famalicão",
-   "Amarante FC"
-  ],
-  [
-   "Claudio Mendes",
-   "Casa Pia AC",
-   "Penafiel"
   ],
   [
    "Léo Alaba",
