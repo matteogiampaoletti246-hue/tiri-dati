@@ -1077,10 +1077,10 @@
    "country": "ESP",
    "label": "LaLiga",
    "league_avg": {
-    "sotAgainst": 4.705,
-    "sotFor": 4.671,
-    "totalAgainst": 13.709,
-    "totalFor": 13.631
+    "sotAgainst": 4.704,
+    "sotFor": 4.678,
+    "totalAgainst": 13.703,
+    "totalFor": 13.637
    },
    "logo": "https://cdn.pitchapi.dev/images/leagues/4a840c09a3b5d1b2150eeba66e2c31d83d23503c0df04b3ddd04341f9c7b2b48.webp",
    "logos": {
@@ -1105,7 +1105,7 @@
     "Valencia": "https://cdn.pitchapi.dev/images/teams/798571c3b79c5fbf5e97ebefe2a17884f1e74c3c6d5186e04736f6c482a3c12d.webp",
     "Villarreal": "https://cdn.pitchapi.dev/images/teams/9cd74c38ef6d75a878041878ed6f18da3fb9e6cf81baae23d266a64821a63a71.webp"
    },
-   "matches": 150,
+   "matches": 151,
    "matches_without_stats": 0,
    "name": "LaLiga",
    "restricted": false,
@@ -1183,11 +1183,11 @@
      "totalFor": 12.933
     },
     "Málaga": {
-     "games": 14,
-     "sotAgainst": 5.714,
-     "sotFor": 3.357,
-     "totalAgainst": 15.857,
-     "totalFor": 11.286
+     "games": 15,
+     "sotAgainst": 5.933,
+     "sotFor": 3.2,
+     "totalAgainst": 15.933,
+     "totalFor": 11.133
     },
     "Osasuna": {
      "games": 15,
@@ -1232,11 +1232,11 @@
      "totalFor": 15.375
     },
     "Sevilla": {
-     "games": 14,
-     "sotAgainst": 4.714,
-     "sotFor": 4.714,
-     "totalAgainst": 12.143,
-     "totalFor": 13.071
+     "games": 15,
+     "sotAgainst": 4.467,
+     "sotFor": 5.0,
+     "totalAgainst": 11.933,
+     "totalFor": 13.333
     },
     "Valencia": {
      "games": 15,
@@ -1772,10 +1772,10 @@
    "country": "ITA",
    "label": "Serie A",
    "league_avg": {
-    "sotAgainst": 4.946,
-    "sotFor": 4.922,
-    "totalAgainst": 14.557,
-    "totalFor": 14.521
+    "sotAgainst": 4.95,
+    "sotFor": 4.95,
+    "totalAgainst": 14.586,
+    "totalFor": 14.586
    },
    "logo": "https://cdn.pitchapi.dev/images/leagues/1e6b2d0d7b14ef10ae27b51a6a7f536b32fdceea229d84c475be346978232f22.webp",
    "logos": {
@@ -1800,7 +1800,7 @@
     "Udinese": "https://cdn.pitchapi.dev/images/teams/bf074b2992c5c0d8bb4fefdf71b549070c402656ac2e6405a52e8ee9ef6c8801.webp",
     "Venezia": "https://cdn.pitchapi.dev/images/teams/ef4cf59b13e1d9d130d304bad00d700783a9783ba1c0469952db26a8a76a5b38.webp"
    },
-   "matches": 138,
+   "matches": 140,
    "matches_without_stats": 0,
    "name": "Serie A",
    "restricted": false,
@@ -1822,11 +1822,11 @@
      "totalFor": 13.857
     },
     "Cagliari": {
-     "games": 13,
-     "sotAgainst": 5.615,
-     "sotFor": 3.692,
-     "totalAgainst": 17.846,
-     "totalFor": 10.692
+     "games": 14,
+     "sotAgainst": 6.0,
+     "sotFor": 3.643,
+     "totalAgainst": 18.5,
+     "totalFor": 10.286
     },
     "Como": {
      "games": 14,
@@ -1836,11 +1836,11 @@
      "totalFor": 17.786
     },
     "Fiorentina": {
-     "games": 13,
-     "sotAgainst": 5.462,
-     "sotFor": 5.154,
-     "totalAgainst": 13.846,
-     "totalFor": 16.154
+     "games": 14,
+     "sotAgainst": 5.286,
+     "sotFor": 5.571,
+     "totalAgainst": 13.214,
+     "totalFor": 16.929
     },
     "Frosinone": {
      "games": 14,
@@ -1920,11 +1920,11 @@
      "totalFor": 19.429
     },
     "Sassuolo": {
-     "games": 13,
-     "sotAgainst": 6.769,
-     "sotFor": 4.385,
-     "totalAgainst": 16.538,
-     "totalFor": 13.462
+     "games": 14,
+     "sotAgainst": 6.857,
+     "sotFor": 4.286,
+     "totalAgainst": 17.5,
+     "totalFor": 13.214
     },
     "Torino": {
      "games": 14,
@@ -1941,11 +1941,11 @@
      "totalFor": 13.5
     },
     "Venezia": {
-     "games": 13,
-     "sotAgainst": 6.154,
-     "sotFor": 3.846,
-     "totalAgainst": 15.615,
-     "totalFor": 13.692
+     "games": 14,
+     "sotAgainst": 5.929,
+     "sotFor": 4.143,
+     "totalAgainst": 15.214,
+     "totalFor": 14.857
     }
    }
   },
@@ -2027,5 +2027,5 @@
   }
  },
  "season_start": "2026",
- "updated_at": "2026-12-07T16:45:32+00:00"
+ "updated_at": "2026-12-08T16:25:13+00:00"
 }
