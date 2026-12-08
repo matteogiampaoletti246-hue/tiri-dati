@@ -6,19 +6,14 @@
    "da_fare": 28
   },
   "Belgian Cup 2026-2027": {
-   "partite_completate": 16,
-   "giocatori": 455,
-   "da_fare": 16
-  },
-  "Super Liga 2026-2027": {
-   "partite_completate": 0,
-   "giocatori": 0,
-   "da_fare": 1
+   "partite_completate": 17,
+   "giocatori": 483,
+   "da_fare": 17
   },
   "Liga Portugal 2 2026-2027": {
-   "partite_completate": 90,
-   "giocatori": 2126,
-   "da_fare": 90
+   "partite_completate": 91,
+   "giocatori": 2229,
+   "da_fare": 93
   },
   "3. Liga 2026-2027": {
    "partite_completate": 3,
@@ -30,39 +25,29 @@
    "giocatori": 3091,
    "da_fare": 89
   },
-  "Prva Liga 2026-2027": {
-   "partite_completate": 0,
-   "giocatori": 0,
-   "da_fare": 2
-  },
-  "First Division B 2026-2027": {
-   "partite_completate": 0,
-   "giocatori": 0,
-   "da_fare": 1
-  },
   "Premier League 2026-2027": {
-   "partite_completate": 0,
-   "giocatori": 0,
-   "da_fare": 2
+   "partite_completate": 40,
+   "giocatori": 780,
+   "da_fare": 40
   },
   "Primera Federación 2026-2027": {
    "partite_completate": 256,
-   "giocatori": 5036,
-   "da_fare": 256
+   "giocatori": 5157,
+   "da_fare": 257
   }
  },
  "codici_it_visti": {
-  "4": 4507,
-  "5": 4507,
-  "36": 1158,
-  "37": 125,
+  "4": 4892,
+  "5": 4892,
+  "36": 1251,
+  "37": 134,
   "38": 31,
-  "39": 25,
-  "43": 2426,
-  "44": 60,
-  "45": 94,
+  "39": 29,
+  "43": 2586,
+  "44": 64,
+  "45": 98,
   "62": 64,
-  "63": 705
+  "63": 706
  },
- "partite_completate_in_questo_giro": 487
+ "partite_completate_in_questo_giro": 525
 }
