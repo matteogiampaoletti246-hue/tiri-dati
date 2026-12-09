@@ -1,19 +1,8 @@
 {
 "nota": "unioni di profili doppi (stesso giocatore con piu' id) e collegamenti PitchAPI -> FotMob",
-"doppi_uniti": 1,
-"collegati": 6469,
-"unioni": [
-{
-"nome": "Domagoj Vida",
-"squadra": "AEK Athens",
-"id_uniti": [
-"p_25bmwB",
-"fm~145~2026-2027~115180"
-],
-"tenuto": "p_25bmwB",
-"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
-}
-],
+"doppi_uniti": 0,
+"collegati": 6466,
+"unioni": [],
 "collegamenti": [
 {
 "nome": "Aaron Bibout",
