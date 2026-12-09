@@ -2243,7 +2243,7 @@ export default {
         return new Response(JSON.stringify(out, null, 1), { headers: cors(req, { "Cache-Control": "no-store" }) });
       }
       if (u.pathname === "/s365dbg") { // diagnosi 365Scores: ?h=<casa>&a=<ospite>&ko=<ISO> -> chiavi del gioco (cerca momentum / grafici)
-        const o0 = {}; const gid = await s365Game(o0, u.searchParams.get("ko"), u.searchParams.get("h"), u.searchParams.get("a"));
+        const o0 = { hi: 1, ai: 2 }; const gid = await s365Game(o0, u.searchParams.get("ko"), u.searchParams.get("h"), u.searchParams.get("a"));
         const j = gid ? await s365Get(S365B + "game/?appTypeId=5&langId=1&timezoneName=Europe/Rome&userCountryId=1&gameId=" + gid + "&topBookmaker=0", 20) : null;
         const gm = (j && j.game) || {};
         const find = (o, pre, acc, dep) => { if (!o || typeof o !== "object" || dep > 3) return acc; Object.keys(o).forEach((k) => { if (/moment|chart|graph|pressure|attack|dangerous|trend/i.test(k)) acc.push(pre + k + ":" + JSON.stringify(o[k]).slice(0, 300)); find(o[k], pre + k + ".", acc, dep + 1); }); return acc; };
