@@ -4493,17 +4493,6 @@
 "tipo": "collegato"
 },
 {
-"nome": "Andrea Adorante",
-"squadra": "Venezia",
-"id_uniti": [
-"p_1ltsaW",
-"fm:1024432"
-],
-"tenuto": "p_1ltsaW",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
-"tipo": "collegato"
-},
-{
 "nome": "Andrea Cambiaso",
 "squadra": "Juventus",
 "id_uniti": [
@@ -8384,6 +8373,17 @@
 ],
 "tenuto": "p_2Vp5kE",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
+"nome": "Beraldo",
+"squadra": "Paris Saint-Germain",
+"id_uniti": [
+"p_0r8J6e",
+"fm:1255209"
+],
+"tenuto": "p_0r8J6e",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 92%)",
 "tipo": "collegato"
 },
 {
@@ -15687,17 +15687,6 @@
 "fm:384188"
 ],
 "tenuto": "p_1MY0Fy",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
-"tipo": "collegato"
-},
-{
-"nome": "Domagoj Vida",
-"squadra": "AEK Athens",
-"id_uniti": [
-"p_25bmwB",
-"fm:115180"
-],
-"tenuto": "p_25bmwB",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
@@ -32862,6 +32851,17 @@
 "tipo": "collegato"
 },
 {
+"nome": "Juan Fernandez",
+"squadra": "Málaga",
+"id_uniti": [
+"p_2KYH4F",
+"fm:1839193"
+],
+"tenuto": "p_2KYH4F",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
 "nome": "Juan Foyth",
 "squadra": "Villarreal",
 "id_uniti": [
@@ -35521,6 +35521,17 @@
 ],
 "tenuto": "p_22EZkk",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
+"nome": "Kim Min-Jae",
+"squadra": "Bayern München",
+"id_uniti": [
+"p_1AGOyg",
+"fm:828159"
+],
+"tenuto": "p_1AGOyg",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (stesse parole del nome + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -38788,17 +38799,6 @@
 ],
 "tenuto": "p_1cSvS0",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
-"tipo": "collegato"
-},
-{
-"nome": "Lucas Beraldo",
-"squadra": "Paris Saint-Germain",
-"id_uniti": [
-"p_0r8J6e",
-"fm:1255209"
-],
-"tenuto": "p_0r8J6e",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome contenuto + date 92%)",
 "tipo": "collegato"
 },
 {
@@ -47382,17 +47382,6 @@
 "tipo": "collegato"
 },
 {
-"nome": "Min-Jae Kim",
-"squadra": "Bayern München",
-"id_uniti": [
-"p_1AGOyg",
-"fm:828159"
-],
-"tenuto": "p_1AGOyg",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
-"tipo": "collegato"
-},
-{
 "nome": "Min-Kyu Song",
 "squadra": "Nacional",
 "id_uniti": [
@@ -49560,7 +49549,7 @@
 "tipo": "collegato"
 },
 {
-"nome": "Nico Guillén",
+"nome": "Nico Guillen",
 "squadra": "Sevilla",
 "id_uniti": [
 "p_1LrfG0",
@@ -57168,17 +57157,6 @@
 "fm:629805"
 ],
 "tenuto": "p_0qOISP",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
-"tipo": "collegato"
-},
-{
-"nome": "Riyad Idrissi",
-"squadra": "Cagliari",
-"id_uniti": [
-"p_1RbaXM",
-"fm:1668219"
-],
-"tenuto": "p_1RbaXM",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
@@ -65968,17 +65946,6 @@
 "fm:1292833"
 ],
 "tenuto": "p_3U57MD",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
-"tipo": "collegato"
-},
-{
-"nome": "Tyler Fletcher",
-"squadra": "Manchester United",
-"id_uniti": [
-"p_3fAoMn",
-"fm:1676985"
-],
-"tenuto": "p_3fAoMn",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
