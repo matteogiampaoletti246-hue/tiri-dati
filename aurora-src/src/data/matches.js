@@ -2,6 +2,7 @@
 // calendario squadra da teams.json. Il dettaglio (eventi, statistiche, tiri, formazioni)
 // si scarica solo quando si apre la partita.
 import { rememberFeedRow } from './feedRows';
+import { momentumMinutes } from '../lib/momentum';
 import { RAW, loadDetail } from './load';
 import { ensureTeam, teamById, teamByName, TEAMS, setTeamFm, setTeamCrest } from './teams';
 import { findAppTeam } from './teamMatch';
@@ -487,16 +488,7 @@ export function buildLineup(side, raw, detail, team, playerLookup) {
   };
 }
 
-const bucketMomentum = (mo) => {
-  if (!mo || !mo.length) return [];
-  const out = [];
-  for (let start = 0; start < 90; start += 5) {
-    const vals = mo.filter((p) => p.minute >= start && p.minute < start + 5).map((p) => p.value);
-    if (!vals.length) continue;
-    out.push(Math.round(vals.reduce((a, b) => a + b, 0) / vals.length));
-  }
-  return out;
-};
+const bucketMomentum = (mo) => momentumMinutes(mo);
 
 const OUTCOME = { Goal: 'Gol', AttemptSaved: 'Parato', Miss: 'Fuori', Post: 'Palo' };
 const BODY = { RightFoot: 'Destro', LeftFoot: 'Sinistro', Header: 'Testa', OtherBodyParts: 'Altro' };

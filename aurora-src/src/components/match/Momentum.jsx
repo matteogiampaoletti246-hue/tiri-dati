@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { matchColors, shown } from '@/lib/tint';
+import { momentumGeom, momentumSpan } from '@/lib/momentum';
 
 // Momentum: positivo = squadra di casa. Tre versioni: A barre, B area, C periodi.
 export default function Momentum({ values = [], events = [], home, away, concept }) {
@@ -9,7 +10,7 @@ export default function Momentum({ values = [], events = [], home, away, concept
   const n = values.length;
   const max = Math.max(40, ...values.map((v) => Math.abs(v)));
   const goals = events.filter((e) => e.type === 'goal');
-  const x = (minute) => Math.min(100, (parseInt(String(minute), 10) / (n * 3)) * 100);
+  const x = (minute) => Math.min(100, (parseInt(String(minute), 10) / momentumSpan(n)) * 100);
   const [mh, ma] = matchColors(home, away);
   const HC = concept === 'a' ? shown(mh) : 'var(--accent)';
   const AC = concept === 'a' ? shown(ma) : 'var(--live)';
@@ -32,11 +33,10 @@ export default function Momentum({ values = [], events = [], home, away, concept
     const W = 300;
     const H = 110;
     const mid = H / 2;
-    const pts = values.map((v, i) => [(i / (n - 1 || 1)) * W, mid - (v / max) * (mid - 6)]);
-    const path = pts.map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' ');
-    const pick = (cx) => { const r = box.current && box.current.getBoundingClientRect(); if (!r) return; const k = Math.round(Math.min(1, Math.max(0, (cx - r.left) / r.width)) * (n - 1)); setHov(k); };
+    const { T, pts, path, endX } = momentumGeom(values, W, mid, max, 6);
+    const pick = (cx) => { const r = box.current && box.current.getBoundingClientRect(); if (!r) return; const k = Math.round(Math.min(1, Math.max(0, (cx - r.left) / r.width)) * T); setHov(Math.min(n - 1, k)); };
     const hv = hov == null ? null : values[hov];
-    const minute = hov == null ? 0 : Math.round((hov / (n - 1 || 1)) * 90);
+    const minute = hov == null ? 0 : hov;
     return (
       <div>
         {legend}
@@ -49,8 +49,8 @@ export default function Momentum({ values = [], events = [], home, away, concept
               <linearGradient id="mma-gd" x1="0" x2="0" y1="1" y2="0"><stop offset="0%" stopColor={AC} stopOpacity=".95" /><stop offset="100%" stopColor={AC} stopOpacity=".45" /></linearGradient>
             </defs>
             <g className="mma-fill">
-              <path d={`${path} L${W} ${mid} L0 ${mid} Z`} fill="url(#mma-gu)" clipPath="url(#mma-up)" />
-              <path d={`${path} L${W} ${mid} L0 ${mid} Z`} fill="url(#mma-gd)" clipPath="url(#mma-dn)" />
+              <path d={`${path} L${endX} ${mid} L0 ${mid} Z`} fill="url(#mma-gu)" clipPath="url(#mma-up)" />
+              <path d={`${path} L${endX} ${mid} L0 ${mid} Z`} fill="url(#mma-gd)" clipPath="url(#mma-dn)" />
             </g>
             <path d={path} fill="none" stroke="var(--ink)" strokeOpacity=".85" strokeWidth="1.5" vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
             <line x1="0" x2={W} y1={mid} y2={mid} stroke="var(--hair)" strokeWidth="1" vectorEffect="non-scaling-stroke" />
@@ -66,7 +66,7 @@ export default function Momentum({ values = [], events = [], home, away, concept
             ) : null}
           </svg>
           {hov != null ? (
-            <span className="tnum pointer-events-none absolute -top-1 rounded-full px-2 py-[2px] text-[10.5px] font-bold" style={{ left: `${(hov / (n - 1 || 1)) * 100}%`, transform: 'translate(-50%,-100%)', background: 'var(--glass-bg-strong, var(--glass-bg))', border: '1px solid var(--glass-border)', whiteSpace: 'nowrap' }}>
+            <span className="tnum pointer-events-none absolute -top-1 rounded-full px-2 py-[2px] text-[10.5px] font-bold" style={{ left: `${(hov / T) * 100}%`, transform: 'translate(-50%,-100%)', background: 'var(--glass-bg-strong, var(--glass-bg))', border: '1px solid var(--glass-border)', whiteSpace: 'nowrap' }}>
               {minute}&apos; · {hv >= 0 ? (home ? home.short : 'Casa') : (away ? away.short : 'Trasferta')}
             </span>
           ) : null}

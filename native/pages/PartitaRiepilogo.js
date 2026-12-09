@@ -6,6 +6,7 @@ import { Panel } from '../shared/ui';
 import { BallIcon, BootIcon, MissedPenIcon } from '../shared/Icons';
 import PlayerLinkN from '../shared/PlayerLinkN';
 import { matchColors, shown } from '@/lib/tint';
+import { momentumGeom, momentumSpan } from '@/lib/momentum';
 import { StadioCard, RefereeCard, FormCard, SubIcon, CardIcon } from './PartitaInfo';
 
 const Card = ({ C, title, children, noPad }) => (
@@ -33,7 +34,7 @@ function Momentum({ C, values, events, home, away }) {
     onPanResponderRelease: () => { clearTimeout(holdT.current); hide.current = setTimeout(() => setHov(null), 1200); },
     onPanResponderTerminate: () => { clearTimeout(holdT.current); hide.current = setTimeout(() => setHov(null), 400); },
   })).current;
-  const pick = (x) => { if (!wRef.current) return; setHov(Math.round(Math.min(1, Math.max(0, x / wRef.current)) * (n - 1))); };
+  const pick = (x) => { if (!wRef.current) return; setHov(Math.min(n - 1, Math.round(Math.min(1, Math.max(0, x / wRef.current)) * momentumSpan(n)))); };
   const max = Math.max(40, ...values.map((v) => Math.abs(v)));
   const goals = events.filter((e) => e.type === 'goal');
   const H = 130;
@@ -41,11 +42,10 @@ function Momentum({ C, values, events, home, away }) {
   const [mh, ma] = matchColors(home, away);
   const HC = shown(mh);
   const AC = shown(ma);
-  const xOf = (minute) => Math.min(1, parseInt(String(minute), 10) / (n * 3)) * W;
-  const pts = values.map((v, i) => [(i / (n - 1 || 1)) * W, mid - (v / max) * (mid - 6)]);
-  const path = pts.map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' ');
+  const { T, pts, path, endX } = momentumGeom(values, W || 1, mid, max, 6);
+  const xOf = (minute) => Math.min(1, parseInt(String(minute), 10) / T) * W;
   const hv = hov == null ? null : values[hov];
-  const minute = hov == null ? 0 : Math.round((hov / (n - 1 || 1)) * 90);
+  const minute = hov == null ? 0 : hov;
   return (
     <View>
       <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 8 }}>
@@ -62,8 +62,8 @@ function Momentum({ C, values, events, home, away }) {
               <LinearGradient id="mgu" x1="0" y1="0" x2="0" y2="1"><Stop offset="0" stopColor={HC} stopOpacity=".95" /><Stop offset="1" stopColor={HC} stopOpacity=".45" /></LinearGradient>
               <LinearGradient id="mgd" x1="0" y1="1" x2="0" y2="0"><Stop offset="0" stopColor={AC} stopOpacity=".95" /><Stop offset="1" stopColor={AC} stopOpacity=".45" /></LinearGradient>
             </Defs>
-            <Path d={`${path} L${W} ${mid} L0 ${mid} Z`} fill="url(#mgu)" clipPath="url(#mup)" />
-            <Path d={`${path} L${W} ${mid} L0 ${mid} Z`} fill="url(#mgd)" clipPath="url(#mdn)" />
+            <Path d={`${path} L${endX} ${mid} L0 ${mid} Z`} fill="url(#mgu)" clipPath="url(#mup)" />
+            <Path d={`${path} L${endX} ${mid} L0 ${mid} Z`} fill="url(#mgd)" clipPath="url(#mdn)" />
             <Path d={path} fill="none" stroke={C.ink} strokeOpacity=".85" strokeWidth="1.5" strokeLinejoin="round" />
             <Line x1="0" x2={W} y1={mid} y2={mid} stroke={C.hair} strokeWidth="1" />
             <Line x1={W / 2} x2={W / 2} y1="0" y2={H} stroke={C.hair} strokeDasharray="3 3" strokeWidth="1" />

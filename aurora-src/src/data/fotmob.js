@@ -1,4 +1,5 @@
 import { lruSet } from '@/lib/lru';
+import { momentumMinutes } from '../lib/momentum';
 // Dettaglio partita in diretta da FotMob (tramite il Worker): cronologia, statistiche per tempo,
 // mappa tiri, momentum e formazioni. Vale per partite live, di oggi e anche per quelle passate.
 import { playerFace } from './faces';
@@ -179,15 +180,7 @@ function syncShotRows(groups, d, half) {
   return groups;
 }
 
-const bucket = (mo) => {
-  if (!mo || !mo.length) return [];
-  const out = [];
-  for (let start = 0; start < 96; start += 3) {
-    const vals = mo.filter((p) => p.minute >= start && p.minute < start + 3).map((p) => p.value);
-    if (vals.length) out.push(Math.round(vals.reduce((a, b) => a + b, 0) / vals.length));
-  }
-  return out;
-};
+const bucket = (mo) => momentumMinutes(mo);
 
 const OUT = { Goal: 'Gol', AttemptSaved: 'Parato', Miss: 'Fuori', Post: 'Palo', Blocked: 'Murato' };
 const BODY = { RightFoot: 'Destro', LeftFoot: 'Sinistro', Header: 'Testa', OtherBodyParts: 'Altro' };
