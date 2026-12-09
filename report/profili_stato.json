@@ -1,7 +1,7 @@
 {
  "giocatori": 6567,
- "con_id_fotmob": 6453,
- "senza_id_fotmob": 114,
+ "con_id_fotmob": 6467,
+ "senza_id_fotmob": 100,
  "squadre_pitchapi": 300,
  "squadre_abbinate": 298,
  "squadre_non_abbinate": [
@@ -19,8 +19,8 @@
    ]
   ]
  ],
- "doppi_uniti": 0,
- "giocatori_con_partite_aggiunte": 0,
+ "doppi_uniti": 2,
+ "giocatori_con_partite_aggiunte": 14,
  "competizioni_partite_aggiunte": [
   [
    "EFL Cup",
@@ -303,12 +303,12 @@
    276
   ],
   [
-   "UEFA Nations League C",
-   258
+   "Ligat ha'Al",
+   271
   ],
   [
-   "Ligat ha'Al",
-   257
+   "UEFA Nations League C",
+   258
   ],
   [
    "HNL",
@@ -355,16 +355,16 @@
    108
   ],
   [
+   "FIFA Intercontinental Cup",
+   71
+  ],
+  [
    "First Professional League",
    51
   ],
   [
    "MLS All-Star Game",
    50
-  ],
-  [
-   "FIFA Intercontinental Cup",
-   42
   ],
   [
    "Nemzeti Bajnokság I",
@@ -395,6 +395,10 @@
    26
   ],
   [
+   "Europa League",
+   16
+  ],
+  [
    "FNL",
    16
   ],
@@ -419,34 +423,34 @@
    2
   ],
   [
-   "Liga Portugal 2",
+   "Champions League",
    2
   ],
   [
-   "Europa League",
-   1
+   "Liga Portugal 2",
+   2
   ]
  ],
- "hit_rate_con_stagione_passata": 7182,
- "hit_rate_sotto_5": 8879,
- "hit_rate_0_partite": 3565,
+ "hit_rate_con_stagione_passata": 7186,
+ "hit_rate_sotto_5": 8869,
+ "hit_rate_0_partite": 3562,
  "stagione_passata_non_scaricata": [],
  "kv_terze_parti": true,
  "trasferiti": 66,
  "esempi_trasferiti": [
   [
    "Ademola Ola-Adebomi",
-   "WSG Tirol",
+   "KSC Lokeren",
    "KSC Lokeren"
   ],
   [
    "Arne Engels",
-   "Celtic",
+   "West Ham",
    "West Ham"
   ],
   [
    "Asger Sørensen",
-   "Sparta Prague",
+   "FC København",
    "FC København"
   ],
   [
@@ -456,22 +460,22 @@
   ],
   [
    "Bjorn Meijer",
-   "Club Brugge",
+   "Sampdoria",
    "Sampdoria"
   ],
   [
    "Brayann Pereira",
-   "NEC Nijmegen",
+   "West Brom",
    "West Brom"
   ],
   [
    "Bryan Adinany",
-   "Kortrijk",
+   "Debrecen",
    "Debrecen"
   ],
   [
    "Calegari",
-   "Eyüpspor",
+   "LA Galaxy",
    "LA Galaxy"
   ],
   [
@@ -481,7 +485,7 @@
   ],
   [
    "Carlos Álvarez",
-   "Levante",
+   "América",
    "América"
   ],
   [
@@ -491,12 +495,12 @@
   ],
   [
    "Dani García",
-   "Olympiacos",
+   "Atromitos",
    "Atromitos"
   ],
   [
    "Diego Díaz",
-   "Racing Santander",
+   "FC Andorra",
    "FC Andorra"
   ],
   [
@@ -511,17 +515,17 @@
   ],
   [
    "Edvin Austbø",
-   "Viking",
+   "West Ham",
    "West Ham"
   ],
   [
    "Ensar Kemaloğlu",
-   "Gençlerbirliği",
+   "Kayserispor",
    "Kayserispor"
   ],
   [
    "Fernando Andrade",
-   "Erzurumspor FK",
+   "Bodrum FK",
    "Bodrum FK"
   ],
   [
@@ -531,17 +535,17 @@
   ],
   [
    "Filippo Delli Carri",
-   "Monza",
+   "Sampdoria",
    "Sampdoria"
   ],
   [
    "Fodé Doucouré",
-   "Le Havre",
+   "Nantes",
    "Nantes"
   ],
   [
    "Gabriele Zappa",
-   "Cagliari",
+   "Hellas Verona",
    "Hellas Verona"
   ],
   [
@@ -556,42 +560,42 @@
   ],
   [
    "Ibrahima Diaby",
-   "Cercle Brugge",
+   "Al Ahli",
    "Al Ahli"
   ],
   [
    "Ivan Šaranić",
-   "Istra 1961",
+   "Bursaspor",
    "Bursaspor"
   ],
   [
    "Jacques Ekomié",
-   "Angers",
+   "Wrexham",
    "Wrexham"
   ],
   [
    "Josué Casimir",
-   "Auxerre",
+   "Dinamo",
    "Dinamo"
   ],
   [
    "Kareem Tunde",
-   "Levante",
+   "West Brom",
    "West Brom"
   ],
   [
    "Kingstone Mutandwa",
-   "Cagliari",
+   "Servette",
    "Servette"
   ],
   [
    "Korede Osundina",
-   "Casa Pia AC",
+   "Muğlaspor",
    "Muğlaspor"
   ],
   [
    "Lasso Coulibaly",
-   "Auxerre",
+   "Viborg",
    "Viborg"
   ],
   [
@@ -601,47 +605,47 @@
   ],
   [
    "Liam Millar",
-   "Hull City",
+   "Birmingham",
    "Birmingham"
   ],
   [
    "Lukás Haraslín",
-   "Sparta Prague",
+   "Al Fateh FC",
    "Al Fateh FC"
   ],
   [
    "Marco Essimi",
-   "Alverca",
+   "Rodez",
    "Rodez"
   ],
   [
    "Mathis Saka",
-   "Toulouse",
+   "Rodez",
    "Rodez"
   ],
   [
    "Mattia Perin",
-   "Juventus",
+   "Palermo",
    "Palermo"
   ],
   [
    "Milan Robin",
-   "Le Mans",
+   "Estoril",
    "Estoril"
   ],
   [
    "Mohammed Fuseini",
-   "Union St.Gilloise",
+   "Derby",
    "Derby"
   ],
   [
    "Nicolas Galazzi",
-   "Monza",
+   "Padova",
    "Padova"
   ],
   [
    "Nolan Martens",
-   "Excelsior",
+   "De Graafschap",
    "De Graafschap"
   ],
   [
@@ -651,7 +655,7 @@
   ],
   [
    "Oumar Konaté",
-   "Monaco",
+   "Laval",
    "Laval"
   ],
   [
@@ -661,32 +665,32 @@
   ],
   [
    "Patrice Čović",
-   "Werder Bremen",
+   "Dynamo Dresden",
    "Dynamo Dresden"
   ],
   [
    "Paulinho",
-   "Wieczysta Kraków",
+   "Académico Viseu",
    "Académico Viseu"
   ],
   [
    "Rachid Kouda",
-   "Parma",
+   "Mantova",
    "Mantova"
   ],
   [
    "Richard Ríos",
-   "Benfica",
+   "Al Ittihad",
    "Al Ittihad"
   ],
   [
    "Rodinei",
-   "Olympiacos",
+   "Santos",
    "Santos"
   ],
   [
    "Ruben Kristensen Alte",
-   "Viking",
+   "Viborg",
    "Viborg"
   ],
   [
@@ -696,7 +700,7 @@
   ],
   [
    "Samuel Gueulette",
-   "RAAL La Louvière",
+   "UTA Arad",
    "UTA Arad"
   ],
   [
@@ -706,42 +710,42 @@
   ],
   [
    "Semuel Pizzignacco",
-   "Monza",
+   "Carrarese",
    "Carrarese"
   ],
   [
    "Serdar Gürler",
-   "Çorum FK",
+   "Iğdır FK",
    "Iğdır FK"
   ],
   [
    "Soliu Afolabi",
-   "Zbrojovka Brno",
+   "FC Zbrojovka Brno",
    "FC Zbrojovka Brno"
   ],
   [
    "Stephen Eustaquio",
-   "FC Porto",
+   "Swansea",
    "Swansea"
   ],
   [
    "Tamar Svetlin",
-   "Korona Kielce",
+   "Saint-Étienne",
    "Saint-Étienne"
   ],
   [
    "Thelonius Bair",
-   "Auxerre",
+   "Bolton",
    "Bolton"
   ],
   [
    "Umaru Konare",
-   "Elche",
+   "AD Ceuta FC",
    "AD Ceuta FC"
   ],
   [
    "Yanis Zouaoui",
-   "Le Havre",
+   "Montpellier",
    "Montpellier"
   ],
   [
@@ -751,7 +755,7 @@
   ],
   [
    "Ángel Baena",
-   "Widzew Łódź",
+   "Sabadell",
    "Sabadell"
   ],
   [
@@ -1105,14 +1109,6 @@
    "Kalamata"
   ],
   [
-   "Aviv Salem",
-   "Maccabi Petah Tikva"
-  ],
-  [
-   "Bashar Abdach",
-   "Maccabi Petah Tikva"
-  ],
-  [
    "Beau Reus",
    "Heart of Midlothian"
   ],
@@ -1169,20 +1165,8 @@
    "Parma"
   ],
   [
-   "Dor Hevron",
-   "Maccabi Petah Tikva"
-  ],
-  [
    "Dor Hugi",
    "Maccabi Netanya"
-  ],
-  [
-   "Eitan Tibi",
-   "Maccabi Petah Tikva"
-  ],
-  [
-   "Eloge Koffi Yao Guy",
-   "Maccabi Petah Tikva"
   ],
   [
    "Eugene Ansah",
@@ -1197,24 +1181,12 @@
    "Beitar Jerusalem"
   ],
   [
-   "Guy Amos Deznet",
-   "Maccabi Petah Tikva"
-  ],
-  [
-   "Guy Hadida",
-   "Maccabi Petah Tikva"
-  ],
-  [
    "Hamza Mohammed",
    "Hapoel Jerusalem"
   ],
   [
    "Idan Barnes",
    "Hapoel Ramat Gan"
-  ],
-  [
-   "Ido Cohen",
-   "Maccabi Petah Tikva"
   ],
   [
    "Ilai Hagag",
@@ -1285,10 +1257,6 @@
    "Zemplín Michalovce"
   ],
   [
-   "José Ricardo Cortés",
-   "Maccabi Petah Tikva"
-  ],
-  [
    "Juan Miguel Carrión Gallardo",
    "Spartak Trnava"
   ],
@@ -1299,10 +1267,6 @@
   [
    "Kamil Lukoszek",
    "Motor Lublin"
-  ],
-  [
-   "Kyle Cameron Walter Spence",
-   "Maccabi Petah Tikva"
   ],
   [
    "Laurent Mendy",
@@ -1323,14 +1287,6 @@
   [
    "Lion Shimon Mizrachi",
    "Hapoel Jerusalem"
-  ],
-  [
-   "Lior Kasa",
-   "Maccabi Petah Tikva"
-  ],
-  [
-   "Liran Hazan",
-   "Maccabi Petah Tikva"
   ],
   [
    "Loei Helf",
@@ -1387,6 +1343,54 @@
   [
    "Mouhamed Tidjane Traore",
    "Pardubice"
+  ],
+  [
+   "Nadav Aviv Niddam",
+   "Maccabi Netanya"
+  ],
+  [
+   "Nadeem Warasneh",
+   "Hapoel Jerusalem"
+  ],
+  [
+   "Nana Kwame Antwi",
+   "Beitar Jerusalem"
+  ],
+  [
+   "Netanel Shiferaw",
+   "Hapoel Jerusalem"
+  ],
+  [
+   "Nikita Mihhailov",
+   "Zemplín Michalovce"
+  ],
+  [
+   "Noa Cobiella",
+   "Anderlecht"
+  ],
+  [
+   "Oisin McEntee",
+   "Heart of Midlothian"
+  ],
+  [
+   "Oliwier Maziarz",
+   "Piast Gliwice"
+  ],
+  [
+   "Omer Atzili",
+   "Beitar Jerusalem"
+  ],
+  [
+   "Ori Natan Azo",
+   "Beitar Jerusalem"
+  ],
+  [
+   "Patrik Lukáč",
+   "Zemplín Michalovce"
+  ],
+  [
+   "Pierre Landry Kaboré",
+   "Heart of Midlothian"
   ]
  ],
  "partite_hit_rate": {
@@ -15488,8 +15492,24 @@
   ],
   "p_18P3Vn": [
    [
+    "2026-12-01",
+    127
+   ],
+   [
     "2026-11-01",
-    null
+    127
+   ],
+   [
+    "2026-10-24",
+    127
+   ],
+   [
+    "2026-10-17",
+    127
+   ],
+   [
+    "2026-10-10",
+    127
    ]
   ],
   "p_0XjJRb": [
@@ -16843,8 +16863,24 @@
   ],
   "p_04nefW": [
    [
+    "2026-12-07",
+    127
+   ],
+   [
+    "2026-12-01",
+    127
+   ],
+   [
+    "2026-11-27",
+    127
+   ],
+   [
+    "2026-11-06",
+    127
+   ],
+   [
     "2026-11-01",
-    null
+    127
    ]
   ],
   "p_3XKHvo": [
@@ -33098,8 +33134,24 @@
   ],
   "p_1UrRYR": [
    [
+    "2026-12-07",
+    127
+   ],
+   [
+    "2026-12-01",
+    127
+   ],
+   [
+    "2026-11-27",
+    127
+   ],
+   [
+    "2026-11-06",
+    127
+   ],
+   [
     "2026-11-01",
-    null
+    127
    ]
   ],
   "p_0BnNb6": [],
@@ -34909,8 +34961,24 @@
   ],
   "p_1EwCxn": [
    [
+    "2026-12-07",
+    127
+   ],
+   [
+    "2026-12-01",
+    127
+   ],
+   [
+    "2026-11-27",
+    127
+   ],
+   [
+    "2026-11-06",
+    127
+   ],
+   [
     "2026-11-01",
-    null
+    127
    ]
   ],
   "p_3RFqWM": [
@@ -35659,8 +35727,24 @@
   ],
   "p_0sFgiJ": [
    [
+    "2026-12-07",
+    127
+   ],
+   [
+    "2026-12-01",
+    127
+   ],
+   [
+    "2026-11-27",
+    127
+   ],
+   [
+    "2026-11-06",
+    127
+   ],
+   [
     "2026-11-01",
-    null
+    127
    ]
   ],
   "p_0YAYLi": [
@@ -48643,11 +48727,48 @@
   ],
   "p_4ExXDt": [
    [
+    "2026-12-07",
+    127
+   ],
+   [
+    "2026-12-01",
+    127
+   ],
+   [
+    "2026-11-27",
+    127
+   ],
+   [
+    "2026-11-06",
+    127
+   ],
+   [
     "2026-11-01",
-    null
+    127
    ]
   ],
-  "p_2TsPf9": [],
+  "p_2TsPf9": [
+   [
+    "2026-12-07",
+    127
+   ],
+   [
+    "2026-12-01",
+    127
+   ],
+   [
+    "2026-11-27",
+    127
+   ],
+   [
+    "2026-05-13",
+    127
+   ],
+   [
+    "2026-05-10",
+    127
+   ]
+  ],
   "p_4A8eW6": [
    [
     "2026-12-06",
@@ -52176,8 +52297,24 @@
   ],
   "p_0xGHwg": [
    [
+    "2026-12-07",
+    127
+   ],
+   [
+    "2026-12-01",
+    127
+   ],
+   [
+    "2026-11-27",
+    127
+   ],
+   [
+    "2026-11-06",
+    127
+   ],
+   [
     "2026-11-01",
-    null
+    127
    ]
   ],
   "p_0b1vhI": [
@@ -65118,8 +65255,24 @@
   ],
   "p_4PTcxH": [
    [
+    "2026-12-07",
+    127
+   ],
+   [
+    "2026-12-01",
+    127
+   ],
+   [
+    "2026-11-27",
+    127
+   ],
+   [
+    "2026-11-06",
+    127
+   ],
+   [
     "2026-11-01",
-    null
+    127
    ]
   ],
   "p_2AFg7W": [
@@ -73053,7 +73206,16 @@
     40
    ]
   ],
-  "p_05ZTqC": [],
+  "p_05ZTqC": [
+   [
+    "2026-08-29",
+    127
+   ],
+   [
+    "2026-08-22",
+    127
+   ]
+  ],
   "p_3txi3z": [
    [
     "2026-09-12",
@@ -76091,8 +76253,24 @@
   "p_2UqvfU": [],
   "p_4Ugowy": [
    [
+    "2026-12-01",
+    127
+   ],
+   [
+    "2026-11-27",
+    127
+   ],
+   [
+    "2026-11-06",
+    127
+   ],
+   [
     "2026-11-01",
-    null
+    127
+   ],
+   [
+    "2026-10-24",
+    127
    ]
   ],
   "p_2ABs6i": [
@@ -118767,7 +118945,23 @@
   "p_0vtiKa": [
    [
     "2026-11-01",
-    null
+    127
+   ],
+   [
+    "2026-10-24",
+    127
+   ],
+   [
+    "2026-10-17",
+    127
+   ],
+   [
+    "2026-10-10",
+    127
+   ],
+   [
+    "2026-09-19",
+    127
    ]
   ],
   "p_2F3vx2": [
@@ -138315,7 +138509,16 @@
     127
    ]
   ],
-  "p_3m4HCQ": [],
+  "p_3m4HCQ": [
+   [
+    "2026-09-19",
+    127
+   ],
+   [
+    "2026-09-05",
+    127
+   ]
+  ],
   "p_1o8OET": [
    [
     "2026-11-02",
@@ -341779,6 +341982,10 @@
   ],
   "fm~268~2026~274392": [
    [
+    "2026-12-09",
+    10703
+   ],
+   [
     "2026-12-06",
     9067
    ],
@@ -341792,14 +341999,6 @@
    ],
    [
     "2026-11-08",
-    9067
-   ],
-   [
-    "2026-11-05",
-    268
-   ],
-   [
-    "2026-11-01",
     9067
    ]
   ],
@@ -341875,6 +342074,10 @@
   ],
   "fm~268~2026~634868": [
    [
+    "2026-12-09",
+    10703
+   ],
+   [
     "2026-12-06",
     9067
    ],
@@ -341889,10 +342092,6 @@
    [
     "2026-11-18",
     268
-   ],
-   [
-    "2026-11-08",
-    9067
    ]
   ],
   "fm~268~2026~732294": [
@@ -341989,6 +342188,10 @@
   ],
   "fm~268~2026~851514": [
    [
+    "2026-12-09",
+    10703
+   ],
+   [
     "2026-12-06",
     9067
    ],
@@ -342003,10 +342206,6 @@
    [
     "2026-11-05",
     268
-   ],
-   [
-    "2026-11-01",
-    9067
    ]
   ],
   "fm~268~2026~861661": [
@@ -342107,6 +342306,10 @@
   ],
   "fm~268~2026~1043826": [
    [
+    "2026-12-09",
+    10703
+   ],
+   [
     "2026-12-06",
     9067
    ],
@@ -342121,10 +342324,6 @@
    [
     "2026-11-18",
     268
-   ],
-   [
-    "2026-11-08",
-    9067
    ]
   ],
   "fm~268~2026~1059490": [
@@ -342173,6 +342372,10 @@
   ],
   "fm~268~2026~1132960": [
    [
+    "2026-12-09",
+    10703
+   ],
+   [
     "2026-12-06",
     9067
    ],
@@ -342187,13 +342390,13 @@
    [
     "2026-10-24",
     268
-   ],
-   [
-    "2026-10-17",
-    268
    ]
   ],
   "fm~268~2026~1216079": [
+   [
+    "2026-12-09",
+    10703
+   ],
    [
     "2026-12-06",
     9067
@@ -342208,10 +342411,6 @@
    ],
    [
     "2026-11-08",
-    9067
-   ],
-   [
-    "2026-11-01",
     9067
    ]
   ],
@@ -342239,6 +342438,10 @@
   ],
   "fm~268~2026~1358345": [
    [
+    "2026-12-09",
+    10703
+   ],
+   [
     "2026-12-06",
     9067
    ],
@@ -342256,10 +342459,6 @@
    ],
    [
     "2026-11-08",
-    9067
-   ],
-   [
-    "2026-11-01",
     9067
    ]
   ],
@@ -342353,6 +342552,10 @@
   ],
   "fm~268~2026~1787794": [
    [
+    "2026-12-09",
+    10703
+   ],
+   [
     "2026-12-06",
     9067
    ],
@@ -342366,10 +342569,6 @@
    ],
    [
     "2026-11-05",
-    268
-   ],
-   [
-    "2026-10-24",
     268
    ]
   ],
@@ -347882,6 +348081,10 @@
   ],
   "fm~268~2026~657969": [
    [
+    "2026-12-09",
+    10703
+   ],
+   [
     "2026-12-06",
     9067
    ],
@@ -347895,10 +348098,6 @@
    ],
    [
     "2026-11-08",
-    9067
-   ],
-   [
-    "2026-11-01",
     9067
    ]
   ],
@@ -349999,6 +350198,10 @@
   ],
   "fm~268~2026~452269": [
    [
+    "2026-12-09",
+    10703
+   ],
+   [
     "2026-12-06",
     9067
    ],
@@ -350012,10 +350215,6 @@
    ],
    [
     "2026-11-08",
-    9067
-   ],
-   [
-    "2026-11-01",
     9067
    ]
   ],
@@ -350795,6 +350994,10 @@
   ],
   "fm~268~2026~1023030": [
    [
+    "2026-12-09",
+    10703
+   ],
+   [
     "2026-12-06",
     9067
    ],
@@ -350808,14 +351011,6 @@
    ],
    [
     "2026-11-08",
-    9067
-   ],
-   [
-    "2026-11-05",
-    268
-   ],
-   [
-    "2026-11-01",
     9067
    ]
   ],
@@ -467830,6 +468025,10 @@
   ],
   "fm~230~2026-2027 - Apertura~597976": [
    [
+    "2026-12-09",
+    10703
+   ],
+   [
     "2026-12-06",
     230
    ],
@@ -467843,10 +468042,6 @@
    ],
    [
     "2026-11-26",
-    230
-   ],
-   [
-    "2026-11-21",
     230
    ]
   ],
@@ -467966,6 +468161,10 @@
   ],
   "fm~230~2026-2027 - Apertura~728365": [
    [
+    "2026-12-09",
+    10703
+   ],
+   [
     "2026-12-03",
     230
    ],
@@ -467979,10 +468178,6 @@
    ],
    [
     "2026-11-21",
-    230
-   ],
-   [
-    "2026-11-08",
     230
    ]
   ],
@@ -468018,6 +468213,10 @@
   ],
   "fm~230~2026-2027 - Apertura~833581": [
    [
+    "2026-12-09",
+    10703
+   ],
+   [
     "2026-12-06",
     230
    ],
@@ -468031,10 +468230,6 @@
    ],
    [
     "2026-11-26",
-    230
-   ],
-   [
-    "2026-11-08",
     230
    ]
   ],
@@ -468088,6 +468283,10 @@
   ],
   "fm~230~2026-2027 - Apertura~933574": [
    [
+    "2026-12-09",
+    10703
+   ],
+   [
     "2026-12-06",
     230
    ],
@@ -468102,13 +468301,13 @@
    [
     "2026-11-26",
     230
-   ],
-   [
-    "2026-11-01",
-    230
    ]
   ],
   "fm~230~2026-2027 - Apertura~935183": [
+   [
+    "2026-12-09",
+    10703
+   ],
    [
     "2026-12-03",
     230
@@ -468123,10 +468322,6 @@
    ],
    [
     "2026-11-08",
-    230
-   ],
-   [
-    "2026-11-01",
     230
    ]
   ],
@@ -468180,6 +468375,10 @@
   ],
   "fm~230~2026-2027 - Apertura~1053836": [
    [
+    "2026-12-09",
+    10703
+   ],
+   [
     "2026-12-03",
     230
    ],
@@ -468194,13 +468393,13 @@
    [
     "2026-10-24",
     230
-   ],
-   [
-    "2026-10-22",
-    230
    ]
   ],
   "fm~230~2026-2027 - Apertura~1099712": [
+   [
+    "2026-12-09",
+    10703
+   ],
    [
     "2026-12-03",
     230
@@ -468215,10 +468414,6 @@
    ],
    [
     "2026-11-21",
-    230
-   ],
-   [
-    "2026-11-08",
     230
    ]
   ],
@@ -468324,6 +468519,10 @@
   ],
   "fm~230~2026-2027 - Apertura~1208803": [
    [
+    "2026-12-09",
+    10703
+   ],
+   [
     "2026-12-03",
     230
    ],
@@ -468341,10 +468540,6 @@
    ],
    [
     "2026-10-24",
-    230
-   ],
-   [
-    "2026-10-18",
     230
    ]
   ],
@@ -468416,6 +468611,10 @@
   ],
   "fm~230~2026-2027 - Apertura~1353113": [
    [
+    "2026-12-09",
+    10703
+   ],
+   [
     "2026-12-06",
     230
    ],
@@ -468429,10 +468628,6 @@
    ],
    [
     "2026-10-22",
-    230
-   ],
-   [
-    "2026-10-18",
     230
    ]
   ],
@@ -469177,6 +469372,10 @@
   ],
   "fm~230~2026-2027 - Apertura~188123": [
    [
+    "2026-12-09",
+    10703
+   ],
+   [
     "2026-12-06",
     230
    ],
@@ -469190,10 +469389,6 @@
    ],
    [
     "2026-10-24",
-    230
-   ],
-   [
-    "2026-10-18",
     230
    ]
   ],
@@ -471517,6 +471712,10 @@
   "fm~230~2026-2027 - Apertura~2219615": [],
   "fm~230~2026-2027 - Apertura~361377": [
    [
+    "2026-12-09",
+    10703
+   ],
+   [
     "2026-12-03",
     230
    ],
@@ -471530,10 +471729,6 @@
    ],
    [
     "2026-11-08",
-    230
-   ],
-   [
-    "2026-10-22",
     230
    ]
   ],
