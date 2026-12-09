@@ -575,21 +575,39 @@ const uSame = (a, b) => {
   return tx.some((t) => ty.includes(t));
 };
 // Partita UEFA da squadre e data (la lista della competizione si tiene in cache 5 minuti)
+// 09/12/2026: errore 1102 (limite CPU) quando tanti telefoni chiedevano le formazioni insieme: l'elenco di 400 partite veniva riletto e analizzato a ogni richiesta.
+// Ora l'elenco (solo id, orario e nomi) e l'id trovato restano in memoria a capienza fissa e una sola richiesta alla volta li calcola.
+const UF_LIST = new Map(), UF_HIT = new Map();
+async function uefaList(comp, year) {
+  const key = comp + "/" + year, e = UF_LIST.get(key);
+  if (e && Date.now() - e.t < 300000) return e.p;
+  const p = (async () => {
+    let all = [];
+    for (let off = 0; off < 400; off += 200) {
+      const part = await uefaGet("matches?competitionId=" + comp + "&seasonYear=" + year + "&limit=200&offset=" + off + "&order=ASC", 300);
+      if (!Array.isArray(part)) { if (!all.length) return null; break; }
+      all = all.concat(part.map((m) => ({ id: m.id, t: m.kickOffTime && m.kickOffTime.dateTime ? new Date(m.kickOffTime.dateTime).getTime() : 0, h: m.homeTeam && m.homeTeam.internationalName, a: m.awayTeam && m.awayTeam.internationalName })));
+      if (part.length < 200) break;
+    }
+    return all;
+  })();
+  UF_LIST.delete(key); UF_LIST.set(key, { t: Date.now(), p });
+  while (UF_LIST.size > 6) UF_LIST.delete(UF_LIST.keys().next().value);
+  const r = await p;
+  if (!r) UF_LIST.delete(key);
+  return r;
+}
 async function uefaFind(lg, h, a, koIso) {
   const comp = UEFA_COMP[lg], d = new Date(koIso);
   if (!comp || isNaN(d.getTime())) return null;
+  const hk = lg + "|" + h + "|" + a + "|" + koIso, hh = UF_HIT.get(hk);
+  if (hh) return hh;
   const year = d.getUTCFullYear() + (d.getUTCMonth() >= 6 ? 1 : 0);
-  let all = [];
-  for (let off = 0; off < 400; off += 200) {
-    const part = await uefaGet("matches?competitionId=" + comp + "&seasonYear=" + year + "&limit=200&offset=" + off + "&order=ASC", 300);
-    if (!Array.isArray(part)) break;
-    all = all.concat(part);
-    if (part.length < 200) break;
-  }
+  const all = (await uefaList(comp, year)) || [];
   const hit = all.find((m) => {
-    const t = m.kickOffTime && m.kickOffTime.dateTime ? new Date(m.kickOffTime.dateTime).getTime() : 0;
-    return Math.abs(t - d.getTime()) < 6 * 3600000 && uSame(m.homeTeam && m.homeTeam.internationalName, h) && uSame(m.awayTeam && m.awayTeam.internationalName, a);
+    return Math.abs(m.t - d.getTime()) < 6 * 3600000 && uSame(m.h, h) && uSame(m.a, a);
   });
+  if (hit) { UF_HIT.set(hk, hit.id); while (UF_HIT.size > 200) UF_HIT.delete(UF_HIT.keys().next().value); }
   return hit ? hit.id : null;
 }
 // Formazione UEFA -> stessa forma di FotMob ([nome, n., profondita', laterale, capitano, foto, voto, id]); nomi, id e foto di FotMob se il numero di maglia coincide
