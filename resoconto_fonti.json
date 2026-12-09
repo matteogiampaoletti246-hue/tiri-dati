@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-09 01:23 UTC",
+ "aggiornato": "2026-12-09 14:47 UTC",
  "partite_finite": {
   "tutte": {
    "fotmob": 130641,
@@ -7,8 +7,8 @@
    "livescore": 1505,
    "diretta": 7,
    "formazioni_fotmob": 70158,
-   "nessuna": 296867,
-   "totale": 500838
+   "nessuna": 296869,
+   "totale": 500840
   },
   "ultime_due_stagioni": {
    "fotmob": 33180,
@@ -16,8 +16,8 @@
    "livescore": 1505,
    "diretta": 7,
    "formazioni_fotmob": 7864,
-   "nessuna": 9372,
-   "totale": 52063
+   "nessuna": 9374,
+   "totale": 52065
   }
  },
  "partite_arricchite_da_pitchapi": {},
@@ -742,7 +742,7 @@
   },
   "Premier League (UKR) 2026-2027": {
    "livescore": 50,
-   "nessuna": 5,
+   "nessuna": 6,
    "diretta": 4,
    "formazioni_fotmob": 58
   },
@@ -1005,7 +1005,7 @@
    "nessuna": 114
   },
   "1. CFL (MNE) 2026-2027": {
-   "nessuna": 33,
+   "nessuna": 34,
    "livescore": 55
   },
   "1. CFL (MNE) 2025-2026": {
