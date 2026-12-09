@@ -1,14 +1,13 @@
 {
  "mancanti_fotmob": 62699,
- "gia_trovate": 0,
+ "gia_trovate": 315,
  "nuove": {
   "livescore": 0,
-  "diretta": 19,
-  "diretta_ricerca": 6
+  "diretta": 0
  },
- "squadre": 3221,
- "partite_lette": 485,
- "ricerche": 7,
- "totale_con_foto_extra": 25,
- "ancora_senza": 62674
+ "squadre": 3168,
+ "partite_lette": 436,
+ "ricerche": 0,
+ "totale_con_foto_extra": 315,
+ "ancora_senza": 62384
 }
