@@ -835,18 +835,14 @@ async function archLastXI(fm, tid, kickIso, env) {
   const y = new Date(kickIso).getUTCFullYear();
   const sks = [y + "-" + (y + 1), (y - 1) + "-" + y, String(y), String(y - 1)];
   for (const sk of sks) {
-    const a = await archJson("arch/" + fm + "/" + sk + ".json", false);
-    if (!a || !Array.isArray(a.fix)) continue;
-    const mine = a.fix.filter((x) => x[6] && (String(x[2]) === String(tid) || String(x[3]) === String(tid)) && String(x[4]) < kickIso).sort((p, q) => String(q[4]).localeCompare(String(p[4])));
+    // 10/12/2026: file piccoli lxi/ (ultime_xi.py) al posto dell'archivio della stagione (5-10 MB di JSON da decomprimere: errore 1102 sulle partite del weekend)
+    const X = await archJson("lxi/" + fm + "/" + sk + ".json", false);
+    const mine = X && Array.isArray(X[String(tid)]) ? X[String(tid)].filter((x) => String(x[0]) < kickIso) : [];
     if (!mine.length) continue;
-    const P = await archJson("partite/" + fm + "/" + sk + ".json.gz", true);
-    if (!P || !P.m) continue;
     let best = null;
-    for (const f of mine.slice(0, 6)) {
-      const rec = P.m[String(f[0])];
-      const side = String(f[2]) === String(tid) ? "h" : "a";
-      const L = rec && rec[side];
-      const st = L && L.st;
+    for (const f of mine.slice(0, 3)) {
+      const L = { f: f[1], st: f[2] };
+      const st = L.st;
       if (!st || st.length !== 11) continue;
       const gk = st.filter((q) => Number(q[3]) === 11);
       const rest = st.filter((q) => Number(q[3]) !== 11).sort((p, q) => Number(p[3]) - Number(q[3]));

@@ -312,3 +312,9 @@ Per ogni partita FINITA che l'archivio (`partite/<lega>/<stagione>.json.gz`) con
 
 ## Formazioni: un errore non lascia la scheda vuota (10/12/2026, regola fissa)
 - Caso Villarreal-Rayo (sabato): il worker dava la formazione probabile (`lastStarting11`) ma l'app nativa mostrava "Formazioni non ancora disponibili": un solo errore del worker (502/1102, senza CORS) veniva ingoiato da `loadFm` e il nuovo tentativo arrivava solo dopo 30 s. Ora `loadFm` ritenta 3 volte (0,5 s e 1,5 s) e senza formazione `lineupBeat` rinnova ogni ~10 s (`lineupWindow.js`). Il blocco `LU_KEEP` tiene sempre l'ultima formazione completa.
+
+## Formazione probabile del weekend: mai 1102, mai vuota (10/12/2026, regola fissa)
+- Ordine per le partite lontane dal fischio (tutto il weekend, domenica compresa): diretta.it, poi 365Scores/LiveScore/ESPN/PitchAPI (la prima che ha i due undici, segnati "probabile" fino a 1h15 dal fischio), poi l'ultima formazione di ciascuna squadra.
+- L'ultima formazione viene da `lxi/<campionato>/<stagione>.json` (`ultime_xi.py`, workflow `ultime_xi.yml` ogni 3 ore, ultime 3 formazioni per squadra): file piccoli. Mai leggere dal worker `partite/*.json.gz` per questo (5-10 MB di JSON da decomprimere = errore 1102 sulle partite di Bundesliga, Ligue 1, Eredivisie, Pro League, Championship...).
+- `prewarm_fx.py 96` (in `formazioni.yml`, ogni mezz'ora) scalda `/fx` delle prossime 96 ore con nuovi tentativi su 502/1102.
+- Prova dopo ogni modifica: tutte le partite del weekend dei campionati principali devono dare 200 con 11+11 giocatori.
