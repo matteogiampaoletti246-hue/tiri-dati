@@ -468,8 +468,24 @@ async function domSeasons(player) {
   const fm = rows.some((r) => Number(r[0]) === dd) ? dd : byMin[0];
   const ent = idx && idx[String(fm)];
   if (!ent || !ent.s) return null;
-  const sks = [...new Set(rows.filter((r) => Number(r[0]) === fm).map((r) => r[1]))].filter((sk) => ent.s.includes(sk)).sort((x, y) => String(y).localeCompare(String(x)));
-  const out = { pid, rows, fm, sks, all: [...ent.s].sort() };
+  // stagioni giocate in altri campionati (es. prima Eredivisie, ora LaLiga): per ogni stagione conta il campionato della squadra di club con piu' minuti
+  // (regola: il tasto stagione compare per ogni giocatore con piu' di una stagione, anche se ha cambiato campionato)
+  const fmOf = {};
+  const domRows = rows.filter((r) => Number(r[0]) === fm);
+  domRows.forEach((r) => { if (ent.s.includes(r[1])) fmOf[r[1]] = fm; });
+  const bySk = {};
+  rows.forEach((r) => { if (!(r[1] in fmOf)) (bySk[r[1]] = bySk[r[1]] || []).push(r); });
+  Object.keys(bySk).forEach((sk) => {
+    const tm = {};
+    bySk[sk].forEach((r) => { tm[r[2]] = (tm[r[2]] || 0) + (r[4] || 0); });
+    const club = Object.keys(tm).sort((x, y) => tm[y] - tm[x])[0];
+    const lg = {};
+    bySk[sk].filter((r) => String(r[2]) === club).forEach((r) => { const e = idx && idx[String(r[0])]; if (e && e.s && e.s.includes(sk)) lg[r[0]] = (lg[r[0]] || 0) + (r[4] || 0); });
+    const best = Object.keys(lg).sort((x, y) => lg[y] - lg[x])[0];
+    if (best != null) fmOf[sk] = Number(best);
+  });
+  const sks = Object.keys(fmOf).sort((x, y) => (skYear(y) - skYear(x)) || String(y).localeCompare(String(x)));
+  const out = { pid, rows, fm, sks, fmOf, idx, all: [...ent.s].sort() };
   domMemo[pid] = out;
   return out;
 }
@@ -488,9 +504,11 @@ async function seasonWindow(player, sk0) {
   if (!dom) return null;
   const sk = sk0 && dom.sks.includes(sk0) ? sk0 : dom.sks[0];
   if (!sk) return null;
-  const from = await seasonStart(dom.fm, sk);
-  const nx = dom.all[dom.all.indexOf(sk) + 1];
-  const nextStart = nx ? await seasonStart(dom.fm, nx) : null;
+  const sfm = (dom.fmOf && dom.fmOf[sk]) || dom.fm;
+  const sall = sfm === dom.fm ? dom.all : [...(((dom.idx || {})[String(sfm)] || {}).s || [])].sort();
+  const from = await seasonStart(sfm, sk);
+  const nx = sall[sall.indexOf(sk) + 1];
+  const nextStart = nx ? await seasonStart(sfm, nx) : null;
   const ys = skYear(sk); const hy = String(sk).includes('-');
   const okSk = (k) => { const y = skYear(k); const h = String(k).includes('-'); return hy ? (h ? y === ys : (y === ys || y === ys + 1)) : (h ? (y === ys - 1 || y === ys) : y === ys); };
   const lo = from || (hy ? `${ys}0701` : `${ys}0101`);
