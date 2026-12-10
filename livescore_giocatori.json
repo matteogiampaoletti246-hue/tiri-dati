@@ -1,11 +1,23 @@
 {
  "competizioni": {
   "1. CFL 2026-2027": {
-   "partite_completate": 0,
-   "giocatori": 0,
+   "partite_completate": 1,
+   "giocatori": 22,
+   "da_fare": 3
+  },
+  "Saudi Pro League 2026-2027": {
+   "partite_completate": 1,
+   "giocatori": 30,
    "da_fare": 1
   }
  },
- "codici_it_visti": {},
- "partite_completate_in_questo_giro": 1
+ "codici_it_visti": {
+  "4": 18,
+  "5": 18,
+  "36": 5,
+  "43": 5,
+  "45": 1,
+  "63": 3
+ },
+ "partite_completate_in_questo_giro": 4
 }
