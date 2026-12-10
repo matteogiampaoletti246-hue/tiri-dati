@@ -30,6 +30,10 @@ jobs:
           CF_NAMESPACE: 02759a8a953d423dbd19c58fb8241c34
       - name: Scalda il worker /fx (prima richiesta a freddo lenta = formazioni mancanti)
         run: python prewarm_fx.py 4 || true
+      - name: Scalda le formazioni probabili del weekend (96 ore, ogni mezz'ora)
+        run: |
+          m=$(date -u +%M)
+          if [ "$m" -lt 5 ] || { [ "$m" -ge 30 ] && [ "$m" -lt 35 ]; }; then python prewarm_fx.py 96 || true; fi
       - name: Salva
         run: |
           git config user.name "github-actions"
