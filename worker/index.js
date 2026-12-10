@@ -279,7 +279,7 @@ async function fxPreGet(id, env) {
     const r = await kv.get("idx:fxpre/" + id, "json");
     if (!r || !r.body || !r.lu) return null;
     const e = { t: r.t || 0, ko: r.ko || 0, body: r.body, lu: r.lu, sig: r.sig || "", kvT: r.t || 0 };
-    FXPRE.set(id, e); while (FXPRE.size > 300) FXPRE.delete(FXPRE.keys().next().value);
+    FXPRE.set(id, e); while (FXPRE.size > 150) FXPRE.delete(FXPRE.keys().next().value);
     return e;
   } catch (e) { return null; }
 }
@@ -295,7 +295,7 @@ function fxPreSave(id, env, ctx, out, g2, stt, body) {
     const kvT = old ? old.kvT || 0 : 0;
     const write = !old || old.sig !== sig || now - kvT > 30 * 60000;
     FXPRE.delete(id); FXPRE.set(id, { t: now, ko, body, lu, sig, kvT: write ? now : kvT });
-    while (FXPRE.size > 300) FXPRE.delete(FXPRE.keys().next().value);
+    while (FXPRE.size > 150) FXPRE.delete(FXPRE.keys().next().value);
     const kv = env && env.ROSE;
     if (write && kv) {
       const ttl = Math.max(3600, Math.min(8 * 86400, Math.round((ko - now) / 1000) + 6 * 3600));
@@ -808,7 +808,7 @@ async function giorniFind(id, kIso) {
 const ARCH_MEM = new Map();
 async function archJson(path, gz) {
   const h = ARCH_MEM.get(path);
-  if (h && Date.now() - h.t < 1800000) return h.p;
+  if (h && Date.now() - h.t < (gz ? 600000 : 1800000)) return h.p;
   const p = (async () => {
     try {
       const r = await fetch(SITE + path, { cf: { cacheTtl: 1800, cacheEverything: true } });
@@ -817,7 +817,12 @@ async function archJson(path, gz) {
     } catch (e) { return null; }
   })();
   ARCH_MEM.delete(path); ARCH_MEM.set(path, { t: Date.now(), p });
-  while (ARCH_MEM.size > 6) ARCH_MEM.delete(ARCH_MEM.keys().next().value);
+  // 10/12/2026: memoria dell'isolato (limite ~128 MB, errore 1102 intermittente): ogni archivio gz decompresso pesa decine di MB una volta analizzato, quindi al massimo 2
+  // (prima 6); i file piccoli (arch/, lxi/) fino a 14
+  for (const g of [true, false]) {
+    const ks = [...ARCH_MEM.keys()].filter((k) => k.endsWith(".gz") === g);
+    for (let i = 0; i < ks.length - (g ? 2 : 14); i++) ARCH_MEM.delete(ks[i]);
+  }
   return p;
 }
 // id FotMob dei giocatori fuori (infortunati/squalificati), scritti da infortuni.py su KV idx:injfm; 10 minuti in memoria
@@ -1702,7 +1707,7 @@ export default {
         if (!/^(\d{5,10}|dl[A-Za-z0-9]{4,12}_\d{9,11})$/.test(id || "")) return new Response("{}", { status: 400, headers: cors(req) });
         if (u.searchParams.get("dbg") === "1") { const g = await giorniFind(id).catch((e) => "ERR " + e); return new Response(JSON.stringify({ g, mem: [...GIORNI_MEM.entries()].map(([k, v]) => [k, v.m.length]) }), { headers: cors(req) }); }
         const altQ = { l: u.searchParams.get("l"), s: u.searchParams.get("s"), h: u.searchParams.get("h"), a: u.searchParams.get("a"), k: u.searchParams.get("k"), hi: /^\d+$/.test(u.searchParams.get("hi") || "") ? u.searchParams.get("hi") : null, ai: /^\d+$/.test(u.searchParams.get("ai") || "") ? u.searchParams.get("ai") : null };
-        const altGo = async () => { if (!altQ.l && !/^dl/.test(id)) { const g0 = await giorniFind(id, altQ.k).catch(() => null); if (g0 && g0.fm) { altQ.l = String(g0.fm); altQ.k = altQ.k || g0.k; altQ.h = altQ.h || g0.h; altQ.a = altQ.a || g0.a; } } const hitA = ALTMEM.get(id); if (hitA && Date.now() - hitA.t < hitA.ttl) return new Response(hitA.b, { headers: cors(req, { "Cache-Control": "no-store", "X-Fx-Cache": "alt-mem" }) }); let o; try { o = await fxAlt(id, altQ, env); } catch (e) { if (!altQ.l) return new Response(JSON.stringify({ errore: "alt " + e }), { status: 502, headers: cors(req) }); o = null; } if (altQ.l && !(o && o.st && !o.fin) && !(Date.parse(altQ.k || "") > Date.now())) { const AR = await fxArch(id, altQ).catch(() => null); if (AR) o = fxArchMerge(o, AR); } if (!o) return null; if (!o.mo && (o.st || o.fin)) { const mo2 = shotMomentum(o.sh, o.hi, o.ai, !!o.fin, o.lc && o.lc.s != null ? Math.floor(o.lc.s / 60) : null); if (mo2) o.mo = mo2; } if (o.ht && htEarly(Date.parse(altQ.k || ""))) { o.ht = false; if (o.clk === "HT") o.clk = null; if (o.lc) o.lc = { ...o.lc, ht: 0 }; } const b = JSON.stringify(o); fxPreSave(id, env, ctx, o, { matchTimeUTCDate: altQ.k || "" }, null, b); ALTMEM.delete(id); ALTMEM.set(id, { t: Date.now(), b, ttl: o.st && !o.fin ? 1500 : 20000 }); while (ALTMEM.size > 120) ALTMEM.delete(ALTMEM.keys().next().value); return new Response(b, { headers: cors(req, { "Cache-Control": "no-store", "X-Fx-Cache": "alt" }) }); };
+        const altGo = async () => { if (!altQ.l && !/^dl/.test(id)) { const g0 = await giorniFind(id, altQ.k).catch(() => null); if (g0 && g0.fm) { altQ.l = String(g0.fm); altQ.k = altQ.k || g0.k; altQ.h = altQ.h || g0.h; altQ.a = altQ.a || g0.a; } } const hitA = ALTMEM.get(id); if (hitA && Date.now() - hitA.t < hitA.ttl) return new Response(hitA.b, { headers: cors(req, { "Cache-Control": "no-store", "X-Fx-Cache": "alt-mem" }) }); let o; try { o = await fxAlt(id, altQ, env); } catch (e) { if (!altQ.l) return new Response(JSON.stringify({ errore: "alt " + e }), { status: 502, headers: cors(req) }); o = null; } if (altQ.l && !(o && o.st && !o.fin) && !(Date.parse(altQ.k || "") > Date.now())) { const AR = await fxArch(id, altQ).catch(() => null); if (AR) o = fxArchMerge(o, AR); } if (!o) return null; if (!o.mo && (o.st || o.fin)) { const mo2 = shotMomentum(o.sh, o.hi, o.ai, !!o.fin, o.lc && o.lc.s != null ? Math.floor(o.lc.s / 60) : null); if (mo2) o.mo = mo2; } if (o.ht && htEarly(Date.parse(altQ.k || ""))) { o.ht = false; if (o.clk === "HT") o.clk = null; if (o.lc) o.lc = { ...o.lc, ht: 0 }; } const b = JSON.stringify(o); fxPreSave(id, env, ctx, o, { matchTimeUTCDate: altQ.k || "" }, null, b); ALTMEM.delete(id); ALTMEM.set(id, { t: Date.now(), b, ttl: o.st && !o.fin ? 1500 : 20000 }); while (ALTMEM.size > 80) ALTMEM.delete(ALTMEM.keys().next().value); return new Response(b, { headers: cors(req, { "Cache-Control": "no-store", "X-Fx-Cache": "alt" }) }); };
         if (/^dl/.test(id)) { const x = await altGo().catch(() => null); if (x) return x; if (/^dl/.test(id)) return new Response('{"errore":"nessuna fonte"}', { status: 502, headers: cors(req) }); }
         // partite lontane dal fischio (oltre 1h26): risposta tenuta 5 minuti nella cache di Cloudflare (18/11/2026: con molte partite aperte insieme
         // il worker andava oltre i 10 s e le formazioni sparivano). Dentro la finestra, live e partite finite: sempre fresca.
@@ -1960,7 +1965,7 @@ export default {
           const ko = Date.parse(g2.matchTimeUTCDate || stt.utcTime || "");
           if (!out.st && !out.fin && !g2.started && ko && ko - Date.now() > 86 * 60000 && out.h && out.a) {
             FXMEM.delete(id); FXMEM.set(id, { t: Date.now(), b: body });
-            while (FXMEM.size > 300) FXMEM.delete(FXMEM.keys().next().value);
+            while (FXMEM.size > 150) FXMEM.delete(FXMEM.keys().next().value);
             const put = caches.default.put(fxKey, new Response(body, { headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=300" } })).catch(() => {});
             if (ctx && ctx.waitUntil) ctx.waitUntil(put);
           }
