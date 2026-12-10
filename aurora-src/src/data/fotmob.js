@@ -434,7 +434,10 @@ export async function loadFm(m, playerLookup, force = false) {
       const lu = wantUefa
         ? jget(`${WORKER}/lu?lg=${UEFA_LG[m.leagueId]}&h=${encodeURIComponent(home.name)}&a=${encodeURIComponent(away.name)}&ko=${encodeURIComponent(new Date(m.ts).toISOString())}&id=${id}`).catch(() => null)
         : null;
-      d = await jget(fxUrl(id, m));
+      // un errore del worker (502, 1102 senza intestazioni CORS, rete) non deve lasciare la scheda Formazioni vuota: 3 tentativi veloci prima di arrendersi (10/12/2026)
+      for (let tr = 0; ; tr++) {
+        try { d = await jget(fxUrl(id, m)); break; } catch (e) { if (tr >= 2) throw e; await new Promise((r) => setTimeout(r, tr ? 1500 : 500)); }
+      }
       if (lu && !lineupIsOfficial({ lineupType: d.ty })) {
         const u = await lu;
         if (u && u.ok && u.h && u.a) d = { ...d, h: u.h, a: u.a, ty: 'standard' };
