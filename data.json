@@ -692,10 +692,10 @@
    "country": "INT-2",
    "label": "Europa League",
    "league_avg": {
-    "sotAgainst": 5.028,
-    "sotFor": 5.028,
-    "totalAgainst": 14.189,
-    "totalFor": 14.189
+    "sotAgainst": 5.129,
+    "sotFor": 5.152,
+    "totalAgainst": 14.252,
+    "totalFor": 14.319
    },
    "logo": "https://cdn.pitchapi.dev/images/leagues/5c963df5db3d9955740bd5937b02e523393941ef3a1ab205667d80f6eb1c2817.webp",
    "logos": {
@@ -736,7 +736,7 @@
     "Union St.Gilloise": "https://cdn.pitchapi.dev/images/teams/cc9e82f36cf9b8918eec77a1ca09fa19a35f1907a32b1ea9c3abcf1526761123.webp",
     "Viktoria Plzeň": "https://cdn.pitchapi.dev/images/teams/786d8290c958c4b312b4c64ad9293e7e29ef4a0b2b0a97fa3f33efbeb8f9c80d.webp"
    },
-   "matches": 90,
+   "matches": 99,
    "matches_without_stats": 0,
    "name": "Europa League",
    "restricted": false,
@@ -751,25 +751,25 @@
      "totalFor": 17.0
     },
     "AZ Alkmaar": {
-     "games": 5,
+     "games": 6,
      "sotAgainst": 4.0,
-     "sotFor": 5.4,
-     "totalAgainst": 12.6,
-     "totalFor": 15.8
+     "sotFor": 5.667,
+     "totalAgainst": 12.333,
+     "totalFor": 16.5
     },
     "Anderlecht": {
-     "games": 5,
-     "sotAgainst": 3.8,
-     "sotFor": 6.8,
-     "totalAgainst": 9.2,
-     "totalFor": 13.6
+     "games": 6,
+     "sotAgainst": 5.667,
+     "sotFor": 6.0,
+     "totalAgainst": 11.833,
+     "totalFor": 13.333
     },
     "Ararat Armenia": {
-     "games": 5,
+     "games": 6,
      "sotAgainst": 7.0,
-     "sotFor": 3.8,
-     "totalAgainst": 17.8,
-     "totalFor": 12.8
+     "sotFor": 4.167,
+     "totalAgainst": 17.667,
+     "totalFor": 12.0
     },
     "Bayer Leverkusen": {
      "games": 5,
@@ -793,32 +793,32 @@
      "totalFor": 17.0
     },
     "Celta Vigo": {
-     "games": 5,
-     "sotAgainst": 4.6,
-     "sotFor": 4.0,
+     "games": 6,
+     "sotAgainst": 4.667,
+     "sotFor": 4.167,
      "totalAgainst": 13.0,
-     "totalFor": 16.6
+     "totalFor": 15.333
     },
     "Celtic": {
-     "games": 5,
-     "sotAgainst": 4.8,
-     "sotFor": 5.4,
-     "totalAgainst": 17.6,
-     "totalFor": 12.4
+     "games": 6,
+     "sotAgainst": 5.333,
+     "sotFor": 5.833,
+     "totalAgainst": 18.0,
+     "totalFor": 13.333
     },
     "Crystal Palace": {
-     "games": 5,
-     "sotAgainst": 4.8,
-     "sotFor": 4.4,
-     "totalAgainst": 13.4,
-     "totalFor": 13.0
+     "games": 6,
+     "sotAgainst": 4.333,
+     "sotFor": 4.167,
+     "totalAgainst": 12.667,
+     "totalFor": 12.333
     },
     "Dinamo Zagreb": {
-     "games": 5,
-     "sotAgainst": 4.4,
-     "sotFor": 4.2,
-     "totalAgainst": 13.2,
-     "totalFor": 11.8
+     "games": 6,
+     "sotAgainst": 5.0,
+     "sotFor": 4.5,
+     "totalAgainst": 14.5,
+     "totalFor": 12.333
     },
     "Ferencváros": {
      "games": 5,
@@ -828,32 +828,32 @@
      "totalFor": 15.8
     },
     "Hapoel Beer Sheva": {
-     "games": 5,
-     "sotAgainst": 7.2,
-     "sotFor": 4.6,
-     "totalAgainst": 18.0,
-     "totalFor": 10.4
+     "games": 6,
+     "sotAgainst": 8.167,
+     "sotFor": 4.0,
+     "totalAgainst": 19.0,
+     "totalFor": 10.167
     },
     "Hoffenheim": {
-     "games": 5,
-     "sotAgainst": 4.2,
-     "sotFor": 5.6,
-     "totalAgainst": 12.2,
-     "totalFor": 18.8
+     "games": 6,
+     "sotAgainst": 3.833,
+     "sotFor": 7.167,
+     "totalAgainst": 12.167,
+     "totalFor": 19.833
     },
     "Jagiellonia Białystok": {
-     "games": 5,
-     "sotAgainst": 6.0,
-     "sotFor": 3.2,
-     "totalAgainst": 16.8,
+     "games": 6,
+     "sotAgainst": 5.5,
+     "sotFor": 3.0,
+     "totalAgainst": 15.5,
      "totalFor": 9.0
     },
     "Juventus": {
-     "games": 5,
-     "sotAgainst": 3.6,
-     "sotFor": 5.6,
-     "totalAgainst": 13.4,
-     "totalFor": 15.8
+     "games": 6,
+     "sotAgainst": 3.167,
+     "sotFor": 6.833,
+     "totalAgainst": 12.667,
+     "totalFor": 17.167
     },
     "Lech Poznań": {
      "games": 5,
@@ -884,11 +884,11 @@
      "totalFor": 13.0
     },
     "Marseille": {
-     "games": 5,
-     "sotAgainst": 4.0,
-     "sotFor": 3.2,
-     "totalAgainst": 11.6,
-     "totalFor": 11.8
+     "games": 6,
+     "sotAgainst": 4.167,
+     "sotFor": 3.5,
+     "totalAgainst": 11.167,
+     "totalFor": 12.0
     },
     "Milan": {
      "games": 5,
@@ -898,18 +898,18 @@
      "totalFor": 12.4
     },
     "NEC Nijmegen": {
-     "games": 5,
+     "games": 6,
      "sotAgainst": 6.0,
-     "sotFor": 6.0,
-     "totalAgainst": 12.4,
-     "totalFor": 15.8
+     "sotFor": 6.167,
+     "totalAgainst": 11.667,
+     "totalFor": 16.0
     },
     "NK Celje": {
-     "games": 5,
-     "sotAgainst": 6.2,
-     "sotFor": 3.4,
-     "totalAgainst": 20.4,
-     "totalFor": 8.0
+     "games": 6,
+     "sotAgainst": 6.667,
+     "sotFor": 3.333,
+     "totalAgainst": 21.667,
+     "totalFor": 7.667
     },
     "OFI Crete": {
      "games": 5,
@@ -919,18 +919,18 @@
      "totalFor": 6.8
     },
     "Olympiacos": {
-     "games": 5,
-     "sotAgainst": 3.8,
-     "sotFor": 4.2,
-     "totalAgainst": 10.0,
-     "totalFor": 17.4
+     "games": 6,
+     "sotAgainst": 3.667,
+     "sotFor": 5.0,
+     "totalAgainst": 9.333,
+     "totalFor": 19.167
     },
     "Omonia Nicosia": {
-     "games": 5,
-     "sotAgainst": 7.0,
-     "sotFor": 4.6,
-     "totalAgainst": 19.2,
-     "totalFor": 10.0
+     "games": 6,
+     "sotAgainst": 7.167,
+     "sotFor": 5.167,
+     "totalAgainst": 19.0,
+     "totalFor": 11.667
     },
     "Real Sociedad": {
      "games": 5,
@@ -940,11 +940,11 @@
      "totalFor": 13.4
     },
     "Rennes": {
-     "games": 5,
-     "sotAgainst": 3.2,
-     "sotFor": 6.2,
-     "totalAgainst": 11.0,
-     "totalFor": 18.8
+     "games": 6,
+     "sotAgainst": 3.667,
+     "sotFor": 6.5,
+     "totalAgainst": 11.667,
+     "totalFor": 19.167
     },
     "Salzburg": {
      "games": 5,
@@ -961,11 +961,11 @@
      "totalFor": 16.6
     },
     "Sturm Graz": {
-     "games": 5,
-     "sotAgainst": 5.6,
-     "sotFor": 4.6,
-     "totalAgainst": 18.6,
-     "totalFor": 14.2
+     "games": 6,
+     "sotAgainst": 5.833,
+     "sotFor": 4.5,
+     "totalAgainst": 18.833,
+     "totalFor": 13.667
     },
     "Sunderland": {
      "games": 5,
@@ -2027,5 +2027,5 @@
   }
  },
  "season_start": "2026",
- "updated_at": "2026-12-10T11:11:41+00:00"
+ "updated_at": "2026-12-10T20:41:09+00:00"
 }
