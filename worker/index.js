@@ -1050,7 +1050,7 @@ async function fxAlt(id, q, env) {
       if (Number.isFinite(h) && Number.isFinite(a)) { const cur = out.sc || [0, 0]; out.sc = [Math.max(cur[0], h), Math.max(cur[1], a)]; }
     }
   }
-  if (!out.st && !out.fin && !em && !rec) return null;
+  if (!out.st && !out.fin && !em && !rec && !(out.hi && out.ai)) return null; // 10/12/2026: con gli id delle squadre si prosegue (365Scores, LiveScore, ultima formazione): Twente-Sparta restava senza formazione
   g2.started = !!out.st; g2.finished = !!out.fin;
   let smMemo;
   const getSm = async () => { if (smMemo === undefined) smMemo = em && em.ev ? await em.get(em.E + "summary?event=" + em.ev.id, 8).catch(() => null) : null; return smMemo; };
