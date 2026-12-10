@@ -35,7 +35,21 @@ const FMH = { "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS
 // se FotMob non ha eventi (o meno gol del punteggio) gli eventi vengono da LiveScore (gol, gialli, cambi: solo i codici verificati).
 const LSB = "https://prod-cdn-public-api.livescore.com/v1/api/app/";
 const LSH = { "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Mobile Safari/604.1" };
-async function lsGet(url, ttl) {
+// 10/12/2026: elenchi grandi (giorno intero di 365Scores/LiveScore, 1-10 MB di JSON): una sola lettura analizzata per indirizzo, condivisa dalle richieste in corso
+// (prima ogni partita ne analizzava una copia sua: tante richieste insieme = memoria dell'isolato esaurita = errore 1102). Al massimo 6, validi quanto la loro cache.
+const BIGJ = new Map();
+function bigJson(url, ttl, load) {
+  if (!(ttl >= 20)) return load();
+  const h = BIGJ.get(url);
+  if (h && Date.now() - h.t < Math.min(ttl, 120) * 1000) return h.p;
+  const p = load();
+  BIGJ.delete(url); BIGJ.set(url, { t: Date.now(), p });
+  p.then((v) => { if (v == null) BIGJ.delete(url); }, () => BIGJ.delete(url));
+  while (BIGJ.size > 6) BIGJ.delete(BIGJ.keys().next().value);
+  return p;
+}
+async function lsGet(url, ttl) { return bigJson(url, ttl, () => lsGet0(url, ttl)); }
+async function lsGet0(url, ttl) {
   const ctl = new AbortController();
   const t = setTimeout(() => ctl.abort(), 2000);
   try {
@@ -1240,7 +1254,8 @@ const ESPN_TIRO = { "shot-off-target": ["Miss", 0], "shot-on-target": ["AttemptS
 // ---- Mappa tiri da 365Scores (02/12/2026): minuto, piede, xG/xGOT, tipo, tiro murato e punto in porta. Stesse coordinate di LiveScore (x lungo il campo 0-100, y 0-100).
 const S365B = "https://webws.365scores.com/web/";
 const S365_MEMO = new Map();
-async function s365Get(url, ttl) {
+async function s365Get(url, ttl) { return bigJson(url, ttl, () => s365Get0(url, ttl)); }
+async function s365Get0(url, ttl) {
   const ctl = new AbortController();
   const t = setTimeout(() => ctl.abort(), 3500);
   try {
