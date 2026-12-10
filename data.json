@@ -215,10 +215,10 @@
    "country": "INT-2",
    "label": "Champions League",
    "league_avg": {
-    "sotAgainst": 5.317,
-    "sotFor": 5.322,
-    "totalAgainst": 14.668,
-    "totalFor": 14.697
+    "sotAgainst": 5.232,
+    "sotFor": 5.231,
+    "totalAgainst": 14.634,
+    "totalFor": 14.634
    },
    "logo": "https://cdn.pitchapi.dev/images/leagues/b1d686d355832acff3032f4b9ee3cf885bf81879dac40c68e6ad033b695c1210.webp",
    "logos": {
@@ -259,7 +259,7 @@
     "Viking": "https://cdn.pitchapi.dev/images/teams/451feb97f5b2d5f6f3a7a294ea3b95b7b1ed40eca67ef15729cd78071318f4f2.webp",
     "Villarreal": "https://cdn.pitchapi.dev/images/teams/9cd74c38ef6d75a878041878ed6f18da3fb9e6cf81baae23d266a64821a63a71.webp"
    },
-   "matches": 99,
+   "matches": 108,
    "matches_without_stats": 0,
    "name": "Champions League",
    "restricted": false,
@@ -274,11 +274,11 @@
      "totalFor": 12.0
     },
     "Arsenal": {
-     "games": 5,
-     "sotAgainst": 3.6,
-     "sotFor": 6.0,
-     "totalAgainst": 10.6,
-     "totalFor": 19.6
+     "games": 6,
+     "sotAgainst": 4.0,
+     "sotFor": 5.5,
+     "totalAgainst": 10.667,
+     "totalFor": 19.167
     },
     "Aston Villa": {
      "games": 6,
@@ -288,11 +288,11 @@
      "totalFor": 15.833
     },
     "Atlético Madrid": {
-     "games": 5,
-     "sotAgainst": 4.0,
-     "sotFor": 4.8,
-     "totalAgainst": 13.8,
-     "totalFor": 11.8
+     "games": 6,
+     "sotAgainst": 3.667,
+     "sotFor": 4.833,
+     "totalAgainst": 13.0,
+     "totalFor": 12.333
     },
     "Barcelona": {
      "games": 6,
@@ -309,18 +309,18 @@
      "totalFor": 19.5
     },
     "Bodø/Glimt": {
-     "games": 5,
-     "sotAgainst": 5.2,
-     "sotFor": 3.0,
-     "totalAgainst": 13.0,
-     "totalFor": 8.4
+     "games": 6,
+     "sotAgainst": 5.5,
+     "sotFor": 2.833,
+     "totalAgainst": 13.167,
+     "totalFor": 9.0
     },
     "Borussia Dortmund": {
-     "games": 5,
-     "sotAgainst": 4.2,
-     "sotFor": 5.8,
-     "totalAgainst": 15.6,
-     "totalFor": 15.4
+     "games": 6,
+     "sotAgainst": 4.167,
+     "sotFor": 5.667,
+     "totalAgainst": 14.833,
+     "totalFor": 14.333
     },
     "Club Brugge": {
      "games": 6,
@@ -330,25 +330,25 @@
      "totalFor": 14.833
     },
     "Como": {
-     "games": 5,
-     "sotAgainst": 3.8,
-     "sotFor": 7.0,
-     "totalAgainst": 11.6,
-     "totalFor": 14.6
+     "games": 6,
+     "sotAgainst": 3.167,
+     "sotFor": 6.333,
+     "totalAgainst": 11.333,
+     "totalFor": 14.5
     },
     "FC Porto": {
-     "games": 5,
-     "sotAgainst": 6.6,
-     "sotFor": 4.0,
-     "totalAgainst": 17.4,
-     "totalFor": 11.6
+     "games": 6,
+     "sotAgainst": 6.667,
+     "sotFor": 3.833,
+     "totalAgainst": 18.0,
+     "totalFor": 12.0
     },
     "Fenerbahçe": {
-     "games": 5,
-     "sotAgainst": 5.2,
-     "sotFor": 4.8,
-     "totalAgainst": 14.6,
-     "totalFor": 14.2
+     "games": 6,
+     "sotAgainst": 5.333,
+     "sotFor": 4.833,
+     "totalAgainst": 14.833,
+     "totalFor": 15.667
     },
     "Feyenoord": {
      "games": 6,
@@ -365,39 +365,39 @@
      "totalFor": 11.5
     },
     "Inter": {
-     "games": 5,
-     "sotAgainst": 4.8,
-     "sotFor": 7.0,
-     "totalAgainst": 14.0,
-     "totalFor": 19.0
+     "games": 6,
+     "sotAgainst": 4.833,
+     "sotFor": 6.5,
+     "totalAgainst": 13.167,
+     "totalFor": 17.667
     },
     "LASK": {
-     "games": 5,
-     "sotAgainst": 4.8,
-     "sotFor": 4.8,
-     "totalAgainst": 15.2,
-     "totalFor": 13.6
+     "games": 6,
+     "sotAgainst": 4.833,
+     "sotFor": 5.0,
+     "totalAgainst": 16.5,
+     "totalFor": 14.0
     },
     "Lens": {
-     "games": 5,
-     "sotAgainst": 6.8,
-     "sotFor": 5.4,
-     "totalAgainst": 14.8,
-     "totalFor": 17.6
+     "games": 6,
+     "sotAgainst": 6.0,
+     "sotFor": 5.667,
+     "totalAgainst": 14.333,
+     "totalFor": 17.0
     },
     "Lille": {
-     "games": 5,
-     "sotAgainst": 5.6,
-     "sotFor": 2.4,
-     "totalAgainst": 12.4,
-     "totalFor": 9.8
+     "games": 6,
+     "sotAgainst": 4.667,
+     "sotFor": 2.833,
+     "totalAgainst": 12.333,
+     "totalFor": 10.333
     },
     "Liverpool": {
-     "games": 5,
-     "sotAgainst": 4.8,
-     "sotFor": 6.2,
-     "totalAgainst": 13.8,
-     "totalFor": 19.4
+     "games": 6,
+     "sotAgainst": 4.5,
+     "sotFor": 6.333,
+     "totalAgainst": 13.833,
+     "totalFor": 19.667
     },
     "Manchester City": {
      "games": 6,
@@ -421,11 +421,11 @@
      "totalFor": 11.833
     },
     "PSV Eindhoven": {
-     "games": 5,
+     "games": 6,
      "sotAgainst": 5.0,
-     "sotFor": 4.0,
+     "sotFor": 3.667,
      "totalAgainst": 15.0,
-     "totalFor": 15.2
+     "totalFor": 14.167
     },
     "Paris Saint-Germain": {
      "games": 6,
@@ -442,18 +442,18 @@
      "totalFor": 17.0
     },
     "Real Betis": {
-     "games": 5,
-     "sotAgainst": 3.4,
-     "sotFor": 6.4,
-     "totalAgainst": 11.2,
-     "totalFor": 17.8
+     "games": 6,
+     "sotAgainst": 3.333,
+     "sotFor": 5.333,
+     "totalAgainst": 11.667,
+     "totalFor": 16.5
     },
     "Real Madrid": {
-     "games": 5,
-     "sotAgainst": 5.2,
-     "sotFor": 8.8,
-     "totalAgainst": 13.0,
-     "totalFor": 19.6
+     "games": 6,
+     "sotAgainst": 4.833,
+     "sotFor": 8.333,
+     "totalAgainst": 13.667,
+     "totalFor": 18.167
     },
     "Roma": {
      "games": 6,
@@ -470,11 +470,11 @@
      "totalFor": 12.5
     },
     "Shakhtar Donetsk": {
-     "games": 5,
-     "sotAgainst": 3.6,
-     "sotFor": 3.2,
-     "totalAgainst": 12.0,
-     "totalFor": 10.8
+     "games": 6,
+     "sotAgainst": 3.167,
+     "sotFor": 3.833,
+     "totalAgainst": 11.333,
+     "totalFor": 12.333
     },
     "Slavia Prague": {
      "games": 6,
@@ -484,11 +484,11 @@
      "totalFor": 14.833
     },
     "Slovan Bratislava": {
-     "games": 5,
-     "sotAgainst": 9.6,
-     "sotFor": 2.4,
-     "totalAgainst": 24.8,
-     "totalFor": 8.8
+     "games": 6,
+     "sotAgainst": 9.167,
+     "sotFor": 2.167,
+     "totalAgainst": 24.0,
+     "totalFor": 8.667
     },
     "Sporting CP": {
      "games": 6,
@@ -498,11 +498,11 @@
      "totalFor": 11.667
     },
     "VfB Stuttgart": {
-     "games": 5,
-     "sotAgainst": 3.2,
-     "sotFor": 4.6,
-     "totalAgainst": 13.4,
-     "totalFor": 15.4
+     "games": 6,
+     "sotAgainst": 3.5,
+     "sotFor": 3.833,
+     "totalAgainst": 13.333,
+     "totalFor": 14.833
     },
     "Viking": {
      "games": 6,
@@ -1077,10 +1077,10 @@
    "country": "ESP",
    "label": "LaLiga",
    "league_avg": {
-    "sotAgainst": 4.704,
-    "sotFor": 4.678,
-    "totalAgainst": 13.703,
-    "totalFor": 13.637
+    "sotAgainst": 4.716,
+    "sotFor": 4.686,
+    "totalAgainst": 13.695,
+    "totalFor": 13.614
    },
    "logo": "https://cdn.pitchapi.dev/images/leagues/4a840c09a3b5d1b2150eeba66e2c31d83d23503c0df04b3ddd04341f9c7b2b48.webp",
    "logos": {
@@ -1105,7 +1105,7 @@
     "Valencia": "https://cdn.pitchapi.dev/images/teams/798571c3b79c5fbf5e97ebefe2a17884f1e74c3c6d5186e04736f6c482a3c12d.webp",
     "Villarreal": "https://cdn.pitchapi.dev/images/teams/9cd74c38ef6d75a878041878ed6f18da3fb9e6cf81baae23d266a64821a63a71.webp"
    },
-   "matches": 151,
+   "matches": 152,
    "matches_without_stats": 0,
    "name": "LaLiga",
    "restricted": false,
@@ -1113,11 +1113,11 @@
    "size": 20,
    "teams": {
     "Athletic Club": {
-     "games": 14,
-     "sotAgainst": 3.857,
-     "sotFor": 4.571,
-     "totalAgainst": 11.143,
-     "totalFor": 15.286
+     "games": 15,
+     "sotAgainst": 4.0,
+     "sotFor": 4.667,
+     "totalAgainst": 11.4,
+     "totalFor": 14.867
     },
     "Atlético Madrid": {
      "games": 16,
@@ -1204,11 +1204,11 @@
      "totalFor": 13.533
     },
     "Rayo Vallecano": {
-     "games": 14,
-     "sotAgainst": 4.714,
-     "sotFor": 4.929,
-     "totalAgainst": 15.071,
-     "totalFor": 15.429
+     "games": 15,
+     "sotAgainst": 4.8,
+     "sotFor": 5.0,
+     "totalAgainst": 14.667,
+     "totalFor": 15.4
     },
     "Real Betis": {
      "games": 15,
@@ -2027,5 +2027,5 @@
   }
  },
  "season_start": "2026",
- "updated_at": "2026-12-09T18:44:59+00:00"
+ "updated_at": "2026-12-10T11:11:41+00:00"
 }
