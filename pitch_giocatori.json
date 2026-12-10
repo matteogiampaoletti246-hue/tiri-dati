@@ -7,13 +7,6 @@
    "senza_abbinamento": 0,
    "da_fare": 1
   },
-  "Liga I (ROU) 2026-2027": {
-   "lega_pitch": "Liga I",
-   "partite_completate": 2,
-   "giocatori": 63,
-   "senza_abbinamento": 0,
-   "da_fare": 2
-  },
   "3. Liga (GER) 2026-2027": {
    "lega_pitch": "3. Liga",
    "partite_completate": 0,
@@ -47,13 +40,6 @@
    "partite_completate": 0,
    "giocatori": 0,
    "senza_abbinamento": 0,
-   "da_fare": 1
-  },
-  "Saudi Pro League (KSA) 2026-2027": {
-   "lega_pitch": "Saudi Pro League",
-   "partite_completate": 0,
-   "giocatori": 0,
-   "senza_abbinamento": 1,
    "da_fare": 1
   },
   "Série B (BRA) 2026": {
@@ -295,13 +281,6 @@
    "da_fare": 3
   }
  },
- "senza_lega_pitch": [
-  [
-   "174",
-   "Slovenia Cup (SVN) 2026-2027",
-   8,
-   0
-  ]
- ],
- "partite_completate_in_questo_giro": 2
+ "senza_lega_pitch": [],
+ "partite_completate_in_questo_giro": 0
 }
