@@ -1,0 +1,322 @@
+{
+ "at": "2026-12-10T13:58+00:00",
+ "comp": {
+  "Premier League": {
+   "partite": 10,
+   "trovate": 0,
+   "pagine": [
+    {
+     "u": "https://www.premierleague.com/en/news",
+     "st": 200,
+     "kb": 97
+    },
+    {
+     "u": "https://html.duckduckgo.com/html/?q=Premier%20League%20match%20officials%20appointed%2012%20december%202026",
+     "st": 202,
+     "kb": 15
+    },
+    {
+     "u": "https://www.bing.com/search?q=Premier%20League%20match%20officials%20appointed%2012%20december%202026&setlang=it",
+     "st": 200,
+     "kb": 121
+    }
+   ],
+   "scartate": {}
+  },
+  "Serie A": {
+   "partite": 12,
+   "trovate": 0,
+   "pagine": [
+    {
+     "u": "https://html.duckduckgo.com/html/?q=designazioni%20arbitrali%20Serie%20A%2011%20dicembre%202026",
+     "st": 202,
+     "kb": 15
+    },
+    {
+     "u": "https://www.bing.com/search?q=designazioni%20arbitrali%20Serie%20A%2011%20dicembre%202026&setlang=it",
+     "st": 200,
+     "kb": 90
+    },
+    {
+     "u": "https://html.duckduckgo.com/html/?q=arbitri%20Serie%20A%20giornata%20designazioni%20AIA%2011%20dicembre%202026",
+     "st": 202,
+     "kb": 15
+    },
+    {
+     "u": "https://www.bing.com/search?q=arbitri%20Serie%20A%20giornata%20designazioni%20AIA%2011%20dicembre%202026&setlang=it",
+     "st": 200,
+     "kb": 104
+    },
+    {
+     "u": "https://html.duckduckgo.com/html/?q=designazioni%20arbitrali%20Serie%20A%2018%20dicembre%202026",
+     "st": 202,
+     "kb": 15
+    },
+    {
+     "u": "https://www.bing.com/search?q=designazioni%20arbitrali%20Serie%20A%2018%20dicembre%202026&setlang=it",
+     "st": 200,
+     "kb": 91
+    },
+    {
+     "u": "https://html.duckduckgo.com/html/?q=arbitri%20Serie%20A%20giornata%20designazioni%20AIA%2018%20dicembre%202026",
+     "st": 202,
+     "kb": 15
+    },
+    {
+     "u": "https://www.bing.com/search?q=arbitri%20Serie%20A%20giornata%20designazioni%20AIA%2018%20dicembre%202026&setlang=it",
+     "st": 200,
+     "kb": 125
+    }
+   ],
+   "scartate": {}
+  },
+  "Bundesliga": {
+   "partite": 10,
+   "trovate": 0,
+   "pagine": [
+    {
+     "u": "https://www.bundesliga.com/de/bundesliga/info/schiedsrichteransetzungen",
+     "st": 200,
+     "kb": 888
+    },
+    {
+     "u": "https://www.bundesliga.com/de/bundesliga/news",
+     "st": 200,
+     "kb": 534
+    },
+    {
+     "u": "https://html.duckduckgo.com/html/?q=Bundesliga%20Schiedsrichter%20Ansetzungen%20Spieltag%2011.%20dezember%202026",
+     "st": 202,
+     "kb": 15
+    },
+    {
+     "u": "https://www.bing.com/search?q=Bundesliga%20Schiedsrichter%20Ansetzungen%20Spieltag%2011.%20dezember%202026&setlang=it",
+     "st": 200,
+     "kb": 125
+    },
+    {
+     "u": "https://html.duckduckgo.com/html/?q=Bundesliga%20Schiedsrichter%20Ansetzungen%20Spieltag%2018.%20dezember%202026",
+     "st": 202,
+     "kb": 15
+    },
+    {
+     "u": "https://www.bing.com/search?q=Bundesliga%20Schiedsrichter%20Ansetzungen%20Spieltag%2018.%20dezember%202026&setlang=it",
+     "st": 200,
+     "kb": 104
+    }
+   ],
+   "scartate": {
+    "Hamburger SV-Schalke 04": "arbitro non indicato (www.bundesliga.com)",
+    "Dortmund-Augsburg": "arbitro non indicato (www.bundesliga.com)",
+    "Köln-RB Leipzig": "arbitro non indicato (www.bundesliga.com)",
+    "Paderborn-Elversberg": "arbitro non indicato (www.bundesliga.com)",
+    "VfB Stuttgart-Union Berlin": "arbitro non indicato (www.bundesliga.com)",
+    "Mainz-Freiburg": "arbitro non indicato (www.bundesliga.com)",
+    "Hoffenheim-Bayern München": "arbitro non indicato (www.bundesliga.com)",
+    "Werder Bremen-Leverkusen": "arbitro non indicato (www.bundesliga.com)"
+   }
+  },
+  "Ligue 1": {
+   "partite": 9,
+   "trovate": 0,
+   "pagine": [
+    {
+     "u": "https://ligue1.com/fr/articles",
+     "st": 200,
+     "kb": 132
+    },
+    {
+     "u": "https://html.duckduckgo.com/html/?q=les%20arbitres%20de%20la%20journ%C3%A9e%20de%20Ligue%201%2011%20d%C3%A9cembre%202026",
+     "st": 202,
+     "kb": 15
+    },
+    {
+     "u": "https://www.bing.com/search?q=les%20arbitres%20de%20la%20journ%C3%A9e%20de%20Ligue%201%2011%20d%C3%A9cembre%202026&setlang=it",
+     "st": 200,
+     "kb": 143
+    }
+   ],
+   "scartate": {
+    "Auxerre-Toulouse": "pagina di un'altra stagione (ligue1.com)",
+    "PSG-Paris FC": "pagina di un'altra stagione (ligue1.com)",
+    "Angers-Strasbourg": "pagina di un'altra stagione (ligue1.com)",
+    "Brest-Troyes": "pagina di un'altra stagione (ligue1.com)",
+    "Le Havre-Le Mans": "pagina di un'altra stagione (ligue1.com)",
+    "Nice-Lens": "pagina di un'altra stagione (ligue1.com)",
+    "Lorient-Lille": "pagina di un'altra stagione (ligue1.com)",
+    "Rennes-Monaco": "pagina di un'altra stagione (ligue1.com)",
+    "Lyon-Marseille": "pagina di un'altra stagione (ligue1.com)"
+   }
+  },
+  "LaLiga": {
+   "partite": 10,
+   "trovate": 0,
+   "pagine": [
+    {
+     "u": "https://rfef.es/es/noticias/competiciones-masculinas/primera-division",
+     "st": 200,
+     "kb": 197
+    },
+    {
+     "u": "https://rfef.es/es/federacion/arbitros/designaciones",
+     "st": 200,
+     "kb": 133
+    },
+    {
+     "u": "https://rfef.es/es/noticias/arbitros/designaciones",
+     "st": 200,
+     "kb": 192
+    },
+    {
+     "u": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-el-partido-del-viernes-11-de-diciembre-en",
+     "st": 200,
+     "kb": 132
+    },
+    {
+     "u": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-el-partido-aplazado-del-miercoles-9-de-diciembre",
+     "st": 200,
+     "kb": 132
+    },
+    {
+     "u": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-el-partido-del-lunes-7-de-diciembre-en-primera",
+     "st": 200,
+     "kb": 132
+    },
+    {
+     "u": "https://rfef.es/es/noticias/designaciones-estos-son-los-arbitros-para-los-partidos-del-domingo-6-de-diciembre-en",
+     "st": 200,
+     "kb": 132
+    },
+    {
+     "u": "https://html.duckduckgo.com/html/?q=designaciones%20arbitrales%20LaLiga%20EA%20Sports%2011%20diciembre%202026",
+     "st": 202,
+     "kb": 15
+    },
+    {
+     "u": "https://www.bing.com/search?q=designaciones%20arbitrales%20LaLiga%20EA%20Sports%2011%20diciembre%202026&setlang=it",
+     "st": 200,
+     "kb": 84
+    }
+   ],
+   "scartate": {}
+  },
+  "Eredivisie": {
+   "partite": 10,
+   "trovate": 0,
+   "pagine": [
+    {
+     "u": "https://html.duckduckgo.com/html/?q=scheidsrechters%20Eredivisie%20aanduidingen%2012%20december%202026",
+     "st": 202,
+     "kb": 15
+    },
+    {
+     "u": "https://www.bing.com/search?q=scheidsrechters%20Eredivisie%20aanduidingen%2012%20december%202026&setlang=it",
+     "st": 200,
+     "kb": 90
+    },
+    {
+     "u": "https://html.duckduckgo.com/html/?q=scheidsrechters%20Eredivisie%20aanduidingen%2018%20december%202026",
+     "st": 202,
+     "kb": 15
+    },
+    {
+     "u": "https://www.bing.com/search?q=scheidsrechters%20Eredivisie%20aanduidingen%2018%20december%202026&setlang=it",
+     "st": 200,
+     "kb": 85
+    }
+   ],
+   "scartate": {}
+  },
+  "Pro League": {
+   "partite": 10,
+   "trovate": 0,
+   "pagine": [
+    {
+     "u": "https://html.duckduckgo.com/html/?q=arbitres%20Pro%20League%20d%C3%A9signations%2011%20d%C3%A9cembre%202026",
+     "st": 202,
+     "kb": 15
+    },
+    {
+     "u": "https://www.bing.com/search?q=arbitres%20Pro%20League%20d%C3%A9signations%2011%20d%C3%A9cembre%202026&setlang=it",
+     "st": 200,
+     "kb": 84
+    },
+    {
+     "u": "https://html.duckduckgo.com/html/?q=scheidsrechters%20Jupiler%20Pro%20League%2011%20d%C3%A9cembre%202026",
+     "st": 202,
+     "kb": 15
+    },
+    {
+     "u": "https://www.bing.com/search?q=scheidsrechters%20Jupiler%20Pro%20League%2011%20d%C3%A9cembre%202026&setlang=it",
+     "st": 200,
+     "kb": 90
+    },
+    {
+     "u": "https://html.duckduckgo.com/html/?q=arbitres%20Pro%20League%20d%C3%A9signations%2018%20d%C3%A9cembre%202026",
+     "st": 202,
+     "kb": 15
+    },
+    {
+     "u": "https://www.bing.com/search?q=arbitres%20Pro%20League%20d%C3%A9signations%2018%20d%C3%A9cembre%202026&setlang=it",
+     "st": 200,
+     "kb": 85
+    },
+    {
+     "u": "https://html.duckduckgo.com/html/?q=scheidsrechters%20Jupiler%20Pro%20League%2018%20d%C3%A9cembre%202026",
+     "st": 202,
+     "kb": 15
+    },
+    {
+     "u": "https://www.bing.com/search?q=scheidsrechters%20Jupiler%20Pro%20League%2018%20d%C3%A9cembre%202026&setlang=it",
+     "st": 200,
+     "kb": 106
+    }
+   ],
+   "scartate": {}
+  },
+  "Süper Lig": {
+   "partite": 11,
+   "trovate": 0,
+   "pagine": [
+    {
+     "u": "https://html.duckduckgo.com/html/?q=S%C3%BCper%20Lig%20hakemleri%20a%C3%A7%C4%B1kland%C4%B1%2011%20aral%C4%B1k%202026",
+     "st": 202,
+     "kb": 15
+    },
+    {
+     "u": "https://www.bing.com/search?q=S%C3%BCper%20Lig%20hakemleri%20a%C3%A7%C4%B1kland%C4%B1%2011%20aral%C4%B1k%202026&setlang=it",
+     "st": 200,
+     "kb": 84
+    },
+    {
+     "u": "https://html.duckduckgo.com/html/?q=S%C3%BCper%20Lig%20hakemleri%20a%C3%A7%C4%B1kland%C4%B1%2018%20aral%C4%B1k%202026",
+     "st": 202,
+     "kb": 15
+    },
+    {
+     "u": "https://www.bing.com/search?q=S%C3%BCper%20Lig%20hakemleri%20a%C3%A7%C4%B1kland%C4%B1%2018%20aral%C4%B1k%202026&setlang=it",
+     "st": 200,
+     "kb": 101
+    }
+   ],
+   "scartate": {}
+  },
+  "Liga Portugal": {
+   "partite": 9,
+   "trovate": 0,
+   "pagine": [
+    {
+     "u": "https://html.duckduckgo.com/html/?q=nomea%C3%A7%C3%B5es%20%C3%A1rbitros%20Liga%20Portugal%20jornada%2011%20dezembro%202026",
+     "st": 202,
+     "kb": 15
+    },
+    {
+     "u": "https://www.bing.com/search?q=nomea%C3%A7%C3%B5es%20%C3%A1rbitros%20Liga%20Portugal%20jornada%2011%20dezembro%202026&setlang=it",
+     "st": 200,
+     "kb": 90
+    }
+   ],
+   "scartate": {}
+  }
+ }
+}
