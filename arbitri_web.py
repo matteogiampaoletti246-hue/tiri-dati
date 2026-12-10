@@ -20,15 +20,15 @@ AHEAD = 8  # giorni in avanti (le designazioni escono da 1 a 5 giorni prima)
 # campionati: id FotMob -> nome, pagine ufficiali (indirizzo, regex dei link agli articoli), domande di ricerca ({d} giorno, {m} mese nella lingua)
 COMPS = {
     47: dict(n='Premier League', lang='en', seeds=[('https://www.premierleague.com/en/news', r'match-officials-for-matchweek')],
-             q=['Premier League match officials appointed {d} {m}']),
-    55: dict(n='Serie A', lang='it', seeds=[], q=['designazioni arbitrali Serie A {d} {m}', 'arbitri Serie A giornata designazioni AIA {d} {m}']),
+             q=['site:premierleague.com match officials matchweek {d} {m}', 'Premier League referees appointed weekend {d} {m}']),
+    55: dict(n='Serie A', lang='it', seeds=[], q=['site:90min.com designazioni arbitrali Serie A giornata {d} {m}', 'site:calciomercato.com arbitri Serie A designazioni {d} {m}', 'designazioni arbitrali Serie A {d} {m}']),
     54: dict(n='Bundesliga', lang='de', seeds=[('https://www.bundesliga.com/de/bundesliga/info/schiedsrichteransetzungen', None),
                                               ('https://www.bundesliga.com/de/bundesliga/news', r'schiedsrichter-ansetzungen-bundesliga')],
-             q=['Bundesliga Schiedsrichter Ansetzungen Spieltag {d}. {m}']),
+             q=['site:bundesliga.com Schiedsrichter Ansetzungen Spieltag {d}. {m}']),
     53: dict(n='Ligue 1', lang='fr', seeds=[('https://ligue1.com/fr/articles', r'les-arbitres')],
-             q=['les arbitres de la journée de Ligue 1 {d} {m}']),
+             q=['site:ligue1.com les arbitres de la journée de Ligue 1 {d} {m}']),
     87: dict(n='LaLiga', lang='es', seeds=[('https://rfef.es/es/noticias/competiciones-masculinas/primera-division', r'designaciones')],
-             q=['designaciones arbitrales LaLiga EA Sports {d} {m}']),
+             q=['site:rfef.es designaciones Primera División {d} de {m}']),
     57: dict(n='Eredivisie', lang='nl', seeds=[], q=['scheidsrechters Eredivisie aanduidingen {d} {m}']),
     40: dict(n='Pro League', lang='fr', seeds=[], q=['arbitres Pro League désignations {d} {m}', 'scheidsrechters Jupiler Pro League {d} {m}']),
     71: dict(n='Süper Lig', lang='tr', seeds=[], q=['Süper Lig hakemleri açıklandı {d} {m}']),
@@ -50,6 +50,7 @@ PRESS = ('90min.com', 'calciomercato.com', 'tuttomercatoweb.com', 'goal.com', 'v
          'mundodeportivo.com', 'lequipe.fr', 'kicker.de', 'sport.es', 'skysports.com', 'bbc.co.uk', 'transfermarkt.it', 'ilmessaggero.it', 'corrieredellosport.it',
          'sportmediaset.it', 'sky.it', 'eurosport.it', 'ad.nl', 'nos.nl', 'voetbalprimeur.nl', 'hln.be', 'sporza.be', 'maisfutebol.iol.pt', 'record.pt', 'ojogo.pt', 'ntvspor.net')
 SAMPLES = []
+RANK = {'ufficiale': 3, 'espn': 2, 'stampa': 1}
 DIAG_D = {'at': NOW.isoformat(timespec='minutes'), 'comp': {}}
 
 
@@ -212,6 +213,7 @@ def pair_at(lines, i, home, away):
 
 KW = r'(?:arbitro|arbitre principal|arbitre|referee|árbitro|arbitro principal|schiedsrichter|scheidsrechter|hakem|árbitro principal|arbitru)'
 REF_RE = re.compile(r'(?i)\b' + KW + r'\b\s*(?:\([^)]*\))?\s*[:\-–]\s*([^;|\n]{2,60})')
+SR_RE = re.compile(r'((?:Dr\.[ \t]+)?[A-ZÄÖÜ][\w.äöüßéèç\-]+(?:[ \t]+[A-ZÄÖÜ][\w.äöüßéèç\-]+){1,3})[ \t]*\(SR\)')
 BUND_RE = re.compile(r'(?i)(?:FIFA-)?(?:DFB-)?Schiedsrichter\s+((?:Dr\.\s+)?[A-ZÄÖÜ][\wäöüßéè\-]+(?:\s+[A-ZÄÖÜ][\wäöüßéè\-]+){0,2})\s+(?:aus\s+\S+\s+)?(?:pfeift|leitet)')
 CUT = re.compile(r'(?:\.\s+|\s+)(?:Assistants?|Assistenti|Assistant|Arbitres?\s+assistants?|Asistentes|Assistenten|Linesm\w+|VAR|AVAR|IV\b|IV:|4e|4th|Fourth|Vierter|Cuarto|Quarto|Quatri\w+).*$', re.I)
 
@@ -321,7 +323,7 @@ def extract(lines, fx, others, fm, text, late=False):
             if name:
                 break
         if not name:
-            m = BUND_RE.search(txt)
+            m = SR_RE.search(txt) or BUND_RE.search(txt)
             name = clean_name(m.group(1)) if m else None
         if name:
             return canon(name, fm), found.isoformat() if found else None, None
@@ -365,6 +367,48 @@ def bing_target(u):
         except Exception:
             return None
     return u if u.startswith('http') and 'bing.com' not in u and 'microsoft.com' not in u else None
+
+
+ESPN = {47: 'eng.1', 55: 'ita.1', 54: 'ger.1', 53: 'fra.1', 87: 'esp.1', 57: 'ned.1', 40: 'bel.1', 71: 'tur.1', 61: 'por.1'}
+
+
+def jget(url):
+    try:
+        return json.loads(fetch(url, timeout=20) or 'null')
+    except Exception:
+        return None
+
+
+def espn_refs(fm, fxs, tag):
+    """ESPN (data esplicita di ogni partita): scoreboard del giorno -> partita con le stesse squadre (casa/ospite) e lo stesso giorno -> summary con gameInfo.officials."""
+    slug, out = ESPN.get(fm), {}
+    if not slug:
+        return out
+    for day in sorted({f[4] for f in fxs} | {f[4] + datetime.timedelta(days=1) for f in fxs if f[5].hour >= 21}):
+        sb = jget(f'https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/scoreboard?dates={day:%Y%m%d}')
+        evs = (sb or {}).get('events') or []
+        tag.append({'espn': slug, 'giorno': day.isoformat(), 'eventi': len(evs)})
+        for mid, _fm, h, a, d0, dt in [f for f in fxs if f[4] == day or (f[5].hour >= 21 and f[4] + datetime.timedelta(days=1) == day)]:
+            for ev in evs:
+                comp = ((ev.get('competitions') or [{}])[0])
+                cs = {c.get('homeAway'): ((c.get('team') or {}).get('displayName') or '') for c in comp.get('competitors') or []}
+                if not (cs.get('home') and cs.get('away')):
+                    continue
+                if has_team(twords(cs['home']), h) is None or has_team(twords(cs['away']), a) is None:
+                    continue
+                try:
+                    evd = datetime.datetime.fromisoformat(str(ev.get('date')).replace('Z', '+00:00')).date()
+                except Exception:
+                    continue
+                if evd != d0:  # stessa partita, STESSO GIORNO (mai la partita di un altro turno)
+                    continue
+                sm = jget(f'https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/summary?event={ev.get("id")}')
+                offs = ((sm or {}).get('gameInfo') or {}).get('officials') or []
+                ref = next((o.get('fullName') or o.get('displayName') for o in offs if 'referee' in str((o.get('position') or {}).get('name', '')).lower() and 'assistant' not in str((o.get('position') or {}).get('name', '')).lower() and 'video' not in str((o.get('position') or {}).get('name', '')).lower()), None) or (offs[0].get('fullName') if offs and not any('position' in o for o in offs) else None)
+                if ref:
+                    out[mid] = canon(str(ref).strip(), fm)
+                break
+    return out
 
 
 def search(q, tag):
@@ -441,6 +485,17 @@ def main():
                                 npages += 1
                             if cache.get(pu):
                                 pages.append((pu, 'ufficiale', cache[pu], True))
+        # ESPN: ha la data esplicita di ogni partita (fonte per i campionati le cui pagine ufficiali bloccano i server)
+        for mid, n in espn_refs(fm, todo, dg['pagine']).items():
+            cur = out.get(mid)
+            if cur and RANK.get(cur.get('pri'), 0) > RANK['espn'] and cur['n'] != n:
+                continue
+            if not cur or cur['n'] != n:
+                changed += 1
+            fx = next(f for f in fxs if f[0] == mid)
+            out[mid] = {'n': n, 'src': 'ESPN', 'pri': 'espn', 'u': 'espn.com', 'd': fx[4].isoformat(), 'at': NOW.isoformat(timespec='minutes')}
+            dg['trovate'] += 1
+        todo = [f for f in todo if f[0] not in out or out[f[0]].get('pri') != 'ufficiale']
         lang = c['lang']
         for cl in clusters[:2]:
             d0 = cl[0]
@@ -452,7 +507,7 @@ def main():
                         npages += 1
                     if cache.get(u):
                         pages.append((u, kind, cache[u], False))
-                time.sleep(2)
+                time.sleep(3)
         seen = set()
         for u, kind, t, isplain in pages:
             if u in seen:
@@ -472,7 +527,7 @@ def main():
                         dg['scartate'][f'{h}-{a}'] = f'{why} ({urllib.parse.urlparse(u).netloc})'
                     continue
                 cur = out.get(mid)
-                if cur and cur.get('pri') == 'ufficiale' and kind != 'ufficiale' and cur['n'] != n:
+                if cur and RANK.get(cur.get('pri'), 0) > RANK[kind] and cur['n'] != n:
                     continue
                 if not cur or cur['n'] != n or cur.get('pri') != kind:
                     changed += 1
