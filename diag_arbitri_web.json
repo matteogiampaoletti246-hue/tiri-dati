@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T14:05+00:00",
+ "at": "2026-12-10T14:12+00:00",
  "comp": {
   "Premier League": {
    "partite": 10,
@@ -7,16 +7,41 @@
    "pagine": [
     {
      "u": "https://www.premierleague.com/en/news",
-     "st": 403,
-     "kb": 0
-    },
-    {
-     "u": "https://www.bing.com/search?q=Premier%20League%20match%20officials%20appointed%2012%20december%202026&setlang=it&count=20",
      "st": 200,
-     "kb": 124
+     "kb": 97
     },
     {
-     "q": "Premier League match officials appointed 12 december 2026",
+     "espn": "eng.1",
+     "giorno": "2026-12-12",
+     "eventi": 4
+    },
+    {
+     "espn": "eng.1",
+     "giorno": "2026-12-13",
+     "eventi": 5
+    },
+    {
+     "espn": "eng.1",
+     "giorno": "2026-12-14",
+     "eventi": 1
+    },
+    {
+     "u": "https://www.bing.com/search?q=site%3Apremierleague.com%20match%20officials%20matchweek%2012%20december%202026&setlang=it&count=20",
+     "st": 200,
+     "kb": 142
+    },
+    {
+     "q": "site:premierleague.com match officials matchweek 12 december 2026",
+     "risultati": 10,
+     "accettati": []
+    },
+    {
+     "u": "https://www.bing.com/search?q=Premier%20League%20referees%20appointed%20weekend%2012%20december%202026&setlang=it&count=20",
+     "st": 200,
+     "kb": 122
+    },
+    {
+     "q": "Premier League referees appointed weekend 12 december 2026",
      "risultati": 9,
      "accettati": [
       "https://www.premierleague.com/",
@@ -25,25 +50,96 @@
     },
     {
      "u": "https://www.premierleague.com/",
-     "st": 403,
-     "kb": 0
+     "st": 200,
+     "kb": 127
     },
     {
      "u": "https://www.premierleague.com/%7C",
-     "st": 403,
-     "kb": 0
+     "st": 200,
+     "kb": 127
     }
    ],
-   "scartate": {}
+   "scartate": {},
+   "link_trovati": {
+    "/en/news": []
+   },
+   "righe": {
+    "/en/news": 104,
+    "/": 138,
+    "/%7C": 138
+   }
   },
   "Serie A": {
    "partite": 12,
    "trovate": 0,
    "pagine": [
     {
+     "espn": "ita.1",
+     "giorno": "2026-12-11",
+     "eventi": 1
+    },
+    {
+     "espn": "ita.1",
+     "giorno": "2026-12-12",
+     "eventi": 3
+    },
+    {
+     "espn": "ita.1",
+     "giorno": "2026-12-13",
+     "eventi": 4
+    },
+    {
+     "espn": "ita.1",
+     "giorno": "2026-12-14",
+     "eventi": 2
+    },
+    {
+     "espn": "ita.1",
+     "giorno": "2026-12-18",
+     "eventi": 2
+    },
+    {
+     "u": "https://www.bing.com/search?q=site%3A90min.com%20designazioni%20arbitrali%20Serie%20A%20giornata%2011%20dicembre%202026&setlang=it&count=20",
+     "st": 200,
+     "kb": 91
+    },
+    {
+     "u": "https://html.duckduckgo.com/html/?q=site%3A90min.com%20designazioni%20arbitrali%20Serie%20A%20giornata%2011%20dicembre%202026",
+     "st": 202,
+     "kb": 15
+    },
+    {
+     "q": "site:90min.com designazioni arbitrali Serie A giornata 11 dicembre 2026",
+     "risultati": 0,
+     "accettati": []
+    },
+    {
+     "u": "https://www.bing.com/search?q=site%3Acalciomercato.com%20arbitri%20Serie%20A%20designazioni%2011%20dicembre%202026&setlang=it&count=20",
+     "st": 200,
+     "kb": 122
+    },
+    {
+     "q": "site:calciomercato.com arbitri Serie A designazioni 11 dicembre 2026",
+     "risultati": 10,
+     "accettati": [
+      "https://www.aia-figc.it/",
+      "https://www.aia-figc.it/designazioni/"
+     ]
+    },
+    {
+     "u": "https://www.aia-figc.it/",
+     "st": 200,
+     "kb": 45
+    },
+    {
+     "u": "https://www.aia-figc.it/designazioni/",
+     "st": 200,
+     "kb": 32
+    },
+    {
      "u": "https://www.bing.com/search?q=designazioni%20arbitrali%20Serie%20A%2011%20dicembre%202026&setlang=it&count=20",
      "st": 200,
-     "kb": 84
+     "kb": 81
     },
     {
      "u": "https://html.duckduckgo.com/html/?q=designazioni%20arbitrali%20Serie%20A%2011%20dicembre%202026",
@@ -56,12 +152,27 @@
      "accettati": []
     },
     {
-     "u": "https://www.bing.com/search?q=arbitri%20Serie%20A%20giornata%20designazioni%20AIA%2011%20dicembre%202026&setlang=it&count=20",
+     "u": "https://www.bing.com/search?q=site%3A90min.com%20designazioni%20arbitrali%20Serie%20A%20giornata%2018%20dicembre%202026&setlang=it&count=20",
      "st": 200,
-     "kb": 120
+     "kb": 84
     },
     {
-     "q": "arbitri Serie A giornata designazioni AIA 11 dicembre 2026",
+     "u": "https://html.duckduckgo.com/html/?q=site%3A90min.com%20designazioni%20arbitrali%20Serie%20A%20giornata%2018%20dicembre%202026",
+     "st": 202,
+     "kb": 15
+    },
+    {
+     "q": "site:90min.com designazioni arbitrali Serie A giornata 18 dicembre 2026",
+     "risultati": 0,
+     "accettati": []
+    },
+    {
+     "u": "https://www.bing.com/search?q=site%3Acalciomercato.com%20arbitri%20Serie%20A%20designazioni%2018%20dicembre%202026&setlang=it&count=20",
+     "st": 200,
+     "kb": 107
+    },
+    {
+     "q": "site:calciomercato.com arbitri Serie A designazioni 18 dicembre 2026",
      "risultati": 10,
      "accettati": [
       "https://www.aia-figc.it/",
@@ -69,19 +180,9 @@
      ]
     },
     {
-     "u": "https://www.aia-figc.it/",
-     "st": 403,
-     "kb": 0
-    },
-    {
-     "u": "https://www.aia-figc.it/designazioni/",
-     "st": 403,
-     "kb": 0
-    },
-    {
      "u": "https://www.bing.com/search?q=designazioni%20arbitrali%20Serie%20A%2018%20dicembre%202026&setlang=it&count=20",
      "st": 200,
-     "kb": 90
+     "kb": 89
     },
     {
      "u": "https://html.duckduckgo.com/html/?q=designazioni%20arbitrali%20Serie%20A%2018%20dicembre%202026",
@@ -92,26 +193,30 @@
      "q": "designazioni arbitrali Serie A 18 dicembre 2026",
      "risultati": 0,
      "accettati": []
-    },
-    {
-     "u": "https://www.bing.com/search?q=arbitri%20Serie%20A%20giornata%20designazioni%20AIA%2018%20dicembre%202026&setlang=it&count=20",
-     "st": 200,
-     "kb": 125
-    },
-    {
-     "q": "arbitri Serie A giornata designazioni AIA 18 dicembre 2026",
-     "risultati": 10,
-     "accettati": [
-      "https://www.aia-figc.it/",
-      "https://www.aia-figc.it/designazioni/"
-     ]
     }
    ],
-   "scartate": {}
+   "scartate": {
+    "Udinese-Frosinone": "pagina di un'altra stagione (www.aia-figc.it)",
+    "Cagliari-Venezia": "pagina di un'altra stagione (www.aia-figc.it)",
+    "Lecce-Sassuolo": "pagina di un'altra stagione (www.aia-figc.it)",
+    "Como-Bologna": "pagina di un'altra stagione (www.aia-figc.it)",
+    "Lazio-Roma": "pagina di un'altra stagione (www.aia-figc.it)",
+    "Inter-Torino": "pagina di un'altra stagione (www.aia-figc.it)",
+    "Parma-Fiorentina": "pagina di un'altra stagione (www.aia-figc.it)",
+    "Napoli-Milan": "pagina di un'altra stagione (www.aia-figc.it)",
+    "Atalanta-Genoa": "pagina di un'altra stagione (www.aia-figc.it)",
+    "Juventus-Monza": "pagina di un'altra stagione (www.aia-figc.it)",
+    "Frosinone-Lazio": "pagina di un'altra stagione (www.aia-figc.it)",
+    "Lecce-Inter": "pagina di un'altra stagione (www.aia-figc.it)"
+   },
+   "righe": {
+    "/": 142,
+    "/designazioni/": 111
+   }
   },
   "Bundesliga": {
    "partite": 10,
-   "trovate": 0,
+   "trovate": 8,
    "pagine": [
     {
      "u": "https://www.bundesliga.com/de/bundesliga/info/schiedsrichteransetzungen",
@@ -124,66 +229,63 @@
      "kb": 570
     },
     {
-     "u": "https://www.bing.com/search?q=Bundesliga%20Schiedsrichter%20Ansetzungen%20Spieltag%2011.%20dezember%202026&setlang=it&count=20",
-     "st": 200,
-     "kb": 104
+     "espn": "ger.1",
+     "giorno": "2026-12-11",
+     "eventi": 1
     },
     {
-     "q": "Bundesliga Schiedsrichter Ansetzungen Spieltag 11. dezember 2026",
+     "espn": "ger.1",
+     "giorno": "2026-12-12",
+     "eventi": 5
+    },
+    {
+     "espn": "ger.1",
+     "giorno": "2026-12-13",
+     "eventi": 3
+    },
+    {
+     "espn": "ger.1",
+     "giorno": "2026-12-18",
+     "eventi": 1
+    },
+    {
+     "u": "https://www.bing.com/search?q=site%3Abundesliga.com%20Schiedsrichter%20Ansetzungen%20Spieltag%2011.%20dezember%202026&setlang=it&count=20",
+     "st": 200,
+     "kb": 128
+    },
+    {
+     "q": "site:bundesliga.com Schiedsrichter Ansetzungen Spieltag 11. dezember 2026",
      "risultati": 10,
      "accettati": [
-      "https://www.bundesliga.com/en/bundesliga",
-      "https://www.bundesliga.com/de/bundesliga",
-      "https://www.kicker.de/bundesliga/spieltag",
-      "https://www.kicker.de/bundesliga/startseite"
+      "https://www.dfb.de/mehr-fussball/schiris",
+      "https://www.dfb.de/content/schiedsrichter-ansetzungen"
      ]
     },
     {
-     "u": "https://www.bundesliga.com/en/bundesliga",
+     "u": "https://www.dfb.de/mehr-fussball/schiris",
      "st": 200,
-     "kb": 1145
+     "kb": 252
     },
     {
-     "u": "https://www.bundesliga.com/de/bundesliga",
+     "u": "https://www.dfb.de/content/schiedsrichter-ansetzungen",
      "st": 200,
-     "kb": 1180
+     "kb": 16
     },
     {
-     "u": "https://www.kicker.de/bundesliga/spieltag",
-     "st": 403,
-     "kb": 0
-    },
-    {
-     "u": "https://www.kicker.de/bundesliga/startseite",
-     "st": 403,
-     "kb": 0
-    },
-    {
-     "u": "https://www.bing.com/search?q=Bundesliga%20Schiedsrichter%20Ansetzungen%20Spieltag%2018.%20dezember%202026&setlang=it&count=20",
+     "u": "https://www.bing.com/search?q=site%3Abundesliga.com%20Schiedsrichter%20Ansetzungen%20Spieltag%2018.%20dezember%202026&setlang=it&count=20",
      "st": 200,
-     "kb": 125
+     "kb": 121
     },
     {
-     "q": "Bundesliga Schiedsrichter Ansetzungen Spieltag 18. dezember 2026",
+     "q": "site:bundesliga.com Schiedsrichter Ansetzungen Spieltag 18. dezember 2026",
      "risultati": 10,
      "accettati": [
-      "https://www.bundesliga.com/en/bundesliga",
-      "https://www.bundesliga.com/de/bundesliga",
-      "https://www.kicker.de/bundesliga/spieltag",
-      "https://www.kicker.de/bundesliga/startseite"
+      "https://www.dfb.de/mehr-fussball/schiris",
+      "https://www.dfb.de/content/schiedsrichter-ansetzungen"
      ]
     }
    ],
-   "scartate": {
-    "Hamburger SV-Schalke 04": "arbitro non indicato (www.bundesliga.com)",
-    "Dortmund-Augsburg": "arbitro non indicato (www.bundesliga.com)",
-    "Köln-RB Leipzig": "arbitro non indicato (www.bundesliga.com)",
-    "Paderborn-Elversberg": "arbitro non indicato (www.bundesliga.com)",
-    "VfB Stuttgart-Union Berlin": "arbitro non indicato (www.bundesliga.com)",
-    "Mainz-Freiburg": "arbitro non indicato (www.bundesliga.com)",
-    "Hoffenheim-Bayern München": "arbitro non indicato (www.bundesliga.com)",
-    "Werder Bremen-Leverkusen": "arbitro non indicato (www.bundesliga.com)"
-   },
+   "scartate": {},
    "link_trovati": {
     "/de/bundesliga/info/schiedsrichteransetzungen": [
      "https://www.bundesliga.com/de/bundesliga/info/schiedsrichteransetzungen",
@@ -197,14 +299,9 @@
    "righe": {
     "/de/bundesliga/info/schiedsrichteransetzungen": 160,
     "/de/bundesliga/news": 114,
-    "/en/bundesliga": 200,
-    "/de/bundesliga": 227
-   },
-   "finestre": [
-    "www.bundesliga.com: Hamburger SV - FC Schalke 04 / Richard Hempel (SR), Sven Waschitzki-Günther (SR-A. 1), Steven Greif (SR-A. 2), Dr. Robin Braun (4. Offizieller), Günter Perl (VA), Markus Sinn (VA-A)",
-    "www.bundesliga.com: Borussia Dortmund - FC Augsburg / Bastian Dankert (SR), René Rohde (SR-A. 1), Dr. Jan Clemens Neitzel-Petersen (SR-A. 2), Dr. Max Burda (4. Offizieller), Tobias Welz (VA), Markus Häcker (VA-A)",
-    "www.bundesliga.com: 1. FC Köln - RB Leipzig / Robert Hartmann (SR), Tobias Schultes (SR-A. 1), Asmir Osmanagic (SR-A. 2), Felix Weller (4. Offizieller), Guido Winkmann (VA), Christian Fischer (VA-A)"
-   ]
+    "/mehr-fussball/schiris": 291,
+    "/content/schiedsrichter-ansetzungen": 4
+   }
   },
   "Ligue 1": {
    "partite": 9,
@@ -213,15 +310,30 @@
     {
      "u": "https://ligue1.com/fr/articles",
      "st": 200,
-     "kb": 133
+     "kb": 132
     },
     {
-     "u": "https://www.bing.com/search?q=les%20arbitres%20de%20la%20journ%C3%A9e%20de%20Ligue%201%2011%20d%C3%A9cembre%202026&setlang=it&count=20",
+     "espn": "fra.1",
+     "giorno": "2026-12-11",
+     "eventi": 1
+    },
+    {
+     "espn": "fra.1",
+     "giorno": "2026-12-12",
+     "eventi": 5
+    },
+    {
+     "espn": "fra.1",
+     "giorno": "2026-12-13",
+     "eventi": 3
+    },
+    {
+     "u": "https://www.bing.com/search?q=site%3Aligue1.com%20les%20arbitres%20de%20la%20journ%C3%A9e%20de%20Ligue%201%2011%20d%C3%A9cembre%202026&setla",
      "st": 200,
-     "kb": 126
+     "kb": 108
     },
     {
-     "q": "les arbitres de la journée de Ligue 1 11 décembre 2026",
+     "q": "site:ligue1.com les arbitres de la journée de Ligue 1 11 décembre 2026",
      "risultati": 10,
      "accettati": []
     }
@@ -246,7 +358,7 @@
   },
   "LaLiga": {
    "partite": 10,
-   "trovate": 1,
+   "trovate": 0,
    "pagine": [
     {
      "u": "https://rfef.es/es/noticias/competiciones-masculinas/primera-division",
@@ -304,17 +416,32 @@
      "pdf_kb": 2
     },
     {
-     "u": "https://www.bing.com/search?q=designaciones%20arbitrales%20LaLiga%20EA%20Sports%2011%20diciembre%202026&setlang=it&count=20",
-     "st": 200,
-     "kb": 85
+     "espn": "esp.1",
+     "giorno": "2026-12-12",
+     "eventi": 4
     },
     {
-     "u": "https://html.duckduckgo.com/html/?q=designaciones%20arbitrales%20LaLiga%20EA%20Sports%2011%20diciembre%202026",
+     "espn": "esp.1",
+     "giorno": "2026-12-13",
+     "eventi": 4
+    },
+    {
+     "espn": "esp.1",
+     "giorno": "2026-12-14",
+     "eventi": 1
+    },
+    {
+     "u": "https://www.bing.com/search?q=site%3Arfef.es%20designaciones%20Primera%20Divisi%C3%B3n%2011%20de%20diciembre%202026&setlang=it&count=20",
+     "st": 200,
+     "kb": 84
+    },
+    {
+     "u": "https://html.duckduckgo.com/html/?q=site%3Arfef.es%20designaciones%20Primera%20Divisi%C3%B3n%2011%20de%20diciembre%202026",
      "st": 202,
      "kb": 15
     },
     {
-     "q": "designaciones arbitrales LaLiga EA Sports 11 diciembre 2026",
+     "q": "site:rfef.es designaciones Primera División 11 de diciembre 2026",
      "risultati": 0,
      "accettati": []
     }
@@ -357,9 +484,24 @@
    "trovate": 0,
    "pagine": [
     {
+     "espn": "ned.1",
+     "giorno": "2026-12-12",
+     "eventi": 3
+    },
+    {
+     "espn": "ned.1",
+     "giorno": "2026-12-13",
+     "eventi": 5
+    },
+    {
+     "espn": "ned.1",
+     "giorno": "2026-12-18",
+     "eventi": 1
+    },
+    {
      "u": "https://www.bing.com/search?q=scheidsrechters%20Eredivisie%20aanduidingen%2012%20december%202026&setlang=it&count=20",
      "st": 200,
-     "kb": 89
+     "kb": 91
     },
     {
      "u": "https://html.duckduckgo.com/html/?q=scheidsrechters%20Eredivisie%20aanduidingen%2012%20december%202026",
@@ -394,9 +536,29 @@
    "trovate": 0,
    "pagine": [
     {
+     "espn": "bel.1",
+     "giorno": "2026-12-11",
+     "eventi": 1
+    },
+    {
+     "espn": "bel.1",
+     "giorno": "2026-12-12",
+     "eventi": 4
+    },
+    {
+     "espn": "bel.1",
+     "giorno": "2026-12-13",
+     "eventi": 4
+    },
+    {
+     "espn": "bel.1",
+     "giorno": "2026-12-18",
+     "eventi": 1
+    },
+    {
      "u": "https://www.bing.com/search?q=arbitres%20Pro%20League%20d%C3%A9signations%2011%20d%C3%A9cembre%202026&setlang=it&count=20",
      "st": 200,
-     "kb": 90
+     "kb": 108
     },
     {
      "u": "https://html.duckduckgo.com/html/?q=arbitres%20Pro%20League%20d%C3%A9signations%2011%20d%C3%A9cembre%202026",
@@ -411,7 +573,7 @@
     {
      "u": "https://www.bing.com/search?q=scheidsrechters%20Jupiler%20Pro%20League%2011%20d%C3%A9cembre%202026&setlang=it&count=20",
      "st": 200,
-     "kb": 87
+     "kb": 108
     },
     {
      "u": "https://html.duckduckgo.com/html/?q=scheidsrechters%20Jupiler%20Pro%20League%2011%20d%C3%A9cembre%202026",
@@ -426,7 +588,7 @@
     {
      "u": "https://www.bing.com/search?q=arbitres%20Pro%20League%20d%C3%A9signations%2018%20d%C3%A9cembre%202026&setlang=it&count=20",
      "st": 200,
-     "kb": 81
+     "kb": 85
     },
     {
      "u": "https://html.duckduckgo.com/html/?q=arbitres%20Pro%20League%20d%C3%A9signations%2018%20d%C3%A9cembre%202026",
@@ -461,6 +623,31 @@
    "trovate": 0,
    "pagine": [
     {
+     "espn": "tur.1",
+     "giorno": "2026-12-11",
+     "eventi": 1
+    },
+    {
+     "espn": "tur.1",
+     "giorno": "2026-12-12",
+     "eventi": 3
+    },
+    {
+     "espn": "tur.1",
+     "giorno": "2026-12-13",
+     "eventi": 4
+    },
+    {
+     "espn": "tur.1",
+     "giorno": "2026-12-14",
+     "eventi": 1
+    },
+    {
+     "espn": "tur.1",
+     "giorno": "2026-12-18",
+     "eventi": 2
+    },
+    {
      "u": "https://www.bing.com/search?q=S%C3%BCper%20Lig%20hakemleri%20a%C3%A7%C4%B1kland%C4%B1%2011%20aral%C4%B1k%202026&setlang=it&count=20",
      "st": 200,
      "kb": 87
@@ -478,7 +665,7 @@
     {
      "u": "https://www.bing.com/search?q=S%C3%BCper%20Lig%20hakemleri%20a%C3%A7%C4%B1kland%C4%B1%2018%20aral%C4%B1k%202026&setlang=it&count=20",
      "st": 200,
-     "kb": 81
+     "kb": 108
     },
     {
      "u": "https://html.duckduckgo.com/html/?q=S%C3%BCper%20Lig%20hakemleri%20a%C3%A7%C4%B1kland%C4%B1%2018%20aral%C4%B1k%202026",
@@ -498,9 +685,29 @@
    "trovate": 0,
    "pagine": [
     {
+     "espn": "por.1",
+     "giorno": "2026-12-11",
+     "eventi": 1
+    },
+    {
+     "espn": "por.1",
+     "giorno": "2026-12-12",
+     "eventi": 3
+    },
+    {
+     "espn": "por.1",
+     "giorno": "2026-12-13",
+     "eventi": 4
+    },
+    {
+     "espn": "por.1",
+     "giorno": "2026-12-14",
+     "eventi": 1
+    },
+    {
      "u": "https://www.bing.com/search?q=nomea%C3%A7%C3%B5es%20%C3%A1rbitros%20Liga%20Portugal%20jornada%2011%20dezembro%202026&setlang=it&count=20",
      "st": 200,
-     "kb": 91
+     "kb": 86
     },
     {
      "u": "https://html.duckduckgo.com/html/?q=nomea%C3%A7%C3%B5es%20%C3%A1rbitros%20Liga%20Portugal%20jornada%2011%20dezembro%202026",
