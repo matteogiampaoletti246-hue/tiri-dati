@@ -1105,7 +1105,7 @@ async function fxAlt(id, q, env) {
     }
     if (!(full(out.h) && full(out.a)) || noXY(out.h) || noXY(out.a)) {
       const [aE, aP, aL, a3] = [{ hi: out.hi, ai: out.ai }, { hi: out.hi, ai: out.ai }, { hi: out.hi, ai: out.ai }, { hi: out.hi, ai: out.ai }];
-      await Promise.all([espnLineups(aE, g2), pitchLineups(aP, id, env), lsLineups(aL, iso, !!(g2.started || g2.finished)), s365Lineups(a3, iso, hn, an, !!(g2.started || g2.finished))]);
+      { const NS = globalThis.__NS || ""; await Promise.all([/e/.test(NS) ? null : espnLineups(aE, g2), /p/.test(NS) ? null : pitchLineups(aP, id, env), /l/.test(NS) ? null : lsLineups(aL, iso, !!(g2.started || g2.finished)), /3/.test(NS) ? null : s365Lineups(a3, iso, hn, an, !!(g2.started || g2.finished))]); }
       const srcs = [aE, aP, aL, a3].filter((x) => x.h && x.a);
       // REGOLA FISSA (05/12/2026): la prima fonte che pubblica l'ufficiale CON i posti in campo (ruolo per ruolo) vale subito; un elenco verticale (diretta senza modulo,
       // LiveScore a soli nomi) non e' una formazione "messa bene": i ruoli non si indovinano mai, si prendono da una fonte che li ha davvero.
@@ -1697,6 +1697,7 @@ export default {
         return new Response(JSON.stringify({ t: Date.now(), ok: hT && aT ? 1 : 0, uid, ty: "standard", h: hT, a: aT }), { headers: cors(req, { "Cache-Control": "public, max-age=2" }) });
       }
       if (u.pathname === "/fx") {
+        globalThis.__NS = u.searchParams.get("nosrc") || ""; // diagnosi 10/12/2026: nosrc=e,p,l,3 salta ESPN, PitchAPI, LiveScore, 365Scores
         const id = u.searchParams.get("id");
         if (!/^(\d{5,10}|dl[A-Za-z0-9]{4,12}_\d{9,11})$/.test(id || "")) return new Response("{}", { status: 400, headers: cors(req) });
         if (u.searchParams.get("dbg") === "1") { const g = await giorniFind(id).catch((e) => "ERR " + e); return new Response(JSON.stringify({ g, mem: [...GIORNI_MEM.entries()].map(([k, v]) => [k, v.m.length]) }), { headers: cors(req) }); }
