@@ -157,8 +157,9 @@ function buildStats(periodGroups) {
 // Partita live: la mappa tiri (`d.sh`) arriva prima delle statistiche a barre. Le righe che derivano dai tiri non scendono mai sotto
 // quello che mostra la mappa, cosi' mappa, barre e risultato (`fxScore`) cambiano nello stesso momento. `half`: 1 = primo tempo, 2 = secondo, null = tutta la partita.
 function syncShotRows(groups, d, half) {
-  if (!groups || !d || !d.st || !(d.sh || []).length) return groups;
-  const tot = { h: 0, a: 0, t: { h: 0, a: 0 }, off: { h: 0, a: 0 }, bl: { h: 0, a: 0 }, xg: { h: 0, a: 0 }, all: { h: 0, a: 0 } };
+  if (!groups || !d || !(d.sh || []).length) return groups;
+  const live = !!d.st;
+  const tot = { h: 0, a: 0, po: { h: 0, a: 0 }, t: { h: 0, a: 0 }, off: { h: 0, a: 0 }, bl: { h: 0, a: 0 }, xg: { h: 0, a: 0 }, all: { h: 0, a: 0 } };
   (d.sh || []).forEach((x) => {
     if (x[17] || (x[6] === 'Goal' && x[4] != null && x[4] < 30)) return; // autogol: non e' un tiro
     if (half) { const pr = String(x[18] || ''); if (half === 1 ? !/first|1/i.test(pr) : !/second|2/i.test(pr)) return; }
@@ -166,9 +167,25 @@ function syncShotRows(groups, d, half) {
     tot.all[k] += 1;
     tot.xg[k] += Number(x[13]) || 0;
     if (x[7]) tot.bl[k] += 1;
+    else if (x[6] === 'Post') { tot.off[k] += 1; tot.po[k] += 1; } // palo/traversa: pallino pieno in mappa, ma NON e' un tiro in porta nelle statistiche (11/12/2026)
     else if (x[8]) tot.t[k] += 1;
     else tot.off[k] += 1;
   });
+  // mappa completa (tanti tiri quanti dice la riga "Tiri totali") con almeno un palo: i tiri in porta sono quelli veri della mappa, anche a partita finita
+  // e anche se la fonte delle statistiche conta il palo come tiro in porta; i tiri in piu' tolti dalla riga passano ai "fuori" (totale invariato)
+  const rowsOf = (k) => { const f = []; groups.forEach((g) => g.rows.forEach((r) => { if (r.key === k) f.push(r); })); return f; };
+  const rt = rowsOf('total_shots')[0];
+  if (rt) ['h', 'a'].forEach((k) => {
+    const side = k === 'h' ? 'home' : 'away';
+    if (!tot.po[k] || tot.all[k] < Number(rt[side])) return;
+    rowsOf('ShotsOnTarget').forEach((rs) => {
+      if (Number(rs[side]) <= tot.t[k]) return;
+      const diff = Number(rs[side]) - tot.t[k];
+      rs[side] = tot.t[k]; rs[side + 'Text'] = String(tot.t[k]);
+      rowsOf('ShotsOffTarget').forEach((ro) => { ro[side] = Number(ro[side]) + diff; ro[side + 'Text'] = String(ro[side]); });
+    });
+  });
+  if (!live) return groups;
   const want = { total_shots: tot.all, ShotsOnTarget: tot.t, ShotsOffTarget: tot.off, blocked_shots: tot.bl, expected_goals: tot.xg };
   groups.forEach((g) => g.rows.forEach((r) => {
     const w = want[r.key];
