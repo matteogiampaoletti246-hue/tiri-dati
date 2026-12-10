@@ -1,13 +1,13 @@
 {
- "squadre": 922,
+ "squadre": 960,
  "nazionali": 2,
- "club": 920,
+ "club": 958,
  "dettaglio_nazionali": {
   "6713": null,
   "5806": null
  },
- "updated_at": "2026-12-09T11:56:53Z",
- "partite": 504,
+ "updated_at": "2026-12-10T03:36:35Z",
+ "partite": 511,
  "squadre_con_elenco": 0,
- "minuti": 23.6
+ "minuti": 24.3
 }
