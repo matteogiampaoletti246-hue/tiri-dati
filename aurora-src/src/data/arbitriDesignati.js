@@ -1,10 +1,11 @@
 // Arbitro designato quando FotMob non lo da' ancora: prima la UEFA (arbitri_uefa.json, la fonte piu' veloce: Nations League, qualificazioni,
-// amichevoli tra nazionali europee, Champions/Europa/Conference), poi API-Football per i campionati aggiunti (arbitri_extra.json).
+// amichevoli tra nazionali europee, Champions/Europa/Conference), poi i siti ufficiali delle leghe letti ogni 30 minuti (arbitri_web.json, data controllata),
+// poi le designazioni raccolte a mano (arbitri_ufficiali.json), poi API-Football per i campionati aggiunti (arbitri_extra.json).
 // Chiave = id partita FotMob. I file cambiano ogni poche ore: si rileggono al piu' ogni 10 minuti (mai per sempre in memoria).
 import { BASE } from './load';
 
 const TTL = 10 * 60 * 1000;
-const SRC = ['arbitri_uefa.json', 'arbitri_ufficiali.json', 'arbitri_extra.json'];
+const SRC = ['arbitri_uefa.json', 'arbitri_web.json', 'arbitri_ufficiali.json', 'arbitri_extra.json'];
 const CACHE = new Map();
 
 function load(file) {
