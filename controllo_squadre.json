@@ -6476,7 +6476,7 @@
  "squadre_controllate": 1533,
  "rose": {
   "squadre": 3174,
-  "senza_rosa_prima": 2273,
+  "senza_rosa_prima": 2272,
   "senza_rosa_dopo": 344,
   "senza_rosa": [
    {
@@ -9244,9 +9244,9 @@
  },
  "rose_per_ruolo": {
   "squadre": 3174,
-  "prima": 2368,
-  "dopo": 639,
-  "giocate_dopo": 562,
+  "prima": 2366,
+  "dopo": 638,
+  "giocate_dopo": 561,
   "elenco": [
    {
     "squadra": "1. BFK Frýdlant nad Ostravici",
@@ -14594,17 +14594,6 @@
     ]
    },
    {
-    "squadra": "RC Deportivo Fabril",
-    "id": "161745",
-    "giocatori": 3,
-    "competizioni": [
-     "Primera Federación 2026-2027"
-    ],
-    "motivo": [
-     "3 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 3"
-    ]
-   },
-   {
     "squadra": "Renaissance Mons",
     "id": "584006",
     "giocatori": 3,
@@ -16312,9 +16301,9 @@
   "coppie_squadra_competizione": 12541,
   "con_frase_prima": 4689,
   "squadre_con_frase_prima": 2177,
-  "con_frase_e_dati_ora_visibili": 3192,
+  "con_frase_e_dati_ora_visibili": 3194,
   "con_frase_dopo": 0,
-  "competizioni_senza_dati_tolte_dalla_tendina": 6488,
+  "competizioni_senza_dati_tolte_dalla_tendina": 6486,
   "squadre_senza_scheda_giocatori": 4834,
   "senza_scheda": [
    {
