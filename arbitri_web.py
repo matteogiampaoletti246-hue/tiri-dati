@@ -7,7 +7,7 @@ Gira ogni 30 minuti (arbitri_web.yml). Per ogni partita dei prossimi giorni (gio
   e' quella della partita (+-1 giorno). Pagine di altri turni, o la stessa coppia in un'altra data, vengono scartate (mai nomi inventati).
 Scrive arbitri_web.json = {id partita FotMob: {n, src, u, d, at}} (letto da data/arbitriDesignati.js) e diag_arbitri_web.json (cosa e' stato provato).
 Una designazione ufficiale non viene mai sostituita da una di stampa; se la fonte cambia l'arbitro (sostituzione) vince il nome nuovo."""
-import datetime, glob, html as H, json, os, re, sys, time, unicodedata, urllib.parse, urllib.request
+import base64, datetime, glob, html as H, io, json, os, re, sys, time, unicodedata, urllib.parse, urllib.request
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 os.chdir(ROOT)
@@ -19,15 +19,15 @@ AHEAD = 8  # giorni in avanti (le designazioni escono da 1 a 5 giorni prima)
 
 # campionati: id FotMob -> nome, pagine ufficiali (indirizzo, regex dei link agli articoli), domande di ricerca ({d} giorno, {m} mese nella lingua)
 COMPS = {
-    47: dict(n='Premier League', lang='en', seeds=[('https://www.premierleague.com/en/news', r'href="([^"]*match-officials-for-matchweek[^"]*)"')],
+    47: dict(n='Premier League', lang='en', seeds=[('https://www.premierleague.com/en/news', r'match-officials-for-matchweek')],
              q=['Premier League match officials appointed {d} {m}']),
     55: dict(n='Serie A', lang='it', seeds=[], q=['designazioni arbitrali Serie A {d} {m}', 'arbitri Serie A giornata designazioni AIA {d} {m}']),
     54: dict(n='Bundesliga', lang='de', seeds=[('https://www.bundesliga.com/de/bundesliga/info/schiedsrichteransetzungen', None),
-                                              ('https://www.bundesliga.com/de/bundesliga/news', r'href="([^"]*schiedsrichter-ansetzungen-bundesliga[^"]*)"')],
+                                              ('https://www.bundesliga.com/de/bundesliga/news', r'schiedsrichter-ansetzungen-bundesliga')],
              q=['Bundesliga Schiedsrichter Ansetzungen Spieltag {d}. {m}']),
-    53: dict(n='Ligue 1', lang='fr', seeds=[('https://ligue1.com/fr/articles', r'href="([^"]*les-arbitres[^"]*)"')],
+    53: dict(n='Ligue 1', lang='fr', seeds=[('https://ligue1.com/fr/articles', r'les-arbitres')],
              q=['les arbitres de la journée de Ligue 1 {d} {m}']),
-    87: dict(n='LaLiga', lang='es', seeds=[('https://rfef.es/es/noticias/competiciones-masculinas/primera-division', r'href="([^"]*designaciones[^"]*)"')],
+    87: dict(n='LaLiga', lang='es', seeds=[('https://rfef.es/es/noticias/competiciones-masculinas/primera-division', r'designaciones')],
              q=['designaciones arbitrales LaLiga EA Sports {d} {m}']),
     57: dict(n='Eredivisie', lang='nl', seeds=[], q=['scheidsrechters Eredivisie aanduidingen {d} {m}']),
     40: dict(n='Pro League', lang='fr', seeds=[], q=['arbitres Pro League désignations {d} {m}', 'scheidsrechters Jupiler Pro League {d} {m}']),
@@ -49,6 +49,7 @@ OFFICIAL = ('premierleague.com', 'ligue1.com', 'fff.fr', 'bundesliga.com', 'dfb.
 PRESS = ('90min.com', 'calciomercato.com', 'tuttomercatoweb.com', 'goal.com', 'virgilio.it', 'tuttosport.com', 'gazzetta.it', 'marca.com', 'as.com',
          'mundodeportivo.com', 'lequipe.fr', 'kicker.de', 'sport.es', 'skysports.com', 'bbc.co.uk', 'transfermarkt.it', 'ilmessaggero.it', 'corrieredellosport.it',
          'sportmediaset.it', 'sky.it', 'eurosport.it', 'ad.nl', 'nos.nl', 'voetbalprimeur.nl', 'hln.be', 'sporza.be', 'maisfutebol.iol.pt', 'record.pt', 'ojogo.pt', 'ntvspor.net')
+SAMPLES = []
 DIAG_D = {'at': NOW.isoformat(timespec='minutes'), 'comp': {}}
 
 
@@ -88,6 +89,25 @@ def fetch(url, timeout=25, tag=None):
         st = -1
     if tag is not None:
         tag.append({'u': url[:140], 'st': st, 'kb': round(len(txt or '') / 1024)})
+    return txt
+
+
+def fetch_pdf(url, tag=None):
+    """testo di un PDF (le designazioni della RFEF sono in PDF allegati). Serve pypdf (installato dal workflow)."""
+    st, txt = 0, None
+    try:
+        from pypdf import PdfReader
+        req = urllib.request.Request(url, headers={'User-Agent': UA})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            st = r.status
+            raw = r.read(8_000_000)
+        txt = '\n'.join((p.extract_text() or '') for p in PdfReader(io.BytesIO(raw)).pages)
+    except Exception as e:  # noqa
+        st = st or -1
+        if tag is not None:
+            tag.append({'u': url[:140], 'pdf_errore': str(e)[:80]})
+    if tag is not None and txt is not None:
+        tag.append({'u': url[:140], 'st': st, 'pdf_kb': round(len(txt) / 1024)})
     return txt
 
 
@@ -306,6 +326,7 @@ def extract(lines, fx, others, fm, text, late=False):
         if name:
             return canon(name, fm), found.isoformat() if found else None, None
         why = 'arbitro non indicato'
+        SAMPLES.append(' / '.join(win[:7])[:420])
     return None, None, why
 
 
@@ -332,21 +353,39 @@ def upcoming():
     return out
 
 
+def bing_target(u):
+    """i risultati di Bing sono link di reindirizzamento (bing.com/ck/a?...&u=a1<base64 dell'indirizzo>): si decodifica l'indirizzo vero."""
+    if 'bing.com/ck/a' in u:
+        m = re.search(r'[?&]u=a1([A-Za-z0-9_\-]+)', H.unescape(u))
+        if not m:
+            return None
+        b = m.group(1)
+        try:
+            return base64.urlsafe_b64decode(b + '=' * (-len(b) % 4)).decode('utf-8', 'replace')
+        except Exception:
+            return None
+    return u if u.startswith('http') and 'bing.com' not in u and 'microsoft.com' not in u else None
+
+
 def search(q, tag):
-    """ricerca web (DuckDuckGo, poi Bing): indirizzi dei risultati su domini ufficiali o stampa nota."""
+    """ricerca web (Bing, poi DuckDuckGo): indirizzi dei risultati su domini ufficiali o stampa nota."""
     urls = []
-    t = fetch('https://html.duckduckgo.com/html/?q=' + urllib.parse.quote(q), tag=tag)
-    for u in re.findall(r'uddg=([^&"\']+)', t or ''):
-        urls.append(urllib.parse.unquote(u))
+    t = fetch('https://www.bing.com/search?q=' + urllib.parse.quote(q) + '&setlang=it&count=20', tag=tag)
+    for u in re.findall(r'<h2[^>]*>\s*<a[^>]+href="([^"]+)"', t or ''):
+        v = bing_target(u)
+        if v:
+            urls.append(v)
     if not urls:
-        t = fetch('https://www.bing.com/search?q=' + urllib.parse.quote(q) + '&setlang=it', tag=tag)
-        urls = re.findall(r'<li class="b_algo".*?<a href="(https?://[^"]+)"', t or '', re.S)
+        t = fetch('https://html.duckduckgo.com/html/?q=' + urllib.parse.quote(q), tag=tag)
+        for u in re.findall(r'uddg=([^&"\']+)', t or ''):
+            urls.append(urllib.parse.unquote(u))
     res = []
     for u in urls:
         host = urllib.parse.urlparse(u).netloc.lower().removeprefix('www.')
         kind = 'ufficiale' if any(host == d or host.endswith('.' + d) for d in OFFICIAL) else 'stampa' if any(host == d or host.endswith('.' + d) for d in PRESS) else None
         if kind and u not in [x[0] for x in res]:
             res.append((u, kind))
+    tag.append({'q': q[:100], 'risultati': len(urls), 'accettati': [x[0][:100] for x in res[:6]]})
     return res[:6]
 
 
@@ -379,19 +418,29 @@ def main():
             t = fetch(seed, tag=dg['pagine'])
             if t is None:
                 continue
-            pages.append((seed, 'ufficiale', t))
+            pages.append((seed, 'ufficiale', t, False))
+            hrefs = []
+            # indirizzi con parole chiave: dai link e anche dai dati incorporati nella pagina (Next.js: "/en/news/123/match-officials...")
+            for l in re.findall(r'["\'(]((?:https?:)?/[^"\'\s<>()\\]*(?:arbitr|referee|official|schiedsrichter|designaci|ansetzung)[^"\'\s<>()\\]*)', t):
+                u = urllib.parse.urljoin(seed, H.unescape(l))
+                if u not in hrefs and not re.search(r'\.(?:png|jpe?g|svg|webp|css|js)(?:\?|$)', u):
+                    hrefs.append(u)
+            dg.setdefault('link_trovati', {})[urllib.parse.urlparse(seed).path[:60] or '/'] = [h[:110] for h in hrefs[:14]]
             if lre:
-                links = []
-                for l in re.findall(lre, t):
-                    u = urllib.parse.urljoin(seed, H.unescape(l))
-                    if u not in links:
-                        links.append(u)
+                links = [u for u in hrefs if re.search(lre, u)]
                 for u in links[:6]:
                     if u not in cache and npages < 40:
                         cache[u] = fetch(u, tag=dg['pagine'])
                         npages += 1
                     if cache.get(u):
-                        pages.append((u, 'ufficiale', cache[u]))
+                        pages.append((u, 'ufficiale', cache[u], False))
+                        for pl in re.findall(r'href="([^"#]+\.pdf[^"]*)"', cache[u])[:3]:
+                            pu = urllib.parse.urljoin(u, H.unescape(pl))
+                            if pu not in cache and npages < 40:
+                                cache[pu] = fetch_pdf(pu, tag=dg['pagine'])
+                                npages += 1
+                            if cache.get(pu):
+                                pages.append((pu, 'ufficiale', cache[pu], True))
         lang = c['lang']
         for cl in clusters[:2]:
             d0 = cl[0]
@@ -402,18 +451,23 @@ def main():
                         cache[u] = fetch(u, tag=dg['pagine'])
                         npages += 1
                     if cache.get(u):
-                        pages.append((u, kind, cache[u]))
+                        pages.append((u, kind, cache[u], False))
                 time.sleep(2)
         seen = set()
-        for u, kind, t in pages:
+        for u, kind, t, isplain in pages:
             if u in seen:
                 continue
             seen.add(u)
             lines = to_lines(t)
+            dg.setdefault('righe', {})[urllib.parse.urlparse(u).path[-50:]] = len(lines)
             others = [(f[2], f[3]) for f in fxs]
             for mid, _fm, h, a, day, dt in todo:
                 n, dd, why = extract(lines, (h, a, day), [o for o in others if o != (h, a)], fm, t, dt.hour >= 21)
                 if not n:
+                    if why == 'arbitro non indicato' and SAMPLES:
+                        dg.setdefault('finestre', [])
+                        if len(dg['finestre']) < 3:
+                            dg['finestre'].append(f'{urllib.parse.urlparse(u).netloc}: {SAMPLES[-1]}')
                     if why and why != 'partita non trovata':
                         dg['scartate'][f'{h}-{a}'] = f'{why} ({urllib.parse.urlparse(u).netloc})'
                     continue
