@@ -22,6 +22,21 @@ const dayCache = {};
 // dettagli FotMob (pesanti): solo gli ultimi 12
 const fxCache = {};
 const LU_KEEP = new Map(); // ultima formazione completa per partita (id FotMob), vedi "BLOCCO FORMAZIONI" in loadFm
+// 11/12/2026 (regola utente: una formazione mostrata non sparisce piu'): l'ultima formazione completa resta anche sul telefono (ultime 40 partite),
+// cosi' sopravvive a chiusura dell'app, ritorno dal background e risposte vuote del server
+const LU_STORE = 'sl_lukeep_v1';
+const LU_STORE_MAX = 40;
+try {
+  const st = JSON.parse(localStorage.getItem(LU_STORE) || '[]');
+  if (Array.isArray(st)) st.forEach(([k, v]) => { if (k && v && v.h && v.a) LU_KEEP.set(String(k), v); });
+} catch (e) { /* memoria del telefono non disponibile */ }
+let luSaveT = 0;
+const luSave = () => {
+  clearTimeout(luSaveT);
+  luSaveT = setTimeout(() => {
+    try { localStorage.setItem(LU_STORE, JSON.stringify([...LU_KEEP.entries()].slice(-LU_STORE_MAX))); } catch (e) { /* pieno o non disponibile: resta in memoria */ }
+  }, 800);
+};
 const fxOrder = [];
 const fxKeep = (id) => { const i = fxOrder.indexOf(id); if (i >= 0) fxOrder.splice(i, 1); fxOrder.push(id); while (fxOrder.length > 12) delete fxCache[fxOrder.shift()]; };
 
@@ -466,8 +481,15 @@ export async function loadFm(m, playerLookup, force = false) {
     // perche' una risposta successiva arriva senza (fonte lenta o assente in quel momento): si tiene l'ultima completa (al massimo 400 partite)
     {
       const full = (t) => !!(t && Array.isArray(t.s) && t.s.length >= 11);
-      if (d && full(d.h) && full(d.a)) lruSet(LU_KEEP, String(id), { h: d.h, a: d.a, ty: d.ty, luSrc: d.luSrc }, 400);
-      else if (d && !d.st && !d.fin && LU_KEEP.has(String(id))) { const k = LU_KEEP.get(String(id)); d = { ...d, h: k.h, a: k.a, ty: k.ty, luSrc: k.luSrc }; }
+      if (d && full(d.h) && full(d.a)) {
+        const prev = LU_KEEP.get(String(id));
+        // un cambio di formazione si salva; la stessa formazione no (scritture rare)
+        if (!prev || prev.ty !== d.ty || prev.h.s.length !== d.h.s.length || prev.a.s.length !== d.a.s.length || JSON.stringify(prev.h.s.map((q) => q[0])) !== JSON.stringify(d.h.s.map((q) => q[0])) || prev.luSrc !== d.luSrc) {
+          lruSet(LU_KEEP, String(id), { h: d.h, a: d.a, ty: d.ty, luSrc: d.luSrc }, 400); luSave();
+        }
+      }
+      // anche a partita iniziata o finita (11/12/2026): una risposta senza formazioni non cancella quella gia' vista
+      else if (d && LU_KEEP.has(String(id))) { const k = LU_KEEP.get(String(id)); d = { ...d, h: k.h, a: k.a, ty: k.ty, luSrc: k.luSrc }; }
     }
     try { applyFm(m, d, playerLookup); } catch (e) {
       // una parte dei dati con un formato inatteso non deve fermare risultato, minuto e stato (21/11/2026: partita aperta ferma all'intervallo)

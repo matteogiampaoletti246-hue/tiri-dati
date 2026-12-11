@@ -244,14 +244,25 @@ export async function dlLineups(g2, stt, fmId, env) {
     // oltre 1h26: ogni 2 ore; dentro la finestra: ogni 5 secondi; al fischio: una lettura nuova
     const ttl = started ? (listOnly ? 15000 : 0) : to > DL_WINDOW_MS ? EARLY_MS : BEAT_MS;
     // lettura fallita (null): si riprova dopo al massimo 2 minuti, non dopo 2 ore (22/11/2026)
-    if (memo && memo.d !== undefined && now - memo.t < (memo.d ? ttl : Math.min(ttl, 120000))) return memo.d;
+    // 11/12/2026 (regola utente: una formazione vista su diretta non sparisce piu'): se la lettura nuova manca si da' l'ultima salvata (KV), mai niente
+    const last = () => (rec && rec.h && rec.a ? { official: !!rec.c, h: rec.h, a: rec.a, ph: rec.ph, pa: rec.pa } : null);
+    if (memo && memo.d !== undefined && now - memo.t < (memo.d ? ttl : Math.min(ttl, 120000))) return memo.d || last();
     const hn = g2.homeTeam && g2.homeTeam.name, an = g2.awayTeam && g2.awayTeam.name;
     const mid = (rec && rec.mid) || (await midOf(fmId, koMs, hn, an));
     let d = null;
     if (mid) d = await lineupsOf(mid);
     memSet(MEM, fmId, { t: now, d, rec });
     if (kv && mid) {
-      if (started) {
+      if (!started && d && !d.official && d.h && d.a && !(rec && rec.c)) {
+        // formazione PROBABILE di diretta: si salva anche questa (prima solo le ufficiali e, se diretta non rispondeva piu', la scheda spariva).
+        // Scrittura solo se cambia o ogni 30 minuti; un'ufficiale gia' salvata non viene mai sostituita da una probabile.
+        const sig = JSON.stringify([d.h, d.a]);
+        if (!rec || rec.sig !== sig || now - (rec.t || 0) > 30 * 60000) {
+          const r = { mid, c: 0, h: d.h, a: d.a, ph: d.ph, pa: d.pa, t: now, sig };
+          memSet(MEM, fmId, { t: now, d, rec: r });
+          await kv.put(key, JSON.stringify(r), { expirationTtl: 14 * 86400 }).catch(() => {});
+        }
+      } else if (started) {
         // al fischio: lettura finale; se diretta non risponde resta quanto gia' salvato (mai perdere le ufficiali)
         const fin = d || (rec && rec.h && rec.a ? { official: !!rec.c, h: rec.h, a: rec.a } : null);
         const r = { mid, k: 1, c: fin && fin.official ? 1 : 0, h: fin ? fin.h : null, a: fin ? fin.a : null, ph: fin ? fin.ph : null, pa: fin ? fin.pa : null, t: now };
@@ -265,7 +276,8 @@ export async function dlLineups(g2, stt, fmId, env) {
     } else if (started) {
       memSet(MEM, fmId, { t: now, d, rec: { k: 1, c: d && d.official ? 1 : 0, h: d ? d.h : null, a: d ? d.a : null } });
     }
-    return d;
+    if (rec && rec.c && d && !d.official) return last(); // un'ufficiale gia' salvata non viene sostituita da una probabile
+    return d || last();
   } catch (e) { return null; /* mai rompere /fx */ }
 }
 
