@@ -15,6 +15,8 @@ OUT, DIAG = 'arbitri_web.json', 'diag_arbitri_web.json'
 UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15'
 NOW = datetime.datetime.now(datetime.timezone.utc)
 TODAY = NOW.date()
+T0 = time.time()
+BUDGET = 55  # secondi di ricerca web per campionato: il giro intero resta sotto i ~9 minuti e il ciclo ogni pochi minuti
 AHEAD = 8  # giorni in avanti (le designazioni escono da 1 a 5 giorni prima)
 
 # campionati: id FotMob -> nome, pagine ufficiali (indirizzo, regex dei link agli articoli), domande di ricerca ({d} giorno, {m} mese nella lingua)
@@ -524,7 +526,11 @@ def main():
             dg['trovate'] += 1
         todo = [f for f in todo if f[0] not in out or out[f[0]].get('pri') != 'ufficiale']
         lang = c['lang']
+        t_end = time.time() + BUDGET
         for cl in clusters[:2]:
+            if time.time() > t_end:
+                dg['tempo_esaurito'] = True
+                break
             d0 = cl[0]
             rnd = next((round_of(fm, f[0]) for f in fxs if f[4] in cl and round_of(fm, f[0])), None)
             dg.setdefault('turni', {})[d0.isoformat()] = rnd
@@ -540,6 +546,9 @@ def main():
                         break
             qs = [(qt, False) for qt in c['q']] + ([(qt, True) for qt in c.get('qr', [])] if rnd else [])
             for qt, withr in qs:
+                if time.time() > t_end:
+                    dg['tempo_esaurito'] = True
+                    break
                 q = qt.format(d=d0.day, m=MONTHS[lang].split()[d0.month - 1], r=rnd or '') + ('' if withr else ' ' + str(d0.year))
                 for u, kind in search(q, dg['pagine']):
                     if u not in cache and npages < 60:
@@ -547,7 +556,7 @@ def main():
                         npages += 1
                     if cache.get(u):
                         pages.append((u, kind, cache[u], False))
-                time.sleep(3)
+                time.sleep(1)
         seen = set()
         for u, kind, t, isplain in pages:
             if u in seen:
