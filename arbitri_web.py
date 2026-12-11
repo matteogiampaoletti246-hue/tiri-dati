@@ -61,7 +61,7 @@ DIAG_D = {'at': NOW.isoformat(timespec='minutes'), 'comp': {}}
 
 @functools.lru_cache(maxsize=300000)
 def norm(s):
-    s = unicodedata.normalize('NFKD', str(s or '').replace('ı', 'i').replace('ß', 'ss')).encode('ascii', 'ignore').decode().lower()
+    s = unicodedata.normalize('NFKD', re.sub('[–—−‑]', ' ', str(s or '')).replace('ı', 'i').replace('ß', 'ss')).encode('ascii', 'ignore').decode().lower()
     return re.sub(r'[^a-z0-9]+', ' ', s).strip()
 
 
@@ -334,7 +334,10 @@ def extract(lines, fx, others, fm, text, late=False):
             name = clean_name(m.group(1)) if m else None
         if not name:
             # formato AIA (Serie A): "UDINESE - FROSINONE Venerdi' 11/12 h. 20.45" e sotto, da solo e in maiuscolo, l'arbitro ("CALZAVARA", "SACCHI J.L.")
-            for ln in lines[j + 1:j + 4]:
+            for k in range(j + 1, min(len(lines), j + 4)):
+                ln = lines[k]
+                if any(pair_at(lines, k, h2, a2) is not None for h2, a2 in others):
+                    break  # e' l'intestazione della partita dopo (elenco "il programma"): il nome sotto non e' di questa partita
                 if re.fullmatch(r"[A-ZÀ-ÖØ-Þ][A-ZÀ-ÖØ-Þ'’.\- ]{2,28}", ln) and len(ln.split()) <= 3 and ln.split()[0] not in ('VAR', 'AVAR', 'IV', 'ARBITRO', 'ASSISTENTI', 'ORE', 'DAZN', 'SKY'):
                     name = ' '.join(t if '.' in t else t.capitalize() for t in ln.split())
                     break
@@ -567,8 +570,17 @@ def main():
             lines = to_lines(t)[:6000]
             dg.setdefault('righe', {})[urllib.parse.urlparse(u).path[-50:]] = len(lines)
             others = [(f[2], f[3]) for f in fxs]
+            found_here = {}
             for mid, _fm, h, a, day, dt in todo:
-                n, dd, why = extract(lines, (h, a, day), [o for o in others if o != (h, a)], fm, t, dt.hour >= 21)
+                found_here[mid] = extract(lines, (h, a, day), [o for o in others if o != (h, a)], fm, t, dt.hour >= 21)
+            cnt = {}
+            for r_ in found_here.values():
+                if r_[0]:
+                    cnt[r_[0]] = cnt.get(r_[0], 0) + 1
+            for mid, _fm, h, a, day, dt in todo:
+                n, dd, why = found_here[mid]
+                if n and cnt.get(n, 0) > 1:  # un arbitro non dirige due partite dello stesso turno: la pagina e' stata letta male, mai nomi sbagliati
+                    n, why = None, 'stesso arbitro su piu partite'
                 if not n:
                     if why == 'arbitro non indicato' and SAMPLES:
                         dg.setdefault('finestre', [])
