@@ -1,30 +1,48 @@
 name: Arbitri dal web
 on:
   workflow_dispatch:
+    inputs:
+      diag:
+        description: "salva anche diag_arbitri_web.json (cosa e' stato provato e scartato)"
+        required: false
+        default: "false"
   schedule:
-    - cron: "11,41 * * * *"   # ogni 30 minuti (10/12/2026): siti ufficiali di leghe/federazioni, poi ricerca web con le date del weekend
+    - cron: "11,41 * * * *"   # rete di sicurezza: il cron di GitHub salta molti giri, il vero ritmo e' il ciclo continuo qui sotto
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: arbitri-web
   cancel-in-progress: false
 jobs:
   arbitri:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install pypdf
-      - run: python arbitri_web.py
-      - name: Salva i risultati
+      # Ciclo continuo (11/12/2026): il cron "ogni 30 minuti" di GitHub in pratica gira ogni tante ore, quindi ogni lancio resta vivo ~30 minuti
+      # e rilegge le fonti ogni pochi minuti (siti ufficiali, stampa, ESPN); alla fine rilancia se stesso. Le designazioni arrivano cosi' pochi minuti dopo la pubblicazione.
+      - name: Ciclo di lettura
+        env:
+          DIAG: ${{ github.event.inputs.diag }}
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add arbitri_web.json
-          # la diagnosi (cosa e' stato provato e scartato) si salva solo quando il workflow e' lanciato a mano
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then git add diag_arbitri_web.json; fi
-          git diff --staged --quiet || git commit -m "Arbitri dal web"
-          for i in 1 2 3 4 5; do git pull --rebase && git push && break; sleep $((i*4)); done
+          for n in 1 2 3 4 5 6; do
+            python arbitri_web.py || true
+            git add arbitri_web.json
+            if [ "$n" = "1" ] && [ "$DIAG" = "true" ]; then git add diag_arbitri_web.json; fi
+            git diff --staged --quiet || git commit -m "Arbitri dal web"
+            for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep $((i*4)); done
+            git checkout -q -- diag_arbitri_web.json 2>/dev/null || true
+            sleep 60
+          done
+      - name: Prossimo giro
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST repos/${{ github.repository }}/actions/workflows/arbitri_web.yml/dispatches -f ref=main || true

@@ -20,19 +20,21 @@ AHEAD = 8  # giorni in avanti (le designazioni escono da 1 a 5 giorni prima)
 # campionati: id FotMob -> nome, pagine ufficiali (indirizzo, regex dei link agli articoli), domande di ricerca ({d} giorno, {m} mese nella lingua)
 COMPS = {
     47: dict(n='Premier League', lang='en', seeds=[('https://www.premierleague.com/en/news', r'match-officials-for-matchweek')],
-             q=['site:premierleague.com match officials matchweek {d} {m}', 'Premier League referees appointed weekend {d} {m}']),
-    55: dict(n='Serie A', lang='it', seeds=[], q=['site:90min.com designazioni arbitrali Serie A giornata {d} {m}', 'site:calciomercato.com arbitri Serie A designazioni {d} {m}', 'designazioni arbitrali Serie A {d} {m}']),
+             q=['site:premierleague.com match officials matchweek {d} {m}', 'Premier League referees appointed weekend {d} {m}'],
+             qr=['Premier League match officials for Matchweek {r} 2026/27']),
+    55: dict(n='Serie A', lang='it', seeds=[], q=['site:90min.com designazioni arbitrali Serie A giornata {d} {m}', 'site:calciomercato.com arbitri Serie A designazioni {d} {m}', 'designazioni arbitrali Serie A {d} {m}'],
+             qr=['Serie A le designazioni arbitrali della {r}ª giornata 2026/27', 'Serie A designazioni arbitrali {r} giornata fantacalcio', 'Serie A 2026-27 Designazioni {r}a giornata di andata arbitri.com']),
     54: dict(n='Bundesliga', lang='de', seeds=[('https://www.bundesliga.com/de/bundesliga/info/schiedsrichteransetzungen', None),
                                               ('https://www.bundesliga.com/de/bundesliga/news', r'schiedsrichter-ansetzungen-bundesliga')],
-             q=['site:bundesliga.com Schiedsrichter Ansetzungen Spieltag {d}. {m}']),
+             q=['site:bundesliga.com Schiedsrichter Ansetzungen Spieltag {d}. {m}'], qr=['Bundesliga {r}. Spieltag Schiedsrichter Ansetzungen 2026/27']),
     53: dict(n='Ligue 1', lang='fr', seeds=[('https://ligue1.com/fr/articles', r'les-arbitres')],
-             q=['site:ligue1.com les arbitres de la journée de Ligue 1 {d} {m}']),
+             q=['site:ligue1.com les arbitres de la journée de Ligue 1 {d} {m}'], qr=['Ligue 1 arbitres {r}e journée 2026-2027 désignations']),
     87: dict(n='LaLiga', lang='es', seeds=[('https://rfef.es/es/noticias/competiciones-masculinas/primera-division', r'designaciones')],
-             q=['site:rfef.es designaciones Primera División {d} de {m}']),
-    57: dict(n='Eredivisie', lang='nl', seeds=[], q=['scheidsrechters Eredivisie aanduidingen {d} {m}']),
-    40: dict(n='Pro League', lang='fr', seeds=[], q=['arbitres Pro League désignations {d} {m}', 'scheidsrechters Jupiler Pro League {d} {m}']),
-    71: dict(n='Süper Lig', lang='tr', seeds=[], q=['Süper Lig hakemleri açıklandı {d} {m}']),
-    61: dict(n='Liga Portugal', lang='pt', seeds=[], q=['nomeações árbitros Liga Portugal jornada {d} {m}']),
+             q=['site:rfef.es designaciones Primera División {d} de {m}'], qr=['LaLiga árbitros jornada {r} designaciones 2026/27']),
+    57: dict(n='Eredivisie', lang='nl', seeds=[], q=['scheidsrechters Eredivisie aanduidingen {d} {m}'], qr=['Eredivisie speelronde {r} scheidsrechters aangewezen']),
+    40: dict(n='Pro League', lang='fr', seeds=[], q=['arbitres Pro League désignations {d} {m}', 'scheidsrechters Jupiler Pro League {d} {m}'], qr=['Pro League speeldag {r} scheidsrechters aangeduid']),
+    71: dict(n='Süper Lig', lang='tr', seeds=[], q=['Süper Lig hakemleri açıklandı {d} {m}'], qr=['Süper Lig {r}. hafta hakemleri açıklandı']),
+    61: dict(n='Liga Portugal', lang='pt', seeds=[], q=['nomeações árbitros Liga Portugal jornada {d} {m}'], qr=['Liga Portugal jornada {r} nomeações árbitros']),
 }
 MONTHS = {
     'it': 'gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre',
@@ -48,7 +50,8 @@ OFFICIAL = ('premierleague.com', 'ligue1.com', 'fff.fr', 'bundesliga.com', 'dfb.
             'proleague.be', 'kbvb.be', 'tff.org', 'fpf.pt', 'ligaportugal.pt', 'lfp.fr', 'dfl.de', 'eredivisie.nl')
 PRESS = ('90min.com', 'calciomercato.com', 'tuttomercatoweb.com', 'goal.com', 'virgilio.it', 'tuttosport.com', 'gazzetta.it', 'marca.com', 'as.com',
          'mundodeportivo.com', 'lequipe.fr', 'kicker.de', 'sport.es', 'skysports.com', 'bbc.co.uk', 'transfermarkt.it', 'ilmessaggero.it', 'corrieredellosport.it',
-         'sportmediaset.it', 'sky.it', 'eurosport.it', 'ad.nl', 'nos.nl', 'voetbalprimeur.nl', 'hln.be', 'sporza.be', 'maisfutebol.iol.pt', 'record.pt', 'ojogo.pt', 'ntvspor.net')
+         'sportmediaset.it', 'sky.it', 'eurosport.it', 'ad.nl', 'nos.nl', 'voetbalprimeur.nl', 'hln.be', 'sporza.be', 'maisfutebol.iol.pt', 'record.pt', 'ojogo.pt', 'ntvspor.net',
+         'fantacalcio.it', 'arbitri.com', 'diretta.it', 'flashscore.it', 'ilmattino.it', 'serieagoal.it', 'sportpress24.com', 'calciocasteddu.it')
 SAMPLES = []
 RANK = {'ufficiale': 3, 'espn': 2, 'stampa': 1}
 DIAG_D = {'at': NOW.isoformat(timespec='minutes'), 'comp': {}}
@@ -325,11 +328,35 @@ def extract(lines, fx, others, fm, text, late=False):
         if not name:
             m = SR_RE.search(txt) or BUND_RE.search(txt)
             name = clean_name(m.group(1)) if m else None
+        if not name:
+            # formato AIA (Serie A): "UDINESE - FROSINONE Venerdi' 11/12 h. 20.45" e sotto, da solo e in maiuscolo, l'arbitro ("CALZAVARA", "SACCHI J.L.")
+            for ln in lines[j + 1:j + 4]:
+                if re.fullmatch(r"[A-ZÀ-ÖØ-Þ][A-ZÀ-ÖØ-Þ'’.\- ]{2,28}", ln) and len(ln.split()) <= 3 and ln.split()[0] not in ('VAR', 'AVAR', 'IV', 'ARBITRO', 'ASSISTENTI', 'ORE', 'DAZN', 'SKY'):
+                    name = ' '.join(t if '.' in t else t.capitalize() for t in ln.split())
+                    break
         if name:
             return canon(name, fm), found.isoformat() if found else None, None
         why = 'arbitro non indicato'
         SAMPLES.append(' / '.join(win[:7])[:420])
     return None, None, why
+
+
+RND = {}
+
+
+def round_of(fm, mid):
+    """numero del turno (giornata) di una partita, dall'archivio arch/<fm>/<stagione piu' recente>.json; None se il turno non e' un numero."""
+    if fm not in RND:
+        RND[fm] = {}
+        try:
+            fs = sorted(glob.glob(f'arch/{fm}/20*.json'))
+            if fs:
+                for x in json.load(open(fs[-1], encoding='utf-8')).get('fix') or []:
+                    if str(x[1]).isdigit():
+                        RND[fm][str(x[0])] = int(x[1])
+        except Exception:
+            pass
+    return RND[fm].get(str(mid))
 
 
 def upcoming():
@@ -499,10 +526,23 @@ def main():
         lang = c['lang']
         for cl in clusters[:2]:
             d0 = cl[0]
-            for qt in c['q']:
-                q = qt.format(d=d0.day, m=MONTHS[lang].split()[d0.month - 1]) + ' ' + str(d0.year)
+            rnd = next((round_of(fm, f[0]) for f in fxs if f[4] in cl and round_of(fm, f[0])), None)
+            dg.setdefault('turni', {})[d0.isoformat()] = rnd
+            if fm == 55 and rnd:  # Sky Sport: indirizzo prevedibile, pubblicato appena escono le designazioni
+                for back in range(0, 7):
+                    pd = TODAY - datetime.timedelta(days=back)
+                    su = f'https://sport.sky.it/calcio/serie-a/{pd:%Y/%m/%d}/arbitri-serie-a-designazioni-giornata-{rnd}'
+                    if su not in cache and npages < 60:
+                        cache[su] = fetch(su, tag=dg['pagine'])
+                        npages += 1
+                    if cache.get(su):
+                        pages.append((su, 'stampa', cache[su], False))
+                        break
+            qs = [(qt, False) for qt in c['q']] + ([(qt, True) for qt in c.get('qr', [])] if rnd else [])
+            for qt, withr in qs:
+                q = qt.format(d=d0.day, m=MONTHS[lang].split()[d0.month - 1], r=rnd or '') + ('' if withr else ' ' + str(d0.year))
                 for u, kind in search(q, dg['pagine']):
-                    if u not in cache and npages < 40:
+                    if u not in cache and npages < 60:
                         cache[u] = fetch(u, tag=dg['pagine'])
                         npages += 1
                     if cache.get(u):
