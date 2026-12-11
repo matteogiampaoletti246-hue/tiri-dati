@@ -1,13 +1,7 @@
 {
- "competizioni": {
-  "1. CFL 2026-2027": {
-   "partite_completate": 0,
-   "giocatori": 0,
-   "da_fare": 2
-  }
- },
+ "competizioni": {},
  "partite_completate": 0,
  "giocatori": 0,
  "senza_abbinamento": 0,
- "senza_formazioni_diretta": 2
+ "senza_formazioni_diretta": 0
 }
