@@ -33,7 +33,7 @@ jobs:
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
           for n in 1 2 3 4 5 6; do
-            python arbitri_web.py || true
+            timeout 400 python arbitri_web.py || true   # tetto duro: un sito lento non blocca piu il ciclo (il file si salva dopo ogni campionato)
             git add arbitri_web.json
             if [ "$n" = "1" ] && [ "$DIAG" = "true" ]; then git add diag_arbitri_web.json; fi
             git diff --staged --quiet || git commit -m "Arbitri dal web"
