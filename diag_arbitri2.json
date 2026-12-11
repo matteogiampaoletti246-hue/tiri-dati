@@ -1,0 +1,30 @@
+{
+ "_at": "2026-12-11T18:34",
+ "fonti": {
+  "fotmob": {
+   "prove": 83,
+   "trovati": 0,
+   "esempi": [],
+   "errori": {
+    "HTTP Error 401: Unauthorized": 83
+   }
+  },
+  "livescore": {
+   "prove": 83,
+   "trovati": 0,
+   "esempi": [],
+   "errori": {
+    "nessun campo arbitro": 66,
+    "partita non trovata": 17
+   }
+  },
+  "livescore_info": {
+   "prove": 66,
+   "trovati": 0,
+   "esempi": [],
+   "errori": {}
+  }
+ },
+ "campioni": {},
+ "secondi": 48
+}
