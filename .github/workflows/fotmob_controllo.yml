@@ -1,7 +1,6 @@
 name: Controllo FotMob
 on:
-  schedule:
-    - cron: "11 */3 * * *"
+  # 11/12/2026 (richiesta utente): FotMob blocca le nostre richieste (401) e si usano le nuove fonti: niente piu' controllo periodico (e niente mail di errore). Solo a mano.
   workflow_dispatch:
 permissions:
   contents: write
