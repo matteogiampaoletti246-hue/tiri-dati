@@ -349,7 +349,7 @@ def round_of(fm, mid):
     if fm not in RND:
         RND[fm] = {}
         try:
-            fs = sorted(glob.glob(f'arch/{fm}/20*.json'))
+            fs = sorted(f for f in glob.glob(f'arch/{fm}/20*.json') if re.fullmatch(r'\d{4}(?:-\d{4})?\.json', os.path.basename(f)))
             if fs:
                 for x in json.load(open(fs[-1], encoding='utf-8')).get('fix') or []:
                     if str(x[1]).isdigit():
