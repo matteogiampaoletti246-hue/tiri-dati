@@ -21,16 +21,16 @@ AHEAD = 8  # giorni in avanti (le designazioni escono da 1 a 5 giorni prima)
 
 # campionati: id FotMob -> nome, pagine ufficiali (indirizzo, regex dei link agli articoli), domande di ricerca ({d} giorno, {m} mese nella lingua)
 COMPS = {
-    47: dict(n='Premier League', lang='en', seeds=[('https://www.premierleague.com/en/news', r'match-officials-for-matchweek')],
+    47: dict(n='Premier League', lang='en', seeds=[('https://www.premierleague.com/en/news', r'(?:match-officials-for-matchweek|referee-appointments)')],
              q=['site:premierleague.com match officials matchweek {d} {m}', 'Premier League referees appointed weekend {d} {m}'],
-             qr=['Premier League match officials for Matchweek {r} 2026/27']),
+             qr=['Premier League referee appointments: Matchweek {r} officials', 'Premier League match officials for Matchweek {r} 2026/27']),
     55: dict(n='Serie A', lang='it', seeds=[], q=['site:90min.com designazioni arbitrali Serie A giornata {d} {m}', 'site:calciomercato.com arbitri Serie A designazioni {d} {m}', 'designazioni arbitrali Serie A {d} {m}'],
              qr=['Serie A le designazioni arbitrali della {r}ª giornata 2026/27', 'Serie A designazioni arbitrali {r} giornata fantacalcio', 'Serie A 2026-27 Designazioni {r}a giornata di andata arbitri.com']),
     54: dict(n='Bundesliga', lang='de', seeds=[('https://www.bundesliga.com/de/bundesliga/info/schiedsrichteransetzungen', None),
                                               ('https://www.bundesliga.com/de/bundesliga/news', r'schiedsrichter-ansetzungen-bundesliga')],
              q=['site:bundesliga.com Schiedsrichter Ansetzungen Spieltag {d}. {m}'], qr=['Bundesliga {r}. Spieltag Schiedsrichter Ansetzungen 2026/27']),
     53: dict(n='Ligue 1', lang='fr', seeds=[('https://ligue1.com/fr/articles', r'les-arbitres')],
-             q=['site:ligue1.com les arbitres de la journée de Ligue 1 {d} {m}'], qr=['Ligue 1 arbitres {r}e journée 2026-2027 désignations']),
+             q=['site:ligue1.com les arbitres de la journée de Ligue 1 {d} {m}'], qr=["Les arbitres de la {r}e journée de Ligue 1 McDonald's", 'Ligue 1 arbitres {r}e journée 2026-2027 désignations']),
     87: dict(n='LaLiga', lang='es', seeds=[('https://rfef.es/es/noticias/competiciones-masculinas/primera-division', r'designaciones')],
              q=['site:rfef.es designaciones Primera División {d} de {m}'], qr=['LaLiga árbitros jornada {r} designaciones 2026/27']),
     57: dict(n='Eredivisie', lang='nl', seeds=[], q=['scheidsrechters Eredivisie aanduidingen {d} {m}'], qr=['Eredivisie speelronde {r} scheidsrechters aangewezen']),
