@@ -50,10 +50,10 @@
    "country": "GER",
    "label": "Bundesliga",
    "league_avg": {
-    "sotAgainst": 5.31,
-    "sotFor": 5.31,
-    "totalAgainst": 15.602,
-    "totalFor": 15.602
+    "sotAgainst": 5.302,
+    "sotFor": 5.322,
+    "totalAgainst": 15.554,
+    "totalFor": 15.598
    },
    "logo": "https://cdn.pitchapi.dev/images/leagues/f798d3b662336f2336cbd121d4e83958ae3205fb9922b6716e2e9bd5eb7c6050.webp",
    "logos": {
@@ -76,7 +76,7 @@
     "VfB Stuttgart": "https://cdn.pitchapi.dev/images/teams/3e4064e2cf85702db11b273fb3d69d3bad241733eba932255961f48a2a08b452.webp",
     "Werder Bremen": "https://cdn.pitchapi.dev/images/teams/9d49871d125a1287776ac7b6707f594a67dcb299298a7ca069c68dd3863cb861.webp"
    },
-   "matches": 108,
+   "matches": 109,
    "matches_without_stats": 0,
    "name": "Bundesliga",
    "restricted": false,
@@ -147,11 +147,11 @@
      "totalFor": 14.917
     },
     "Hamburger SV": {
-     "games": 12,
-     "sotAgainst": 5.583,
-     "sotFor": 3.833,
-     "totalAgainst": 18.083,
-     "totalFor": 12.083
+     "games": 13,
+     "sotAgainst": 5.385,
+     "sotFor": 4.077,
+     "totalAgainst": 17.308,
+     "totalFor": 12.308
     },
     "Hoffenheim": {
      "games": 12,
@@ -182,11 +182,11 @@
      "totalFor": 18.417
     },
     "Schalke 04": {
-     "games": 12,
-     "sotAgainst": 6.333,
-     "sotFor": 3.5,
-     "totalAgainst": 16.0,
-     "totalFor": 11.917
+     "games": 13,
+     "sotAgainst": 6.385,
+     "sotFor": 3.462,
+     "totalAgainst": 15.923,
+     "totalFor": 11.615
     },
     "Union Berlin": {
      "games": 12,
@@ -2027,5 +2027,5 @@
   }
  },
  "season_start": "2026",
- "updated_at": "2026-12-11T11:58:21+00:00"
+ "updated_at": "2026-12-11T21:48:33+00:00"
 }
