@@ -59,11 +59,31 @@ const fmtIso = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `
 
 const injMap = () => (RAW.infortuniKv && RAW.infortuniKv.p) || (RAW.infortuni && RAW.infortuni.p) || null;
 
+// Ultima partita GIOCATA (con minuti) di ogni giocatore, da giocatori.json (11/12/2026, richiesta utente: chi gioca esce subito dagli infortunati;
+// se si fa male di nuovo la nuova notizia ha una data piu' recente e lo rimette). Si ricostruisce solo quando cambia il file.
+let LAST_SRC = null;
+let LAST = null;
+function lastPlayed(id) {
+  const g = RAW.giocatori && RAW.giocatori.players;
+  if (!g) return null;
+  if (LAST_SRC !== g) {
+    LAST_SRC = g;
+    LAST = new Map();
+    g.forEach((p) => {
+      let m = '';
+      (p.h || []).forEach((r) => { if (r && r.length > 5 && r[2] && r[5] && String(r[5]) > m) m = String(r[5]); });
+      if (m) LAST.set(p.i, `${m.slice(0, 4)}-${m.slice(4, 6)}-${m.slice(6, 8)}`);
+    });
+  }
+  return LAST.get(id) || null;
+}
+
 export function injuryOf(playerId) {
   const d = injMap();
   const v = d && d[playerId];
   if (!v) return null;
   if (v.k) {
+    if ((v.k === 'inj' || v.k === 'sus') && v.s) { const lp = lastPlayed(playerId); if (lp && lp > v.s) return null; } // ha giocato dopo la notizia: non e' piu' infortunato
     if (v.ed && v.ed <= new Date().toISOString().slice(0, 10)) return null; // rientro previsto gia' arrivato
     if (v.k === 'abs') return { reason: `Fuori dai convocati da ${v.n || 2} partite`, ed: null, label: null, kind: 'abs' };
     if (v.k === 'sus') return { reason: 'Squalificato', ed: v.ed || null, label: null, kind: 'sus' };

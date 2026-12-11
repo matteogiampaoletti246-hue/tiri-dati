@@ -143,6 +143,30 @@ def team_ids():
     return out
 
 
+def merge_played(F):
+    """11/12/2026 (richiesta utente: chi gioca esce subito dagli infortunati): le partite giocate con minuti di giocatori.json (aggiornato di continuo da
+    tutte le fonti) contano SEMPRE come distinta col club, anche quando FotMob/LiveScore non le hanno (recentMatches in ritardo o fonte giu').
+    Chi ha giocato dopo la data della notizia esce dalla lista al giro dopo; se si fa male di nuovo la nuova notizia (data piu' recente) lo rimette."""
+    try:
+        g = json.load(open("giocatori.json"))["players"]
+    except Exception:
+        return 0
+    n = 0
+    for p in g:
+        fm = p.get("f")
+        f = F.get(int(fm)) if fm else None
+        if not f:
+            continue
+        have = {d for d, _ in f["sq"]}
+        for r in p.get("h") or []:
+            if len(r) > 5 and r[2] and r[5]:
+                d = str(r[5])
+                d = f"{d[:4]}-{d[4:6]}-{d[6:]}"
+                if d not in have:
+                    f["sq"].append((d, None)); have.add(d); n += 1
+    return n
+
+
 def fallback_players(P):
     """FotMob non risponde: si ricostruisce lo stato di ogni giocatore dai dati locali.
     squadra = giocatori.json (nome + lega) -> id; distinta = date delle sue ultime partite giocate (giocatori.json, `h`);
@@ -417,6 +441,7 @@ def main():
     if NOFM:
         F = fallback_players(P)
         print("FotMob non risponde: stato ricostruito da dati locali per", len(F), "giocatori", flush=True)
+    print("partite giocate aggiunte da giocatori.json:", merge_played(F), flush=True)
     tids = sorted({f["tid"] for f in F.values() if f.get("tid")})
     T = {}
     if NOFM:
