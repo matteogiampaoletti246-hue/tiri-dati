@@ -1,5 +1,19 @@
 {
  "competizioni": {
+  "Eerste Divisie (NED) 2026-2027": {
+   "lega_pitch": "Eerste Divisie",
+   "partite_completate": 1,
+   "giocatori": 32,
+   "senza_abbinamento": 0,
+   "da_fare": 1
+  },
+  "Ligat ha'Al (ISR) 2026-2027": {
+   "lega_pitch": "Ligat ha'Al",
+   "partite_completate": 1,
+   "giocatori": 30,
+   "senza_abbinamento": 0,
+   "da_fare": 1
+  },
   "Super Liga (SRB) 2026-2027": {
    "lega_pitch": "Super Liga",
    "partite_completate": 0,
@@ -39,6 +53,13 @@
    "lega_pitch": "Primera Division",
    "partite_completate": 0,
    "giocatori": 0,
+   "senza_abbinamento": 0,
+   "da_fare": 1
+  },
+  "Saudi Pro League (KSA) 2026-2027": {
+   "lega_pitch": "Saudi Pro League",
+   "partite_completate": 1,
+   "giocatori": 29,
    "senza_abbinamento": 0,
    "da_fare": 1
   },
@@ -100,10 +121,10 @@
   },
   "Primera Division (VEN) 2025": {
    "lega_pitch": "Primera Division",
-   "partite_completate": 0,
-   "giocatori": 0,
+   "partite_completate": 145,
+   "giocatori": 3783,
    "senza_abbinamento": 0,
-   "da_fare": 26
+   "da_fare": 171
   },
   "Eliteserien (NOR) 2024": {
    "lega_pitch": "Eliteserien",
@@ -282,5 +303,5 @@
   }
  },
  "senza_lega_pitch": [],
- "partite_completate_in_questo_giro": 0
+ "partite_completate_in_questo_giro": 148
 }

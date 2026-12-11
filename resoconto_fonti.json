@@ -1,63 +1,61 @@
 {
- "aggiornato": "2026-12-10 16:54 UTC",
+ "aggiornato": "2026-12-11 18:11 UTC",
  "partite_finite": {
   "tutte": {
-   "fotmob": 130668,
-   "pitchapi": 2,
-   "livescore": 1,
-   "diretta": 0,
-   "formazioni_fotmob": 71219,
-   "nessuna": 298981,
-   "totale": 500871
+   "fotmob": 130713,
+   "pitchapi": 146,
+   "livescore": 87,
+   "diretta": 2,
+   "formazioni_fotmob": 71171,
+   "nessuna": 298801,
+   "totale": 500920
   },
   "ultime_due_stagioni": {
-   "fotmob": 33207,
-   "pitchapi": 2,
-   "livescore": 1,
-   "diretta": 0,
-   "formazioni_fotmob": 8319,
-   "nessuna": 10567,
-   "totale": 52096
+   "fotmob": 33252,
+   "pitchapi": 146,
+   "livescore": 87,
+   "diretta": 2,
+   "formazioni_fotmob": 8271,
+   "nessuna": 10387,
+   "totale": 52145
   }
  },
- "partite_arricchite_da_pitchapi": {
-  "diretta+pitchapi": 1
- },
+ "partite_arricchite_da_pitchapi": {},
  "giocatori": {
   "tutte": {
-   "schede_con_partite": 116419,
-   "coperte_da_fotmob": 85082,
-   "non_coperte_da_fotmob": 31337,
+   "schede_con_partite": 116567,
+   "coperte_da_fotmob": 85090,
+   "non_coperte_da_fotmob": 31477,
    "non_fotmob_coperte_da": {
-    "pitchapi": 1,
-    "livescore": 1,
-    "diretta": 0,
-    "formazioni_fotmob": 31335
+    "pitchapi": 16,
+    "livescore": 149,
+    "diretta": 11,
+    "formazioni_fotmob": 31333
    },
    "coperte_solo_da": {
-    "fotmob": 42043,
-    "pitchapi": 1,
-    "livescore": 1,
-    "diretta": 0,
-    "formazioni_fotmob": 31335
+    "fotmob": 41965,
+    "pitchapi": 13,
+    "livescore": 125,
+    "diretta": 4,
+    "formazioni_fotmob": 31308
    }
   },
   "ultime_due_stagioni": {
-   "schede_con_partite": 63383,
-   "coperte_da_fotmob": 50701,
-   "non_coperte_da_fotmob": 12682,
+   "schede_con_partite": 63576,
+   "coperte_da_fotmob": 50711,
+   "non_coperte_da_fotmob": 12865,
    "non_fotmob_coperte_da": {
-    "pitchapi": 1,
-    "livescore": 1,
-    "diretta": 0,
-    "formazioni_fotmob": 12680
+    "pitchapi": 25,
+    "livescore": 186,
+    "diretta": 15,
+    "formazioni_fotmob": 12674
    },
    "coperte_solo_da": {
-    "fotmob": 34205,
-    "pitchapi": 1,
-    "livescore": 1,
-    "diretta": 0,
-    "formazioni_fotmob": 12680
+    "fotmob": 34111,
+    "pitchapi": 21,
+    "livescore": 162,
+    "diretta": 4,
+    "formazioni_fotmob": 12650
    }
   }
  },
@@ -69,7 +67,7 @@
    "fotmob": 189
   },
   "Europa League (INT) 2026-2027": {
-   "fotmob": 90
+   "fotmob": 107
   },
   "Europa League (INT) 2025-2026": {
    "fotmob": 189
@@ -87,7 +85,7 @@
    "nessuna": 32
   },
   "Conference League (INT) 2026-2027": {
-   "fotmob": 72
+   "fotmob": 90
   },
   "Conference League (INT) 2025-2026": {
    "fotmob": 153
@@ -219,7 +217,7 @@
    "nessuna": 135
   },
   "A-League (AUS) 2026-2027": {
-   "fotmob": 33
+   "fotmob": 35
   },
   "A-League (AUS) 2025-2026": {
    "fotmob": 163
@@ -238,7 +236,9 @@
    "formazioni_fotmob": 7
   },
   "Premier League (AZE) 2026-2027": {
-   "nessuna": 82
+   "nessuna": 51,
+   "livescore": 31,
+   "diretta": 2
   },
   "Premier League (AZE) 2025-2026": {
    "nessuna": 199
@@ -394,7 +394,7 @@
    "nessuna": 3
   },
   "League One (ENG) 2026-2027": {
-   "fotmob": 204
+   "fotmob": 205
   },
   "League One (ENG) 2025-2026": {
    "fotmob": 557
@@ -833,7 +833,8 @@
   },
   "Liga I (ROU) 2026-2027": {
    "fotmob": 142,
-   "pitchapi": 2
+   "nessuna": 1,
+   "formazioni_fotmob": 1
   },
   "Liga I (ROU) 2025-2026": {
    "fotmob": 317
@@ -873,7 +874,7 @@
    "nessuna": 1
   },
   "Premier League (EGY) 2026-2027": {
-   "fotmob": 95,
+   "fotmob": 99,
    "formazioni_fotmob": 1
   },
   "Premier League (EGY) 2025-2026": {
@@ -937,7 +938,7 @@
   },
   "Ligat ha'Al (ISR) 2026-2027": {
    "fotmob": 89,
-   "nessuna": 1,
+   "nessuna": 2,
    "formazioni_fotmob": 1
   },
   "Ligat ha'Al (ISR) 2025-2026": {
@@ -976,7 +977,7 @@
    "nessuna": 240
   },
   "Prva Liga (MKD) 2026-2027": {
-   "nessuna": 83
+   "nessuna": 84
   },
   "Prva Liga (MKD) 2025-2026": {
    "nessuna": 198
@@ -988,7 +989,8 @@
    "nessuna": 114
   },
   "1. CFL (MNE) 2026-2027": {
-   "nessuna": 92
+   "nessuna": 36,
+   "livescore": 56
   },
   "1. CFL (MNE) 2025-2026": {
    "nessuna": 180
@@ -1021,8 +1023,8 @@
    "formazioni_fotmob": 129
   },
   "Saudi Pro League (KSA) 2026-2027": {
-   "fotmob": 125,
-   "livescore": 1
+   "fotmob": 128,
+   "pitchapi": 1
   },
   "Saudi Pro League (KSA) 2025-2026": {
    "fotmob": 306
@@ -1065,9 +1067,10 @@
    "formazioni_fotmob": 1
   },
   "Primera Division (VEN) 2025": {
-   "nessuna": 116,
+   "pitchapi": 145,
+   "nessuna": 20,
    "fotmob": 62,
-   "formazioni_fotmob": 55
+   "formazioni_fotmob": 6
   },
   "Cymru Premier (WAL) 2026-2027": {
    "nessuna": 151
