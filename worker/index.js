@@ -1003,7 +1003,7 @@ function fxArchMerge(o, A) {
   const plRows = (x) => Object.keys(x || {}).reduce((n, k) => n + (x[k][3] || []).reduce((m, g) => m + (g[2] || []).length, 0), 0);
   const archPl = !!(A.pl && Object.keys(A.pl).length >= 11 && !A.luList && plRows(A.pl) >= plRows(o.pl));
   if (!archPl && A.pl && o.pl) { out.pl = { ...o.pl }; Object.keys(A.pl).forEach((k) => { if (!out.pl[k] || plRows({ x: [0, 0, 0, A.pl[k][3]] }) > plRows({ x: [0, 0, 0, out.pl[k][3]] })) out.pl[k] = A.pl[k]; }); }
-  if (A.h && A.a && (archPl || !fxFull(o.h) || !fxFull(o.a) || !hasRatings(o.h) || !out.pl)) { out.h = A.h; out.a = A.a; out.luSrc = "archivio"; out.ty = "standard"; if (A.luList) out.luList = 1; if (A.pl) { out.pl = A.pl; out.plSrc = "archivio"; } }
+  if (A.h && A.a && (archPl || !fxFull(o.h) || !fxFull(o.a) || !hasRatings(o.h) || !out.pl)) { out.h = A.h && !A.h.co && o.h && o.h.co ? { ...A.h, co: o.h.co } : A.h; out.a = A.a && !A.a.co && o.a && o.a.co ? { ...A.a, co: o.a.co } : A.a; out.luSrc = "archivio"; out.ty = "standard"; if (A.luList) out.luList = 1; if (A.pl) { out.pl = A.pl; out.plSrc = "archivio"; } }
   const nRows = (x) => (x && x.All ? x.All.reduce((n, g) => n + g[2].length, 0) : 0);
   if (A.stats && nRows(A.stats) > nRows(o.stats)) { out.stats = A.stats; out.stSrc = "archivio"; }
   if ((A.sh || []).length && (A.sh || []).length >= (o.sh || []).length) { out.sh = A.sh; out.shSrc = "archivio"; out.hi = A.hi; out.ai = A.ai; }
@@ -1023,6 +1023,37 @@ function xyPos(t, src) {
                 return rows.length === 11 && rows.every(Boolean) ? { ...t, f: t.f || src.f, s: rows } : null;
 }
               
+// ALLENATORI (11/12/2026): le formazioni di ESPN/PitchAPI/365Scores non hanno l'allenatore e quella di diretta.it veniva scartata. Ordine: la fonte della partita,
+// poi diretta.it e le altre fonti lette, poi l'ultimo allenatore visto per quella squadra (KV `idx:co/<id squadra>`, scadenza 120 giorni, valido se la partita
+// e' entro 60 giorni da quando lo abbiamo visto). Mai inventato: senza nessuna di queste resta senza.
+const COMEM = new Map();
+const coSurname = (n) => String(n || "").trim().split(/\s+/).pop().toLowerCase();
+async function coachFill(out, cands, env, ctx, iso) {
+  const kv = env && env.ROSE;
+  const day = Date.parse(iso || "") || Date.now();
+  for (const [side, tid] of [["h", out.hi], ["a", out.ai]]) {
+    const t = out[side];
+    if (!t || !Array.isArray(t.s) || !t.s.length) continue;
+    const key = tid ? "idx:co/" + tid : null;
+    let c = t.co && t.co.n ? t.co : null;
+    if (!c) c = (cands || []).map((x) => x && x[side] && x[side].co).find((q) => q && q.n) || null;
+    if (c && key) {
+      const old = COMEM.get(key) || null;
+      const same = old && coSurname(old.n) === coSurname(c.n);
+      if (!old || (!same && day >= (old.d || 0)) || (same && c.n.length > old.n.length)) {
+        const rec = { n: c.n, cc: c.cc || null, d: day };
+        COMEM.set(key, rec); while (COMEM.size > 400) COMEM.delete(COMEM.keys().next().value);
+        if (kv && !(same && old && day - (old.d || 0) < 20 * 86400000 && c.n.length <= old.n.length)) { const pr = kv.put(key, JSON.stringify(rec), { expirationTtl: 120 * 86400 }).catch(() => {}); if (ctx && ctx.waitUntil) ctx.waitUntil(pr); }
+      }
+    }
+    if (!c && key) {
+      let r = COMEM.get(key) || null;
+      if (!r && kv) { r = await kv.get(key, "json").catch(() => null); if (r) COMEM.set(key, r); }
+      if (r && r.n && Math.abs(day - (r.d || 0)) <= 60 * 86400000) c = { id: null, n: r.n, cc: r.cc || null };
+    }
+    if (c && !(t.co && t.co.n)) out[side] = { ...t, co: { id: c.id || null, n: c.n, cc: c.cc || null } };
+  }
+}
 async function fxAlt(id, q, env) {
   // anche con i nomi in mano si cercano gli id FotMob delle squadre: servono per collegare giocatori e foto
   // 3/12/2026: l'app manda hi/ai = id delle squadre dell'app (slug, es. "atletico-madrid"), ma rosa del sito, pagina squadra e archivio vogliono l'id FotMob (numerico):
@@ -1113,6 +1144,7 @@ async function fxAlt(id, q, env) {
     const noXY = (t) => !t || (t.s || []).some((p) => p[2] == null);
     const full = (t) => !!(t && (t.s || []).length >= 11);
     const dl = await dlLineups(g2, stt, String(id), env).catch(() => null);
+    let coAlt = [];
     // luDl (05/12/2026): 0 = diretta non ha la partita, 1 = diretta c'e' ma non ha ancora la SUA formazione ufficiale con modulo e posti (probabile o solo elenco
     // verticale), 2 = diretta ha l'ufficiale ruolo per ruolo. Con 1 l'app continua a chiedere ogni 5 s (anche dopo che un'altra fonte ha dato la formazione).
     out.luDl = dl ? (dl.official && dl.h && dl.h.f && dl.a && dl.a.f ? 2 : 1) : 0;
@@ -1126,6 +1158,7 @@ async function fxAlt(id, q, env) {
       const [aE, aP, aL, a3] = [{ hi: out.hi, ai: out.ai }, { hi: out.hi, ai: out.ai }, { hi: out.hi, ai: out.ai }, { hi: out.hi, ai: out.ai }];
       { const NS = globalThis.__NS || ""; await Promise.all([/e/.test(NS) ? null : espnLineups(aE, g2), /p/.test(NS) ? null : pitchLineups(aP, id, env), /l/.test(NS) ? null : lsLineups(aL, iso, !!(g2.started || g2.finished)), /3/.test(NS) ? null : s365Lineups(a3, iso, hn, an, !!(g2.started || g2.finished))]); }
       const srcs = [aE, aP, aL, a3].filter((x) => x.h && x.a);
+      coAlt = srcs;
       // REGOLA FISSA (05/12/2026): la prima fonte che pubblica l'ufficiale CON i posti in campo (ruolo per ruolo) vale subito; un elenco verticale (diretta senza modulo,
       // LiveScore a soli nomi) non e' una formazione "messa bene": i ruoli non si indovinano mai, si prendono da una fonte che li ha davvero.
       const withXY = srcs.find((x) => isOff(x) && !noXY(x.h) && !noXY(x.a));
@@ -1179,6 +1212,7 @@ async function fxAlt(id, q, env) {
       else { [out.h, out.a] = await Promise.all([rosaMark(out.h, out.hi), rosaMark(out.a, out.ai)]); out.luList = 1; out.h = { ...out.h, l: 1 }; out.a = { ...out.a, l: 1 }; }
     }
     if (out.h || out.a) [out.h, out.a] = await Promise.all([out.h && out.hi ? linkMissing(out.h, out.hi) : out.h, out.a && out.ai ? linkMissing(out.a, out.ai) : out.a]);
+    if (out.h && out.a) await coachFill(out, [dl, ...coAlt], env, null, iso);
   } catch (e) { /* formazioni facoltative: si resta su quanto gia' preso */ }
   try { if (out.st || out.fin) { const ts = await dlTeamStats(g2, stt, String(id)); if (ts) { out.stats = ts; out.stSrc = "diretta"; } } } catch (e) { /* diretta facoltativa */ }
   try { if ((out.st || out.fin) && !out.stats) await espnStats(out, g2); } catch (e) { /* statistiche facoltative */ }
@@ -1722,7 +1756,7 @@ export default {
         if (!/^(\d{5,10}|dl[A-Za-z0-9]{4,12}_\d{9,11})$/.test(id || "")) return new Response("{}", { status: 400, headers: cors(req) });
         if (u.searchParams.get("dbg") === "1") { const g = await giorniFind(id).catch((e) => "ERR " + e); return new Response(JSON.stringify({ g, mem: [...GIORNI_MEM.entries()].map(([k, v]) => [k, v.m.length]) }), { headers: cors(req) }); }
         const altQ = { l: u.searchParams.get("l"), s: u.searchParams.get("s"), h: u.searchParams.get("h"), a: u.searchParams.get("a"), k: u.searchParams.get("k"), hi: /^\d+$/.test(u.searchParams.get("hi") || "") ? u.searchParams.get("hi") : null, ai: /^\d+$/.test(u.searchParams.get("ai") || "") ? u.searchParams.get("ai") : null };
-        const altGo = async () => { if (!altQ.l && !/^dl/.test(id)) { const g0 = await giorniFind(id, altQ.k).catch(() => null); if (g0 && g0.fm) { altQ.l = String(g0.fm); altQ.k = altQ.k || g0.k; altQ.h = altQ.h || g0.h; altQ.a = altQ.a || g0.a; } } const hitA = ALTMEM.get(id); if (hitA && Date.now() - hitA.t < hitA.ttl) return new Response(hitA.b, { headers: cors(req, { "Cache-Control": "no-store", "X-Fx-Cache": "alt-mem" }) }); let o; try { o = await fxAlt(id, altQ, env); } catch (e) { if (!altQ.l) return new Response(JSON.stringify({ errore: "alt " + e }), { status: 502, headers: cors(req) }); o = null; } if (altQ.l && !(o && o.st && !o.fin) && !(Date.parse(altQ.k || "") > Date.now())) { const AR = await fxArch(id, altQ).catch(() => null); if (AR) o = fxArchMerge(o, AR); } if (!o) return null; if (!o.mo && (o.st || o.fin)) { const mo2 = shotMomentum(o.sh, o.hi, o.ai, !!o.fin, o.lc && o.lc.s != null ? Math.floor(o.lc.s / 60) : null); if (mo2) o.mo = mo2; } if (o.ht && htEarly(Date.parse(altQ.k || ""))) { o.ht = false; if (o.clk === "HT") o.clk = null; if (o.lc) o.lc = { ...o.lc, ht: 0 }; } const b = JSON.stringify(o); fxPreSave(id, env, ctx, o, { matchTimeUTCDate: altQ.k || "" }, null, b); ALTMEM.delete(id); ALTMEM.set(id, { t: Date.now(), b, ttl: o.st && !o.fin ? 1500 : 20000 }); while (ALTMEM.size > 80) ALTMEM.delete(ALTMEM.keys().next().value); return new Response(b, { headers: cors(req, { "Cache-Control": "no-store", "X-Fx-Cache": "alt" }) }); };
+        const altGo = async () => { if (!altQ.l && !/^dl/.test(id)) { const g0 = await giorniFind(id, altQ.k).catch(() => null); if (g0 && g0.fm) { altQ.l = String(g0.fm); altQ.k = altQ.k || g0.k; altQ.h = altQ.h || g0.h; altQ.a = altQ.a || g0.a; } } const hitA = ALTMEM.get(id); if (hitA && Date.now() - hitA.t < hitA.ttl) return new Response(hitA.b, { headers: cors(req, { "Cache-Control": "no-store", "X-Fx-Cache": "alt-mem" }) }); let o; try { o = await fxAlt(id, altQ, env); } catch (e) { if (!altQ.l) return new Response(JSON.stringify({ errore: "alt " + e }), { status: 502, headers: cors(req) }); o = null; } if (altQ.l && !(o && o.st && !o.fin) && !(Date.parse(altQ.k || "") > Date.now())) { const AR = await fxArch(id, altQ).catch(() => null); if (AR) o = fxArchMerge(o, AR); } if (!o) return null; if (o.h && o.a && (!(o.h.co && o.h.co.n) || !(o.a.co && o.a.co.n))) await coachFill(o, [], env, ctx, altQ.k).catch(() => {}); if (!o.mo && (o.st || o.fin)) { const mo2 = shotMomentum(o.sh, o.hi, o.ai, !!o.fin, o.lc && o.lc.s != null ? Math.floor(o.lc.s / 60) : null); if (mo2) o.mo = mo2; } if (o.ht && htEarly(Date.parse(altQ.k || ""))) { o.ht = false; if (o.clk === "HT") o.clk = null; if (o.lc) o.lc = { ...o.lc, ht: 0 }; } const b = JSON.stringify(o); fxPreSave(id, env, ctx, o, { matchTimeUTCDate: altQ.k || "" }, null, b); ALTMEM.delete(id); ALTMEM.set(id, { t: Date.now(), b, ttl: o.st && !o.fin ? 1500 : o.fin && Date.parse(altQ.k || "") < Date.now() - 4 * 3600000 ? 600000 : 20000 }); while (ALTMEM.size > 80) ALTMEM.delete(ALTMEM.keys().next().value); return new Response(b, { headers: cors(req, { "Cache-Control": "no-store", "X-Fx-Cache": "alt" }) }); };
         if (/^dl/.test(id)) { const x = await altGo().catch(() => null); if (x) return x; if (/^dl/.test(id)) return new Response('{"errore":"nessuna fonte"}', { status: 502, headers: cors(req) }); }
         // partite lontane dal fischio (oltre 1h26): risposta tenuta 5 minuti nella cache di Cloudflare (18/11/2026: con molte partite aperte insieme
         // il worker andava oltre i 10 s e le formazioni sparivano). Dentro la finestra, live e partite finite: sempre fresca.

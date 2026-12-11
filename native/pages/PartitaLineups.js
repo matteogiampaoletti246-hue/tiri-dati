@@ -19,6 +19,7 @@ import { injuryOf, isOutOn, matchOuts } from '@/data/injuries';
 import { playerReliability, loadPlayerFouls, warmFouls, TOP_STATS } from '@/data/topPlayers';
 import { flagCodeOf } from '@/data/referees';
 import { coachIdOf } from '@/data/rose';
+import { lineupPending } from '@/data/fotmob';
 import { scoreColorSmooth } from '@/lib/calc';
 import { comma } from '@/lib/format';
 import { teamColor } from '@/lib/tint';
@@ -466,6 +467,18 @@ export default function Formazioni({ C, match, view, home, away, pre, openRoute 
       <Text style={{ color: C.ink2 }}>{la.formation.label}</Text>
     </Text>
   ) : null;
+  // formazioni in arrivo (11/12/2026): scheletro con la forma della scheda vera, mai "non disponibili" mentre carica
+  if (!hasLineups(view) && lineupPending(match)) {
+    const sk = (h, r, w) => <View style={{ height: h, width: w || '100%', borderRadius: r, backgroundColor: C.skBase }} />;
+    return (
+      <View style={{ gap: 16, paddingTop: 12, paddingBottom: 24, paddingHorizontal: 16 }}>
+        {sk(430, 24)}
+        <View style={{ flexDirection: 'row', gap: 8 }}><View style={{ flex: 1 }}>{sk(52, 26)}</View><View style={{ flex: 1 }}>{sk(52, 26)}</View></View>
+        {sk(64, 20)}
+        {sk(150, 24)}
+      </View>
+    );
+  }
   if (!hasLineups(view)) return <View style={{ paddingVertical: 56, paddingHorizontal: 24, alignItems: 'center' }}><Text style={{ color: C.ink3, fontSize: 15, fontWeight: '700', textAlign: 'center' }}>Formazioni non ancora disponibili</Text></View>;
   return (
     <View style={{ gap: 20, paddingTop: 12, paddingBottom: 24 }}>

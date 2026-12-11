@@ -449,7 +449,34 @@ export function applyLiveCore(m, d) {
 // cartellino ad allenatore o staff (worker: co 1/2): segnato come tale nel riassunto, mai confuso con un giocatore (21/11/2026)
 const cardName = (e) => (e.n ? (e.co === 1 ? `${e.n} (all.)` : e.co === 2 ? `${e.n} (staff)` : e.n) : e.n);
 
+// Richiesta /fx unica per partita (11/12/2026): la pagina la avvia appena si tocca la riga (`prefetchFx`) e `loadFm` si unisce a quella in corso invece di
+// aspettare il resto della preparazione e rifarla; il risultato entra subito in `fxCache`.
+const FX_FLY = new Map();
+function fxFetch(id, m) {
+  let p = FX_FLY.get(String(id));
+  if (!p) {
+    p = jget(fxUrl(id, m)).then((d) => { fxCache[id] = { at: Date.now(), d }; fxKeep(id); return d; });
+    FX_FLY.set(String(id), p);
+    const done = () => FX_FLY.delete(String(id));
+    p.then(done, done);
+  }
+  return p;
+}
+export function prefetchFx(m) {
+  try {
+    if (!m || !m.fmId || m.placeholder) return;
+    if (m.status === 'scheduled' && m.ts - Date.now() > 7 * 86400000) return;
+    const c = fxCache[m.fmId];
+    if (c && Date.now() - c.at < 3000) return;
+    fxFetch(m.fmId, m).catch(() => {});
+  } catch (e) { /* prefetch facoltativo */ }
+}
+// true finche' le formazioni della partita sono in arrivo: la scheda mostra lo scheletro, mai "non disponibili" (11/12/2026)
+export const lineupPending = (m) => !!m && !m.fmSettled && !(m.lineup && m.lineup.home && m.lineup.away);
 export async function loadFm(m, playerLookup, force = false) {
+  try { return await loadFm0(m, playerLookup, force); } finally { if (m) m.fmSettled = true; }
+}
+async function loadFm0(m, playerLookup, force = false) {
   if (!m || m.placeholder && !m.date) return m;
   if (m.status === 'scheduled' && m.ts - Date.now() > 7 * 86400000) return m; // formazioni da 7 giorni prima (prima 96 ore: le partite del venerdi' restavano senza)
   if (!force && m.fm && m.status !== 'live' && m.status !== 'scheduled' && Date.now() - (m.fmAt || 0) < 300000) return m;
@@ -458,7 +485,7 @@ export async function loadFm(m, playerLookup, force = false) {
     if (!id) return m;
     const c = fxCache[id];
     let d;
-    if (c && Date.now() - c.at < (m.status === 'scheduled' ? 1500 : m.status === 'live' ? 800 : 3000)) d = c.d; // live: aggiornamento ogni secondo
+    if (c && Date.now() - c.at < (m.status === 'scheduled' ? 1500 : m.status === 'live' ? 800 : m.ts && m.ts < Date.now() - 4 * 3600000 ? 120000 : 3000)) d = c.d; // live: aggiornamento ogni secondo
     else {
       const home = teamById(m.homeId);
       const away = teamById(m.awayId);
@@ -468,7 +495,7 @@ export async function loadFm(m, playerLookup, force = false) {
         : null;
       // un errore del worker (502, 1102 senza intestazioni CORS, rete) non deve lasciare la scheda Formazioni vuota: 3 tentativi veloci prima di arrendersi (10/12/2026)
       for (let tr = 0; ; tr++) {
-        try { d = await jget(fxUrl(id, m)); break; } catch (e) { if (tr >= 2) throw e; await new Promise((r) => setTimeout(r, tr ? 1500 : 500)); }
+        try { d = await fxFetch(id, m); break; } catch (e) { if (tr >= 2) throw e; await new Promise((r) => setTimeout(r, tr ? 1500 : 500)); }
       }
       if (lu && !lineupIsOfficial({ lineupType: d.ty })) {
         const u = await lu;

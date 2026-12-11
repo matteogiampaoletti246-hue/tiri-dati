@@ -22,6 +22,8 @@ import { coachIdOf } from '@/data/rose';
 import { comma } from '@/lib/format';
 import usePullRefresh from '@/hooks/usePullRefresh';
 import { prepareMatch } from '@/data/prepare';
+import { lineupPending } from '@/data/fotmob';
+import { SkCard } from '@/components/PageSkeletons';
 
 // rotella piccola accanto al titolo mentre si aggiorna (tira giu' per aggiornare, concept C)
 const MiniSpin = () => (
@@ -424,6 +426,17 @@ export default function MatchLineupsPanel({ match, view, home, away, pre }) {
   }
   const title = pre ? (official ? 'Formazione ufficiale' : 'Formazione probabile') : 'Formazioni';
 
+  // formazioni in arrivo (11/12/2026): scheletro con la forma della scheda vera (campo + pillole squadra + allenatore), mai "non disponibili" mentre carica
+  if (!hasLineups(view) && lineupPending(match)) {
+    return (
+      <div className="flex flex-col gap-4 px-4 pb-6 pt-3">
+        <SkCard h={430} r={24} />
+        <div className="grid grid-cols-2 gap-2"><SkCard h={52} r={26}><span /></SkCard><SkCard h={52} r={26}><span /></SkCard></div>
+        <SkCard h={64} r={20}><span /></SkCard>
+        <SkCard h={150} r={24} />
+      </div>
+    );
+  }
   if (!hasLineups(view)) return <div className="px-6 py-14 text-center text-[15px] font-bold" style={{ color: 'var(--ink-3)' }}>Formazioni non ancora disponibili</div>;
   return (
     <div ref={wrapRef} className="relative">
