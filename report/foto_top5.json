@@ -1,7 +1,7 @@
 {
- "giocatori_top5_senza_foto_fotmob": 43,
+ "giocatori_top5_senza_foto_fotmob": 19,
  "trovate": {
-  "diretta": 30
+  "diretta": 6
  },
  "chiamate_api_football": 5,
  "senza_foto": [
@@ -19,5 +19,5 @@
   "Le Havre: bocar wade (2470057)",
   "Le Havre: louis moussier (1681402)"
  ],
- "nuove_totali": 30
+ "nuove_totali": 6
 }
