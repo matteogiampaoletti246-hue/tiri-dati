@@ -60,7 +60,7 @@ for mid, fm, iso, hn, an, d in fx:
     tag = f'{LG[fm]}: {hn}-{an} {d}'
     # FotMob
     note('fotmob', 'p', 0)
-    j = get(f'https://www.fotmob.com/api/data/matchDetails?matchId={mid}')
+    j = get(f'https://www.fotmob.com/api/data/matchDetails?matchId={mid}', h={'User-Agent': 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mobile/15E148) AppleWebKit/605.1.15 Mobile Safari/604.1', 'Accept': 'application/json,*/*', 'Accept-Language': 'it'})
     if isinstance(j, dict) and '_err' in j: note('fotmob', 'e', j['_err'])
     else:
         hits = [(p, v) for p, v in walk(j) if 'ref' in p.lower()]
