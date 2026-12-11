@@ -542,8 +542,16 @@ def main():
         try:
             old = json.load(open(OUT)).get("p", {})
             done = {i for fm in F for i in P[fm]["ids"]}
+            # chi non e' stato riletto tiene la voce precedente, ma NON se da giocatori.json risulta che ha giocato dopo la notizia (11/12/2026)
+            lastp = {}
+            for p in json.load(open("giocatori.json"))["players"]:
+                m = max([str(r[5]) for r in (p.get("h") or []) if len(r) > 5 and r[2] and r[5]] or [""])
+                if m:
+                    lastp[p.get("i")] = f"{m[:4]}-{m[4:6]}-{m[6:8]}"
             for i, v in old.items():
                 if i not in done and i not in fm_only and isinstance(v, dict) and v.get("k"):
+                    if v.get("k") in ("inj", "sus") and v.get("s") and lastp.get(i, "") > v["s"]:
+                        continue
                     fm_only[i] = v
         except Exception:
             pass
