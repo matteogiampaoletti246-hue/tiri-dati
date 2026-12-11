@@ -12,20 +12,25 @@ import LeagueBadge from '@/components/LeagueBadge';
 
 const dateOf = (iso) => new Date(`${iso}T12:00:00`).toLocaleDateString('it-IT', { day: 'numeric', month: 'short', year: '2-digit' });
 
-// Cartellino disegnato con il moltiplicatore (x2, x3...); a zero non compare niente.
-function Cards({ n, big = false }) {
+// Cartellini disegnati con il moltiplicatore (x2, x3...): giallo e rosso distinti; a zero non compare niente.
+function Card({ n, color, big }) {
   if (!n) return null;
   const w = big ? 15 : 11;
   return (
     <span className="inline-flex items-center">
-      <i style={{ display: 'inline-block', width: w, height: w * 1.4, borderRadius: big ? 3 : 2, background: 'var(--yellow-card)', boxShadow: '0 0 0 1px rgba(0,0,0,.2)' }} />
+      <i style={{ display: 'inline-block', width: w, height: w * 1.4, borderRadius: big ? 3 : 2, background: color, boxShadow: '0 0 0 1px rgba(0,0,0,.2)' }} />
       <b className="tnum" style={{ marginLeft: 3, fontSize: big ? 14 : 11, color: 'var(--ink)' }}>x{n}</b>
     </span>
   );
 }
+// y/r = gialli/rossi; senza dettaglio (dati vecchi) il totale resta giallo
+function Cards({ y, r, big = false }) {
+  return <span className="inline-flex items-center gap-1.5"><Card n={y} color="var(--yellow-card)" big={big} /><Card n={r} color="var(--red-card)" big={big} /></span>;
+}
 
 function Row({ m, comp }) {
-  const [date, fm, sk, mid, home, away, hg, ag, tot, c1, c2, hid, aid] = m;
+  const [date, fm, sk, mid, home, away, hg, ag, tot, c1, c2, hid, aid, yT, rT, y1, r1, y2, r2] = m;
+  const split = typeof yT === 'number';
   // colori e logo della competizione (stessa regola delle schede partita)
   const lg = leagueById(LID_BY_FM[Number(fm)]);
   const bg = lg ? tintGrad(matchTint(lg.id, lg), 0x38) : undefined;
@@ -42,9 +47,9 @@ function Row({ m, comp }) {
       {tot ? (
         <div className="mt-2.5 flex items-center justify-center gap-3.5">
           <WhistleIcon size={13} style={{ color: 'var(--ink-3)' }} />
-          {c1 ? <span className="inline-flex items-center gap-1"><span className="text-[9.5px]" style={{ color: 'var(--ink-3)' }}>1T</span><Cards n={c1} /></span> : null}
-          {c2 ? <span className="inline-flex items-center gap-1"><span className="text-[9.5px]" style={{ color: 'var(--ink-3)' }}>2T</span><Cards n={c2} /></span> : null}
-          <span className="inline-flex items-center gap-1"><span className="text-[9.5px]" style={{ color: 'var(--ink-3)' }}>Tot</span><Cards n={tot} big /></span>
+          {(split ? y1 || r1 : c1) ? <span className="inline-flex items-center gap-1"><span className="text-[9.5px]" style={{ color: 'var(--ink-3)' }}>1T</span><Cards y={split ? y1 : c1} r={split ? r1 : 0} /></span> : null}
+          {(split ? y2 || r2 : c2) ? <span className="inline-flex items-center gap-1"><span className="text-[9.5px]" style={{ color: 'var(--ink-3)' }}>2T</span><Cards y={split ? y2 : c2} r={split ? r2 : 0} /></span> : null}
+          <span className="inline-flex items-center gap-1"><span className="text-[9.5px]" style={{ color: 'var(--ink-3)' }}>Tot</span><Cards y={split ? yT : tot} r={split ? rT : 0} big /></span>
         </div>
       ) : null}
     </Link>

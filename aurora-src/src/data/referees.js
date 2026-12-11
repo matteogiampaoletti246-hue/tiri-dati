@@ -163,6 +163,14 @@ export function refGames(name) {
   lruSet(GAMES, k, p, 24);
   return p;
 }
+// Cartellini di una gara per le linee Over/Under (regola fissa 11/12/2026): giallo = 1, rosso (diretto o secondo giallo) = 2.
+// Riga di arbitri3: 8/9/10 = totale/1T/2T (conteggio semplice), 13/14 = gialli/rossi totali, 15/16 = gialli/rossi 1T, 17/18 = gialli/rossi 2T.
+// Se la riga non ha il dettaglio gialli/rossi (dati vecchi) si usa il conteggio semplice.
+export const wCards = (x, time) => {
+  const [y, r, c] = time === 't' ? [x[13], x[14], x[8]] : [x[15], x[16], x[9]];
+  return typeof y === 'number' ? y + 2 * (r || 0) : typeof c === 'number' ? c : null;
+};
+
 // Media della competizione (arbitri2) + gare vere dell'arbitro in tutte le competizioni delle ultime due stagioni (arbitri3)
 export async function refTwoSeasons(fm, name) {
   const [g, d] = await Promise.all([name ? refGames(name) : null, fm ? loadTwo(fm) : null]);

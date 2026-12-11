@@ -2,7 +2,8 @@
 Legge partite/<fm>/<stagione>.json.gz (arbitro, eventi, statistiche) e arch/<fm>/<stagione>.json (data, squadre, risultato)
 e scrive arbitri3/<nome-cognome>.json =
 {"n": gare, "y": cartellini a partita, "fo": falli a partita,
- "m": [[data, fm, stagione, id partita, casa, ospite, gol casa, gol ospite, cartellini totali, cartellini 1T, cartellini 2T], ...]} (piu' recenti prima).
+ "m": [[data, fm, stagione, id partita, casa, ospite, gol casa, gol ospite, cartellini totali, cartellini 1T, cartellini 2T, id casa, id ospite,
+ gialli tot, rossi tot, gialli 1T, rossi 1T, gialli 2T, rossi 2T], ...]} (piu' recenti prima). Rosso = rosso diretto o secondo giallo; nelle percentuali Over/Under un rosso vale 2 cartellini.
 Ultime due stagioni = le stagioni il cui anno d'inizio e' l'anno della stagione in corso o il precedente (qualunque competizione:
 2026-2027 e 2025-2026; i campionati ad anno solare 2026 e 2025). Stesso arbitro scritto in modi diversi = una persona sola (primo + ultimo nome).
 Cartellini di una partita = gialli + rossi + secondi gialli dagli eventi (tutti quelli mostrati dall'arbitro); 1T = fino al 45' (recupero compreso),
@@ -59,6 +60,28 @@ def cards_of(m):
     return None, None, None
 
 
+def cards_detail(m):
+    """(gialli tot, rossi tot, gialli 1T, rossi 1T, gialli 2T, rossi 2T). Rosso = rosso diretto o secondo giallo (YellowRed).
+    Dalle statistiche (senza eventi) solo i totali; None = dato non noto."""
+    ev = m.get("e")
+    if isinstance(ev, list):
+        c = [e for e in ev if isinstance(e, dict) and e.get("type") == "Card"]
+        if c:
+            v = [0, 0, 0, 0]  # y1, r1, y2, r2
+            for e in c:
+                red = e.get("card") in ("Red", "YellowRed")
+                half = 0 if (num(e.get("time")) or 0) <= 45 else 2
+                v[half + (1 if red else 0)] += 1
+            return v[0] + v[2], v[1] + v[3], v[0], v[1], v[2], v[3]
+    s = m.get("s") or {}
+    y, r = pair_sum(s.get("yellow_cards")), pair_sum(s.get("red_cards"))
+    if y is not None:
+        if y + (r or 0) == 0 and isinstance(ev, list):
+            return 0, 0, 0, 0, 0, 0
+        return int(y), int(r or 0), None, None, None, None
+    return (None,) * 6
+
+
 def main():
     seasons = {}
     start_years = []
@@ -96,10 +119,11 @@ def main():
                 if not k or not sc:
                     continue  # partita senza risultato: non ancora giocata
                 tot, c1, c2 = cards_of(m)
+                det = cards_detail(m)
                 fo = pair_sum((m.get("s") or {}).get("fouls"))
                 r = by.setdefault(k, {"names": {}, "m": []})
                 r["names"][name] = r["names"].get(name, 0) + 1
-                r["m"].append([str(fx[4])[:10], fm, sk, str(mid), teams.get(str(fx[2]), ""), teams.get(str(fx[3]), ""), int(sc.group(1)), int(sc.group(2)), tot, c1, c2, fo, str(fx[2]), str(fx[3])])
+                r["m"].append([str(fx[4])[:10], fm, sk, str(mid), teams.get(str(fx[2]), ""), teams.get(str(fx[3]), ""), int(sc.group(1)), int(sc.group(2)), tot, c1, c2, fo, str(fx[2]), str(fx[3])] + list(det))
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
     os.makedirs(OUT)
@@ -112,7 +136,7 @@ def main():
             "n": len(rows),
             "y": round(sum(cy) / len(cy), 3) if cy else None,
             "fo": round(sum(fo) / len(fo), 3) if fo else None,
-            "m": [x[:11] + x[12:14] for x in rows],
+            "m": [x[:11] + x[12:14] + x[14:20] for x in rows],
         }
         with open(os.path.join(OUT, k + ".json"), "w", encoding="utf-8", newline="\n") as f:
             json.dump(out, f, ensure_ascii=False, separators=(",", ":"))

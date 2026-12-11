@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import MiniSelect from '@/components/calc/MiniSelect';
+import { wCards } from '@/data/referees';
 
 // Colore per fascia (90 verde scuro, 75 verde chiaro, 60 giallo, 40 rosso chiaro, sotto rosso), sfumato in modo continuo tra una fascia e l'altra
 const STOPS = [[0, '--u-r1'], [40, '--u-r2'], [60, '--u-y'], [75, '--u-g2'], [90, '--u-g1']];
@@ -56,12 +57,12 @@ export default function UnderBar({ games }) {
   // si parte sempre da Under 2,5 sul 1T; poi si cambia a mano con le tendine
   const [time, setTime] = useState('1');
   const [line, setLine] = useState(2.5);
-  const idx = time === 't' ? 8 : 9;
-  const rows = (games || []).filter((x) => typeof x[idx] === 'number');
+  // un cartellino rosso vale 2 (con un rosso l'Under 1,5 e' gia' superato; rosso + giallo superano l'Under 2,5)
+  const rows = (games || []).map((x) => wCards(x, time)).filter((v) => typeof v === 'number');
   const changeTime = (v) => { setTime(v); setLine(v === 't' ? 3.5 : 2.5); };
   const lines = LINES[time];
   const ln = lines.includes(line) ? line : lines[Math.min(1, lines.length - 1)];
-  const under = rows.filter((x) => (side === 'u' ? x[idx] < ln : x[idx] > ln)).length;
+  const under = rows.filter((v) => (side === 'u' ? v < ln : v > ln)).length;
   const pct = rows.length ? Math.round((under / rows.length) * 100) : 0;
   const shown = useTween(pct);
   if (rows.length < 5) return null;
