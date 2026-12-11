@@ -7,7 +7,7 @@ Gira ogni 30 minuti (arbitri_web.yml). Per ogni partita dei prossimi giorni (gio
   e' quella della partita (+-1 giorno). Pagine di altri turni, o la stessa coppia in un'altra data, vengono scartate (mai nomi inventati).
 Scrive arbitri_web.json = {id partita FotMob: {n, src, u, d, at}} (letto da data/arbitriDesignati.js) e diag_arbitri_web.json (cosa e' stato provato).
 Una designazione ufficiale non viene mai sostituita da una di stampa; se la fonte cambia l'arbitro (sostituzione) vince il nome nuovo."""
-import base64, datetime, glob, html as H, io, json, os, re, sys, time, unicodedata, urllib.parse, urllib.request
+import base64, functools, datetime, glob, html as H, io, json, os, re, sys, time, unicodedata, urllib.parse, urllib.request
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 os.chdir(ROOT)
@@ -59,6 +59,7 @@ RANK = {'ufficiale': 3, 'espn': 2, 'stampa': 1}
 DIAG_D = {'at': NOW.isoformat(timespec='minutes'), 'comp': {}}
 
 
+@functools.lru_cache(maxsize=300000)
 def norm(s):
     s = unicodedata.normalize('NFKD', str(s or '').replace('ı', 'i').replace('ß', 'ss')).encode('ascii', 'ignore').decode().lower()
     return re.sub(r'[^a-z0-9]+', ' ', s).strip()
@@ -74,11 +75,12 @@ ALIAS = [(r'\bpsg\b', 'paris saint germain'), (r'\bman\b', 'manchester'), (r'\bu
          (r'\binternazionale\b', 'inter'), (r'\bmunchen\b', 'munich'), (r'\bkoln\b', 'cologne'), (r'\bmonchengladbach\b', 'gladbach')]
 
 
+@functools.lru_cache(maxsize=300000)
 def twords(s):
     s = norm(s)
     for a, b in ALIAS:
         s = re.sub(a, b, s)
-    return [w for w in s.split() if w and w not in STOP]
+    return tuple(w for w in s.split() if w and w not in STOP)
 
 
 def fetch(url, timeout=25, tag=None):
@@ -562,7 +564,7 @@ def main():
             if u in seen:
                 continue
             seen.add(u)
-            lines = to_lines(t)
+            lines = to_lines(t)[:6000]
             dg.setdefault('righe', {})[urllib.parse.urlparse(u).path[-50:]] = len(lines)
             others = [(f[2], f[3]) for f in fxs]
             for mid, _fm, h, a, day, dt in todo:
@@ -584,6 +586,10 @@ def main():
                 dg['trovate'] += 1
                 dg['scartate'].pop(f'{h}-{a}', None)
             todo = [f for f in todo if f[0] not in out or out[f[0]].get('pri') != 'ufficiale']
+        dg['secondi'] = round(time.time() - T0)
+        if changed:  # salvataggio subito dopo ogni campionato: se un giro e' lento, le designazioni gia' trovate non aspettano
+            out['_at'] = NOW.isoformat(timespec='minutes')
+            json.dump(out, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     if changed or not os.path.exists(OUT):
         out['_at'] = NOW.isoformat(timespec='minutes')
         json.dump(out, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)

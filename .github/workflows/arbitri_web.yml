@@ -37,8 +37,8 @@ jobs:
             git add arbitri_web.json
             if [ "$n" = "1" ] && [ "$DIAG" = "true" ]; then git add diag_arbitri_web.json; fi
             git diff --staged --quiet || git commit -m "Arbitri dal web"
+            git checkout -q -- diag_arbitri_web.json 2>/dev/null || true   # il file di diagnosi cambia a ogni giro: senza questo il pull --rebase si rifiuta e i risultati non venivano mai salvati
             for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep $((i*4)); done
-            git checkout -q -- diag_arbitri_web.json 2>/dev/null || true
             sleep 60
           done
       - name: Prossimo giro
