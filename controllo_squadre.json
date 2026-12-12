@@ -6476,7 +6476,7 @@
  "squadre_controllate": 1533,
  "rose": {
   "squadre": 3174,
-  "senza_rosa_prima": 2272,
+  "senza_rosa_prima": 2271,
   "senza_rosa_dopo": 344,
   "senza_rosa": [
    {
@@ -9245,8 +9245,8 @@
  "rose_per_ruolo": {
   "squadre": 3174,
   "prima": 2366,
-  "dopo": 638,
-  "giocate_dopo": 561,
+  "dopo": 639,
+  "giocate_dopo": 562,
   "elenco": [
    {
     "squadra": "1. BFK Frýdlant nad Ostravici",
@@ -16275,6 +16275,17 @@
    {
     "squadra": "Sloga Doboj",
     "id": "187928",
+    "giocatori": 10,
+    "competizioni": [
+     "Premier League 2026-2027"
+    ],
+    "motivo": [
+     "10 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 10"
+    ]
+   },
+   {
+    "squadra": "Turan Tovuz",
+    "id": "4674",
     "giocatori": 10,
     "competizioni": [
      "Premier League 2026-2027"
