@@ -657,9 +657,11 @@ function uefaTeam(t, fmT) {
 function shotMomentum(sh, hi, ai, fin, cur) {
   const pts = (sh || []).filter((x) => x && x[0] != null && Number.isFinite(+x[0]) && (Number(x[2]) === Number(hi) || Number(x[2]) === Number(ai)))
     .map((x) => ({ t: (+x[0]) + (+x[1] || 0) * 0.5, h: Number(x[2]) === Number(hi), w: Math.max(0.05, Number.isFinite(+x[13]) && x[13] != null ? +x[13] : 0.07) }));
-  if (pts.length < 3) return null;
+  // partita LIVE: il Momentum c'e' dal primo minuto (12/12/2026, regola fissa), anche con 0-2 tiri: pressione zero = linea al centro, si muove appena arriva il primo tiro.
+  // Finita: serve almeno 3 tiri con minuto, altrimenti la scheda si nasconde.
+  if (pts.length < 3 && (fin || cur == null)) return null;
   // live: la curva arriva solo al minuto giocato (`cur`, dal cronometro), poi si allunga man mano; finita: almeno fino al 90'
-  const last = Math.ceil(Math.max(...pts.map((q) => q.t)));
+  const last = pts.length ? Math.ceil(Math.max(...pts.map((q) => q.t))) : 0;
   const end = fin ? Math.max(90, last) : cur != null ? Math.max(cur, 1) : last + 1;
   const out = [];
   for (let m = 0; m <= end; m++) {
