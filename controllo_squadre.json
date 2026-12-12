@@ -6477,7 +6477,7 @@
  "rose": {
   "squadre": 3174,
   "senza_rosa_prima": 2271,
-  "senza_rosa_dopo": 344,
+  "senza_rosa_dopo": 343,
   "senza_rosa": [
    {
     "squadra": "1A",
@@ -8357,7 +8357,7 @@
     "competizioni": [
      "FIFA Intercontinental Cup 2026"
     ],
-    "motivo": "nessuna partita giocata nella stagione in corso"
+    "motivo": "partite giocate ma l'archivio non ha formazioni, minuti, classifiche giocatori ne' marcatori della squadra"
    },
    {
     "squadra": "Peronne CAFC",
@@ -9040,14 +9040,6 @@
     "motivo": "partite giocate ma l'archivio non ha formazioni, minuti, classifiche giocatori ne' marcatori della squadra"
    },
    {
-    "squadra": "Walton and Hersham",
-    "id": "6093",
-    "competizioni": [
-     "FA Trophy 2026-2027"
-    ],
-    "motivo": "partite giocate ma l'archivio non ha formazioni, minuti, classifiche giocatori ne' marcatori della squadra"
-   },
-   {
     "squadra": "Widzew Łódź II",
     "id": "1790645",
     "competizioni": [
@@ -9246,7 +9238,7 @@
   "squadre": 3174,
   "prima": 2366,
   "dopo": 639,
-  "giocate_dopo": 562,
+  "giocate_dopo": 563,
   "elenco": [
    {
     "squadra": "1. BFK Frýdlant nad Ostravici",
@@ -12100,7 +12092,7 @@
      "FIFA Intercontinental Cup 2026"
     ],
     "motivo": [
-     "0 giocatori: FotMob non ha la rosa e nessuna partita giocata nella stagione in corso"
+     "0 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 0"
     ]
    },
    {
@@ -17526,7 +17518,7 @@
  },
  "forma": {
   "squadre_senza_forma_prima": 1970,
-  "squadre_senza_forma_dopo": 89,
+  "squadre_senza_forma_dopo": 80,
   "motivo_dopo": "nessuna partita giocata nella stagione in corso: niente riquadro"
  }
 }
