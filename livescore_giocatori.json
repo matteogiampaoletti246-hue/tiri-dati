@@ -3,21 +3,9 @@
   "Prva Liga 2026-2027": {
    "partite_completate": 0,
    "giocatori": 0,
-   "da_fare": 1
-  },
-  "Premier League 2026-2027": {
-   "partite_completate": 2,
-   "giocatori": 22,
    "da_fare": 2
   }
  },
- "codici_it_visti": {
-  "4": 17,
-  "5": 17,
-  "36": 3,
-  "37": 1,
-  "43": 6,
-  "63": 2
- },
- "partite_completate_in_questo_giro": 3
+ "codici_it_visti": {},
+ "partite_completate_in_questo_giro": 2
 }
