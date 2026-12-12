@@ -1,7 +1,7 @@
 {
 "nota": "unioni di profili doppi (stesso giocatore con piu' id) e collegamenti PitchAPI -> FotMob",
-"doppi_uniti": 11,
-"collegati": 6486,
+"doppi_uniti": 7,
+"collegati": 6477,
 "unioni": [
 {
 "nome": "Filippo Pagnucco",
@@ -70967,17 +70967,6 @@
 "fm:1083082"
 ],
 "tenuto": "p_14i9TQ",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
-"tipo": "collegato"
-},
-{
-"nome": "Óscar González",
-"squadra": "Málaga",
-"id_uniti": [
-"p_1EUuOO",
-"fm:-2000375796"
-],
-"tenuto": "p_1EUuOO",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
