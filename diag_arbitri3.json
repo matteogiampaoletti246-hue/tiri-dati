@@ -1,0 +1,542 @@
+{
+ "_at": "2026-12-12T19:07",
+ "espn": [
+  {
+   "m": "PAR @ PSG",
+   "d": "2026-12-12T16:15Z",
+   "off": null,
+   "ref": [
+    [
+     "/pickcenter[0]/awayTeamOdds/team/$ref",
+     "http://sports.core.api.espn.pvt/v2/sports/soccer/leagues/fra.1/seasons/2026/team"
+    ],
+    [
+     "/pickcenter[0]/homeTeamOdds/team/$ref",
+     "http://sports.core.api.espn.pvt/v2/sports/soccer/leagues/fra.1/seasons/2026/team"
+    ],
+    [
+     "/odds[0]/awayTeamOdds/team/$ref",
+     "http://sports.core.api.espn.pvt/v2/sports/soccer/leagues/fra.1/seasons/2026/team"
+    ],
+    [
+     "/odds[0]/homeTeamOdds/team/$ref",
+     "http://sports.core.api.espn.pvt/v2/sports/soccer/leagues/fra.1/seasons/2026/team"
+    ]
+   ]
+  },
+  {
+   "m": "STR @ ANG",
+   "d": "2026-12-12T19:45Z",
+   "off": null,
+   "ref": [
+    [
+     "/odds[1]/bettingOdds/homeTeam/$ref",
+     "http://sports.core.api.espn.pvt/v2/sports/soccer/leagues/fra.1/seasons/2026/team"
+    ],
+    [
+     "/odds[1]/bettingOdds/awayTeam/$ref",
+     "http://sports.core.api.espn.pvt/v2/sports/soccer/leagues/fra.1/seasons/2026/team"
+    ],
+    [
+     "/rosters[0]/roster[0]/athlete/position/$ref",
+     "http://sports.core.api.espn.pvt/v2/sports/soccer/leagues/fra.1/positions/1?lang="
+    ],
+    [
+     "/rosters[0]/roster[1]/athlete/position/$ref",
+     "http://sports.core.api.espn.pvt/v2/sports/soccer/leagues/fra.1/positions/2?lang="
+    ]
+   ]
+  },
+  {
+   "m": "TRY @ BRE",
+   "d": "2026-12-12T19:45Z",
+   "off": null,
+   "ref": [
+    [
+     "/odds[1]/bettingOdds/homeTeam/$ref",
+     "http://sports.core.api.espn.pvt/v2/sports/soccer/leagues/fra.1/seasons/2026/team"
+    ],
+    [
+     "/odds[1]/bettingOdds/awayTeam/$ref",
+     "http://sports.core.api.espn.pvt/v2/sports/soccer/leagues/fra.1/seasons/2026/team"
+    ],
+    [
+     "/rosters[0]/roster[0]/athlete/position/$ref",
+     "http://sports.core.api.espn.pvt/v2/sports/soccer/leagues/fra.1/positions/1?lang="
+    ],
+    [
+     "/rosters[0]/roster[1]/athlete/position/$ref",
+     "http://sports.core.api.espn.pvt/v2/sports/soccer/leagues/fra.1/positions/2?lang="
+    ]
+   ]
+  },
+  {
+   "m": "MNS @ HAC",
+   "d": "2026-12-12T19:45Z",
+   "off": null,
+   "ref": [
+    [
+     "/odds[1]/bettingOdds/homeTeam/$ref",
+     "http://sports.core.api.espn.pvt/v2/sports/soccer/leagues/fra.1/seasons/2026/team"
+    ],
+    [
+     "/odds[1]/bettingOdds/awayTeam/$ref",
+     "http://sports.core.api.espn.pvt/v2/sports/soccer/leagues/fra.1/seasons/2026/team"
+    ],
+    [
+     "/rosters[0]/roster[0]/athlete/position/$ref",
+     "http://sports.core.api.espn.pvt/v2/sports/soccer/leagues/fra.1/positions/1?lang="
+    ],
+    [
+     "/rosters[0]/roster[1]/athlete/position/$ref",
+     "http://sports.core.api.espn.pvt/v2/sports/soccer/leagues/fra.1/positions/2?lang="
+    ]
+   ]
+  },
+  {
+   "m": "RCL @ NICE",
+   "d": "2026-12-12T19:45Z",
+   "off": null,
+   "ref": [
+    [
+     "/odds[1]/bettingOdds/homeTeam/$ref",
+     "http://sports.core.api.espn.pvt/v2/sports/soccer/leagues/fra.1/seasons/2026/team"
+    ],
+    [
+     "/odds[1]/bettingOdds/awayTeam/$ref",
+     "http://sports.core.api.espn.pvt/v2/sports/soccer/leagues/fra.1/seasons/2026/team"
+    ],
+    [
+     "/rosters[0]/roster[0]/athlete/position/$ref",
+     "http://sports.core.api.espn.pvt/v2/sports/soccer/leagues/fra.1/positions/1?lang="
+    ],
+    [
+     "/rosters[0]/roster[1]/athlete/position/$ref",
+     "http://sports.core.api.espn.pvt/v2/sports/soccer/leagues/fra.1/positions/19?lang"
+    ]
+   ]
+  },
+  {
+   "m": "LILL @ LOR",
+   "d": "2026-12-13T14:00Z",
+   "off": null,
+   "ref": [
+    [
+     "/odds[1]/bettingOdds/homeTeam/$ref",
+     "http://sports.core.api.espn.pvt/v2/sports/soccer/leagues/fra.1/seasons/2026/team"
+    ],
+    [
+     "/odds[1]/bettingOdds/awayTeam/$ref",
+     "http://sports.core.api.espn.pvt/v2/sports/soccer/leagues/fra.1/seasons/2026/team"
+    ],
+    [
+     "/header/competitions[0]/odds[0]/awayTeamOdds/team/$ref",
+     "http://sports.core.api.espn.pvt/v2/sports/soccer/leagues/fra.1/seasons/2026/team"
+    ],
+    [
+     "/header/competitions[0]/odds[0]/homeTeamOdds/team/$ref",
+     "http://sports.core.api.espn.pvt/v2/sports/soccer/leagues/fra.1/seasons/2026/team"
+    ]
+   ]
+  },
+  {
+   "m": "MON @ REN",
+   "d": "2026-12-13T16:15Z",
+   "off": null,
+   "ref": [
+    [
+     "/odds[1]/bettingOdds/homeTeam/$ref",
+     "http://sports.core.api.espn.pvt/v2/sports/soccer/leagues/fra.1/seasons/2026/team"
+    ],
+    [
+     "/odds[1]/bettingOdds/awayTeam/$ref",
+     "http://sports.core.api.espn.pvt/v2/sports/soccer/leagues/fra.1/seasons/2026/team"
+    ],
+    [
+     "/header/competitions[0]/odds[0]/awayTeamOdds/team/$ref",
+     "http://sports.core.api.espn.pvt/v2/sports/soccer/leagues/fra.1/seasons/2026/team"
+    ],
+    [
+     "/header/competitions[0]/odds[0]/homeTeamOdds/team/$ref",
+     "http://sports.core.api.espn.pvt/v2/sports/soccer/leagues/fra.1/seasons/2026/team"
+    ]
+   ]
+  },
+  {
+   "m": "OLM @ LYON",
+   "d": "2026-12-13T19:45Z",
+   "off": null,
+   "ref": [
+    [
+     "/odds[1]/bettingOdds/homeTeam/$ref",
+     "http://sports.core.api.espn.pvt/v2/sports/soccer/leagues/fra.1/seasons/2026/team"
+    ],
+    [
+     "/odds[1]/bettingOdds/awayTeam/$ref",
+     "http://sports.core.api.espn.pvt/v2/sports/soccer/leagues/fra.1/seasons/2026/team"
+    ],
+    [
+     "/header/competitions[0]/odds[0]/awayTeamOdds/team/$ref",
+     "http://sports.core.api.espn.pvt/v2/sports/soccer/leagues/fra.1/seasons/2026/team"
+    ],
+    [
+     "/header/competitions[0]/odds[0]/homeTeamOdds/team/$ref",
+     "http://sports.core.api.espn.pvt/v2/sports/soccer/leagues/fra.1/seasons/2026/team"
+    ]
+   ]
+  }
+ ],
+ "livescore": [
+  {
+   "m": "Paris Saint-Germain-Paris FC",
+   "eid": "1794765",
+   "campi": {
+    "scoreboard": [],
+    "info": [],
+    "details": [],
+    "lineups": []
+   }
+  },
+  {
+   "m": "Angers-Strasbourg",
+   "eid": "1794761",
+   "campi": {
+    "scoreboard": [],
+    "info": [],
+    "details": [],
+    "lineups": []
+   }
+  },
+  {
+   "m": "Brest-Troyes",
+   "eid": "1794762",
+   "campi": {
+    "scoreboard": [],
+    "info": [],
+    "details": [],
+    "lineups": []
+   }
+  },
+  {
+   "m": "Le Havre-Le Mans",
+   "eid": "1794753",
+   "campi": {
+    "scoreboard": [],
+    "info": [],
+    "details": [],
+    "lineups": []
+   }
+  },
+  {
+   "m": "Nice-Lens",
+   "eid": "1794764",
+   "campi": {
+    "scoreboard": [],
+    "info": [],
+    "details": [],
+    "lineups": []
+   }
+  },
+  {
+   "m": "AS Cotonou-Damissa",
+   "eid": "1898905",
+   "campi": {
+    "scoreboard": [],
+    "info": [],
+    "details": [],
+    "lineups": []
+   }
+  },
+  {
+   "m": "Ayema FC-Espoir de Savalou",
+   "eid": "1898904",
+   "campi": {
+    "scoreboard": [],
+    "info": [],
+    "details": [],
+    "lineups": []
+   }
+  },
+  {
+   "m": "Coton Sport-AS Sobemap",
+   "eid": "1898902",
+   "campi": {
+    "scoreboard": [],
+    "info": [],
+    "details": [],
+    "lineups": []
+   }
+  },
+  {
+   "m": "Loto FC-ASVO",
+   "eid": "1898903",
+   "campi": {
+    "scoreboard": [],
+    "info": [],
+    "details": [],
+    "lineups": []
+   }
+  },
+  {
+   "m": "Pantheres de Djougou-US Krake",
+   "eid": "1898906",
+   "campi": {
+    "scoreboard": [],
+    "info": [],
+    "details": [],
+    "lineups": []
+   }
+  },
+  {
+   "m": "AS Faso/Yennenga-Rail Club Kadiogo",
+   "eid": "1915215",
+   "campi": {
+    "scoreboard": [],
+    "info": [],
+    "details": [],
+    "lineups": []
+   }
+  },
+  {
+   "m": "Majestic FC-Salitas",
+   "eid": "1915214",
+   "campi": {
+    "scoreboard": [],
+    "info": [],
+    "details": [],
+    "lineups": []
+   }
+  },
+  {
+   "m": "US Comoe-AS Maya",
+   "eid": "1915213",
+   "campi": {
+    "scoreboard": [],
+    "info": [],
+    "details": [],
+    "lineups": []
+   }
+  },
+  {
+   "m": "US Forces Armees-FocuSport",
+   "eid": "1915224",
+   "campi": {
+    "scoreboard": [],
+    "info": [],
+    "details": [],
+    "lineups": []
+   }
+  },
+  {
+   "m": "Vitesse FC-Rahimo FC",
+   "eid": "1915216",
+   "campi": {
+    "scoreboard": [],
+    "info": [],
+    "details": [],
+    "lineups": []
+   }
+  },
+  {
+   "m": "Lorient-Lille",
+   "eid": "1794763",
+   "campi": {
+    "scoreboard": [],
+    "info": [],
+    "details": [],
+    "lineups": []
+   }
+  },
+  {
+   "m": "Rennes-AS Monaco",
+   "eid": "1794766",
+   "campi": {
+    "scoreboard": [],
+    "info": [],
+    "details": [],
+    "lineups": []
+   }
+  },
+  {
+   "m": "Lyon-Marseille",
+   "eid": "1794748",
+   "campi": {
+    "scoreboard": [],
+    "info": [],
+    "details": [],
+    "lineups": []
+   }
+  },
+  {
+   "m": "ASPAC-Buffles du Borgou",
+   "eid": "1898922",
+   "campi": {
+    "scoreboard": [],
+    "info": [],
+    "details": [],
+    "lineups": []
+   }
+  },
+  {
+   "m": "Djeffa-Dragons FC",
+   "eid": "1898919",
+   "campi": {
+    "scoreboard": [],
+    "info": [],
+    "details": [],
+    "lineups": []
+   }
+  },
+  {
+   "m": "Dynamo d'Abomey-Bani Ganse",
+   "eid": "1898920",
+   "campi": {
+    "scoreboard": [],
+    "info": [],
+    "details": [],
+    "lineups": []
+   }
+  },
+  {
+   "m": "Hodio-Cavaliers",
+   "eid": "1898921",
+   "campi": {
+    "scoreboard": [],
+    "info": [],
+    "details": [],
+    "lineups": []
+   }
+  },
+  {
+   "m": "ASF Bobo-Dioulasso-Sporting Cascades",
+   "eid": "1915212",
+   "campi": {
+    "scoreboard": [],
+    "info": [],
+    "details": [],
+    "lineups": []
+   }
+  },
+  {
+   "m": "Real du Faso-AS Douanes Ouagadougou",
+   "eid": "1915217",
+   "campi": {
+    "scoreboard": [],
+    "info": [],
+    "details": [],
+    "lineups": []
+   }
+  }
+ ],
+ "onefootball": {
+  "fixtures_kb": 364,
+  "links": [
+   "2732315",
+   "2732316",
+   "2732317",
+   "2732318",
+   "2732319",
+   "2732320",
+   "2732321",
+   "2732322",
+   "2732323",
+   "2732324"
+  ],
+  "esempi": [
+   {
+    "id": "2732315",
+    "titolo": null,
+    "ref": [],
+    "kb": 459,
+    "ha_referee": false
+   },
+   {
+    "id": "2732316",
+    "titolo": null,
+    "ref": [],
+    "kb": 421,
+    "ha_referee": false
+   },
+   {
+    "id": "2732317",
+    "titolo": null,
+    "ref": [],
+    "kb": 422,
+    "ha_referee": false
+   },
+   {
+    "id": "2732318",
+    "titolo": null,
+    "ref": [],
+    "kb": 456,
+    "ha_referee": false
+   },
+   {
+    "id": "2732319",
+    "titolo": null,
+    "ref": [],
+    "kb": 459,
+    "ha_referee": false
+   },
+   {
+    "id": "2732320",
+    "titolo": null,
+    "ref": [],
+    "kb": 435,
+    "ha_referee": false
+   },
+   {
+    "id": "2732321",
+    "titolo": null,
+    "ref": [],
+    "kb": 444,
+    "ha_referee": false
+   },
+   {
+    "id": "2732322",
+    "titolo": null,
+    "ref": [],
+    "kb": 421,
+    "ha_referee": false
+   },
+   {
+    "id": "2732323",
+    "titolo": null,
+    "ref": [],
+    "kb": 459,
+    "ha_referee": false
+   },
+   {
+    "id": "2732324",
+    "titolo": null,
+    "ref": [],
+    "kb": 458,
+    "ha_referee": false
+   },
+   {
+    "id": "2732325",
+    "titolo": null,
+    "ref": [],
+    "kb": 460,
+    "ha_referee": false
+   },
+   {
+    "id": "2732326",
+    "titolo": null,
+    "ref": [],
+    "kb": 453,
+    "ha_referee": false
+   }
+  ]
+ },
+ "diretta": {
+  "kb": 516,
+  "ids": [
+   "nTkhU9b4",
+   "Uk44Jhpn",
+   "OYUajfGa",
+   "h8BP6F0t",
+   "tCGm1BUH"
+  ]
+ }
+}
