@@ -20,7 +20,7 @@
   ]
  ],
  "doppi_uniti": 6,
- "giocatori_con_partite_aggiunte": 151,
+ "giocatori_con_partite_aggiunte": 32,
  "competizioni_partite_aggiunte": [
   [
    "EFL Cup",
@@ -423,9 +423,9 @@
    1
   ]
  ],
- "hit_rate_con_stagione_passata": 7300,
- "hit_rate_sotto_5": 8900,
- "hit_rate_0_partite": 3612,
+ "hit_rate_con_stagione_passata": 7303,
+ "hit_rate_sotto_5": 8920,
+ "hit_rate_0_partite": 3616,
  "stagione_passata_non_scaricata": [],
  "kv_terze_parti": true,
  "trasferiti": 96,
