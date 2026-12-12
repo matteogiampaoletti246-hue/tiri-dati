@@ -1,0 +1,139 @@
+catalogo LiveScore: 641 campionati in 102 paesi
+crawl: 641 campionati LiveScore, 2186 stemmi
+NO Albania/Kategoria Superiore
+NO Algeria/Ligue 1
+OK argentina/primera-division-2024: 10 squadre, 358 giocatori
+NO Argentina/Primera B Nacional
+OK argentina/primera-division-2023: 15 squadre, 558 giocatori
+NO Armenia/Premier League
+OK australia/a-league: 10 squadre, 328 giocatori
+OK austria/bundesliga-23-24: 12 squadre, 349 giocatori
+OK azerbaijan/premier-league: 10 squadre, 289 giocatori
+NO Belarus/Premier League
+OK belgium/belgian-pro-league: 15 squadre, 501 giocatori
+OK belgium/challenger-pro-league: 11 squadre, 346 giocatori
+NO Bolivia/Primera Division
+NO Bosnia-Herzegovina/Premier League
+OK brazil/serie-a: 20 squadre, 832 giocatori
+OK brazil/serie-b: 14 squadre, 557 giocatori
+OK bulgaria/parva-liga: 14 squadre, 403 giocatori
+KV HTTP 429 b'{\n  "result": null,\n  "success": false,\n  "errors": [\n    {\n      "code": 10048,\n      "message": "your account has reached the free usage limit for this operation for today"\n    }\n  ],\n  "messages": []\n}\n'
+KV HTTP 429 b'{\n  "result": null,\n  "success": false,\n  "errors": [\n    {\n      "code": 10048,\n      "message": "your account has reached the free usage limit for this operation for today"\n    }\n  ],\n  "messages": []\n}\n'
+KV HTTP 429 b'{\n  "result": null,\n  "success": false,\n  "errors": [\n    {\n      "code": 10048,\n      "message": "your account has reached the free usage limit for this operation for today"\n    }\n  ],\n  "messages": []\n}\n'
+NO Canada/Premier League
+OK chile/primera-division: 10 squadre, 358 giocatori
+OK china/super-league: 15 squadre, 587 giocatori
+OK colombia/primera-a-clausura-2023: 11 squadre, 383 giocatori
+OK italy/serie-a: 12 squadre, 378 giocatori
+OK italy/serie-b: 20 squadre, 658 giocatori
+OK italy/serie-a-2025-2026: 15 squadre, 466 giocatori
+OK italy/serie-c: 50 squadre, 1833 giocatori
+OK italy/serie-a-2020-2021: 14 squadre, 431 giocatori
+OK england/premier-league: 18 squadre, 482 giocatori
+OK england/championship: 22 squadre, 646 giocatori
+KV HTTP 429 b'{\n  "result": null,\n  "success": false,\n  "errors": [\n    {\n      "code": 10048,\n      "message": "your account has reached the free usage limit for this operation for today"\n    }\n  ],\n  "messages": []\n}\n'
+KV HTTP 429 b'{\n  "result": null,\n  "success": false,\n  "errors": [\n    {\n      "code": 10048,\n      "message": "your account has reached the free usage limit for this operation for today"\n    }\n  ],\n  "messages": []\n}\n'
+KV HTTP 429 b'{\n  "result": null,\n  "success": false,\n  "errors": [\n    {\n      "code": 10048,\n      "message": "your account has reached the free usage limit for this operation for today"\n    }\n  ],\n  "messages": []\n}\n'
+OK england/league-1: 23 squadre, 703 giocatori
+OK england/league-2: 24 squadre, 739 giocatori
+OK england/national-league: 12 squadre, 364 giocatori
+OK spain/laliga: 12 squadre, 316 giocatori
+OK spain/laliga-2: 15 squadre, 492 giocatori
+OK spain/copa-del-rey: 19 squadre, 543 giocatori
+OK spain/laliga-2021-2022: 16 squadre, 434 giocatori
+OK germany/bundesliga: 16 squadre, 483 giocatori
+OK germany/2-bundesliga: 13 squadre, 406 giocatori
+OK germany/3-liga: 19 squadre, 637 giocatori
+KV HTTP 429 b'{\n  "result": null,\n  "success": false,\n  "errors": [\n    {\n      "code": 10048,\n      "message": "your account has reached the free usage limit for this operation for today"\n    }\n  ],\n  "messages": []\n}\n'
+KV HTTP 429 b'{\n  "result": null,\n  "success": false,\n  "errors": [\n    {\n      "code": 10048,\n      "message": "your account has reached the free usage limit for this operation for today"\n    }\n  ],\n  "messages": []\n}\n'
+KV HTTP 429 b'{\n  "result": null,\n  "success": false,\n  "errors": [\n    {\n      "code": 10048,\n      "message": "your account has reached the free usage limit for this operation for today"\n    }\n  ],\n  "messages": []\n}\n'
+OK germany/2-bundesliga-23-24: 18 squadre, 563 giocatori
+OK france/ligue-1: 15 squadre, 439 giocatori
+OK france/ligue-2: 17 squadre, 505 giocatori
+OK portugal/primeira-liga: 10 squadre, 314 giocatori
+OK portugal/segunda-liga: 13 squadre, 382 giocatori
+OK portugal/portugal-cup: 20 squadre, 639 giocatori
+OK netherlands/eredivisie: 12 squadre, 372 giocatori
+OK netherlands/eerste-divisie: 20 squadre, 826 giocatori
+OK netherlands/eredivisie-2020-2021: 18 squadre, 599 giocatori
+OK turkiye/super-lig: 16 squadre, 491 giocatori
+KV HTTP 429 b'{\n  "result": null,\n  "success": false,\n  "errors": [\n    {\n      "code": 10048,\n      "message": "your account has reached the free usage limit for this operation for today"\n    }\n  ],\n  "messages": []\n}\n'
+KV HTTP 429 b'{\n  "result": null,\n  "success": false,\n  "errors": [\n    {\n      "code": 10048,\n      "message": "your account has reached the free usage limit for this operation for today"\n    }\n  ],\n  "messages": []\n}\n'
+KV HTTP 429 b'{\n  "result": null,\n  "success": false,\n  "errors": [\n    {\n      "code": 10048,\n      "message": "your account has reached the free usage limit for this operation for today"\n    }\n  ],\n  "messages": []\n}\n'
+OK turkiye/1st-lig: 16 squadre, 690 giocatori
+OK scotland/premiership: 11 squadre, 326 giocatori
+OK scotland/scottish-cup: 45 squadre, 1144 giocatori
+OK scotland/league-1: 9 squadre, 269 giocatori
+OK usa/major-league-soccer: 19 squadre, 590 giocatori
+OK usa/usl-cup: 24 squadre, 736 giocatori
+NO Mexico/Liga MX
+NO Mexico/Liga de Expansión MX
+NO Colombia/Primera B
+OK uruguay/primera-division-clausura: 10 squadre, 387 giocatori
+OK switzerland/super-league: 10 squadre, 322 giocatori
+OK switzerland/challenge-league-2023-2024: 10 squadre, 366 giocatori
+OK switzerland/super-league-2022-2023: 10 squadre, 322 giocatori
+KV HTTP 429 b'{\n  "result": null,\n  "success": false,\n  "errors": [\n    {\n      "code": 10048,\n      "message": "your account has reached the free usage limit for this operation for today"\n    }\n  ],\n  "messages": []\n}\n'
+KV HTTP 429 b'{\n  "result": null,\n  "success": false,\n  "errors": [\n    {\n      "code": 10048,\n      "message": "your account has reached the free usage limit for this operation for today"\n    }\n  ],\n  "messages": []\n}\n'
+KV HTTP 429 b'{\n  "result": null,\n  "success": false,\n  "errors": [\n    {\n      "code": 10048,\n      "message": "your account has reached the free usage limit for this operation for today"\n    }\n  ],\n  "messages": []\n}\n'
+OK greece/super-league-26-27: 13 squadre, 431 giocatori
+NO Russia/Premier League
+OK ukraine/premier-league: 12 squadre, 399 giocatori
+OK denmark/superliga: 12 squadre, 328 giocatori
+OK denmark/1-division: 12 squadre, 328 giocatori
+OK sweden/allsvenskan-2023: 16 squadre, 437 giocatori
+NO Sweden/Superettan
+OK norway/eliteserien: 16 squadre, 441 giocatori
+OK poland/ekstraklasa: 13 squadre, 401 giocatori
+OK poland/i-liga: 13 squadre, 472 giocatori
+OK czech-republic/1st-league: 14 squadre, 469 giocatori
+NO Czechia/FNL
+NO Croatia/HNL
+NO Croatia/Croatian Cup
+OK serbia/super-liga: 14 squadre, 471 giocatori
+KV HTTP 429 b'{\n  "result": null,\n  "success": false,\n  "errors": [\n    {\n      "code": 10048,\n      "message": "your account has reached the free usage limit for this operation for today"\n    }\n  ],\n  "messages": []\n}\n'
+KV HTTP 429 b'{\n  "result": null,\n  "success": false,\n  "errors": [\n    {\n      "code": 10048,\n      "message": "your account has reached the free usage limit for this operation for today"\n    }\n  ],\n  "messages": []\n}\n'
+KV HTTP 429 b'{\n  "result": null,\n  "success": false,\n  "errors": [\n    {\n      "code": 10048,\n      "message": "your account has reached the free usage limit for this operation for today"\n    }\n  ],\n  "messages": []\n}\n'
+OK romania/liga-1: 12 squadre, 421 giocatori
+NO Costa Rica/Primera Division
+OK cyprus/1-division: 12 squadre, 454 giocatori
+NO Ecuador/Serie A
+OK egypt/premier-league: 13 squadre, 458 giocatori
+NO El Salvador/Primera Division
+NO Estonia/Regular Season
+NO Faroe Islands/Premier League
+OK finland/veikkausliiga-2023: 13 squadre, 409 giocatori
+NO Georgia/Erovnuli Liga
+OK hungary/nb-i: 11 squadre, 382 giocatori
+NO Iceland/Besta deildin
+OK ireland/league-of-ireland-premier-division: 10 squadre, 334 giocatori
+NO Israel/Ligat ha'Al
+OK japan/j-league: 20 squadre, 717 giocatori
+NO Kazakhstan/Premier League
+NO Latvia/Virsliga
+OK lithuania/a-lyga-2023: 10 squadre, 350 giocatori
+NO Luxembourg/National Division
+NO North Macedonia/Prva Liga
+NO Moldova/National Division
+NO Montenegro/1. CFL
+OK northern-ireland/premiership: 12 squadre, 451 giocatori
+NO Panama/LPF
+NO Paraguay/Division Profesional
+NO Peru/Liga 1
+OK saudi-arabia/saudi-professional-league: 9 squadre, 302 giocatori
+KV HTTP 429 b'{\n  "result": null,\n  "success": false,\n  "errors": [\n    {\n      "code": 10048,\n      "message": "your account has reached the free usage limit for this operation for today"\n    }\n  ],\n  "messages": []\n}\n'
+KV HTTP 429 b'{\n  "result": null,\n  "success": false,\n  "errors": [\n    {\n      "code": 10048,\n      "message": "your account has reached the free usage limit for this operation for today"\n    }\n  ],\n  "messages": []\n}\n'
+KV HTTP 429 b'{\n  "result": null,\n  "success": false,\n  "errors": [\n    {\n      "code": 10048,\n      "message": "your account has reached the free usage limit for this operation for today"\n    }\n  ],\n  "messages": []\n}\n'
+OK slovakia/super-liga: 12 squadre, 414 giocatori
+OK slovenia/prva-liga: 10 squadre, 384 giocatori
+OK republic-of-korea/k-league-1-2023: 12 squadre, 474 giocatori
+NO Venezuela/Primera Division
+OK wales/cymru-premier: 14 squadre, 390 giocatori
+KV HTTP 429 b'{\n  "result": null,\n  "success": false,\n  "errors": [\n    {\n      "code": 10048,\n      "message": "your account has reached the free usage limit for this operation for today"\n    }\n  ],\n  "messages": []\n}\n'
+KV HTTP 429 b'{\n  "result": null,\n  "success": false,\n  "errors": [\n    {\n      "code": 10048,\n      "message": "your account has reached the free usage limit for this operation for today"\n    }\n  ],\n  "messages": []\n}\n'
+KV HTTP 429 b'{\n  "result": null,\n  "success": false,\n  "errors": [\n    {\n      "code": 10048,\n      "message": "your account has reached the free usage limit for this operation for today"\n    }\n  ],\n  "messages": []\n}\n'
+KV HTTP 429 b'{\n  "result": null,\n  "success": false,\n  "errors": [\n    {\n      "code": 10048,\n      "message": "your account has reached the free usage limit for this operation for today"\n    }\n  ],\n  "messages": []\n}\n'
+KV HTTP 429 b'{\n  "result": null,\n  "success": false,\n  "errors": [\n    {\n      "code": 10048,\n      "message": "your account has reached the free usage limit for this operation for today"\n    }\n  ],\n  "messages": []\n}\n'
+KV HTTP 429 b'{\n  "result": null,\n  "success": false,\n  "errors": [\n    {\n      "code": 10048,\n      "message": "your account has reached the free usage limit for this operation for today"\n    }\n  ],\n  "messages": []\n}\n'
+mappa: 123 campionati, 1682 squadre
+totale OK 74 NO 34
