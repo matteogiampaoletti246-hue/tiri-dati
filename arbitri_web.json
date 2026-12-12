@@ -1,211 +1,283 @@
 {
-"5868164": {
-"n": "Jesús Téllez",
-"src": "Sito ufficiale",
-"pri": "ufficiale",
-"u": "https://rfef.es/sites/default/files/designaciones_1a_division_masculina_-_temp_2026-27_-_jornada_16_viernes_0.pdf?cb=14caf99e",
-"d": "2026-12-11",
-"at": "2026-12-10T14:05+00:00"
-},
-"5881254": {
-"n": "Richard Hempel",
-"src": "Sito ufficiale",
-"pri": "ufficiale",
-"u": "https://www.bundesliga.com/de/bundesliga/info/schiedsrichteransetzungen",
-"d": "2026-12-11",
-"at": "2026-12-10T14:12+00:00"
-},
-"5881252": {
-"n": "Bastian Dankert",
-"src": "Sito ufficiale",
-"pri": "ufficiale",
-"u": "https://www.bundesliga.com/de/bundesliga/info/schiedsrichteransetzungen",
-"d": "2026-12-12",
-"at": "2026-12-10T14:12+00:00"
-},
-"5881253": {
-"n": "Robert Hartmann",
-"src": "Sito ufficiale",
-"pri": "ufficiale",
-"u": "https://www.bundesliga.com/de/bundesliga/info/schiedsrichteransetzungen",
-"d": "2026-12-12",
-"at": "2026-12-10T14:12+00:00"
-},
-"5881257": {
-"n": "Florian Badstübner",
-"src": "Sito ufficiale",
-"pri": "ufficiale",
-"u": "https://www.bundesliga.com/de/bundesliga/info/schiedsrichteransetzungen",
-"d": "2026-12-12",
-"at": "2026-12-10T14:12+00:00"
-},
-"5881258": {
-"n": "Dr. Matthias Jöllenbeck",
-"src": "Sito ufficiale",
-"pri": "ufficiale",
-"u": "https://www.bundesliga.com/de/bundesliga/info/schiedsrichteransetzungen",
-"d": "2026-12-12",
-"at": "2026-12-10T14:12+00:00"
-},
-"5881256": {
-"n": "Sascha Stegemann",
-"src": "Sito ufficiale",
-"pri": "ufficiale",
-"u": "https://www.bundesliga.com/de/bundesliga/info/schiedsrichteransetzungen",
-"d": "2026-12-13",
-"at": "2026-12-10T14:12+00:00"
-},
-"5881255": {
-"n": "Felix Zwayer",
-"src": "Sito ufficiale",
-"pri": "ufficiale",
-"u": "https://www.bundesliga.com/de/bundesliga/info/schiedsrichteransetzungen",
-"d": "2026-12-13",
-"at": "2026-12-10T14:12+00:00"
-},
-"5881259": {
-"n": "Sören Storks",
-"src": "Sito ufficiale",
-"pri": "ufficiale",
-"u": "https://www.bundesliga.com/de/bundesliga/info/schiedsrichteransetzungen",
-"d": "2026-12-13",
-"at": "2026-12-10T14:12+00:00"
-},
-"5749789": {
-"n": "Ultime Designazioni",
-"src": "Stampa",
-"pri": "stampa",
-"u": "https://www.arbitri.com/index.php",
-"d": "2026-12-11",
-"at": "2026-12-11T21:47+00:00"
-},
-"5749781": {
-"n": "Ermanno Feliciani",
-"src": "Stampa",
-"pri": "stampa",
-"u": "https://www.fantacalcio.it/news/calcio-italia/10_12_2026/serie-a-le-designazioni-arbitrali-della-15-giornata-501851",
-"d": "2026-12-12",
-"at": "2026-12-12T16:16+00:00"
-},
-"5749786": {
-"n": "Maurizio Mariani",
-"src": "Stampa",
-"pri": "stampa",
-"u": "https://www.fantacalcio.it/news/calcio-italia/10_12_2026/serie-a-le-designazioni-arbitrali-della-15-giornata-501851",
-"d": "2026-12-12",
-"at": "2026-12-12T16:29+00:00"
-},
-"5749782": {
-"n": "Marco Guida",
-"src": "Stampa",
-"pri": "stampa",
-"u": "https://www.fantacalcio.it/news/calcio-italia/10_12_2026/serie-a-le-designazioni-arbitrali-della-15-giornata-501851",
-"d": "2026-12-12",
-"at": "2026-12-12T16:29+00:00"
-},
-"5749785": {
-"n": "Fabio Maresca",
-"src": "Stampa",
-"pri": "stampa",
-"u": "https://sport.sky.it/calcio/serie-a/2026/12/10/arbitri-serie-a-designazioni-giornata-15",
-"d": "2026-12-13",
-"at": "2026-12-11T21:47+00:00"
-},
-"5749783": {
-"n": "Luca Zufferli",
-"src": "Stampa",
-"pri": "stampa",
-"u": "https://www.fantacalcio.it/news/calcio-italia/10_12_2026/serie-a-le-designazioni-arbitrali-della-15-giornata-501851",
-"d": "2026-12-13",
-"at": "2026-12-12T16:29+00:00"
-},
-"5749788": {
-"n": "Davide Massa",
-"src": "Stampa",
-"pri": "stampa",
-"u": "https://www.fantacalcio.it/news/calcio-italia/10_12_2026/serie-a-le-designazioni-arbitrali-della-15-giornata-501851",
-"d": "2026-12-13",
-"at": "2026-12-12T16:29+00:00"
-},
-"5749787": {
-"n": "Cerca",
-"src": "Stampa",
-"pri": "stampa",
-"u": "https://www.ilmattino.it/sport/calcio/serie_a_designazioni_arbitrali_15_giornata_napoli_milan_marcenaro-9942990.html",
-"d": "2026-12-13",
-"at": "2026-12-12T16:29+00:00"
-},
-"5749780": {
-"n": "Luca Pairetto",
-"src": "Stampa",
-"pri": "stampa",
-"u": "https://www.fantacalcio.it/news/calcio-italia/10_12_2026/serie-a-le-designazioni-arbitrali-della-15-giornata-501851",
-"d": "2026-12-14",
-"at": "2026-12-12T16:29+00:00"
-},
-"5749784": {
-"n": "Matteo Marchetti",
-"src": "Stampa",
-"pri": "stampa",
-"u": "https://www.fantacalcio.it/news/calcio-italia/10_12_2026/serie-a-le-designazioni-arbitrali-della-15-giornata-501851",
-"d": "2026-12-14",
-"at": "2026-12-12T16:29+00:00"
-},
-"5868169": {
-"n": "Gregorio Bernabé",
-"src": "Sito ufficiale",
-"pri": "ufficiale",
-"u": "https://rfef.es/sites/default/files/designaciones_1a_division_masculina_-_temp_2026-27_-_jornada_16_domingo.pdf?cb=bdf59f70",
-"d": "2026-12-13",
-"at": "2026-12-12T12:39+00:00"
-},
-"5868166": {
-"n": "Pedro Jesús Pérez",
-"src": "Sito ufficiale",
-"pri": "ufficiale",
-"u": "https://rfef.es/sites/default/files/designaciones_1a_division_masculina_-_temp_2026-27_-_jornada_16_sabado_0.pdf?cb=b1f987a3",
-"d": "2026-12-12",
-"at": "2026-12-12T08:53+00:00"
-},
-"5868170": {
-"n": "Félix Sánchez",
-"src": "Sito ufficiale",
-"pri": "ufficiale",
-"u": "https://rfef.es/sites/default/files/designaciones_1a_division_masculina_-_temp_2026-27_-_jornada_16_sabado_0.pdf?cb=b1f987a3",
-"d": "2026-12-12",
-"at": "2026-12-12T08:53+00:00"
-},
-"5868167": {
-"n": "Julio Amoedo",
-"src": "Sito ufficiale",
-"pri": "ufficiale",
-"u": "https://rfef.es/sites/default/files/designaciones_1a_division_masculina_-_temp_2026-27_-_jornada_16_sabado_0.pdf?cb=b1f987a3",
-"d": "2026-12-12",
-"at": "2026-12-12T08:53+00:00"
-},
-"5868162": {
-"n": "Gregorio Bernabé",
-"src": "Sito ufficiale",
-"pri": "ufficiale",
-"u": "https://rfef.es/sites/default/files/designaciones_1a_division_masculina_-_temp_2026-27_-_jornada_16_sabado_0.pdf?cb=b1f987a3",
-"d": "2026-12-12",
-"at": "2026-12-12T08:53+00:00"
-},
-"5868161": {
-"n": "Jesús Téllez",
-"src": "Sito ufficiale",
-"pri": "ufficiale",
-"u": "https://rfef.es/sites/default/files/designaciones_1a_division_masculina_-_temp_2026-27_-_jornada_16_domingo.pdf?cb=bdf59f70",
-"d": "2026-12-13",
-"at": "2026-12-12T12:39+00:00"
-},
-"5868168": {
-"n": "Rubén Eiriz",
-"src": "Sito ufficiale",
-"pri": "ufficiale",
-"u": "https://rfef.es/sites/default/files/designaciones_1a_division_masculina_-_temp_2026-27_-_jornada_16_domingo.pdf?cb=bdf59f70",
-"d": "2026-12-13",
-"at": "2026-12-12T12:39+00:00"
-},
-"_at": "2026-12-12T16:29+00:00"
+ "5868164": {
+  "n": "Jesús Téllez",
+  "src": "Sito ufficiale",
+  "pri": "ufficiale",
+  "u": "https://rfef.es/sites/default/files/designaciones_1a_division_masculina_-_temp_2026-27_-_jornada_16_viernes_0.pdf?cb=14caf99e",
+  "d": "2026-12-11",
+  "at": "2026-12-10T14:05+00:00"
+ },
+ "5881254": {
+  "n": "Richard Hempel",
+  "src": "Sito ufficiale",
+  "pri": "ufficiale",
+  "u": "https://www.bundesliga.com/de/bundesliga/info/schiedsrichteransetzungen",
+  "d": "2026-12-11",
+  "at": "2026-12-10T14:12+00:00"
+ },
+ "5881252": {
+  "n": "Bastian Dankert",
+  "src": "Sito ufficiale",
+  "pri": "ufficiale",
+  "u": "https://www.bundesliga.com/de/bundesliga/info/schiedsrichteransetzungen",
+  "d": "2026-12-12",
+  "at": "2026-12-10T14:12+00:00"
+ },
+ "5881253": {
+  "n": "Robert Hartmann",
+  "src": "Sito ufficiale",
+  "pri": "ufficiale",
+  "u": "https://www.bundesliga.com/de/bundesliga/info/schiedsrichteransetzungen",
+  "d": "2026-12-12",
+  "at": "2026-12-10T14:12+00:00"
+ },
+ "5881257": {
+  "n": "Florian Badstübner",
+  "src": "Sito ufficiale",
+  "pri": "ufficiale",
+  "u": "https://www.bundesliga.com/de/bundesliga/info/schiedsrichteransetzungen",
+  "d": "2026-12-12",
+  "at": "2026-12-10T14:12+00:00"
+ },
+ "5881258": {
+  "n": "Dr. Matthias Jöllenbeck",
+  "src": "Sito ufficiale",
+  "pri": "ufficiale",
+  "u": "https://www.bundesliga.com/de/bundesliga/info/schiedsrichteransetzungen",
+  "d": "2026-12-12",
+  "at": "2026-12-10T14:12+00:00"
+ },
+ "5881256": {
+  "n": "Sascha Stegemann",
+  "src": "Sito ufficiale",
+  "pri": "ufficiale",
+  "u": "https://www.bundesliga.com/de/bundesliga/info/schiedsrichteransetzungen",
+  "d": "2026-12-13",
+  "at": "2026-12-10T14:12+00:00"
+ },
+ "5881255": {
+  "n": "Felix Zwayer",
+  "src": "Sito ufficiale",
+  "pri": "ufficiale",
+  "u": "https://www.bundesliga.com/de/bundesliga/info/schiedsrichteransetzungen",
+  "d": "2026-12-13",
+  "at": "2026-12-10T14:12+00:00"
+ },
+ "5881259": {
+  "n": "Sören Storks",
+  "src": "Sito ufficiale",
+  "pri": "ufficiale",
+  "u": "https://www.bundesliga.com/de/bundesliga/info/schiedsrichteransetzungen",
+  "d": "2026-12-13",
+  "at": "2026-12-10T14:12+00:00"
+ },
+ "5749789": {
+  "n": "Ultime Designazioni",
+  "src": "Stampa",
+  "pri": "stampa",
+  "u": "https://www.arbitri.com/index.php",
+  "d": "2026-12-11",
+  "at": "2026-12-11T21:47+00:00"
+ },
+ "5749781": {
+  "n": "Ermanno Feliciani",
+  "src": "Stampa",
+  "pri": "stampa",
+  "u": "https://www.fantacalcio.it/news/calcio-italia/10_12_2026/serie-a-le-designazioni-arbitrali-della-15-giornata-501851",
+  "d": "2026-12-12",
+  "at": "2026-12-12T16:16+00:00"
+ },
+ "5749786": {
+  "n": "Maurizio Mariani",
+  "src": "Stampa",
+  "pri": "stampa",
+  "u": "https://www.fantacalcio.it/news/calcio-italia/10_12_2026/serie-a-le-designazioni-arbitrali-della-15-giornata-501851",
+  "d": "2026-12-12",
+  "at": "2026-12-12T16:29+00:00"
+ },
+ "5749782": {
+  "n": "Marco Guida",
+  "src": "Stampa",
+  "pri": "stampa",
+  "u": "https://www.fantacalcio.it/news/calcio-italia/10_12_2026/serie-a-le-designazioni-arbitrali-della-15-giornata-501851",
+  "d": "2026-12-12",
+  "at": "2026-12-12T16:29+00:00"
+ },
+ "5749785": {
+  "n": "Fabio Maresca",
+  "src": "Stampa",
+  "pri": "stampa",
+  "u": "https://sport.sky.it/calcio/serie-a/2026/12/10/arbitri-serie-a-designazioni-giornata-15",
+  "d": "2026-12-13",
+  "at": "2026-12-11T21:47+00:00"
+ },
+ "5749783": {
+  "n": "Luca Zufferli",
+  "src": "Stampa",
+  "pri": "stampa",
+  "u": "https://www.fantacalcio.it/news/calcio-italia/10_12_2026/serie-a-le-designazioni-arbitrali-della-15-giornata-501851",
+  "d": "2026-12-13",
+  "at": "2026-12-12T16:29+00:00"
+ },
+ "5749788": {
+  "n": "Davide Massa",
+  "src": "Stampa",
+  "pri": "stampa",
+  "u": "https://www.fantacalcio.it/news/calcio-italia/10_12_2026/serie-a-le-designazioni-arbitrali-della-15-giornata-501851",
+  "d": "2026-12-13",
+  "at": "2026-12-12T16:29+00:00"
+ },
+ "5749787": {
+  "n": "Cerca",
+  "src": "Stampa",
+  "pri": "stampa",
+  "u": "https://www.ilmattino.it/sport/calcio/serie_a_designazioni_arbitrali_15_giornata_napoli_milan_marcenaro-9942990.html",
+  "d": "2026-12-13",
+  "at": "2026-12-12T16:29+00:00"
+ },
+ "5749780": {
+  "n": "Luca Pairetto",
+  "src": "Stampa",
+  "pri": "stampa",
+  "u": "https://www.fantacalcio.it/news/calcio-italia/10_12_2026/serie-a-le-designazioni-arbitrali-della-15-giornata-501851",
+  "d": "2026-12-14",
+  "at": "2026-12-12T16:29+00:00"
+ },
+ "5749784": {
+  "n": "Matteo Marchetti",
+  "src": "Stampa",
+  "pri": "stampa",
+  "u": "https://www.fantacalcio.it/news/calcio-italia/10_12_2026/serie-a-le-designazioni-arbitrali-della-15-giornata-501851",
+  "d": "2026-12-14",
+  "at": "2026-12-12T16:29+00:00"
+ },
+ "5868169": {
+  "n": "Gregorio Bernabé",
+  "src": "Sito ufficiale",
+  "pri": "ufficiale",
+  "u": "https://rfef.es/sites/default/files/designaciones_1a_division_masculina_-_temp_2026-27_-_jornada_16_domingo.pdf?cb=bdf59f70",
+  "d": "2026-12-13",
+  "at": "2026-12-12T12:39+00:00"
+ },
+ "5868166": {
+  "n": "Pedro Jesús Pérez",
+  "src": "Sito ufficiale",
+  "pri": "ufficiale",
+  "u": "https://rfef.es/sites/default/files/designaciones_1a_division_masculina_-_temp_2026-27_-_jornada_16_sabado_0.pdf?cb=b1f987a3",
+  "d": "2026-12-12",
+  "at": "2026-12-12T08:53+00:00"
+ },
+ "5868170": {
+  "n": "Félix Sánchez",
+  "src": "Sito ufficiale",
+  "pri": "ufficiale",
+  "u": "https://rfef.es/sites/default/files/designaciones_1a_division_masculina_-_temp_2026-27_-_jornada_16_sabado_0.pdf?cb=b1f987a3",
+  "d": "2026-12-12",
+  "at": "2026-12-12T08:53+00:00"
+ },
+ "5868167": {
+  "n": "Julio Amoedo",
+  "src": "Sito ufficiale",
+  "pri": "ufficiale",
+  "u": "https://rfef.es/sites/default/files/designaciones_1a_division_masculina_-_temp_2026-27_-_jornada_16_sabado_0.pdf?cb=b1f987a3",
+  "d": "2026-12-12",
+  "at": "2026-12-12T08:53+00:00"
+ },
+ "5868162": {
+  "n": "Gregorio Bernabé",
+  "src": "Sito ufficiale",
+  "pri": "ufficiale",
+  "u": "https://rfef.es/sites/default/files/designaciones_1a_division_masculina_-_temp_2026-27_-_jornada_16_sabado_0.pdf?cb=b1f987a3",
+  "d": "2026-12-12",
+  "at": "2026-12-12T08:53+00:00"
+ },
+ "5868161": {
+  "n": "Jesús Téllez",
+  "src": "Sito ufficiale",
+  "pri": "ufficiale",
+  "u": "https://rfef.es/sites/default/files/designaciones_1a_division_masculina_-_temp_2026-27_-_jornada_16_domingo.pdf?cb=bdf59f70",
+  "d": "2026-12-13",
+  "at": "2026-12-12T12:39+00:00"
+ },
+ "5868168": {
+  "n": "Rubén Eiriz",
+  "src": "Sito ufficiale",
+  "pri": "ufficiale",
+  "u": "https://rfef.es/sites/default/files/designaciones_1a_division_masculina_-_temp_2026-27_-_jornada_16_domingo.pdf?cb=bdf59f70",
+  "d": "2026-12-13",
+  "at": "2026-12-12T12:39+00:00"
+ },
+ "_at": "2026-12-12T16:29+00:00",
+ "5803019": {
+  "n": "Willy Delajod",
+  "src": "Sito ufficiale",
+  "pri": "ufficiale",
+  "u": "https://ligue1.com/fr/articles/l1_article_6180-les-arbitres-de-la-14e-journee-de-ligue-1-mc-donald-s-2026-2027",
+  "d": "2026-12-11",
+  "at": "2026-12-12T19:11+00:00"
+ },
+ "5803024": {
+  "n": "François Letexier",
+  "src": "Sito ufficiale",
+  "pri": "ufficiale",
+  "u": "https://ligue1.com/fr/articles/l1_article_6180-les-arbitres-de-la-14e-journee-de-ligue-1-mc-donald-s-2026-2027",
+  "d": "2026-12-12",
+  "at": "2026-12-12T19:11+00:00"
+ },
+ "5803023": {
+  "n": "Eric Wattellier",
+  "src": "Sito ufficiale",
+  "pri": "ufficiale",
+  "u": "https://ligue1.com/fr/articles/l1_article_6180-les-arbitres-de-la-14e-journee-de-ligue-1-mc-donald-s-2026-2027",
+  "d": "2026-12-12",
+  "at": "2026-12-12T19:11+00:00"
+ },
+ "5803018": {
+  "n": "Jérémie Pignard",
+  "src": "Sito ufficiale",
+  "pri": "ufficiale",
+  "u": "https://ligue1.com/fr/articles/l1_article_6180-les-arbitres-de-la-14e-journee-de-ligue-1-mc-donald-s-2026-2027",
+  "d": "2026-12-12",
+  "at": "2026-12-12T19:11+00:00"
+ },
+ "5803020": {
+  "n": "Marc Bollengier",
+  "src": "Sito ufficiale",
+  "pri": "ufficiale",
+  "u": "https://ligue1.com/fr/articles/l1_article_6180-les-arbitres-de-la-14e-journee-de-ligue-1-mc-donald-s-2026-2027",
+  "d": "2026-12-12",
+  "at": "2026-12-12T19:11+00:00"
+ },
+ "5803021": {
+  "n": "Thomas Vincent",
+  "src": "Sito ufficiale",
+  "pri": "ufficiale",
+  "u": "https://ligue1.com/fr/articles/l1_article_6180-les-arbitres-de-la-14e-journee-de-ligue-1-mc-donald-s-2026-2027",
+  "d": "2026-12-12",
+  "at": "2026-12-12T19:11+00:00"
+ },
+ "5803022": {
+  "n": "Jérémy Stinat",
+  "src": "Sito ufficiale",
+  "pri": "ufficiale",
+  "u": "https://ligue1.com/fr/articles/l1_article_6180-les-arbitres-de-la-14e-journee-de-ligue-1-mc-donald-s-2026-2027",
+  "d": "2026-12-13",
+  "at": "2026-12-12T19:11+00:00"
+ },
+ "5803025": {
+  "n": "Romain Lissorgue",
+  "src": "Sito ufficiale",
+  "pri": "ufficiale",
+  "u": "https://ligue1.com/fr/articles/l1_article_6180-les-arbitres-de-la-14e-journee-de-ligue-1-mc-donald-s-2026-2027",
+  "d": "2026-12-13",
+  "at": "2026-12-12T19:11+00:00"
+ },
+ "5803026": {
+  "n": "Clément Turpin",
+  "src": "Sito ufficiale",
+  "pri": "ufficiale",
+  "u": "https://ligue1.com/fr/articles/l1_article_6180-les-arbitres-de-la-14e-journee-de-ligue-1-mc-donald-s-2026-2027",
+  "d": "2026-12-13",
+  "at": "2026-12-12T19:11+00:00"
+ }
 }
