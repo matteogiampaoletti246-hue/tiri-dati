@@ -1020,7 +1020,8 @@ const EDGE_W = 22; // striscia nativa sul bordo (swipe fluido sul thread UI). St
 const SWIPE_GAIN = 2.2; // la pagina corre piu' veloce del dito: uno swipe leggero (~23% dello schermo) la porta oltre la meta'. Stesso valore in lib/carousel.js
 
 const scoreStr = (sc) => { const x = /(\d+)\s*-\s*(\d+)/.exec(String(sc || '')); return x ? `${x[1]}-${x[2]}` : null; };
-const getF = async (p) => { const r = await fetch(p); if (!r.ok) throw new Error(p); return r.json(); };
+// con tetto di 10 s: una richiesta rimasta appesa (rete che cambia, iOS) non deve fermare per sempre il giro della Home (12/12/2026)
+const getF = async (p) => { const ac = typeof AbortController !== 'undefined' ? new AbortController() : null; const to = ac ? setTimeout(() => ac.abort(), 10000) : null; try { const r = await fetch(p, ac ? { signal: ac.signal } : undefined); if (!r.ok) throw new Error(p); return await r.json(); } finally { if (to) clearTimeout(to); } };
 const clockOf = (c, ht) => { if (ht || /^HT$/i.test(String(c || ''))) return 'HT'; const n = parseInt(String(c || ''), 10); return Number.isFinite(n) ? String(n) : undefined; };
 // stato, risultato e minuto live veri di un giorno: /f del giorno per top campionati e coppe europee, /fx per le altre partite iniziate da meno di
 // 5 ore. Lo usano il giro periodico della Home E il primo disegno all'apertura (`fPre` = richiesta /f gia' partita insieme ai file del giorno).
@@ -1414,10 +1415,11 @@ function Screen({ onTheme, onReset, themePref }) {
         const v = viewRef.current;
         const days = new Set([rome(new Date())]);
         if (v && v.keys[curRef.current]) days.add(v.keys[curRef.current]);
-        for (const iso of days) await refresh(iso);
+        // tetto di 15 s per giro e prossimo giro SEMPRE programmato: prima una richiesta appesa fermava la Home finche' non si apriva e chiudeva una partita
+        for (const iso of days) { try { await Promise.race([refresh(iso), new Promise((res) => setTimeout(res, 15000))]); } catch (e) { /* si riprova al prossimo giro */ } }
       }
       const v3 = viewRef.current;
-      const anyLive = !!v3 && v3.data.some((d) => d.some((m) => m[8] === 'l'));
+      const nowT2 = Date.now(); const anyLive = !!v3 && v3.data.some((d) => d.some((m) => m[8] === 'l' || (m[8] === 'n' && Date.parse(m[2]) <= nowT2 && nowT2 - Date.parse(m[2]) < 3 * 3600000))); // anche le partite gia' iniziate ma ancora segnate 'in programma' (file del giorno vecchio)
       if (alive) t = setTimeout(tick, anyLive ? 3000 : 60000);
     };
     tick();
