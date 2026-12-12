@@ -1,13 +1,28 @@
 {
  "competizioni": {
-  "Prva Liga 2026-2027": {
+  "3. Liga 2026-2027": {
+   "partite_completate": 1,
+   "giocatori": 28,
+   "da_fare": 1
+  },
+  "Super League 2026-2027": {
+   "partite_completate": 0,
+   "giocatori": 0,
+   "da_fare": 1
+  },
+  "Liga I 2026-2027": {
+   "partite_completate": 1,
+   "giocatori": 28,
+   "da_fare": 1
+  },
+  "Premiership 2026-2027": {
    "partite_completate": 0,
    "giocatori": 0,
    "da_fare": 1
   }
  },
- "partite_completate": 0,
- "giocatori": 0,
+ "partite_completate": 2,
+ "giocatori": 56,
  "senza_abbinamento": 0,
- "senza_formazioni_diretta": 1
+ "senza_formazioni_diretta": 2
 }
