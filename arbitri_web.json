@@ -83,25 +83,25 @@
 "n": "Ermanno Feliciani",
 "src": "Stampa",
 "pri": "stampa",
-"u": "https://www.fantacalcio.it/news/calcio-italia/10_12_2026/serie-a-le-designazioni-arbitrali-della-15-giornata-501851",
+"u": "https://sport.sky.it/calcio/serie-a/2026/12/10/arbitri-serie-a-designazioni-giornata-15",
 "d": "2026-12-12",
-"at": "2026-12-12T10:44+00:00"
+"at": "2026-12-12T12:39+00:00"
 },
 "5749786": {
 "n": "Maurizio Mariani",
 "src": "Stampa",
 "pri": "stampa",
-"u": "https://www.fantacalcio.it/news/calcio-italia/10_12_2026/serie-a-le-designazioni-arbitrali-della-15-giornata-501851",
+"u": "https://sport.sky.it/calcio/serie-a/2026/12/10/arbitri-serie-a-designazioni-giornata-15",
 "d": "2026-12-12",
-"at": "2026-12-12T10:44+00:00"
+"at": "2026-12-12T12:39+00:00"
 },
 "5749782": {
 "n": "Marco Guida",
 "src": "Stampa",
 "pri": "stampa",
-"u": "https://www.fantacalcio.it/news/calcio-italia/10_12_2026/serie-a-le-designazioni-arbitrali-della-15-giornata-501851",
+"u": "https://sport.sky.it/calcio/serie-a/2026/12/10/arbitri-serie-a-designazioni-giornata-15",
 "d": "2026-12-12",
-"at": "2026-12-12T10:44+00:00"
+"at": "2026-12-12T12:39+00:00"
 },
 "5749785": {
 "n": "Fabio Maresca",
@@ -123,9 +123,9 @@
 "n": "Davide Massa",
 "src": "Stampa",
 "pri": "stampa",
-"u": "https://www.fantacalcio.it/news/calcio-italia/10_12_2026/serie-a-le-designazioni-arbitrali-della-15-giornata-501851",
+"u": "https://sport.sky.it/calcio/serie-a/2026/12/10/arbitri-serie-a-designazioni-giornata-15",
 "d": "2026-12-13",
-"at": "2026-12-12T10:44+00:00"
+"at": "2026-12-12T12:39+00:00"
 },
 "5749787": {
 "n": "Cerca",
@@ -139,9 +139,9 @@
 "n": "Luca Pairetto",
 "src": "Stampa",
 "pri": "stampa",
-"u": "https://www.fantacalcio.it/news/calcio-italia/10_12_2026/serie-a-le-designazioni-arbitrali-della-15-giornata-501851",
+"u": "https://sport.sky.it/calcio/serie-a/2026/12/10/arbitri-serie-a-designazioni-giornata-15",
 "d": "2026-12-14",
-"at": "2026-12-12T10:44+00:00"
+"at": "2026-12-12T12:39+00:00"
 },
 "5749784": {
 "n": "Matteo Marchetti",
@@ -152,12 +152,12 @@
 "at": "2026-12-12T10:44+00:00"
 },
 "5868169": {
-"n": "Óscar Badallo",
-"src": "Stampa",
-"pri": "stampa",
-"u": "https://www.marca.com/futbol/primera-division.html",
+"n": "Gregorio Bernabé",
+"src": "Sito ufficiale",
+"pri": "ufficiale",
+"u": "https://rfef.es/sites/default/files/designaciones_1a_division_masculina_-_temp_2026-27_-_jornada_16_domingo.pdf?cb=bdf59f70",
 "d": "2026-12-13",
-"at": "2026-12-11T21:47+00:00"
+"at": "2026-12-12T12:39+00:00"
 },
 "5868166": {
 "n": "Pedro Jesús Pérez",
@@ -191,5 +191,21 @@
 "d": "2026-12-12",
 "at": "2026-12-12T08:53+00:00"
 },
-"_at": "2026-12-12T10:44+00:00"
+"5868161": {
+"n": "Jesús Téllez",
+"src": "Sito ufficiale",
+"pri": "ufficiale",
+"u": "https://rfef.es/sites/default/files/designaciones_1a_division_masculina_-_temp_2026-27_-_jornada_16_domingo.pdf?cb=bdf59f70",
+"d": "2026-12-13",
+"at": "2026-12-12T12:39+00:00"
+},
+"5868168": {
+"n": "Rubén Eiriz",
+"src": "Sito ufficiale",
+"pri": "ufficiale",
+"u": "https://rfef.es/sites/default/files/designaciones_1a_division_masculina_-_temp_2026-27_-_jornada_16_domingo.pdf?cb=bdf59f70",
+"d": "2026-12-13",
+"at": "2026-12-12T12:39+00:00"
+},
+"_at": "2026-12-12T12:39+00:00"
 }
