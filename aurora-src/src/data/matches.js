@@ -371,6 +371,13 @@ export function lineupRows(list, label) {
   const gk = list.filter((p) => p.x === depths[0]);
   let rows = depths.slice(1).map((x) => list.filter((p) => p.x === x).sort((a, b) => a.y - b.y)); // sinistra->destra come in campo (FotMob: y cresce verso destra)
   const nums = String(label || '').split('-').map(Number);
+  // Coordinate senza profondita' (tutti o piu' giocatori alla stessa x del portiere): il campo restava con il solo portiere e le altre file sparivano (Nice-Lens, 12/12/2026).
+  // Con undici giocatori e un modulo valido si segue l'ordine della fonte (portiere per primo, poi le file del modulo, come per le formazioni "simple").
+  if (list.length === 11 && gk.length !== 1 && nums.length >= 3 && nums.every((n) => n > 0) && nums.reduce((a, b) => a + b, 0) === 10) {
+    const rest = list.slice(1);
+    let k = 0;
+    return { gk: [list[0]], rows: nums.map((n) => { const r = rest.slice(k, k + n).sort((a, b) => a.y - b.y); k += n; return r; }) };
+  }
   const outfield = rows.reduce((a, r) => a + r.length, 0);
   const valid = nums.length >= 3 && nums.every((n) => n > 0) && nums.reduce((a, b) => a + b, 0) === outfield;
   if (valid && (rows.length !== nums.length || rows.some((r, i) => r.length !== nums[i]))) {

@@ -104,7 +104,13 @@ function rowsOf(lineup) {
   const xi = lineup.xi;
   const rows = [[xi[0]]];
   let idx = 1;
-  lineup.formation.rows.forEach((c) => {
+  let counts = lineup.formation.rows;
+  // file incomplete (somma diversa dai giocatori in campo): mai il solo portiere, si seguono i numeri del modulo o, senza modulo valido, una sola fila
+  if (counts.reduce((a, b) => a + b, 0) !== xi.length - 1) {
+    const nums = String(lineup.formation.label || '').split('-').map(Number);
+    counts = nums.length >= 3 && nums.every((n) => n > 0) && nums.reduce((a, b) => a + b, 0) === xi.length - 1 ? nums : [xi.length - 1];
+  }
+  counts.forEach((c) => {
     rows.push(xi.slice(idx, idx + c));
     idx += c;
   });
