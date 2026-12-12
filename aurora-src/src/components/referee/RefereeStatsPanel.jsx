@@ -2,7 +2,7 @@ import UnderBar from '@/components/referee/UnderBar';
 import PanelTitle from '@/components/PanelTitle';
 import { comma } from '@/lib/format';
 import { RefBar } from '@/components/match/RefereeCard';
-import { leagueRefAvg, refStatsIn } from '@/data/referees';
+import { leagueRefAvg, refStatsIn, wCards } from '@/data/referees';
 
 const TILES = [
   { key: 'games', label: 'Gare' },
@@ -22,8 +22,11 @@ const COLS = '1fr 44px 54px';
 
 // Ultime due stagioni (tutte le competizioni): gare, cartellini, medie. Dati di arbitri3/ (arbitri_gare.py).
 function TwoSeasons({ two }) {
-  const cards = two.m.reduce((a, x) => a + (x[8] || 0), 0);
-  const tiles = [['Gare', two.n], ['Cartellini', cards], ['Cart. / gara', two.y != null ? comma(two.y, 2) : null], ['Falli / gara', two.fo != null ? comma(two.fo, 1) : null]].filter((t) => t[1] != null);
+  // rosso = 2 cartellini (regola fissa 11/12/2026)
+  const wv = two.m.map((x) => wCards(x, 't')).filter((v) => typeof v === 'number');
+  const cards = wv.reduce((a, b) => a + b, 0);
+  const wAvg = wv.length ? cards / wv.length : two.y;
+  const tiles = [['Gare', two.n], ['Cartellini', cards], ['Cart. / gara', wAvg != null ? comma(wAvg, 2) : null], ['Falli / gara', two.fo != null ? comma(two.fo, 1) : null]].filter((t) => t[1] != null);
   return (
     <section className="px-5">
       <div className="grid gap-3" style={{ gridTemplateColumns: `repeat(${tiles.length}, 1fr)` }}>

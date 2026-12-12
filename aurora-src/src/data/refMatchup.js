@@ -6,7 +6,7 @@ import { matchesByDate } from './matches';
 import { teamByName, teamByFm } from './teams';
 import { loadFm } from './fotmob';
 import { playerLookup } from './players';
-import { refGames } from './referees';
+import { refGames, wCards } from './referees';
 import { matchupList, TOP } from './matchups';
 import { lruGet, lruSet } from '@/lib/lru';
 
@@ -20,11 +20,12 @@ async function refAverages(name) {
   if (hit) return hit;
   const g = await refGames(name).catch(() => null);
   const rows = (g && g.m) || [];
-  const mean = (i) => {
-    const v = rows.map((x) => x[i]).filter((x) => typeof x === 'number');
+  // rosso = 2 cartellini (regola fissa 11/12/2026), come nelle linee Over/Under della pagina arbitro
+  const mean = (time) => {
+    const v = rows.map((x) => wCards(x, time)).filter((x) => typeof x === 'number');
     return v.length >= MIN_GAMES ? { avg: v.reduce((a, b) => a + b, 0) / v.length, n: v.length } : null;
   };
-  const out = { total: mean(8), first: mean(9) };
+  const out = { total: mean('t'), first: mean('1') };
   lruSet(AVG, name, out, 300);
   return out;
 }
