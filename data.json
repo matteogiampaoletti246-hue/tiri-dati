@@ -1077,10 +1077,10 @@
    "country": "ESP",
    "label": "LaLiga",
    "league_avg": {
-    "sotAgainst": 4.716,
-    "sotFor": 4.686,
-    "totalAgainst": 13.695,
-    "totalFor": 13.614
+    "sotAgainst": 4.703,
+    "sotFor": 4.673,
+    "totalAgainst": 13.681,
+    "totalFor": 13.605
    },
    "logo": "https://cdn.pitchapi.dev/images/leagues/4a840c09a3b5d1b2150eeba66e2c31d83d23503c0df04b3ddd04341f9c7b2b48.webp",
    "logos": {
@@ -1105,7 +1105,7 @@
     "Valencia": "https://cdn.pitchapi.dev/images/teams/798571c3b79c5fbf5e97ebefe2a17884f1e74c3c6d5186e04736f6c482a3c12d.webp",
     "Villarreal": "https://cdn.pitchapi.dev/images/teams/9cd74c38ef6d75a878041878ed6f18da3fb9e6cf81baae23d266a64821a63a71.webp"
    },
-   "matches": 152,
+   "matches": 153,
    "matches_without_stats": 0,
    "name": "LaLiga",
    "restricted": false,
@@ -1155,11 +1155,11 @@
      "totalFor": 13.133
     },
     "Elche": {
-     "games": 15,
-     "sotAgainst": 4.467,
-     "sotFor": 4.133,
-     "totalAgainst": 14.533,
-     "totalFor": 11.533
+     "games": 16,
+     "sotAgainst": 4.375,
+     "sotFor": 4.0,
+     "totalAgainst": 14.188,
+     "totalFor": 11.625
     },
     "Espanyol": {
      "games": 15,
@@ -1232,11 +1232,11 @@
      "totalFor": 15.375
     },
     "Sevilla": {
-     "games": 15,
-     "sotAgainst": 4.467,
-     "sotFor": 5.0,
-     "totalAgainst": 11.933,
-     "totalFor": 13.333
+     "games": 16,
+     "sotAgainst": 4.312,
+     "sotFor": 4.875,
+     "totalAgainst": 12.0,
+     "totalFor": 13.062
     },
     "Valencia": {
      "games": 15,
@@ -1304,10 +1304,10 @@
    "country": "FRA",
    "label": "Ligue 1",
    "league_avg": {
-    "sotAgainst": 4.739,
-    "sotFor": 4.739,
-    "totalAgainst": 13.453,
-    "totalFor": 13.453
+    "sotAgainst": 4.732,
+    "sotFor": 4.737,
+    "totalAgainst": 13.435,
+    "totalFor": 13.466
    },
    "logo": "https://cdn.pitchapi.dev/images/leagues/60132b94cec9376428f59561ef11650b8a69b097d492642f9b737dc76f45cf94.webp",
    "logos": {
@@ -1330,7 +1330,7 @@
     "Toulouse": "https://cdn.pitchapi.dev/images/teams/1f5139af48bf869cbecf3c4444a0761f443e5feaf6ff3b8a559c6d0bc1631d8f.webp",
     "Troyes": "https://cdn.pitchapi.dev/images/teams/a805183b27f376ca106faf014559528f32f291be0a93b621357697efc173aeeb.webp"
    },
-   "matches": 117,
+   "matches": 118,
    "matches_without_stats": 0,
    "name": "Ligue 1",
    "restricted": false,
@@ -1345,11 +1345,11 @@
      "totalFor": 11.692
     },
     "Auxerre": {
-     "games": 13,
-     "sotAgainst": 5.385,
-     "sotFor": 4.154,
-     "totalAgainst": 15.692,
-     "totalFor": 10.923
+     "games": 14,
+     "sotAgainst": 5.357,
+     "sotFor": 4.071,
+     "totalAgainst": 15.714,
+     "totalFor": 10.857
     },
     "Brest": {
      "games": 13,
@@ -1450,11 +1450,11 @@
      "totalFor": 14.308
     },
     "Toulouse": {
-     "games": 13,
-     "sotAgainst": 4.462,
-     "sotFor": 4.462,
-     "totalAgainst": 14.923,
-     "totalFor": 11.769
+     "games": 14,
+     "sotAgainst": 4.357,
+     "sotFor": 4.5,
+     "totalAgainst": 14.571,
+     "totalFor": 12.071
     },
     "Troyes": {
      "games": 13,
@@ -1772,10 +1772,10 @@
    "country": "ITA",
    "label": "Serie A",
    "league_avg": {
-    "sotAgainst": 4.95,
-    "sotFor": 4.95,
-    "totalAgainst": 14.586,
-    "totalFor": 14.586
+    "sotAgainst": 4.964,
+    "sotFor": 4.967,
+    "totalAgainst": 14.601,
+    "totalFor": 14.601
    },
    "logo": "https://cdn.pitchapi.dev/images/leagues/1e6b2d0d7b14ef10ae27b51a6a7f536b32fdceea229d84c475be346978232f22.webp",
    "logos": {
@@ -1800,7 +1800,7 @@
     "Udinese": "https://cdn.pitchapi.dev/images/teams/bf074b2992c5c0d8bb4fefdf71b549070c402656ac2e6405a52e8ee9ef6c8801.webp",
     "Venezia": "https://cdn.pitchapi.dev/images/teams/ef4cf59b13e1d9d130d304bad00d700783a9783ba1c0469952db26a8a76a5b38.webp"
    },
-   "matches": 140,
+   "matches": 141,
    "matches_without_stats": 0,
    "name": "Serie A",
    "restricted": false,
@@ -1843,11 +1843,11 @@
      "totalFor": 16.929
     },
     "Frosinone": {
-     "games": 14,
-     "sotAgainst": 6.071,
-     "sotFor": 6.929,
-     "totalAgainst": 18.286,
-     "totalFor": 19.786
+     "games": 15,
+     "sotAgainst": 6.0,
+     "sotFor": 7.2,
+     "totalAgainst": 18.333,
+     "totalFor": 19.733
     },
     "Genoa": {
      "games": 14,
@@ -1934,11 +1934,11 @@
      "totalFor": 11.143
     },
     "Udinese": {
-     "games": 14,
-     "sotAgainst": 5.786,
-     "sotFor": 4.0,
-     "totalAgainst": 15.143,
-     "totalFor": 13.5
+     "games": 15,
+     "sotAgainst": 6.133,
+     "sotFor": 4.067,
+     "totalAgainst": 15.4,
+     "totalFor": 13.867
     },
     "Venezia": {
      "games": 14,
@@ -2027,5 +2027,5 @@
   }
  },
  "season_start": "2026",
- "updated_at": "2026-12-11T21:48:33+00:00"
+ "updated_at": "2026-12-12T12:15:28+00:00"
 }
