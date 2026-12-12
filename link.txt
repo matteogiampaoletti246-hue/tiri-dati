@@ -1,0 +1,3 @@
+https://nodejs.org/en/download
+https://expo.fyi/eas-update-asset-limits
+https://expo.dev/accounts/lozellatos-team/projects/app/updates/8d68d988-1199-449d-bba8-8e8f611b0496
