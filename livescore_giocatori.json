@@ -1,56 +1,11 @@
 {
  "competizioni": {
-  "Premier League 2026-2027": {
-   "partite_completate": 1,
-   "giocatori": 27,
-   "da_fare": 1
-  },
-  "Premiership 2026-2027": {
-   "partite_completate": 5,
-   "giocatori": 123,
-   "da_fare": 5
-  },
-  "1. Division 2026-2027": {
-   "partite_completate": 2,
-   "giocatori": 69,
-   "da_fare": 2
-  },
-  "Serie C 2026-2027": {
-   "partite_completate": 1,
-   "giocatori": 27,
-   "da_fare": 1
-  },
-  "Liga Portugal 2 2026-2027": {
-   "partite_completate": 2,
-   "giocatori": 65,
-   "da_fare": 3
-  },
-  "Kategoria Superiore 2026-2027": {
-   "partite_completate": 1,
-   "giocatori": 24,
-   "da_fare": 3
-  },
-  "Primera Federación 2026-2027": {
+  "FIFA Intercontinental Cup 2026": {
    "partite_completate": 0,
    "giocatori": 0,
    "da_fare": 1
-  },
-  "FA Trophy 2026-2027": {
-   "partite_completate": 5,
-   "giocatori": 95,
-   "da_fare": 17
   }
  },
- "codici_it_visti": {
-  "4": 82,
-  "5": 82,
-  "36": 35,
-  "37": 3,
-  "39": 1,
-  "43": 26,
-  "44": 1,
-  "45": 1,
-  "63": 2
- },
- "partite_completate_in_questo_giro": 28
+ "codici_it_visti": {},
+ "partite_completate_in_questo_giro": 0
 }
