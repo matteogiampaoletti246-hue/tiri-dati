@@ -312,7 +312,10 @@ const withKv = async (d, lid, sk, idx) => {
   try {
     const r = await fetch(`${WORKER}/r?k=idx:ps/${k}`);
     const ov = r.ok ? await r.json() : null;
-    Object.entries(ov || {}).forEach(([mid, v]) => { const m = d.m[mid] || (d.m[mid] = {}); if (!m.p && v.p) { const { e: _e, s: _s, sh: _sh, hi: _hi, ...rest } = v; Object.assign(m, rest); } if (!(m.e && m.e.length) && v.e) m.e = v.e; if (!(m.s && Object.keys(m.s).length) && v.s) m.s = v.s; if (v.sh && !m.sh) { m.sh = v.sh; m.hi = v.hi; } });
+    Object.entries(ov || {}).forEach(([mid, v]) => { const m = d.m[mid] || (d.m[mid] = {});
+      // fonti insieme (13/12/2026): una partita con fonte alternativa sottile (ESPN/diretta: pochi dati per giocatore) si completa con le voci di PitchAPI/LiveScore che le mancano, giocatore per giocatore; mai sopra una voce che c'e' gia'
+      if (m.p && m.alt && v.p) { const base = { ...m.p }; Object.entries(v.p).forEach(([pid, vp]) => { const cur = base[pid] ? { ...base[pid] } : null; if (!cur) { base[pid] = vp; return; } Object.entries(vp || {}).forEach(([k, x]) => { if (cur[k] == null && typeof x === 'number') cur[k] = x; }); base[pid] = cur; }); m.p = base; }
+      if (!m.p && v.p) { const { e: _e, s: _s, sh: _sh, hi: _hi, ...rest } = v; Object.assign(m, rest); } if (!(m.e && m.e.length) && v.e) m.e = v.e; if (!(m.s && Object.keys(m.s).length) && v.s) m.s = v.s; if (v.sh && !m.sh) { m.sh = v.sh; m.hi = v.hi; } });
   } catch (e) { /* senza KV restano i dati di FotMob */ }
   return d;
 };

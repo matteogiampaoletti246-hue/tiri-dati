@@ -180,7 +180,7 @@ def main():
             kv = kvstats.load(fm, sk)   # dati di fonti terze: solo su Cloudflare KV, mai nel repository
             fix = {str(r[0]): r for r in (arch.get("fix") or [])}
             for mid, r in fix.items():
-                if not r[5] or (d.get("m") or {}).get(mid, {}).get("p") or ((kv.get(mid) or {}).get("p") and (kv.get(mid) or {}).get("px") not in ("livescore", "diretta")):
+                if not r[5] or ((d.get("m") or {}).get(mid, {}).get("p") and not (d.get("m") or {}).get(mid, {}).get("alt")) or ((kv.get(mid) or {}).get("p") and (kv.get(mid) or {}).get("px") not in ("livescore", "diretta")):
                     continue  # senza risultato = non finita; con `p` gia' completa (quelle solo LiveScore si arricchiscono: PitchAPI ha tiri, falli, cross...)
                 todo[mid] = r
             if not todo:

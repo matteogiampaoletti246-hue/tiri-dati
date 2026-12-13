@@ -54,6 +54,11 @@ def overlay(fm, sk, d):
     """Unisce al file partite (d = {'m': {...}}) i dati del KV dove FotMob non ha `p` (per gli script di indice e controllo)."""
     for mid, v in load(fm, sk).items():
         m = d.setdefault("m", {}).setdefault(mid, {})
+        if m.get("p") and m.get("alt") and v.get("p"):   # fonti insieme (13/12/2026): fonte alternativa sottile completata voce per voce, mai sopra dati gia' presenti
+            for pid, vp in v["p"].items():
+                cur = m["p"].setdefault(pid, {})
+                for k, x in (vp or {}).items():
+                    if cur.get(k) is None and isinstance(x, (int, float)): cur[k] = x
         if not m.get("p") and v.get("p"):
             m.update({k: x for k, x in v.items() if k not in ("e", "s", "sh", "hi")})
         if not m.get("e") and v.get("e"):

@@ -151,7 +151,7 @@ def main():
         todo = {}
         for r in arch.get("fix") or []:
             mid = str(r[0])
-            if not r[5] or (d.get("m") or {}).get(mid, {}).get("p") or (kv.get(mid) or {}).get("p"):
+            if not r[5] or ((d.get("m") or {}).get(mid, {}).get("p") and not (d.get("m") or {}).get(mid, {}).get("alt")) or (kv.get(mid) or {}).get("p"):
                 continue
             if pp.get("nolega") or mid in pfail:
                 todo[mid] = r
