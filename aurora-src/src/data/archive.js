@@ -437,6 +437,36 @@ export const pastSeasons = async (fm) => {
 // Stessa forma delle statistiche v2: chiave -> [[id, nome, squadra, valore, minuti, partite, ruoli]] in ordine di classifica.
 const SKIP_KEY = /_t$|^physical_|^minutes_played$|^goals_prevented$|^xg_and_xa$|^shot_accuracy$|variant$|_team_title$|^player_throws$|^punches$/;
 // part: 'tot' | 'home' | 'away' (solo le partite giocate in casa o in trasferta: lato ricavato dalla formazione)
+// Minuti giocati ricavati da formazione e cambi (11/12/2026): le partite senza statistiche FotMob (ESPN: gol, tiri, falli ma NESSUN minuto; presenze e gol non
+// venivano contati: Cunha 13 presenze/807' e 1 gol invece di 14/876' e 3 gol). Solo se NESSUN giocatore della partita ha i minuti (mai sopra dati veri).
+// Titolari: 90' meno l'uscita; subentrati: 90' meno l'ingresso; rosso o secondo giallo: fino al minuto del cartellino. Si aggiunge senza toccare i dati originali.
+const MIN_MEMO = new WeakMap();
+function withMinutes(m) {
+  const P0 = (m && m.p) || {};
+  if (!m || !m.h || !m.a || !Array.isArray(m.e) || Object.values(P0).some((v) => v && Number(v.minutes_played) > 0)) return P0;
+  if (MIN_MEMO.has(m)) return MIN_MEMO.get(m);
+  const on = {}; const off = {};
+  const starters = new Set();
+  [m.h, m.a].forEach((side) => (side.st || []).forEach((r) => { if (Array.isArray(r) && r[0] != null) starters.add(String(r[0])); }));
+  if (starters.size < 14) { MIN_MEMO.set(m, P0); return P0; }
+  const end = Math.max(90, ...m.e.map((e) => Number(e && e.time) || 0).filter((t) => t <= 130));
+  m.e.forEach((e) => {
+    if (!e) return;
+    const t = Number(e.time) || 0;
+    if (e.type === 'Substitution' && Array.isArray(e.swap) && e.swap.length === 2) { on[String(e.swap[0].id)] = t; off[String(e.swap[1].id)] = t; }
+    else if (e.type === 'Card' && (e.card === 'Red' || e.card === 'YellowRed') && Array.isArray(e.p) && e.p[0] != null) off[String(e.p[0])] = Math.min(off[String(e.p[0])] ?? 999, t);
+  });
+  const P = { ...P0 };
+  const ids = new Set([...starters, ...Object.keys(on)]);
+  ids.forEach((id) => {
+    const from = starters.has(id) ? 0 : on[id];
+    const to = off[id] != null ? off[id] : end;
+    const mins = Math.max(1, Math.min(end, to) - from);
+    P[id] = { ...(P0[id] || {}), minutes_played: mins };
+  });
+  MIN_MEMO.set(m, P);
+  return P;
+}
 export const statsFromMatches = (lid, sk, part = 'tot') => once(`sfm/${lid}/${sk}/${part}`, async () => {
   const d = await loadSeasonMatches(lid, sk);
   if (!d || !d.m) return null;
@@ -450,11 +480,12 @@ export const statsFromMatches = (lid, sk, part = 'tot') => once(`sfm/${lid}/${sk
   const isGk = {};
   const mark = (k, pid) => { (rec[k] = rec[k] || new Set()).add(pid); };
   Object.values(d.m).forEach((m) => {
-    const hasWf = Object.values((m && m.p) || {}).some((v) => v && typeof v.was_fouled === 'number');
+    const P = withMinutes(m);
+    const hasWf = Object.values(P).some((v) => v && typeof v.was_fouled === 'number');
     const keysHere = new Set();
-    Object.values((m && m.p) || {}).forEach((v) => { if (v) Object.keys(v).forEach((k) => { if (typeof v[k] === 'number' && !SKIP_KEY.test(k) && !HIDDEN_STAT.test(k) && k !== 'rating_title') keysHere.add(k); }); });
+    Object.values(P).forEach((v) => { if (v) Object.keys(v).forEach((k) => { if (typeof v[k] === 'number' && !SKIP_KEY.test(k) && !HIDDEN_STAT.test(k) && k !== 'rating_title') keysHere.add(k); }); });
     [m && m.h, m && m.a].forEach((side) => { if (side) (side.st || []).concat(side.sb || []).forEach((r) => { if (Array.isArray(r) && Number(r[3]) === 11) isGk[String(r[0])] = true; }); });
-    Object.entries((m && m.p) || {}).forEach(([pid, v]) => {
+    Object.entries(P).forEach(([pid, v]) => {
       if (!(Number(v && v.minutes_played) > 0)) return;
       if (GK_KEY.test(Object.keys(v).join(' '))) isGk[pid] = true;
     });
@@ -466,7 +497,7 @@ export const statsFromMatches = (lid, sk, part = 'tot') => once(`sfm/${lid}/${sk
     });
     // partite PitchAPI senza formazioni FotMob: nome e squadra dei giocatori in `pn` (id -> [nome, lato, squadra])
     Object.entries((m && m.pn) || {}).forEach(([pid, r]) => { who[pid] = [String(r[2]), r[0] || '']; (r[1] === 'h' ? homeIds : awayIds).add(pid); });
-    Object.entries((m && m.p) || {}).forEach(([pid, v]) => {
+    Object.entries(P).forEach(([pid, v]) => {
       const mins = Number(v.minutes_played) || 0;
       if (!mins) return;
       if ((part === 'home' && !homeIds.has(pid)) || (part === 'away' && !awayIds.has(pid))) return;
