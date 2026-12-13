@@ -1,28 +1,53 @@
 {
  "competizioni": {
+  "FIFA Intercontinental Cup 2026": {
+   "partite_completate": 1,
+   "giocatori": 14,
+   "da_fare": 1
+  },
+  "Kategoria Superiore 2026-2027": {
+   "partite_completate": 0,
+   "giocatori": 0,
+   "da_fare": 2
+  },
+  "Premier League 2026-2027": {
+   "partite_completate": 0,
+   "giocatori": 0,
+   "da_fare": 1
+  },
+  "FA Trophy 2026-2027": {
+   "partite_completate": 0,
+   "giocatori": 0,
+   "da_fare": 12
+  },
+  "Primera Federación 2026-2027": {
+   "partite_completate": 1,
+   "giocatori": 24,
+   "da_fare": 1
+  },
   "3. Liga 2026-2027": {
    "partite_completate": 1,
-   "giocatori": 28,
+   "giocatori": 30,
    "da_fare": 1
   },
-  "Super League 2026-2027": {
-   "partite_completate": 0,
-   "giocatori": 0,
-   "da_fare": 1
-  },
-  "Liga I 2026-2027": {
+  "Liga Portugal 2 2026-2027": {
    "partite_completate": 1,
-   "giocatori": 28,
+   "giocatori": 31,
    "da_fare": 1
   },
-  "Premiership 2026-2027": {
+  "Primera Division 2026-2027 - Apertura": {
    "partite_completate": 0,
    "giocatori": 0,
-   "da_fare": 1
+   "da_fare": 2
+  },
+  "Prva Liga 2026-2027": {
+   "partite_completate": 0,
+   "giocatori": 0,
+   "da_fare": 2
   }
  },
- "partite_completate": 2,
- "giocatori": 56,
- "senza_abbinamento": 0,
- "senza_formazioni_diretta": 2
+ "partite_completate": 4,
+ "giocatori": 99,
+ "senza_abbinamento": 1,
+ "senza_formazioni_diretta": 20
 }
