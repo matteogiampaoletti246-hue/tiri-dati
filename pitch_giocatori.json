@@ -1,16 +1,9 @@
 {
  "competizioni": {
-  "Eerste Divisie (NED) 2026-2027": {
-   "lega_pitch": "Eerste Divisie",
+  "Super League (SUI) 2026-2027": {
+   "lega_pitch": "Super League",
    "partite_completate": 1,
    "giocatori": 32,
-   "senza_abbinamento": 0,
-   "da_fare": 1
-  },
-  "Ligat ha'Al (ISR) 2026-2027": {
-   "lega_pitch": "Ligat ha'Al",
-   "partite_completate": 1,
-   "giocatori": 30,
    "senza_abbinamento": 0,
    "da_fare": 1
   },
@@ -21,12 +14,19 @@
    "senza_abbinamento": 0,
    "da_fare": 1
   },
+  "Liga I (ROU) 2026-2027": {
+   "lega_pitch": "Liga I",
+   "partite_completate": 2,
+   "giocatori": 60,
+   "senza_abbinamento": 0,
+   "da_fare": 2
+  },
   "3. Liga (GER) 2026-2027": {
    "lega_pitch": "3. Liga",
-   "partite_completate": 0,
-   "giocatori": 0,
-   "senza_abbinamento": 0,
-   "da_fare": 3
+   "partite_completate": 6,
+   "giocatori": 179,
+   "senza_abbinamento": 1,
+   "da_fare": 10
   },
   "Virsliga (LVA) 2026": {
    "lega_pitch": "Virsliga",
@@ -53,13 +53,6 @@
    "lega_pitch": "Primera Division",
    "partite_completate": 0,
    "giocatori": 0,
-   "senza_abbinamento": 0,
-   "da_fare": 1
-  },
-  "Saudi Pro League (KSA) 2026-2027": {
-   "lega_pitch": "Saudi Pro League",
-   "partite_completate": 1,
-   "giocatori": 29,
    "senza_abbinamento": 0,
    "da_fare": 1
   },
@@ -121,10 +114,10 @@
   },
   "Primera Division (VEN) 2025": {
    "lega_pitch": "Primera Division",
-   "partite_completate": 145,
-   "giocatori": 3783,
+   "partite_completate": 0,
+   "giocatori": 0,
    "senza_abbinamento": 0,
-   "da_fare": 171
+   "da_fare": 26
   },
   "Eliteserien (NOR) 2024": {
    "lega_pitch": "Eliteserien",
@@ -302,6 +295,25 @@
    "da_fare": 3
   }
  },
- "senza_lega_pitch": [],
- "partite_completate_in_questo_giro": 148
+ "senza_lega_pitch": [
+  [
+   "147",
+   "Serie C (ITA) 2026-2027",
+   1,
+   0
+  ],
+  [
+   "264",
+   "First Division B (BEL) 2026-2027",
+   2,
+   0
+  ],
+  [
+   "10703",
+   "FIFA Intercontinental Cup (INT) 2026",
+   1,
+   0
+  ]
+ ],
+ "partite_completate_in_questo_giro": 9
 }
