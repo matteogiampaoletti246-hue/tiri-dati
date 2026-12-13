@@ -1,17 +1,5 @@
 {
- "competizioni": {
-  "FIFA Intercontinental Cup 2026": {
-   "partite_completate": 1,
-   "giocatori": 40,
-   "da_fare": 1
-  }
- },
- "codici_it_visti": {
-  "4": 7,
-  "5": 7,
-  "36": 3,
-  "43": 4,
-  "63": 3
- },
- "partite_completate_in_questo_giro": 1
+ "competizioni": {},
+ "codici_it_visti": {},
+ "partite_completate_in_questo_giro": 0
 }
