@@ -4,7 +4,7 @@ on:
   schedule:
     - cron: "53 */3 * * *"
 concurrency:
-  group: partite-main
+  group: fonti-livescore
   cancel-in-progress: false
 permissions:
   contents: write
