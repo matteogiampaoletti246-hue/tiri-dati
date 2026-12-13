@@ -1,12 +1,5 @@
 {
  "competizioni": {
-  "Super League (SUI) 2026-2027": {
-   "lega_pitch": "Super League",
-   "partite_completate": 1,
-   "giocatori": 32,
-   "senza_abbinamento": 0,
-   "da_fare": 1
-  },
   "Super Liga (SRB) 2026-2027": {
    "lega_pitch": "Super Liga",
    "partite_completate": 0,
@@ -14,19 +7,12 @@
    "senza_abbinamento": 0,
    "da_fare": 1
   },
-  "Liga I (ROU) 2026-2027": {
-   "lega_pitch": "Liga I",
-   "partite_completate": 2,
-   "giocatori": 60,
-   "senza_abbinamento": 0,
-   "da_fare": 2
-  },
   "3. Liga (GER) 2026-2027": {
    "lega_pitch": "3. Liga",
-   "partite_completate": 6,
-   "giocatori": 179,
-   "senza_abbinamento": 1,
-   "da_fare": 10
+   "partite_completate": 0,
+   "giocatori": 0,
+   "senza_abbinamento": 0,
+   "da_fare": 4
   },
   "Virsliga (LVA) 2026": {
    "lega_pitch": "Virsliga",
@@ -295,25 +281,6 @@
    "da_fare": 3
   }
  },
- "senza_lega_pitch": [
-  [
-   "147",
-   "Serie C (ITA) 2026-2027",
-   1,
-   0
-  ],
-  [
-   "264",
-   "First Division B (BEL) 2026-2027",
-   2,
-   0
-  ],
-  [
-   "10703",
-   "FIFA Intercontinental Cup (INT) 2026",
-   1,
-   0
-  ]
- ],
- "partite_completate_in_questo_giro": 9
+ "senza_lega_pitch": [],
+ "partite_completate_in_questo_giro": 0
 }
