@@ -24,6 +24,9 @@ def vuota(x):
 def completa(x):
     x = x or {}
     return bool(x.get("h") and x.get("p") and "sx" in x)
+def senza_minuti(x):
+    P = (x or {}).get("p") or {}
+    return bool(P) and not any((v or {}).get("minutes_played") for v in P.values())
 
 class Names:
     """nome (anche "A. Wharton", solo cognome) -> id giocatore, tra le due distinte della partita"""
@@ -62,6 +65,7 @@ def lineup(L, tid):
         if r[4]: x.append("C")
         st.append(x)
     sb = [[r[7], r[0], r[1], None, r[6]] for r in bench if r[7]]
+    tid = int(tid) if str(tid).isdigit() else tid
     out = {"id": tid, "f": L.get("f"), "r": None, "st": st, "sb": sb}
     if L.get("co"): out["co"] = L["co"]
     return out
@@ -138,7 +142,69 @@ def convert(d, hid, aid):
     i = {k: v for k, v in i.items() if v}
     if i: rec["i"] = i
     rec["alt"] = d.get("src") or d.get("luSrc") or "alt"
+    minuti(rec)
     return rec
+
+def minuti(rec, force=False):
+    """Minuti giocati di ogni giocatore, ricavati da formazioni ed eventi (13/12/2026). Le statistiche giocatore delle fonti alternative non hanno `minutes_played`:
+    senza minuti Hit Rate, Calcolatore e profili scartavano la partita (Cunha-Coventry: 69' e 2 gol, non contata nelle ultime 5). Titolare = fino al cambio o al rosso
+    (altrimenti fine partita), subentrato = dal minuto del cambio. Giocatori in distinta senza altre statistiche entrano comunque con i soli minuti (0 tiri = 0 vero).
+    Stessa convenzione di FotMob: uscito al minuto t = t (45 se t e' 45/46, cambio all'intervallo), entrato al t = 90 - t (45 se t e' 45/46); supplementari = fine 120.
+    Solo se la distinta di entrambe le squadre e' nota. Non tocca mai un `minutes_played` gia' presente."""
+    h, a = rec.get("h") or {}, rec.get("a") or {}
+    if not (h.get("st") and a.get("st")): return 0
+    ev = rec.get("e") or []
+    # eventi parziali (ESPN appena a fine partita ne aveva 7 su 16: Cunha uscito al 69' risultava da 90'): con meno di 6 cambi i minuti non si inventano,
+    # la partita si rilegge (`rt`); solo dopo 3 riletture (partite davvero con pochi cambi) valgono comunque
+    if not force and sum(1 for x in ev if x.get("type") == "Substitution") < 6: return 0
+    # solo competizioni con i tiri per giocatore (altrimenti non c'e' nulla da contare e uno 0 sarebbe inventato)
+    if not any("total_shots" in (v or {}) for v in (rec.get("p") or {}).values()): return 0
+    end = 120 if any((x.get("time") or 0) > 90 and not x.get("overloadTime") for x in ev) else 90
+    out, inn = {}, {}
+    for x in ev:
+        t = x.get("time")
+        if not isinstance(t, (int, float)): continue
+        if x.get("type") == "Substitution":
+            sw = x.get("swap") or []
+            if len(sw) == 2:
+                if (sw[0] or {}).get("id"): inn.setdefault(str(sw[0]["id"]), t)
+                if (sw[1] or {}).get("id"): out.setdefault(str(sw[1]["id"]), t)
+        elif x.get("type") == "Card" and str(x.get("card") or "").lower() in ("red", "yellowred", "secondyellow") and x.get("p"):
+            out.setdefault(str(x["p"][0]), t)
+    half = lambda t: t in (45, 46)
+    P = rec.setdefault("p", {})
+    n = 0
+    for L in (h, a):
+        for r in L.get("st") or []:
+            pid = str(r[0]); t = out.get(pid)
+            m = end if t is None else (45 if half(t) else int(t))
+            if m > 0 and "minutes_played" not in P.setdefault(pid, {}): P[pid]["minutes_played"] = m; n += 1
+        for r in L.get("sb") or []:
+            pid = str(r[0]); t = inn.get(pid)
+            if t is None: continue
+            m = 45 if half(t) else max(1, end - int(t))
+            tt = out.get(pid)
+            if tt is not None and tt > t: m = max(1, int(tt) - int(t))
+            if "minutes_played" not in P.setdefault(pid, {}): P[pid]["minutes_played"] = m; n += 1
+    for pid in [k for k, v in P.items() if not v]: del P[pid]
+    if n: rec["mn"] = 1          # minuti ricavati da formazioni ed eventi, non dati dalla fonte (`incompleta` in partite.py riprova a scaricarli veri)
+    return n
+
+def ripara():
+    """Rifa i minuti mancanti (e gli id squadra interi) in TUTTE le partite d'archivio dal 2026 (FotMob e fonti alternative): python3 partite_alt.py --ripara"""
+    tot = 0
+    for f in sorted(glob.glob("partite/*/*.json.gz")):
+        if os.path.basename(f)[:4] < "2026": continue
+        try: o = load(f)
+        except Exception: continue
+        ch = 0
+        for m in (o.get("m") or {}).values():
+            if not (m.get("h") and m.get("a") and m.get("p")): continue
+            for k in ("h", "a"):
+                if isinstance((m.get(k) or {}).get("id"), str) and m[k]["id"].isdigit(): m[k]["id"] = int(m[k]["id"]); ch += 1
+            ch += minuti(m, force=(m.get("rt") or 0) >= 3 or bool(m.get("alt") and (m.get("rt") or 0) >= 3))
+        if ch: dump(f, o); tot += ch; print(f, ch)
+    print("ripara:", tot, "correzioni")
 
 def fetch(m):
     day, lg, mid, hn, an, k, hi, ai, sk = m
@@ -181,7 +247,7 @@ def main():
         p = "partite/%s/%s.json.gz" % (lg, sk)
         if p not in cache: cache[p] = load(p) if os.path.exists(p) else {"done": False, "m": {}}
         cur = cache[p]["m"].get(mid)
-        if cur and not vuota(cur) and (completa(cur) or not cur.get("alt")): continue
+        if cur and not vuota(cur) and ((completa(cur) and not (cur.get("alt") and senza_minuti(cur))) or not cur.get("alt")): continue   # senza minuti si rilegge: la partita non conta per Hit Rate e profili
         if cur and cur.get("alt") and (cur.get("rt") or 0) >= 4: continue
         todo.append((day, lg, mid, r[5], r[6], r[2], r[3], r[4], sk))
     todo.sort(reverse=True)
@@ -201,9 +267,11 @@ def main():
             if not (rec.get("h") or rec.get("p") or rec.get("s") or rec.get("e")):
                 if cur is not None: cur["rt"] = (cur.get("rt") or 0) + 1
                 continue
-            if cur and cur.get("alt"): rec["rt"] = (cur.get("rt") or 0) + 1
+            if cur and cur.get("alt"):
+                rec["rt"] = (cur.get("rt") or 0) + 1
+                if rec["rt"] >= 3: minuti(rec, force=True)
             cache[p]["m"][mid] = rec; n += 1
     for p, o in cache.items(): dump(p, o)
     print(n, "partite scritte in", len(cache), "file")
 if __name__ == "__main__":
-    main()
+    ripara() if "--ripara" in sys.argv else main()

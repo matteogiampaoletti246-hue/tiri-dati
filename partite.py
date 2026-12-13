@@ -104,7 +104,7 @@ TOP20 = {47,87,55,54,53,57,61,48,86,146,71,40,64,268,112,130,230,38,59,135}
 MAX_RT = 6
 def incompleta(x):
     P = (x or {}).get("p") or {}
-    return bool(P) and not any((v or {}).get("minutes_played") for v in P.values())
+    return bool(P) and (bool((x or {}).get("mn")) or not any((v or {}).get("minutes_played") for v in P.values()))   # `mn` = minuti ricavati dagli eventi (partite_alt.py), si riprova a scaricare quelli veri
 # Partita scaricata vuota (FotMob mette statistiche e formazioni dopo, spesso per coppe e campionati minori: es. Copa del Rey,
 # Liga de Expansion MX del 12/11/2026): nelle 3 settimane dopo la partita si riprova, al massimo MAX_RT volte.
 def vuota(x):
