@@ -199,9 +199,9 @@ def ripara():
         except Exception: continue
         ch = 0
         for m in (o.get("m") or {}).values():
-            if not (m.get("h") and m.get("a") and m.get("p")): continue
             for k in ("h", "a"):
                 if isinstance((m.get(k) or {}).get("id"), str) and m[k]["id"].isdigit(): m[k]["id"] = int(m[k]["id"]); ch += 1
+            if not (m.get("h") and m.get("a") and m.get("p")): continue
             ch += minuti(m, force=(m.get("rt") or 0) >= 3 or bool(m.get("alt") and (m.get("rt") or 0) >= 3))
         if ch: dump(f, o); tot += ch; print(f, ch)
     print("ripara:", tot, "correzioni")
