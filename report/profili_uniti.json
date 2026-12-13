@@ -62,6 +62,16 @@
 ],
 "tenuto": "fm~135~2026-2027~1412199",
 "motivo": "stesso id FotMob in due campionati aggiunti (trasferimento): resta la squadra della partita piu' recente"
+},
+{
+"nome": "Khusniddin Alikulov",
+"squadra": "Rizespor",
+"id_uniti": [
+"fm~71~2026-2027~1135987",
+"fm~10197~2023-2025~1135987"
+],
+"tenuto": "fm~71~2026-2027~1135987",
+"motivo": "stesso id FotMob in due campionati aggiunti (trasferimento): resta la squadra della partita piu' recente"
 }
 ],
 "collegamenti": [
