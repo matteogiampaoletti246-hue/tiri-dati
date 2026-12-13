@@ -1,7 +1,7 @@
 {
 "nota": "unioni di profili doppi (stesso giocatore con piu' id) e collegamenti PitchAPI -> FotMob",
-"doppi_uniti": 12,
-"collegati": 6475,
+"doppi_uniti": 8,
+"collegati": 6466,
 "unioni": [
 {
 "nome": "Filippo Pagnucco",
@@ -21,16 +21,6 @@
 "fm~147~2026-2027~1771181"
 ],
 "tenuto": "p_4LmYHF",
-"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
-},
-{
-"nome": "Dan-Axel Zagadou",
-"squadra": "VfB Stuttgart II",
-"id_uniti": [
-"p_3qWZLs",
-"fm~208~2026-2027~852347"
-],
-"tenuto": "p_3qWZLs",
 "motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
 },
 {
@@ -61,36 +51,6 @@
 "fm~142~2026-2027~1720859"
 ],
 "tenuto": "p_3YURcS",
-"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
-},
-{
-"nome": "Macauley Zepa",
-"squadra": "Fulham U21",
-"id_uniti": [
-"p_0XUXMs",
-"fm~142~2026-2027~1631628"
-],
-"tenuto": "p_0XUXMs",
-"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
-},
-{
-"nome": "Alexander Meyer",
-"squadra": "Borussia Dortmund",
-"id_uniti": [
-"p_1slwEd",
-"fm~209~2026-2027~743381"
-],
-"tenuto": "p_1slwEd",
-"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
-},
-{
-"nome": "Ron-Robert Zieler",
-"squadra": "1. FC Köln",
-"id_uniti": [
-"p_3F1knk",
-"fm~209~2026-2027~41087"
-],
-"tenuto": "p_3F1knk",
 "motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
 },
 {
@@ -3159,17 +3119,6 @@
 ],
 "tenuto": "p_4dqFiP",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 100%)",
-"tipo": "collegato"
-},
-{
-"nome": "Alexander Meyer",
-"squadra": "Borussia Dortmund",
-"id_uniti": [
-"p_1slwEd",
-"fm:743381"
-],
-"tenuto": "p_1slwEd",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -12409,17 +12358,6 @@
 "fm:201976"
 ],
 "tenuto": "p_007dUY",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
-"tipo": "collegato"
-},
-{
-"nome": "Dan-Axel Zagadou",
-"squadra": "VfB Stuttgart",
-"id_uniti": [
-"p_3qWZLs",
-"fm:852347"
-],
-"tenuto": "p_3qWZLs",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
@@ -24267,17 +24205,6 @@
 "fm:2221625"
 ],
 "tenuto": "p_1wQlnc",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
-"tipo": "collegato"
-},
-{
-"nome": "Halil Balta",
-"squadra": "Eyüpspor",
-"id_uniti": [
-"p_0Hw5ac",
-"fm:2472509"
-],
-"tenuto": "p_0Hw5ac",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
@@ -40573,17 +40500,6 @@
 "tipo": "collegato"
 },
 {
-"nome": "Macauley Zepa",
-"squadra": "Fulham",
-"id_uniti": [
-"p_0XUXMs",
-"fm:1631628"
-],
-"tenuto": "p_0XUXMs",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
-"tipo": "collegato"
-},
-{
 "nome": "Maciej Soboczynski",
 "squadra": "Rosenborg",
 "id_uniti": [
@@ -46224,17 +46140,6 @@
 ],
 "tenuto": "p_22qzcm",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
-"tipo": "collegato"
-},
-{
-"nome": "Mete Demir",
-"squadra": "Eyüpspor",
-"id_uniti": [
-"p_4alpYZ",
-"fm:872726"
-],
-"tenuto": "p_4alpYZ",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -58283,17 +58188,6 @@
 "tipo": "collegato"
 },
 {
-"nome": "Ron-Robert Zieler",
-"squadra": "1. FC Köln",
-"id_uniti": [
-"p_3F1knk",
-"fm:41087"
-],
-"tenuto": "p_3F1knk",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
-"tipo": "collegato"
-},
-{
 "nome": "Ronald Araujo",
 "squadra": "Liverpool",
 "id_uniti": [
@@ -69437,17 +69331,6 @@
 "tipo": "collegato"
 },
 {
-"nome": "Yiğit Demir",
-"squadra": "Eyüpspor",
-"id_uniti": [
-"p_1OsGrt",
-"fm:2168482"
-],
-"tenuto": "p_1OsGrt",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
-"tipo": "collegato"
-},
-{
 "nome": "Yiğit Efe Demir",
 "squadra": "Fenerbahçe",
 "id_uniti": [
@@ -71039,17 +70922,6 @@
 "fm:303187"
 ],
 "tenuto": "p_4RelB7",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
-"tipo": "collegato"
-},
-{
-"nome": "Ömer Ceyhan",
-"squadra": "Eyüpspor",
-"id_uniti": [
-"p_1fL5ao",
-"fm:1896101"
-],
-"tenuto": "p_1fL5ao",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
