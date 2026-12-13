@@ -85,7 +85,7 @@
 "pri": "stampa",
 "u": "https://sport.sky.it/calcio/serie-a/2026/12/10/arbitri-serie-a-designazioni-giornata-15",
 "d": "2026-12-13",
-"at": "2026-12-13T10:33+00:00"
+"at": "2026-12-13T12:15+00:00"
 },
 "5749783": {
 "n": "Luca Zufferli",
@@ -93,7 +93,7 @@
 "pri": "stampa",
 "u": "https://sport.sky.it/calcio/serie-a/2026/12/10/arbitri-serie-a-designazioni-giornata-15",
 "d": "2026-12-13",
-"at": "2026-12-13T10:33+00:00"
+"at": "2026-12-13T12:15+00:00"
 },
 "5749788": {
 "n": "Davide Massa",
@@ -101,7 +101,7 @@
 "pri": "stampa",
 "u": "https://sport.sky.it/calcio/serie-a/2026/12/10/arbitri-serie-a-designazioni-giornata-15",
 "d": "2026-12-13",
-"at": "2026-12-13T10:33+00:00"
+"at": "2026-12-13T12:15+00:00"
 },
 "5749787": {
 "n": "Matteo Marcenaro",
@@ -109,7 +109,7 @@
 "pri": "stampa",
 "u": "https://sport.sky.it/calcio/serie-a/2026/12/10/arbitri-serie-a-designazioni-giornata-15",
 "d": "2026-12-13",
-"at": "2026-12-13T10:33+00:00"
+"at": "2026-12-13T12:15+00:00"
 },
 "5749780": {
 "n": "Luca Pairetto",
@@ -117,7 +117,7 @@
 "pri": "stampa",
 "u": "https://sport.sky.it/calcio/serie-a/2026/12/10/arbitri-serie-a-designazioni-giornata-15",
 "d": "2026-12-14",
-"at": "2026-12-13T10:33+00:00"
+"at": "2026-12-13T12:15+00:00"
 },
 "5749784": {
 "n": "Matteo Marchetti",
@@ -125,7 +125,7 @@
 "pri": "stampa",
 "u": "https://sport.sky.it/calcio/serie-a/2026/12/10/arbitri-serie-a-designazioni-giornata-15",
 "d": "2026-12-14",
-"at": "2026-12-13T10:33+00:00"
+"at": "2026-12-13T12:15+00:00"
 },
 "5868169": {
 "n": "Gregorio Bernabé",
@@ -247,5 +247,13 @@
 "d": "2026-12-13",
 "at": "2026-12-12T19:11+00:00"
 },
-"_at": "2026-12-13T10:33+00:00"
+"5868165": {
+"n": "Rubén Eiriz",
+"src": "Sito ufficiale",
+"pri": "ufficiale",
+"u": "https://rfef.es/sites/default/files/designaciones_1a_division_masculina_-_temp_2026-27_-_jornada_16_lunes.pdf?cb=0c45dfa2",
+"d": "2026-12-14",
+"at": "2026-12-13T12:15+00:00"
+},
+"_at": "2026-12-13T12:15+00:00"
 }
