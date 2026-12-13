@@ -45,7 +45,10 @@ jobs:
       - name: Partite senza FotMob (diretta.it, ESPN, 365Scores) - stesso formato dell'archivio
         continue-on-error: true
         timeout-minutes: 12
-        run: BUDGET_MIN=9 python3 partite_alt.py "$(date -u -d '3 days ago' +%F)"
+        run: |
+          BUDGET_MIN=9 python3 partite_alt.py "$(date -u -d '10 days ago' +%F)"
+          python3 partite_alt.py --ripara
+          python3 tools/controllo_minuti_archivio.py 2026 | head -5 || true
       - name: Falli - file snelli (partf)
         continue-on-error: true
         timeout-minutes: 8
