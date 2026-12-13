@@ -1,7 +1,7 @@
 {
 "nota": "unioni di profili doppi (stesso giocatore con piu' id) e collegamenti PitchAPI -> FotMob",
-"doppi_uniti": 11,
-"collegati": 6474,
+"doppi_uniti": 7,
+"collegati": 6479,
 "unioni": [
 {
 "nome": "Filippo Pagnucco",

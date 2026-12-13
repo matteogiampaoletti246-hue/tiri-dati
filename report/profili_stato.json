@@ -1,6 +1,6 @@
 {
- "giocatori": 6588,
- "con_id_fotmob": 6494,
+ "giocatori": 6579,
+ "con_id_fotmob": 6485,
  "senza_id_fotmob": 94,
  "squadre_pitchapi": 300,
  "squadre_abbinate": 298,
@@ -19,8 +19,8 @@
    ]
   ]
  ],
- "doppi_uniti": 11,
- "giocatori_con_partite_aggiunte": 0,
+ "doppi_uniti": 7,
+ "giocatori_con_partite_aggiunte": 14,
  "competizioni_partite_aggiunte": [
   [
    "EFL Cup",
@@ -291,15 +291,15 @@
    276
   ],
   [
+   "Ligat ha'Al",
+   271
+  ],
+  [
    "Swiss Cup",
    258
   ],
   [
    "HNL",
-   257
-  ],
-  [
-   "Ligat ha'Al",
    257
   ],
   [
@@ -427,9 +427,9 @@
    1
   ]
  ],
- "hit_rate_con_stagione_passata": 7247,
- "hit_rate_sotto_5": 8899,
- "hit_rate_0_partite": 3614,
+ "hit_rate_con_stagione_passata": 7248,
+ "hit_rate_sotto_5": 8887,
+ "hit_rate_0_partite": 3611,
  "stagione_passata_non_scaricata": [],
  "kv_terze_parti": true,
  "trasferiti": 96,
@@ -92702,15 +92702,7 @@
     71
    ]
   ],
-  "p_4alpYZ": [
-   [
-    "2026-12-12",
-    71
-   ],
-   [
-    "2026-12-06",
-    71
-   ],
+  "p_0LgFpc": [
    [
     "2026-11-29",
     71
@@ -138816,7 +138808,16 @@
     127
    ]
   ],
-  "p_3m4HCQ": [],
+  "p_3m4HCQ": [
+   [
+    "2026-09-19",
+    127
+   ],
+   [
+    "2026-09-05",
+    127
+   ]
+  ],
   "p_1o8OET": [
    [
     "2026-11-02",
