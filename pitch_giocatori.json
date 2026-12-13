@@ -42,6 +42,13 @@
    "senza_abbinamento": 0,
    "da_fare": 1
   },
+  "Eredivisie (NED) 2026-2027": {
+   "lega_pitch": "Eredivisie",
+   "partite_completate": 1,
+   "giocatori": 29,
+   "senza_abbinamento": 0,
+   "da_fare": 1
+  },
   "Eliteserien (NOR) 2026": {
    "lega_pitch": "Eliteserien",
    "partite_completate": 0,
@@ -55,6 +62,13 @@
    "giocatori": 0,
    "senza_abbinamento": 0,
    "da_fare": 2
+  },
+  "Süper Lig (TUR) 2026-2027": {
+   "lega_pitch": "Super Lig",
+   "partite_completate": 1,
+   "giocatori": 29,
+   "senza_abbinamento": 0,
+   "da_fare": 1
   },
   "League One (ENG) 2026-2027": {
    "lega_pitch": "League One",
@@ -116,6 +130,13 @@
    "lega_pitch": "Liga I",
    "partite_completate": 0,
    "giocatori": 0,
+   "senza_abbinamento": 0,
+   "da_fare": 1
+  },
+  "Ekstraklasa (POL) 2026-2027": {
+   "lega_pitch": "Ekstraklasa",
+   "partite_completate": 1,
+   "giocatori": 32,
    "senza_abbinamento": 0,
    "da_fare": 1
   },
@@ -408,5 +429,5 @@
   }
  },
  "senza_lega_pitch": [],
- "partite_completate_in_questo_giro": 0
+ "partite_completate_in_questo_giro": 3
 }
