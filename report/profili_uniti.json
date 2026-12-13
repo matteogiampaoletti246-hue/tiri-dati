@@ -1,68 +1,8 @@
 {
 "nota": "unioni di profili doppi (stesso giocatore con piu' id) e collegamenti PitchAPI -> FotMob",
-"doppi_uniti": 10,
-"collegati": 6490,
+"doppi_uniti": 4,
+"collegati": 6476,
 "unioni": [
-{
-"nome": "Weverson",
-"squadra": "Gil Vicente",
-"id_uniti": [
-"p_4G976r",
-"fm~61~2026-2027~891744"
-],
-"tenuto": "p_4G976r",
-"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
-},
-{
-"nome": "Mohamed Bamba",
-"squadra": "Gil Vicente",
-"id_uniti": [
-"p_3UxsAg",
-"fm~61~2026-2027~1676895"
-],
-"tenuto": "p_3UxsAg",
-"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
-},
-{
-"nome": "Mete Kaan Demir",
-"squadra": "Eyüpspor",
-"id_uniti": [
-"p_4alpYZ",
-"fm~71~2026-2027~872726"
-],
-"tenuto": "p_4alpYZ",
-"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
-},
-{
-"nome": "Ömer Ceyhan",
-"squadra": "Eyüpspor",
-"id_uniti": [
-"p_1fL5ao",
-"fm~71~2026-2027~1896101"
-],
-"tenuto": "p_1fL5ao",
-"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
-},
-{
-"nome": "Yigit Demir",
-"squadra": "Eyüpspor",
-"id_uniti": [
-"p_1OsGrt",
-"fm~71~2026-2027~2168482"
-],
-"tenuto": "p_1OsGrt",
-"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
-},
-{
-"nome": "Halil Balta",
-"squadra": "Eyüpspor",
-"id_uniti": [
-"p_0Hw5ac",
-"fm~71~2026-2027~2472509"
-],
-"tenuto": "p_0Hw5ac",
-"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
-},
 {
 "nome": "Dan-Axel Zagadou",
 "squadra": "VfB Stuttgart II",
