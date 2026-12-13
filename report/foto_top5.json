@@ -1,8 +1,6 @@
 {
- "giocatori_top5_senza_foto_fotmob": 19,
- "trovate": {
-  "diretta": 6
- },
+ "giocatori_top5_senza_foto_fotmob": 12,
+ "trovate": {},
  "chiamate_api_football": 5,
  "senza_foto": [
   "Arsenal: josh ogunnaike (1727880)",
@@ -11,7 +9,6 @@
   "Málaga: joseph otu (1810991)",
   "Málaga: juan fernandez (1839193)",
   "Celta Vigo: vladimir silva (1797312)",
-  "Union Berlin: linus guether (1958812)",
   "Hamburger SV: mads broecker (2073721)",
   "Como: ettore broggian (2154327)",
   "Troyes: yacouba kone (2155240)",
@@ -19,5 +16,5 @@
   "Le Havre: bocar wade (2470057)",
   "Le Havre: louis moussier (1681402)"
  ],
- "nuove_totali": 6
+ "nuove_totali": 0
 }
