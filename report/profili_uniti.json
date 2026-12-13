@@ -1,6 +1,6 @@
 {
 "nota": "unioni di profili doppi (stesso giocatore con piu' id) e collegamenti PitchAPI -> FotMob",
-"doppi_uniti": 6,
+"doppi_uniti": 5,
 "collegati": 6493,
 "unioni": [
 {
@@ -51,16 +51,6 @@
 "fm~145~2026-2027~1412199"
 ],
 "tenuto": "fm~135~2026-2027~1412199",
-"motivo": "stesso id FotMob in due campionati aggiunti (trasferimento): resta la squadra della partita piu' recente"
-},
-{
-"nome": "Khusniddin Alikulov",
-"squadra": "Rizespor",
-"id_uniti": [
-"fm~71~2026-2027~1135987",
-"fm~10197~2023-2025~1135987"
-],
-"tenuto": "fm~71~2026-2027~1135987",
 "motivo": "stesso id FotMob in due campionati aggiunti (trasferimento): resta la squadra della partita piu' recente"
 }
 ],
