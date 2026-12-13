@@ -19,8 +19,8 @@
    ]
   ]
  ],
- "doppi_uniti": 11,
- "giocatori_con_partite_aggiunte": 74,
+ "doppi_uniti": 7,
+ "giocatori_con_partite_aggiunte": 60,
  "competizioni_partite_aggiunte": [
   [
    "EFL Cup",
@@ -40,7 +40,7 @@
   ],
   [
    "Premier League",
-   1159
+   1160
   ],
   [
    "DFB Pokal",
@@ -291,15 +291,15 @@
    276
   ],
   [
-   "Ligat ha'Al",
-   271
-  ],
-  [
    "Swiss Cup",
    258
   ],
   [
    "HNL",
+   257
+  ],
+  [
+   "Ligat ha'Al",
    257
   ],
   [
@@ -317,10 +317,6 @@
   [
    "Bundesliga",
    217
-  ],
-  [
-   "Taça de Portugal",
-   193
   ],
   [
    "Primera B Nacional",
@@ -431,9 +427,9 @@
    1
   ]
  ],
- "hit_rate_con_stagione_passata": 7245,
- "hit_rate_sotto_5": 8890,
- "hit_rate_0_partite": 3612,
+ "hit_rate_con_stagione_passata": 7244,
+ "hit_rate_sotto_5": 8900,
+ "hit_rate_0_partite": 3615,
  "stagione_passata_non_scaricata": [],
  "kv_terze_parti": true,
  "trasferiti": 97,
@@ -1133,6 +1129,11 @@
   [
    "Angel Yondjo",
    "Lille",
+   1
+  ],
+  [
+   "Anis Soubeir",
+   "Monaco",
    1
   ]
  ],
@@ -92833,20 +92834,6 @@
     71
    ],
    [
-    "2026-11-22",
-    71
-   ],
-   [
-    "2026-11-01",
-    71
-   ]
-  ],
-  "p_0LgFpc": [
-   [
-    "2026-11-29",
-    71
-   ],
-   [
     "2026-10-18",
     71
    ],
@@ -116805,24 +116792,6 @@
     127
    ]
   ],
-  "p_3F1knk": [
-   [
-    "2026-12-12",
-    54
-   ],
-   [
-    "2026-12-01",
-    209
-   ],
-   [
-    "2025-10-29",
-    209
-   ],
-   [
-    "2025-08-17",
-    209
-   ]
-  ],
   "p_3YD9No": [
    [
     "2026-12-12",
@@ -138963,16 +138932,6 @@
     127
    ]
   ],
-  "p_3m4HCQ": [
-   [
-    "2026-09-19",
-    127
-   ],
-   [
-    "2026-09-05",
-    127
-   ]
-  ],
   "p_1o8OET": [
    [
     "2026-11-02",
@@ -153613,8 +153572,8 @@
     71
    ],
    [
-    "2026-11-04",
-    151
+    "2026-11-01",
+    71
    ]
   ],
   "fm~71~2026-2027~962786": [],
