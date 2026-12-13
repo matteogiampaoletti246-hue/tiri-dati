@@ -70988,6 +70988,17 @@
 "tipo": "collegato"
 },
 {
+"nome": "Óscar González",
+"squadra": "Málaga",
+"id_uniti": [
+"p_1EUuOO",
+"fm:-2000375796"
+],
+"tenuto": "p_1EUuOO",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
 "nome": "Óscar Mingueza",
 "squadra": "Crystal Palace",
 "id_uniti": [
