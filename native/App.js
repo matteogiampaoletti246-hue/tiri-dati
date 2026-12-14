@@ -151,7 +151,7 @@ function groupsOf(rows, filter) {
     if (!c) return;
     const g = { fm, c, matches: ms.sort((a, b) => (a[2] < b[2] ? -1 : 1)) };
     // promossa: aperta, con la tinta della sua finestra (bandiera del paese, come la pagina partita)
-    if ((promo && promo.has(fm)) || pin.has(Number(fm))) { up.push({ ...g, open: true, tint: (c.solo < 0 && META.tints && META.tints[c.fc]) || c.tint }); return; }
+    if ((promo && promo.has(fm)) || pin.has(Number(fm))) { up.push({ ...g, open: true, tint: (c.solo < 0 && !c.pt && META.tints && META.tints[c.fc]) || c.tint }); return; }
     if (c.solo >= 0) { top.push(g); return; }
     const k = c.cc || `N:${c.country}`;
     if (!countries.has(k)) countries.set(k, { k, flag: c.flag, fc: c.fc || '', tint: (META.tints && META.tints[c.fc]) || '', name: c.country || '', comps: [] });

@@ -24,6 +24,8 @@ export const PALETTE = {
   'fm-9808': { colors: ['#06202A', '#0AA7B8'], tint: '#34D1E0' },
   'fm-9809': { colors: ['#06202A', '#0AA7B8'], tint: '#34D1E0' },
   'coppa-italia': { colors: ['#0A2A6E', '#1E5AC8'], tint: '#2F6FE0' },
+  // EFL Cup: verde come lo stemma; pinTint = anche fissata in alto nella Home nativa (13/12/2026) tiene questo colore, non quello della bandiera
+  'efl-cup': { tint: '#0A9A62', pinTint: true },
   'dfb-pokal': { colors: ['#0B3B1E', '#C9A227'], tint: '#2FA85A' },
   'coupe-de-france': { colors: ['#0A1F5E', '#3C6AE0'], tint: '#3C6AE0' },
   'taca-de-portugal': { colors: ['#7A1420', '#1E9C5A'], tint: '#E5484D' },

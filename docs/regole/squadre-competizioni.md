@@ -43,6 +43,8 @@ Testo completo delle regole fisse di quest'area (indice in CLAUDE.md). Valgono p
 ## Colori e loghi competizioni
 - Colori scelti dall'utente in `PALETTE` (`data/leagues.js`): banner e pillole Home. Loghi dei campionati/coppe extra da FotMob (`leaguelogo/<fm>.png`, `dark/`). Le squadre delle coppe nazionali mostrano il campionato (`CUP_IDS`), e squadre omonime di altro paese non si fondono (es. Arsenal in Coupe de France).
 
+- **Coppa fissata in alto nella Home nativa** (13/12/2026): di norma prende la tinta della bandiera del paese; se in `PALETTE` ha `pinTint: true` tiene il suo colore (stemma). Oggi solo EFL Cup, verde `#0A9A62` (era rossa come l'Inghilterra). `gen_meta.mjs` scrive `pt: 1`, `native/App.js` (`groupsOf`) lo legge.
+
 ## Squadra unica, rose, coppe (regola fissa)
 - Una sola scheda per squadra (`findAppTeam` in `data/teamMatch.js`, `t.fmId`): il banner e' sempre quello del campionato nazionale (es. Francoforte = Bundesliga); le coppe sono tendine. Scegliendo una coppa nazionale pura nella Classifica della squadra compare il Tabellone.
 - Rose da piu' fonti (`update_rose.py`: FotMob, PitchAPI, API-Football). Statistiche squadra: riquadri Gol/xG/Tiri/Tiri in porta con posizione + riga "Prossima" della competizione scelta (solo se esiste).
