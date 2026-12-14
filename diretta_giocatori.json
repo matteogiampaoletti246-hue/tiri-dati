@@ -1,53 +1,73 @@
 {
  "competizioni": {
-  "FIFA Intercontinental Cup 2026": {
-   "partite_completate": 1,
-   "giocatori": 14,
-   "da_fare": 1
-  },
   "Kategoria Superiore 2026-2027": {
    "partite_completate": 0,
    "giocatori": 0,
    "da_fare": 2
   },
   "Premier League 2026-2027": {
-   "partite_completate": 0,
-   "giocatori": 0,
+   "partite_completate": 2,
+   "giocatori": 53,
+   "da_fare": 2
+  },
+  "First Division B 2026-2027": {
+   "partite_completate": 1,
+   "giocatori": 27,
    "da_fare": 1
   },
-  "FA Trophy 2026-2027": {
-   "partite_completate": 0,
-   "giocatori": 0,
-   "da_fare": 12
+  "Serie C 2026-2027": {
+   "partite_completate": 1,
+   "giocatori": 28,
+   "da_fare": 2
   },
   "Primera Federación 2026-2027": {
-   "partite_completate": 1,
-   "giocatori": 24,
-   "da_fare": 1
+   "partite_completate": 2,
+   "giocatori": 47,
+   "da_fare": 2
   },
   "3. Liga 2026-2027": {
-   "partite_completate": 1,
-   "giocatori": 30,
-   "da_fare": 1
+   "partite_completate": 3,
+   "giocatori": 88,
+   "da_fare": 3
   },
   "Liga Portugal 2 2026-2027": {
+   "partite_completate": 2,
+   "giocatori": 46,
+   "da_fare": 3
+  },
+  "League Cup 2026-2027": {
+   "partite_completate": 0,
+   "giocatori": 0,
+   "da_fare": 1
+  },
+  "Super League 2026-2027": {
    "partite_completate": 1,
    "giocatori": 31,
    "da_fare": 1
   },
-  "Primera Division 2026-2027 - Apertura": {
+  "Eliteserien 2026": {
+   "partite_completate": 1,
+   "giocatori": 29,
+   "da_fare": 1
+  },
+  "1. Division 2026-2027": {
    "partite_completate": 0,
    "giocatori": 0,
-   "da_fare": 2
+   "da_fare": 3
   },
   "Prva Liga 2026-2027": {
    "partite_completate": 0,
    "giocatori": 0,
    "da_fare": 2
+  },
+  "1. CFL 2026-2027": {
+   "partite_completate": 0,
+   "giocatori": 0,
+   "da_fare": 1
   }
  },
- "partite_completate": 4,
- "giocatori": 99,
- "senza_abbinamento": 1,
- "senza_formazioni_diretta": 20
+ "partite_completate": 15,
+ "giocatori": 390,
+ "senza_abbinamento": 3,
+ "senza_formazioni_diretta": 13
 }
