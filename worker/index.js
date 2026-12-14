@@ -1529,7 +1529,7 @@ function espnShots(sm, out) {
   if (!plays.length) return null;
   const B = plays.every((q) => Math.max(Math.abs(q.pl.fieldPositionX), Math.abs(q.pl.fieldPositionY)) <= 1);
   const xy = (X, Y) => { const px = B ? 105 - X * 52.5 : X * 1.05, py = B ? Y * 68 : (100 - Y) * 0.68; return [Math.round(Math.min(105, px + 1.0) * 10) / 10, Math.round((68 - py) * 10) / 10]; };
-  const rows = [], candidati = [];
+  const rows = [];
   plays.forEach(({ c, pl, t }) => {
     const tn = String((pl.team && pl.team.displayName) || "");
     const side = dlSim(tn, hn) >= dlSim(tn, an) ? "h" : "a";
@@ -1543,8 +1543,7 @@ function espnShots(sm, out) {
     let [tipo, inPorta] = ESPN_TIRO[t];
     let bx = null, by = null;
     if (tipo === "Blocked" && typeof pl.fieldPosition2X === "number" && typeof pl.fieldPosition2Y === "number") [bx, by] = xy(pl.fieldPosition2X, pl.fieldPosition2Y);
-    // "bloccato" ESPN = bloccato (14/12/2026, Maddison 60' Hull-Tottenham: "Attempt blocked", bloccato sulla linea, NON in porta). Solo se le statistiche squadra contano PIU' tiri in porta di quelli in mappa, i "bloccati" fermati sulla linea di porta dentro i pali (la parata che ESPN chiama blocco, Milan-Parma 6/12) si correggono, e solo quanti ne servono: vedi `candidati` sotto
-    const sulLinea = tipo === "Blocked" && bx != null && by != null && bx >= 104 && by >= 29.8 && by <= 38.2;
+    // "bloccato" ESPN = bloccato, mai in porta (14/12/2026, Maddison 60' Hull-Tottenham: bloccato sulla linea; anche se la diretta lo conta in porta)
     // porta: posizione orizzontale vera (0-100 sulla larghezza del campo), altezza dal testo
     let gy = null, gz = null;
     if (tipo !== "Blocked" && !B && typeof pl.goalPositionY === "number") {
@@ -1561,19 +1560,8 @@ function espnShots(sm, out) {
       : /set piece/.test(text) ? "SetPiece" : /fast break/.test(text) ? "FastBreak" : /throw/.test(text) ? "ThrowInSetPiece" : "RegularPlay";
     const dv = String(((c.time || pl.clock || {}).displayValue) || "");
     const mn = dv.match(/(\d+)'?(?:\s*\+\s*(\d+))?/);
-    if (sulLinea) candidati.push({ i: rows.length, side, d: Math.abs(by - 34) });
     rows.push([mn ? +mn[1] : 0, mn && mn[2] ? +mn[2] : null, side === "h" ? out.hi : out.ai, lp ? lp[0] : raw, x, y, tipo, tipo === "Blocked" ? 1 : 0, inPorta ? 1 : 0, bx, by, gy, gz, null, null, body, sit, 0, (pl.period || {}).number || null]);
   });
-  // tiri in porta contati dalle statistiche squadra (diretta/FotMob): se sono piu' di quelli in mappa, mancano parate segnate "bloccate"
-  const g0 = ((out.stats || {}).All || [])[0];
-  const r0 = g0 && (g0[2] || []).find((q) => q && q[0] === "ShotsOnTarget");
-  if (r0) {
-    ["h", "a"].forEach((sd, k) => {
-      const sid = sd === "h" ? out.hi : out.ai;
-      const need = Number(r0[2 + k]) - rows.filter((r) => r[2] === sid && r[8]).length;
-      candidati.filter((c) => c.side === sd).sort((u, v) => u.d - v.d).slice(0, Math.max(0, need)).forEach((c) => { const r = rows[c.i]; r[6] = "AttemptSaved"; r[7] = 0; r[8] = 1; r[9] = r[10] = null; });
-    });
-  }
   return rows.length ? rows : null;
 }
 

@@ -330,4 +330,4 @@ Per ogni partita FINITA che l'archivio (`partite/<lega>/<stagione>.json.gz`) con
 
 ## Mappa tiri: "bloccato" resta bloccato (regola fissa, 14/12/2026)
 - Un tiro che ESPN segna "Attempt blocked" e' bloccato, mai "in porta", anche se il punto d'arresto e' sulla linea di porta (Maddison 60' Hull-Tottenham: bloccato, non in porta).
-- Solo se le statistiche squadra (diretta/FotMob) contano PIU' tiri in porta di quelli in mappa, i bloccati fermati sulla linea dentro i pali (parata segnata come blocco, Milan-Parma 6/12) diventano "parato", e solo quanti ne mancano (i piu' vicini al centro della porta). Vale in `worker/index.js` (`espnShots`) e `tiri_espn.py`.
+- Nessuna eccezione per coordinate o statistiche squadra: la regola "blocco sulla linea = parata" (6/12) e' stata tolta perche' dava tiri in porta sbagliati.

@@ -73,7 +73,7 @@ def tiri_partita(summ, m, nomi):
         return None
     # versione delle coordinate: B (0-1) se in tutta la partita nessun valore supera 1
     B = max(max(abs(pl["fieldPositionX"]), abs(pl["fieldPositionY"])) for _, pl, _ in plays) <= 1.0
-    rows, mancati, candidati = [], 0, []
+    rows, mancati = [], 0
     for c, pl, t in plays:
         tn = (pl.get("team") or {}).get("displayName") or ""
         lato = "h" if sim(tn, hn) >= sim(tn, an) else "a"
@@ -95,9 +95,7 @@ def tiri_partita(summ, m, nomi):
         bx = by = None
         if tipo == "Blocked" and isinstance(pl.get("fieldPosition2X"), (int, float)) and isinstance(pl.get("fieldPosition2Y"), (int, float)):
             bx, by = xy(pl["fieldPosition2X"], pl["fieldPosition2Y"])
-            # "bloccato" ESPN = bloccato (14/12/2026, Maddison Hull-Tottenham). Solo se le statistiche squadra contano piu' tiri in porta di quelli in mappa, i bloccati fermati sulla linea di porta dentro i pali (parata segnata come blocco, Milan-Parma 6/12) si correggono, solo quanti ne servono (sotto)
-            if bx >= 104 and 29.8 <= by <= 38.2:
-                candidati.append((len(rows), lato, abs(by - 34)))
+            # "bloccato" ESPN = bloccato, mai in porta, anche sulla linea di porta (14/12/2026, Maddison Hull-Tottenham)
         mn = re.match(r"(\d+)'(?:\s*\+\s*(\d+))?", (c.get("time") or {}).get("displayValue") or "")
         minuto, extra = (int(mn.group(1)), int(mn.group(2)) if mn.group(2) else None) if mn else (0, None)
         testo = c.get("text") or ""
@@ -110,14 +108,6 @@ def tiri_partita(summ, m, nomi):
                      None, None, parte(testo, t), situazione(testo, t), 0, (pl.get("period") or {}).get("number"), pid_i])
     if mancati > 0.15 * len(plays):
         return None
-    # tiri in porta per squadra dalle statistiche giocatore della partita (FotMob/diretta)
-    ps = m.get("p") or {}
-    for lato in ("h", "a"):
-        tgt = sum(int((ps.get(str(pid)) or ps.get(pid) or {}).get("ShotsOnTarget") or 0) for pid, _ in lista[lato])
-        tid_l = int((h if lato == "h" else a)["id"])
-        need = tgt - sum(1 for r in rows if r[2] == tid_l and r[8])
-        for i, _l, _d in sorted([c for c in candidati if c[1] == lato], key=lambda c: c[2])[:max(0, need)]:
-            rows[i][6], rows[i][7], rows[i][8], rows[i][9], rows[i][10] = "AttemptSaved", 0, 1, None, None
     return rows
 
 
