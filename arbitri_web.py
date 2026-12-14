@@ -225,7 +225,18 @@ BUND_RE = re.compile(r'(?i)(?:FIFA-)?(?:DFB-)?Schiedsrichter\s+((?:Dr\.\s+)?[A-Z
 CUT = re.compile(r'(?:\.\s+|\s+)(?:Assistants?|Assistenti|Assistant|Arbitres?\s+assistants?|Asistentes|Assistenten|Linesm\w+|VAR|AVAR|IV\b|IV:|4e|4th|Fourth|Vierter|Cuarto|Quarto|Quatri\w+).*$', re.I)
 
 
+# parole che non stanno mai nel nome di un arbitro: titoli di link e di sezioni delle pagine ("INTER-TORINO LIVE", "Diretta", "Pagelle"...). 14/12/2026
+NOT_NAME = re.compile(r'(?i)\b(?:live|diretta|streaming|video|cronaca|pagelle|formazioni|probabili|designazioni|highlights|news|notizie|calendario|classifica|risultati|tabellino|sky|dazn|giornata|matchday|lineups?|preview|report)\b')
+
+
+def valid_name(s):
+    """False per i testi che non sono un nome di persona (link "Inter-Torino Live", titoli di sezione)."""
+    return bool(s) and not NOT_NAME.search(s)
+
+
 def clean_name(s):
+    if not valid_name(s):
+        return None
     s = CUT.sub('', s).strip(' .,:;-–|')
     s = re.sub(r'\(.*?\)', '', s).strip()
     toks = s.split()
@@ -336,9 +347,11 @@ def extract(lines, fx, others, fm, text, late=False):
             # formato AIA (Serie A): "UDINESE - FROSINONE Venerdi' 11/12 h. 20.45" e sotto, da solo e in maiuscolo, l'arbitro ("CALZAVARA", "SACCHI J.L.")
             for k in range(j + 1, min(len(lines), j + 4)):
                 ln = lines[k]
+                if not valid_name(ln):
+                    continue  # link "INTER-TORINO LIVE" o titolo di sezione: non e' un'intestazione di partita ne' un arbitro, si guarda la riga dopo
                 if any(pair_at(lines, k, h2, a2) is not None for h2, a2 in others):
                     break  # e' l'intestazione della partita dopo (elenco "il programma"): il nome sotto non e' di questa partita
-                if re.fullmatch(r"[A-ZÀ-ÖØ-Þ][A-ZÀ-ÖØ-Þ'’.\- ]{2,28}", ln) and len(ln.split()) <= 3 and ln.split()[0] not in ('VAR', 'AVAR', 'IV', 'ARBITRO', 'ASSISTENTI', 'ORE', 'DAZN', 'SKY'):
+                if re.fullmatch(r"[A-ZÀ-ÖØ-Þ][A-ZÀ-ÖØ-Þ'’.\- ]{2,28}", ln) and len(ln.split()) <= 3 and ln.split()[0] not in ('VAR', 'AVAR', 'IV', 'ARBITRO', 'ASSISTENTI', 'ORE', 'DAZN', 'SKY') and valid_name(ln) and not any(pair_at([ln.title().replace(' Live', '')], 0, h2, a2) is not None for h2, a2 in others + [(home, away)]):
                     name = ' '.join(t if '.' in t else t.capitalize() for t in ln.split())
                     break
         if name:
@@ -473,7 +486,7 @@ def main():
     except Exception:
         old = {}
     fixtures = upcoming()
-    out = {k: v for k, v in old.items() if not k.startswith('_') and str(v.get('d', ''))[:10] >= (TODAY - datetime.timedelta(days=1)).isoformat()}
+    out = {k: v for k, v in old.items() if not k.startswith('_') and valid_name(v.get('n')) and str(v.get('d', ''))[:10] >= (TODAY - datetime.timedelta(days=1)).isoformat()}   # i nomi non validi salvati prima (es. "Inter-torino Live") si scartano e si rileggono
     changed = 0
     cache = {}
     npages = 0

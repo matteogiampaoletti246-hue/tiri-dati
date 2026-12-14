@@ -16,13 +16,17 @@ function load(file) {
   return p;
 }
 
+// testi che non sono mai un nome di arbitro (link e titoli delle pagine: "Inter-torino Live"); stessa regola di arbitri_web.py (14/12/2026)
+const NOT_NAME = /\b(?:live|diretta|streaming|video|cronaca|pagelle|formazioni|probabili|designazioni|highlights|news|notizie|calendario|classifica|risultati|tabellino|sky|dazn|giornata|matchday|lineups?|preview|report)\b/i;
+export const validRefName = (n) => !!n && !NOT_NAME.test(String(n));
+
 // nome dell'arbitro designato per la partita FotMob `fmId` (null = nessuna fonte lo ha ancora)
 export async function designatedReferee(fmId) {
   if (!fmId) return null;
   const files = await Promise.all(SRC.map(load));
   for (const d of files) {
     const hit = d && d[String(fmId)];
-    if (hit && hit.n) return hit.n;
+    if (hit && validRefName(hit.n)) return hit.n;
   }
   return null;
 }
