@@ -218,6 +218,7 @@ def pair_at(lines, i, home, away):
     return None
 
 
+DESIGN_RE = re.compile(r"((?:[A-ZÀ-ÖØ-Þ][\wÀ-ÿ'’\-.]+)(?: [A-ZÀ-ÖØ-Þ][\wÀ-ÿ'’\-.]+){0,2})\s+(?:e'|è)?\s*designat[oa]\s+(?:per|a dirigere|alla)\b")
 KW = r'(?:arbitro|arbitre principal|arbitre|referee|árbitro|arbitro principal|schiedsrichter|scheidsrechter|hakem|árbitro principal|arbitru)'
 REF_RE = re.compile(r'(?i)\b' + KW + r'\b\s*(?:\([^)]*\))?\s*[:\-–]\s*([^;|\n]{2,60})')
 SR_RE = re.compile(r'((?:Dr\.[ \t]+)?[A-ZÄÖÜ][\w.äöüßéèç\-]+(?:[ \t]+[A-ZÄÖÜ][\w.äöüßéèç\-]+){1,3})[ \t]*\(SR\)')
@@ -336,7 +337,11 @@ def extract(lines, fx, others, fm, text, late=False):
             continue
         txt = '\n'.join(win)
         name = None
-        for m in REF_RE.finditer(txt):
+        # frase che nomina l'arbitro nella riga stessa della partita ("Marchetti designato per Juventus-Monza di lunedi 14 dicembre"): vale solo se la riga dice proprio QUESTA partita
+        md = DESIGN_RE.search(' '.join(lines[i:j + 1]))
+        if md:
+            name = clean_name(md.group(1))
+        for m in ([] if name else REF_RE.finditer(txt)):
             name = clean_name(m.group(1))
             if name:
                 break
@@ -347,6 +352,8 @@ def extract(lines, fx, others, fm, text, late=False):
             # formato AIA (Serie A): "UDINESE - FROSINONE Venerdi' 11/12 h. 20.45" e sotto, da solo e in maiuscolo, l'arbitro ("CALZAVARA", "SACCHI J.L.")
             for k in range(j + 1, min(len(lines), j + 4)):
                 ln = lines[k]
+                if dates_in(ln) or weekdays_in(ln):
+                    break  # riga con giorno/data = intestazione di un'altra partita (es. l'elenco che parte da "UDINESE - FROSINONE Venerdi 11 dicembre"): il nome sotto non e' di questa
                 if not valid_name(ln):
                     continue  # link "INTER-TORINO LIVE" o titolo di sezione: non e' un'intestazione di partita ne' un arbitro, si guarda la riga dopo
                 if any(pair_at(lines, k, h2, a2) is not None for h2, a2 in others):
