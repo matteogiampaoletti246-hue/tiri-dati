@@ -12,6 +12,13 @@ const BY_NAME = {};
 export const teamById = (id) => INDEX[id] || null;
 export const teamsOf = (leagueId) => TEAMS_BY_LEAGUE[leagueId] || [];
 export const teamByName = (name) => BY_NAME[name] || null;
+// segnaposto "Inter/Genoa" (vincente di una sfida ancora da giocare): le due squadre vere con lo stemma, altrimenti null
+export const splitTeams = (name) => {
+  const p = String(name || '').split('/').map((x) => x.trim());
+  if (p.length !== 2 || !p[0] || !p[1]) return null;
+  const a = BY_NAME[p[0]] || null; const b = BY_NAME[p[1]] || null;
+  return a && b && a.crest && b.crest ? [a, b] : null;
+};
 // Indice per teamByFm: id FotMob -> posizione della PRIMA squadra in TEAMS con quel fmId, e con quello stemma (teamlogo/<id>.png).
 // Stesso risultato della ricerca su tutto l'elenco (aprendo una partita si cercavano centinaia di squadre tra migliaia: secondi di lavoro).
 // TEAMS cresce solo in coda (ensureTeam): le squadre nuove si aggiungono all'indice alla ricerca dopo; fmId e stemma di una squadra gia'

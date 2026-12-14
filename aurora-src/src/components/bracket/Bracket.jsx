@@ -36,18 +36,18 @@ const legsText = (t) => {
 };
 
 // Concept B: il lato passato e' luminoso con una barretta dorata, quello eliminato e' piu' piccolo, spento e quasi senza colore
-// slot ancora da decidere (concept C): stemma diviso a meta' (sinistra di una squadra, destra dell'altra), "Da definire" e le due sigle
+// slot ancora da decidere (concept A, 14/12/2026): stemma diviso in diagonale (prima squadra in alto a sinistra, seconda in basso a destra) e le due sigle "INT / GEN"
 function SideTbd({ ids, names }) {
-  const z = 30;
+  const z = 34; const d = 4;
   return (
-    <div className="flex w-[52px] flex-col items-center gap-[2px]">
+    <div className="flex w-[56px] flex-col items-center gap-[2px]">
       <span className="relative block" style={{ width: z, height: z }}>
-        <img src={teamLogo(ids[0])} alt="" width={z} height={z} decoding="async" className="absolute inset-0 object-contain" style={{ width: z, height: z, clipPath: 'inset(0 50% 0 0)' }} />
-        <img src={teamLogo(ids[1])} alt="" width={z} height={z} decoding="async" className="absolute inset-0 object-contain" style={{ width: z, height: z, clipPath: 'inset(0 0 0 50%)' }} />
-        <i className="absolute bottom-0 left-1/2 top-0 w-px -translate-x-1/2" style={{ background: 'var(--ink-2)', opacity: 0.7 }} />
+        <span className="absolute inset-0" style={{ clipPath: 'polygon(0 0, 100% 0, 0 100%)' }}><img src={teamLogo(ids[0])} alt="" width={z} height={z} decoding="async" className="absolute inset-0 object-contain" style={{ width: z, height: z, transform: `translate(${-d}px, ${-d}px)` }} /></span>
+        <span className="absolute inset-0" style={{ clipPath: 'polygon(100% 0, 100% 100%, 0 100%)' }}><img src={teamLogo(ids[1])} alt="" width={z} height={z} decoding="async" className="absolute inset-0 object-contain" style={{ width: z, height: z, transform: `translate(${d}px, ${d}px)` }} /></span>
+        <svg className="absolute inset-0" width={z} height={z} viewBox="0 0 10 10" aria-hidden="true"><line x1="10" y1="0" x2="0" y2="10" stroke="var(--ink)" strokeOpacity=".55" strokeWidth=".35" /></svg>
       </span>
-      <b className="text-[7.5px] uppercase tracking-[.06em]" style={{ color: 'var(--ink-2)' }}>Da definire</b>
-      <span className="flex gap-[2px]">{ids.map((i) => <em key={i} className="rounded-full px-[4px] text-[7px] font-bold not-italic" style={{ background: 'var(--hair)' }}>{sigla(names[i])}</em>)}</span>
+      <b className="whitespace-nowrap text-[8px] tracking-[.04em]">{ids.map((i) => sigla(names[i])).join(' / ')}</b>
+      <i className="block h-[3px] w-[22px]" />
     </div>
   );
 }

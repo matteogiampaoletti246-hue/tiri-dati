@@ -6,12 +6,33 @@ import Animated, { makeMutable, useSharedValue, useAnimatedStyle, withTiming, wi
 import { Image } from 'expo-image';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import Dropdown from './Dropdown';
+import Svg, { Defs, ClipPath, G, Polygon, Line, Image as SvgImage } from 'react-native-svg';
 import { isNationName } from '@/data/teamColorFix';
+import { splitTeams } from '@/data/teams';
 import { flagCode } from '@/data/carriere';
+
+// stemma diviso in diagonale (squadre ancora da decidere): prima in alto a sinistra, seconda in basso a destra, ognuna spostata un po' in fuori per vederne di piu'
+export const SplitCrest = ({ a, b, size = 32, C }) => {
+  const d = size * 0.1; const k = `sc${Math.round(size)}`;
+  const line = C && C.dark === false ? 'rgba(0,0,0,.4)' : 'rgba(255,255,255,.8)';
+  return (
+    <Svg width={size} height={size}>
+      <Defs>
+        <ClipPath id={`${k}a`}><Polygon points={`0,0 ${size},0 0,${size}`} /></ClipPath>
+        <ClipPath id={`${k}b`}><Polygon points={`${size},0 ${size},${size} 0,${size}`} /></ClipPath>
+      </Defs>
+      <G clipPath={`url(#${k}a)`}><SvgImage href={{ uri: a }} x={-d} y={-d} width={size} height={size} preserveAspectRatio="xMidYMid meet" /></G>
+      <G clipPath={`url(#${k}b)`}><SvgImage href={{ uri: b }} x={d} y={d} width={size} height={size} preserveAspectRatio="xMidYMid meet" /></G>
+      <Line x1={size} y1={0} x2={0} y2={size} stroke={line} strokeWidth={1.4} />
+    </Svg>
+  );
+};
 
 export const TeamCrest = ({ team, size = 32, C }) => {
   const [bad, setBad] = useState(false);
   if (!team) return null;
+  const sp = !team.crest ? splitTeams(team.name) : null;
+  if (sp) return <SplitCrest a={sp[0].crest} b={sp[1].crest} size={size} C={C} />;
   const nf = isNationName(team.name) ? flagCode(team.name) : '';
   if (nf) return <View style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }}><Image source={{ uri: `https://matteogiampaoletti246-hue.github.io/tiri-dati/native-link/flags43/${nf}.png` }} style={{ width: size, height: Math.round(size * 0.75), borderRadius: Math.max(2, Math.round(size / 8)) }} contentFit="cover" cachePolicy="memory-disk" /></View>;
   if (team.crest && !bad) {

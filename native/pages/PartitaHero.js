@@ -4,6 +4,7 @@ import { View, Text, Pressable } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { TeamCrest, LeagueLogo } from '../shared/ui';
+import { splitTeams } from '@/data/teams';
 import { matchColors } from '@/lib/tint';
 import { matchTint } from '@/data/matchTint';
 import { teamForm } from '@/data/matches';
@@ -124,7 +125,7 @@ export default function PartitaHero({ C, match, view, league, home, away, onBack
     <View style={{ flex: 1, alignItems: 'center', gap: 8 }}>
       <Pressable onPress={() => goTeam(team)} style={{ alignItems: 'center', gap: 8 }}>
         <TeamCrest team={team} size={54} C={C} />
-        <Text style={{ color: C.ink, fontSize: 13, fontWeight: '600', textAlign: 'center' }}>{team ? team.name : ''}</Text>
+        <Text style={{ color: C.ink, fontSize: 13, fontWeight: '600', textAlign: 'center' }}>{team ? (!team.crest && splitTeams(team.name) ? team.name.split('/').map((x) => x.trim()).join(' / ') : team.name) : ''}</Text>
       </Pressable>
       {!live && !finished ? <FormDots C={C} form={match.formOf ? match.formOf(id) : teamForm(id)} /> : null}
     </View>

@@ -198,7 +198,8 @@ Il riquadro "Infortunati" (nativo `PartitaLineups.js`, sito `MatchLineupsPanel.j
 
 ## Tabellone: squadre passate e slot da decidere (concept C, regola fissa)
 - Nel turno dopo la squadra gia' passata entra con nome e stemma (`bracketLayout.js` sostituisce il segnasegnaposto con il vincitore della sfida).
-- Slot ancora da decidere: stemma diviso a meta' (sinistra di una squadra, destra dell'altra), scritta "Da definire" e le due sigle (`SideTbd` in `Bracket.jsx`). Vale per ogni coppa.
+- Slot ancora da decidere (concept A, utente 14/12/2026, regola fissa): stemma diviso IN DIAGONALE, senza cerchi ne' riquadri (prima squadra in alto a sinistra, seconda in basso a destra, linea sottile al centro), ognuna spostata un po' in fuori (10% della misura) per vederne di piu'; sotto le due sigle "INT / GEN". Sito: `SideTbd` in `Bracket.jsx` e `SplitCrest` in `Crest.jsx`; nativo: `SplitCrest` in `shared/ui.js` e `Side` di `PartitaBracket.js`. Vale per ogni coppa.
+- Stemmi divisi SEMPRE: `Crest`/`TeamCrest` mostrano lo stemma diviso (`splitTeams` in `data/teams.js`) per ogni squadra segnaposto "A/B" senza stemma proprio, quindi anche nella pagina partita (testata, liste, Home); il nome sotto e' "Inter / Genoa". Mai le sole iniziali.
 
 ## Formazioni per tutte le partite e foto allenatore (02/12/2026, regola fissa)
 - Con FotMob giu' e nessuna fonte con la formazione (coppe e campionati non coperti da diretta/LiveScore/ESPN: Coppa di Grecia, Albania, Copa del Rey...), il worker (`archLastXI` in `worker/index.js`) costruisce la formazione PROBABILE dall'ultima formazione di ogni squadra nel nostro archivio (`arch/` + `partite/`, stessa competizione, ultima partita finita): modulo e posti dalla posizione FotMob salvata, nessun voto, `ty: lastStarting11`, `luSrc: ultima`. Ogni squadra a parte. Mai inventata.

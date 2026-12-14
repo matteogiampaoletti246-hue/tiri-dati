@@ -16,6 +16,7 @@ import { LEAGUES, leagueTint } from '@/data/leagues';
 import { matchTint } from '@/data/matchTint';
 import { useSel } from '../shared/hooks';
 import { logoFm } from '@/data/util';
+import { SplitCrest } from '../shared/ui';
 
 const H = 62; const U = 74; const X0 = 16; const GAP = 18; const POSTER_H = 250;
 const POSTER_GOLD = '#ffd66b'; // la finale e' un manifesto scuro fisso (come i colori del campo): l'oro vale in entrambi i temi
@@ -49,7 +50,16 @@ function useTeamCol() {
 }
 
 // il lato passato e' luminoso con una barretta dorata, quello eliminato e' piu' piccolo e spento
-function Side({ C, id, name, state }) {
+function Side({ C, id, name, state, cand, names }) {
+  if (cand) {
+    return (
+      <View style={{ width: 56, alignItems: 'center', gap: 2 }}>
+        <View style={{ height: 34, justifyContent: 'center' }}><SplitCrest a={teamLogo(cand[0])} b={teamLogo(cand[1])} size={34} C={C} /></View>
+        <Text numberOfLines={1} style={{ color: C.ink, fontSize: 8, fontWeight: '800', letterSpacing: 0.3 }}>{cand.map((i) => sigla(names[i])).join(' / ')}</Text>
+        <View style={{ height: 3, width: 22 }} />
+      </View>
+    );
+  }
   const win = state === 'win'; const lose = state === 'lose';
   const z = win ? 30 : lose ? 24 : 28;
   return (
@@ -71,7 +81,7 @@ function Tie({ C, t, names, col, w }) {
     <View style={{ width: w, height: H, borderRadius: 22, overflow: 'hidden', borderWidth: 1, borderColor: C.hair, backgroundColor: C.sheet, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 8 }}>
       <LinearGradient colors={[hexA(ca, sa === 'lose' ? 0.27 : 0.8), 'rgba(0,0,0,0)']} start={{ x: 0, y: 0.5 }} end={{ x: 1, y: 0.5 }} style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: '45%' }} />
       <LinearGradient colors={['rgba(0,0,0,0)', hexA(cb, sb === 'lose' ? 0.27 : 0.8)]} start={{ x: 0, y: 0.5 }} end={{ x: 1, y: 0.5 }} style={{ position: 'absolute', right: 0, top: 0, bottom: 0, width: '45%' }} />
-      <Side C={C} id={t.a} name={na} state={sa} />
+      <Side C={C} id={t.a} name={na} state={sa} cand={t.ca} names={names} />
       <View style={{ flex: 1, alignItems: 'center', minWidth: 0 }}>
         {done || t.legs.some((l) => l.score) ? (
           <Text style={{ color: C.ink, fontSize: 19, fontWeight: '800', letterSpacing: 0.4 }}>
@@ -80,7 +90,7 @@ function Tie({ C, t, names, col, w }) {
         ) : <Text style={{ color: C.ink2, fontSize: 12, fontWeight: '700' }}>{dayText(t.date)}</Text>}
         <Text numberOfLines={1} style={{ color: C.ink2, fontSize: 9.5, fontWeight: '700' }}>{legsText(t)}</Text>
       </View>
-      <Side C={C} id={t.b} name={nb} state={sb} />
+      <Side C={C} id={t.b} name={nb} state={sb} cand={t.cb} names={names} />
     </View>
   );
 }
