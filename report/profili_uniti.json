@@ -1,8 +1,478 @@
 {
 "nota": "unioni di profili doppi (stesso giocatore con piu' id) e collegamenti PitchAPI -> FotMob",
-"doppi_uniti": 0,
-"collegati": 6490,
-"unioni": [],
+"doppi_uniti": 45,
+"collegati": 6502,
+"unioni": [
+{
+"nome": "Adrián Martín Ugarriza Tello",
+"squadra": "Hapoel Beer Sheva",
+"id_uniti": [
+"p_4AlYY9",
+"p_0jPSJj",
+"fm:547722"
+],
+"tenuto": "p_4AlYY9",
+"motivo": "stesso id FotMob (nome contenuto + date 82%; nome uguale + date 100%): PitchAPI aveva due profili"
+},
+{
+"nome": "Baboucarr Faal",
+"squadra": "Viktoria Plzeň",
+"id_uniti": [
+"p_2155aq",
+"p_2TqmOX",
+"fm:1722302"
+],
+"tenuto": "p_2155aq",
+"motivo": "stesso id FotMob (nome uguale + date 100%; nome uguale + date 100%): PitchAPI aveva due profili"
+},
+{
+"nome": "Dominik Ťapaj",
+"squadra": "Viktoria Plzeň",
+"id_uniti": [
+"p_1BHGVr",
+"p_1VZd75",
+"fm:1379393"
+],
+"tenuto": "p_1BHGVr",
+"motivo": "stesso id FotMob (nome uguale + date 100%; nome uguale + date 100%): PitchAPI aveva due profili"
+},
+{
+"nome": "Ebrima Singhateh",
+"squadra": "Sparta Prague",
+"id_uniti": [
+"p_3zK1nD",
+"p_4Lasao",
+"fm:1348062"
+],
+"tenuto": "p_3zK1nD",
+"motivo": "stesso id FotMob (cognome e iniziale + date 92%; cognome e iniziale + date 100%): PitchAPI aveva due profili"
+},
+{
+"nome": "Guy Mizrahi",
+"squadra": "Hapoel Beer Sheva",
+"id_uniti": [
+"p_4A8eW6",
+"p_3pJ7sb",
+"fm:1238236"
+],
+"tenuto": "p_4A8eW6",
+"motivo": "stesso id FotMob (nome uguale + date 82%; nome uguale + date 100%): PitchAPI aveva due profili"
+},
+{
+"nome": "Igor Zlatanović",
+"squadra": "Hapoel Beer Sheva",
+"id_uniti": [
+"p_41elXi",
+"p_2w9dQo",
+"fm:805779"
+],
+"tenuto": "p_41elXi",
+"motivo": "stesso id FotMob (cognome e iniziale + date 100%; cognome e iniziale + date 100%): PitchAPI aveva due profili"
+},
+{
+"nome": "Itay Rotman",
+"squadra": "Hapoel Beer Sheva",
+"id_uniti": [
+"p_3HPjJE",
+"p_1RMrAK",
+"fm:1339625"
+],
+"tenuto": "p_3HPjJE",
+"motivo": "stesso id FotMob (nome uguale + date 83%; nome uguale + date 100%): PitchAPI aveva due profili"
+},
+{
+"nome": "Javon Romario East",
+"squadra": "Hapoel Beer Sheva",
+"id_uniti": [
+"p_3TDC0X",
+"p_31l1gf",
+"fm:919525"
+],
+"tenuto": "p_3TDC0X",
+"motivo": "stesso id FotMob (cognome e iniziale + date 83%; cognome e iniziale + date 100%): PitchAPI aveva due profili"
+},
+{
+"nome": "Leo Hofstädter",
+"squadra": "Slovan Bratislava",
+"id_uniti": [
+"p_1N4d3G",
+"p_0Gn6Wb",
+"fm:2093218"
+],
+"tenuto": "p_1N4d3G",
+"motivo": "stesso id FotMob (nome uguale + date 100%; nome uguale + date 100%): PitchAPI aveva due profili"
+},
+{
+"nome": "Marco Wolff",
+"squadra": "Hapoel Beer Sheva",
+"id_uniti": [
+"p_0JfFEP",
+"p_0ca5Ug",
+"fm:907296"
+],
+"tenuto": "p_0JfFEP",
+"motivo": "stesso id FotMob (cognome e iniziale + date 50%; cognome e iniziale + date 100%): PitchAPI aveva due profili"
+},
+{
+"nome": "Mohammad Kna'an",
+"squadra": "Hapoel Beer Sheva",
+"id_uniti": [
+"p_3qpIiL",
+"p_4WS114",
+"fm:1109151"
+],
+"tenuto": "p_3qpIiL",
+"motivo": "stesso id FotMob (date e minuti uguali in 10/11 partite; nome uguale + date 100%): PitchAPI aveva due profili"
+},
+{
+"nome": "Muhammad Abu Rumi",
+"squadra": "Hapoel Beer Sheva",
+"id_uniti": [
+"p_3DNAlc",
+"p_0RZYdF",
+"fm:1497826"
+],
+"tenuto": "p_3DNAlc",
+"motivo": "stesso id FotMob (cognome e iniziale + date 78%; cognome e iniziale + date 100%): PitchAPI aveva due profili"
+},
+{
+"nome": "Mubarak Emmanuel Suleiman",
+"squadra": "Slavia Prague",
+"id_uniti": [
+"p_057n6L",
+"p_0IQAA9",
+"fm:1840847"
+],
+"tenuto": "p_057n6L",
+"motivo": "stesso id FotMob (cognome e iniziale + date 85%; nome uguale + date 100%): PitchAPI aveva due profili"
+},
+{
+"nome": "Niv Yehoshua",
+"squadra": "Hapoel Beer Sheva",
+"id_uniti": [
+"p_3vfX8l",
+"p_4Msh2w",
+"fm:1605895"
+],
+"tenuto": "p_3vfX8l",
+"motivo": "stesso id FotMob (cognome e iniziale + date 85%; cognome e iniziale + date 100%): PitchAPI aveva due profili"
+},
+{
+"nome": "Raúl García",
+"squadra": "Osasuna",
+"id_uniti": [
+"p_4KzVO9",
+"p_0xRVjE",
+"fm:384413"
+],
+"tenuto": "p_4KzVO9",
+"motivo": "stesso id FotMob (cognome e iniziale + date 94%; nome uguale + date 100%): PitchAPI aveva due profili"
+},
+{
+"nome": "Stefan Pirgić",
+"squadra": "Viktoria Plzeň",
+"id_uniti": [
+"p_0ydsOm",
+"p_40heTL",
+"fm:1621131"
+],
+"tenuto": "p_0ydsOm",
+"motivo": "stesso id FotMob (nome uguale + date 100%; nome uguale + date 100%): PitchAPI aveva due profili"
+},
+{
+"nome": "Tobiáš Pališčák",
+"squadra": "Viktoria Plzeň",
+"id_uniti": [
+"p_4JgZcp",
+"p_18TB8b",
+"fm:1676861"
+],
+"tenuto": "p_4JgZcp",
+"motivo": "stesso id FotMob (nome uguale + date 90%; nome uguale + date 80%): PitchAPI aveva due profili"
+},
+{
+"nome": "Viktor Tamás Vitályos",
+"squadra": "Sparta Prague",
+"id_uniti": [
+"p_3J5Wih",
+"p_1COAFA",
+"fm:1585830"
+],
+"tenuto": "p_3J5Wih",
+"motivo": "stesso id FotMob (cognome e iniziale + date 100%; nome uguale + date 100%): PitchAPI aveva due profili"
+},
+{
+"nome": "Zahi Ahmed",
+"squadra": "Hapoel Beer Sheva",
+"id_uniti": [
+"p_0QYxoI",
+"p_3CcipL",
+"fm:1202240"
+],
+"tenuto": "p_0QYxoI",
+"motivo": "stesso id FotMob (cognome e iniziale + date 78%; cognome e iniziale + date 100%): PitchAPI aveva due profili"
+},
+{
+"nome": "Ryan Metu",
+"squadra": "FC Groningen",
+"id_uniti": [
+"p_0N10tK",
+"fm~57~2026-2027~1895145"
+],
+"tenuto": "p_0N10tK",
+"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
+},
+{
+"nome": "Alvin Nordin",
+"squadra": "FC Groningen",
+"id_uniti": [
+"p_42YDcv",
+"fm~57~2026-2027~1693295"
+],
+"tenuto": "p_42YDcv",
+"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
+},
+{
+"nome": "Jismerai Dillema",
+"squadra": "FC Groningen",
+"id_uniti": [
+"p_3hTjZL",
+"fm~57~2026-2027~1797832"
+],
+"tenuto": "p_3hTjZL",
+"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
+},
+{
+"nome": "Massimo Decoene",
+"squadra": "KV Mechelen",
+"id_uniti": [
+"p_0U65Qu",
+"fm~40~2026-2027~1388036"
+],
+"tenuto": "p_0U65Qu",
+"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
+},
+{
+"nome": "Maxim Kireev",
+"squadra": "KV Mechelen",
+"id_uniti": [
+"p_1s2wsW",
+"fm~40~2026-2027~1617968"
+],
+"tenuto": "p_1s2wsW",
+"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
+},
+{
+"nome": "Isaac Cissé",
+"squadra": "Sporting Charleroi",
+"id_uniti": [
+"p_16PVxh",
+"fm~40~2026-2027~1816242"
+],
+"tenuto": "p_16PVxh",
+"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
+},
+{
+"nome": "Thomas Van den Keybus",
+"squadra": "Westerlo",
+"id_uniti": [
+"p_4bq30L",
+"fm~40~2026-2027~1126079"
+],
+"tenuto": "p_4bq30L",
+"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
+},
+{
+"nome": "Botond Balogh",
+"squadra": "Westerlo",
+"id_uniti": [
+"p_3bnpa5",
+"fm~40~2026-2027~1117306"
+],
+"tenuto": "p_3bnpa5",
+"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
+},
+{
+"nome": "Ortwin de Wolf",
+"squadra": "KV Mechelen",
+"id_uniti": [
+"p_2fF9rW",
+"fm~40~2026-2027~836791"
+],
+"tenuto": "p_2fF9rW",
+"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
+},
+{
+"nome": "Doğucan Haspolat",
+"squadra": "Westerlo",
+"id_uniti": [
+"p_3B5NJc",
+"fm~40~2026-2027~776258"
+],
+"tenuto": "p_3B5NJc",
+"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
+},
+{
+"nome": "Hördur Magnusson",
+"squadra": "Atromitos",
+"id_uniti": [
+"p_4Bv8oJ",
+"fm~135~2026-2027~179759"
+],
+"tenuto": "p_4Bv8oJ",
+"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
+},
+{
+"nome": "Dimitrios Kaloskamis",
+"squadra": "AEK Athens",
+"id_uniti": [
+"p_4ehc9M",
+"fm~135~2026-2027~1412199"
+],
+"tenuto": "p_4ehc9M",
+"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
+},
+{
+"nome": "Eddy Doué",
+"squadra": "Estrela da Amadora",
+"id_uniti": [
+"p_1AxAmL",
+"fm~61~2026-2027~1897206"
+],
+"tenuto": "p_1AxAmL",
+"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
+},
+{
+"nome": "Stefan Lekovic",
+"squadra": "Estrela da Amadora",
+"id_uniti": [
+"p_4fEOFz",
+"fm~61~2026-2027~1376137"
+],
+"tenuto": "p_4fEOFz",
+"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
+},
+{
+"nome": "Lucas Mincarelli Davin",
+"squadra": "Estrela da Amadora",
+"id_uniti": [
+"p_0aEurv",
+"fm~61~2026-2027~1526773"
+],
+"tenuto": "p_0aEurv",
+"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
+},
+{
+"nome": "Henrique Poniewas",
+"squadra": "Estrela da Amadora",
+"id_uniti": [
+"p_2Ir8O2",
+"fm~61~2026-2027~1796175"
+],
+"tenuto": "p_2Ir8O2",
+"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
+},
+{
+"nome": "Ruslan Malinovsky",
+"squadra": "Trabzonspor",
+"id_uniti": [
+"p_29mCx7",
+"fm~71~2026-2027~459658"
+],
+"tenuto": "p_29mCx7",
+"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
+},
+{
+"nome": "Sabahattin Destici",
+"squadra": "Gaziantep FK",
+"id_uniti": [
+"p_1VoOwB",
+"fm~71~2026-2027~1564576"
+],
+"tenuto": "p_1VoOwB",
+"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
+},
+{
+"nome": "Ogün Özcicek",
+"squadra": "Gaziantep FK",
+"id_uniti": [
+"p_4gMo7N",
+"fm~71~2026-2027~1289513"
+],
+"tenuto": "p_4gMo7N",
+"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
+},
+{
+"nome": "Ataberk Dadakdeniz",
+"squadra": "Gaziantep FK",
+"id_uniti": [
+"p_2aWGkt",
+"fm~71~2026-2027~751562"
+],
+"tenuto": "p_2aWGkt",
+"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
+},
+{
+"nome": "Efe Sarıkaya",
+"squadra": "Gaziantep FK",
+"id_uniti": [
+"p_3aMdl5",
+"fm~71~2026-2027~1344543"
+],
+"tenuto": "p_3aMdl5",
+"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
+},
+{
+"nome": "Ali Habeşoğlu",
+"squadra": "Trabzonspor",
+"id_uniti": [
+"p_2VXmuK",
+"fm~71~2026-2027~1691776"
+],
+"tenuto": "p_2VXmuK",
+"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
+},
+{
+"nome": "Ismaël Guerti",
+"squadra": "Grazer AK",
+"id_uniti": [
+"p_2sVWEy",
+"fm~38~2026-2027~1755824"
+],
+"tenuto": "p_2sVWEy",
+"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
+},
+{
+"nome": "Felix Baumgartner",
+"squadra": "Grazer AK",
+"id_uniti": [
+"p_3nyxlo",
+"fm~38~2026-2027~-2000421301"
+],
+"tenuto": "p_3nyxlo",
+"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
+},
+{
+"nome": "Anis Porat Ayash",
+"squadra": "Hapoel Haifa",
+"id_uniti": [
+"p_3K9Qiw",
+"fm~127~2026-2027~1724715"
+],
+"tenuto": "p_3K9Qiw",
+"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
+},
+{
+"nome": "Aleksander Lilletun Elvebu",
+"squadra": "Tromsø",
+"id_uniti": [
+"p_3lnOT0",
+"fm~59~2026~1772316"
+],
+"tenuto": "p_3lnOT0",
+"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
+}
+],
 "collegamenti": [
 {
 "nome": "Aaron Bibout",
@@ -89,7 +559,7 @@
 "fm:1420931"
 ],
 "tenuto": "p_3NpRGZ",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 75%)",
 "tipo": "collegato"
 },
 {
@@ -419,7 +889,7 @@
 "fm:1752384"
 ],
 "tenuto": "p_1rOrkJ",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 50%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 67%)",
 "tipo": "collegato"
 },
 {
@@ -584,7 +1054,7 @@
 "fm:1060604"
 ],
 "tenuto": "p_1BMpWA",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 93%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 94%)",
 "tipo": "collegato"
 },
 {
@@ -595,7 +1065,7 @@
 "fm:1583511"
 ],
 "tenuto": "p_2p7s5Z",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 92%)",
 "tipo": "collegato"
 },
 {
@@ -661,7 +1131,7 @@
 "fm:1220043"
 ],
 "tenuto": "p_2zEsEy",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 95%)",
 "tipo": "collegato"
 },
 {
@@ -870,7 +1340,7 @@
 "fm:1135655"
 ],
 "tenuto": "p_0LXDjC",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 92%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 92%)",
 "tipo": "collegato"
 },
 {
@@ -969,7 +1439,7 @@
 "fm:160447"
 ],
 "tenuto": "p_2VIcoo",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 94%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 95%)",
 "tipo": "collegato"
 },
 {
@@ -1161,7 +1631,7 @@
 },
 {
 "nome": "Ademola Ola-Adebomi",
-"squadra": "KSC Lokeren",
+"squadra": "WSG Tirol",
 "id_uniti": [
 "p_34I7kb",
 "fm:1236382"
@@ -1530,7 +2000,7 @@
 "fm:547722"
 ],
 "tenuto": "p_4AlYY9",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome contenuto + date 80%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome contenuto + date 82%)",
 "tipo": "collegato"
 },
 {
@@ -1772,7 +2242,7 @@
 "fm:1042511"
 ],
 "tenuto": "p_2BFh0T",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 50%)",
 "tipo": "collegato"
 },
 {
@@ -1838,7 +2308,7 @@
 "fm:1191407"
 ],
 "tenuto": "p_1MaetX",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 90%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 91%)",
 "tipo": "collegato"
 },
 {
@@ -1860,7 +2330,7 @@
 "fm:841395"
 ],
 "tenuto": "p_2VOAfk",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 83%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 86%)",
 "tipo": "collegato"
 },
 {
@@ -1871,7 +2341,7 @@
 "fm:1130070"
 ],
 "tenuto": "p_191JYW",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 67%)",
 "tipo": "collegato"
 },
 {
@@ -1926,7 +2396,7 @@
 "fm:1251332"
 ],
 "tenuto": "p_4Jmb25",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 67%)",
 "tipo": "collegato"
 },
 {
@@ -2102,7 +2572,7 @@
 "fm:665188"
 ],
 "tenuto": "p_0XsUyx",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (date e minuti uguali in 6/6 partite)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (date e minuti uguali in 7/7 partite)",
 "tipo": "collegato"
 },
 {
@@ -2278,7 +2748,7 @@
 "fm:671686"
 ],
 "tenuto": "p_3Sayg0",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 92%)",
 "tipo": "collegato"
 },
 {
@@ -2388,7 +2858,7 @@
 "fm:1425769"
 ],
 "tenuto": "p_2jY16q",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 83%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 86%)",
 "tipo": "collegato"
 },
 {
@@ -2399,7 +2869,7 @@
 "fm:1813700"
 ],
 "tenuto": "p_4c11lQ",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 83%)",
 "tipo": "collegato"
 },
 {
@@ -2410,18 +2880,7 @@
 "fm:1791802"
 ],
 "tenuto": "p_0bgTdV",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
-"tipo": "collegato"
-},
-{
-"nome": "Aleks Ławniczak",
-"squadra": "Zagłębie Lubin",
-"id_uniti": [
-"p_1HoUyG",
-"fm:1166967"
-],
-"tenuto": "p_1HoUyG",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 50%)",
 "tipo": "collegato"
 },
 {
@@ -2509,7 +2968,7 @@
 "fm:1072191"
 ],
 "tenuto": "p_3Kbz0l",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 91%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 83%)",
 "tipo": "collegato"
 },
 {
@@ -2531,7 +2990,7 @@
 "fm:1098041"
 ],
 "tenuto": "p_38Ojkk",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 89%)",
 "tipo": "collegato"
 },
 {
@@ -2553,7 +3012,7 @@
 "fm:1268414"
 ],
 "tenuto": "p_0yNhuD",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 67%)",
 "tipo": "collegato"
 },
 {
@@ -2564,6 +3023,17 @@
 "fm:1268426"
 ],
 "tenuto": "p_4O3O4J",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
+"nome": "Aleksander Lilletun Elvebu",
+"squadra": "Tromsø",
+"id_uniti": [
+"p_3lnOT0",
+"fm:1772316"
+],
+"tenuto": "p_3lnOT0",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
@@ -2806,7 +3276,7 @@
 "fm:574629"
 ],
 "tenuto": "p_02yp0l",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 93%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 94%)",
 "tipo": "collegato"
 },
 {
@@ -3158,7 +3628,7 @@
 "fm:1478093"
 ],
 "tenuto": "p_2igOQB",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 50%)",
 "tipo": "collegato"
 },
 {
@@ -3301,7 +3771,7 @@
 "fm:1557209"
 ],
 "tenuto": "p_0s7CGS",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 94%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 88%)",
 "tipo": "collegato"
 },
 {
@@ -3393,14 +3863,14 @@
 "tipo": "collegato"
 },
 {
-"nome": "Alexsandro Ribeiro",
+"nome": "Alexsandro",
 "squadra": "Lille",
 "id_uniti": [
 "p_1GkC6p",
 "fm:1186553"
 ],
 "tenuto": "p_1GkC6p",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome contenuto + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -3521,6 +3991,17 @@
 "fm:1429871"
 ],
 "tenuto": "p_0tSjGv",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
+"nome": "Ali Habeşoğlu",
+"squadra": "Trabzonspor",
+"id_uniti": [
+"p_2VXmuK",
+"fm:1691776"
+],
+"tenuto": "p_2VXmuK",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
@@ -3675,7 +4156,7 @@
 "fm:1463768"
 ],
 "tenuto": "p_3NhUyg",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 50%)",
 "tipo": "collegato"
 },
 {
@@ -3763,7 +4244,7 @@
 "fm:887680"
 ],
 "tenuto": "p_3mbjx9",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 85%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 79%)",
 "tipo": "collegato"
 },
 {
@@ -3840,7 +4321,7 @@
 "fm:289545"
 ],
 "tenuto": "p_0BdURP",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -3884,6 +4365,17 @@
 "fm:935584"
 ],
 "tenuto": "p_0sKhMS",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
+"nome": "Alvin Nordin",
+"squadra": "FC Groningen",
+"id_uniti": [
+"p_42YDcv",
+"fm:1693295"
+],
+"tenuto": "p_42YDcv",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
@@ -4082,7 +4574,7 @@
 "fm:1751162"
 ],
 "tenuto": "p_4E74Vl",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 89%)",
 "tipo": "collegato"
 },
 {
@@ -4093,7 +4585,7 @@
 "fm:1079557"
 ],
 "tenuto": "p_1mdbQV",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 91%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 92%)",
 "tipo": "collegato"
 },
 {
@@ -4185,14 +4677,14 @@
 "tipo": "collegato"
 },
 {
-"nome": "Amir Al-Ammari",
+"nome": "Amir Al Ammari",
 "squadra": "Cracovia",
 "id_uniti": [
 "p_2v1qcA",
 "fm:858340"
 ],
 "tenuto": "p_2v1qcA",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 67%)",
 "tipo": "collegato"
 },
 {
@@ -4214,7 +4706,7 @@
 "fm:1414052"
 ],
 "tenuto": "p_3nqcko",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 93%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 94%)",
 "tipo": "collegato"
 },
 {
@@ -4302,7 +4794,7 @@
 "fm:1155424"
 ],
 "tenuto": "p_4Jcqza",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 50%)",
 "tipo": "collegato"
 },
 {
@@ -4456,7 +4948,7 @@
 "fm:1344560"
 ],
 "tenuto": "p_12SiQM",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 50%)",
 "tipo": "collegato"
 },
 {
@@ -4467,7 +4959,7 @@
 "fm:1161870"
 ],
 "tenuto": "p_3TKa1z",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 95%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 90%)",
 "tipo": "collegato"
 },
 {
@@ -4478,7 +4970,7 @@
 "fm:313814"
 ],
 "tenuto": "p_2Jdovk",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 67%)",
 "tipo": "collegato"
 },
 {
@@ -4500,7 +4992,7 @@
 "fm:338136"
 ],
 "tenuto": "p_1efdDy",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 93%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 88%)",
 "tipo": "collegato"
 },
 {
@@ -4522,7 +5014,7 @@
 "fm:1078846"
 ],
 "tenuto": "p_4TpB9g",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 94%)",
 "tipo": "collegato"
 },
 {
@@ -4533,7 +5025,7 @@
 "fm:1123969"
 ],
 "tenuto": "p_171hFm",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 93%)",
 "tipo": "collegato"
 },
 {
@@ -4621,7 +5113,7 @@
 "fm:615292"
 ],
 "tenuto": "p_08adNQ",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 95%)",
 "tipo": "collegato"
 },
 {
@@ -4676,7 +5168,7 @@
 "fm:1332216"
 ],
 "tenuto": "p_4XgxdS",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 50%)",
 "tipo": "collegato"
 },
 {
@@ -4830,7 +5322,7 @@
 "fm:357880"
 ],
 "tenuto": "p_3vFeiC",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 93%)",
 "tipo": "collegato"
 },
 {
@@ -5182,7 +5674,7 @@
 "fm:863359"
 ],
 "tenuto": "p_3r80MJ",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 94%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 88%)",
 "tipo": "collegato"
 },
 {
@@ -5351,6 +5843,17 @@
 "tipo": "collegato"
 },
 {
+"nome": "Anis Porat Ayash",
+"squadra": "Hapoel Haifa",
+"id_uniti": [
+"p_3K9Qiw",
+"fm:1724715"
+],
+"tenuto": "p_3K9Qiw",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 100%)",
+"tipo": "collegato"
+},
+{
 "nome": "Anis Soubeir",
 "squadra": "Monaco",
 "id_uniti": [
@@ -5402,7 +5905,7 @@
 "fm:1477958"
 ],
 "tenuto": "p_3aWPIz",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 75%)",
 "tipo": "collegato"
 },
 {
@@ -6018,7 +6521,7 @@
 "fm:1341475"
 ],
 "tenuto": "p_4EiPFC",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 93%)",
 "tipo": "collegato"
 },
 {
@@ -6139,7 +6642,7 @@
 "fm:1161614"
 ],
 "tenuto": "p_1XZf19",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 93%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 87%)",
 "tipo": "collegato"
 },
 {
@@ -6183,7 +6686,7 @@
 "fm:857618"
 ],
 "tenuto": "p_1Q5ldj",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 95%)",
 "tipo": "collegato"
 },
 {
@@ -6205,7 +6708,7 @@
 "fm:1323305"
 ],
 "tenuto": "p_3CSowr",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 93%)",
 "tipo": "collegato"
 },
 {
@@ -6348,7 +6851,7 @@
 "fm:725261"
 ],
 "tenuto": "p_2J1c2g",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -6370,7 +6873,7 @@
 "fm:1116781"
 ],
 "tenuto": "p_0nzhmV",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 67%)",
 "tipo": "collegato"
 },
 {
@@ -6425,7 +6928,7 @@
 "fm:119598"
 ],
 "tenuto": "p_0VKnpu",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 94%)",
 "tipo": "collegato"
 },
 {
@@ -6672,7 +7175,7 @@
 },
 {
 "nome": "Arne Engels",
-"squadra": "West Ham",
+"squadra": "Celtic",
 "id_uniti": [
 "p_1KZZTi",
 "fm:1178443"
@@ -6832,7 +7335,7 @@
 "fm:1565010"
 ],
 "tenuto": "p_25zGXd",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 92%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 93%)",
 "tipo": "collegato"
 },
 {
@@ -6898,7 +7401,7 @@
 "fm:1201843"
 ],
 "tenuto": "p_3iypuv",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 94%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 88%)",
 "tipo": "collegato"
 },
 {
@@ -6969,7 +7472,7 @@
 },
 {
 "nome": "Asger Sørensen",
-"squadra": "FC København",
+"squadra": "Sparta Prague",
 "id_uniti": [
 "p_01AEmp",
 "fm:509349"
@@ -7067,6 +7570,17 @@
 "tipo": "collegato"
 },
 {
+"nome": "Ataberk Dadakdeniz",
+"squadra": "Gaziantep FK",
+"id_uniti": [
+"p_2aWGkt",
+"fm:751562"
+],
+"tenuto": "p_2aWGkt",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
 "nome": "Atakan Karazor",
 "squadra": "VfB Stuttgart",
 "id_uniti": [
@@ -7151,7 +7665,7 @@
 "fm:1183514"
 ],
 "tenuto": "p_4d3PIQ",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 67%)",
 "tipo": "collegato"
 },
 {
@@ -7228,17 +7742,6 @@
 "fm:652943"
 ],
 "tenuto": "p_2cQqh3",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
-"tipo": "collegato"
-},
-{
-"nome": "Aviv Salem",
-"squadra": "Maccabi Petah Tikva",
-"id_uniti": [
-"p_18P3Vn",
-"fm:1219390"
-],
-"tenuto": "p_18P3Vn",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
@@ -7525,7 +8028,7 @@
 "fm:1293353"
 ],
 "tenuto": "p_0XVWLX",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 75%)",
 "tipo": "collegato"
 },
 {
@@ -7844,7 +8347,7 @@
 "fm:1715680"
 ],
 "tenuto": "p_3yfaAQ",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 95%)",
 "tipo": "collegato"
 },
 {
@@ -7899,7 +8402,7 @@
 "fm:1132121"
 ],
 "tenuto": "p_3KKwiM",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 89%)",
 "tipo": "collegato"
 },
 {
@@ -7932,17 +8435,6 @@
 "fm:1347371"
 ],
 "tenuto": "p_1B9Ht8",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
-"tipo": "collegato"
-},
-{
-"nome": "Bashar Abdach",
-"squadra": "Maccabi Petah Tikva",
-"id_uniti": [
-"p_04nefW",
-"fm:1893924"
-],
-"tenuto": "p_04nefW",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
@@ -8372,7 +8864,7 @@
 "fm:1636001"
 ],
 "tenuto": "p_3XuJUV",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 67%)",
 "tipo": "collegato"
 },
 {
@@ -8603,7 +9095,7 @@
 "fm:1229176"
 ],
 "tenuto": "p_3mqM9x",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 86%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 88%)",
 "tipo": "collegato"
 },
 {
@@ -8773,7 +9265,7 @@
 },
 {
 "nome": "Bjorn Meijer",
-"squadra": "Sampdoria",
+"squadra": "Club Brugge",
 "id_uniti": [
 "p_2rNvGM",
 "fm:1256178"
@@ -8790,7 +9282,7 @@
 "fm:313821"
 ],
 "tenuto": "p_24NROK",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 50%)",
 "tipo": "collegato"
 },
 {
@@ -8900,7 +9392,7 @@
 "fm:1795443"
 ],
 "tenuto": "p_4Vsa1Q",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 50%)",
 "tipo": "collegato"
 },
 {
@@ -8977,6 +9469,17 @@
 "fm:622091"
 ],
 "tenuto": "p_21sZ9f",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
+"nome": "Botond Balogh",
+"squadra": "Westerlo",
+"id_uniti": [
+"p_3bnpa5",
+"fm:1117306"
+],
+"tenuto": "p_3bnpa5",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
@@ -9120,7 +9623,7 @@
 "fm:1243568"
 ],
 "tenuto": "p_3NNKfw",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 67%)",
 "tipo": "collegato"
 },
 {
@@ -9213,7 +9716,7 @@
 },
 {
 "nome": "Brayann Pereira",
-"squadra": "West Brom",
+"squadra": "NEC Nijmegen",
 "id_uniti": [
 "p_3fobfI",
 "fm:1192053"
@@ -9351,7 +9854,7 @@
 "fm:1214915"
 ],
 "tenuto": "p_1lPV7t",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 92%)",
 "tipo": "collegato"
 },
 {
@@ -9532,7 +10035,7 @@
 },
 {
 "nome": "Bryan Adinany",
-"squadra": "Debrecen",
+"squadra": "Kortrijk",
 "id_uniti": [
 "p_1ggP0B",
 "fm:1022689"
@@ -9637,7 +10140,7 @@
 "fm:1202525"
 ],
 "tenuto": "p_2MRCen",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 91%)",
 "tipo": "collegato"
 },
 {
@@ -9692,7 +10195,7 @@
 "fm:1379422"
 ],
 "tenuto": "p_3kJHf2",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 50%)",
 "tipo": "collegato"
 },
 {
@@ -9807,7 +10310,7 @@
 },
 {
 "nome": "Calegari",
-"squadra": "LA Galaxy",
+"squadra": "Eyüpspor",
 "id_uniti": [
 "p_01Elb2",
 "fm:1070331"
@@ -10022,7 +10525,7 @@
 "fm:1251671"
 ],
 "tenuto": "p_3UKtQk",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 50%)",
 "tipo": "collegato"
 },
 {
@@ -10269,7 +10772,7 @@
 },
 {
 "nome": "Carlos Álvarez",
-"squadra": "América",
+"squadra": "Levante",
 "id_uniti": [
 "p_2IS1vr",
 "fm:1209980"
@@ -10484,7 +10987,7 @@
 "fm:1304445"
 ],
 "tenuto": "p_0TkrsO",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 80%)",
 "tipo": "collegato"
 },
 {
@@ -10649,7 +11152,7 @@
 "fm:1583236"
 ],
 "tenuto": "p_2tDH5d",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 67%)",
 "tipo": "collegato"
 },
 {
@@ -10671,7 +11174,7 @@
 "fm:2232994"
 ],
 "tenuto": "p_1L4ffk",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -11254,7 +11757,7 @@
 "fm:1572337"
 ],
 "tenuto": "p_4bXvEO",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 95%)",
 "tipo": "collegato"
 },
 {
@@ -11441,7 +11944,7 @@
 "fm:865217"
 ],
 "tenuto": "p_0xQN2c",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (date e minuti uguali in 7/7 partite)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (date e minuti uguali in 8/8 partite)",
 "tipo": "collegato"
 },
 {
@@ -11617,7 +12120,7 @@
 "fm:1279557"
 ],
 "tenuto": "p_2IGAPn",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 91%)",
 "tipo": "collegato"
 },
 {
@@ -11903,7 +12406,7 @@
 "fm:1184693"
 ],
 "tenuto": "p_1xIOgw",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 93%)",
 "tipo": "collegato"
 },
 {
@@ -12046,7 +12549,7 @@
 "fm:888966"
 ],
 "tenuto": "p_3TrSgu",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 94%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 89%)",
 "tipo": "collegato"
 },
 {
@@ -12145,7 +12648,7 @@
 "fm:1023982"
 ],
 "tenuto": "p_0mCzpG",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 94%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 89%)",
 "tipo": "collegato"
 },
 {
@@ -12200,7 +12703,7 @@
 "fm:1180546"
 ],
 "tenuto": "p_07ZpLU",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 75%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 80%)",
 "tipo": "collegato"
 },
 {
@@ -12222,7 +12725,7 @@
 "fm:196238"
 ],
 "tenuto": "p_2ifgdw",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -12233,7 +12736,7 @@
 "fm:964516"
 ],
 "tenuto": "p_37Z22O",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -12266,7 +12769,7 @@
 "fm:1188420"
 ],
 "tenuto": "p_3VYXRr",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 94%)",
 "tipo": "collegato"
 },
 {
@@ -12381,7 +12884,7 @@
 },
 {
 "nome": "Dani García",
-"squadra": "Atromitos",
+"squadra": "Olympiacos",
 "id_uniti": [
 "p_0dvzWo",
 "fm:433311"
@@ -12453,7 +12956,7 @@
 "fm:1367049"
 ],
 "tenuto": "p_22741M",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 92%)",
 "tipo": "collegato"
 },
 {
@@ -12640,7 +13143,7 @@
 "fm:1572734"
 ],
 "tenuto": "p_4KUCw9",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 67%)",
 "tipo": "collegato"
 },
 {
@@ -12761,7 +13264,7 @@
 "fm:1031428"
 ],
 "tenuto": "p_4V6Lbg",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 87%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 81%)",
 "tipo": "collegato"
 },
 {
@@ -12926,7 +13429,7 @@
 "fm:1099476"
 ],
 "tenuto": "p_1eJYxi",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 50%)",
 "tipo": "collegato"
 },
 {
@@ -13223,7 +13726,7 @@
 "fm:737339"
 ],
 "tenuto": "p_3gTPk6",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 92%)",
 "tipo": "collegato"
 },
 {
@@ -13355,7 +13858,7 @@
 "fm:206517"
 ],
 "tenuto": "p_2Wk0K7",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -13531,7 +14034,7 @@
 "fm:1700559"
 ],
 "tenuto": "p_3kZXDk",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 67%)",
 "tipo": "collegato"
 },
 {
@@ -13740,7 +14243,7 @@
 "fm:1247323"
 ],
 "tenuto": "p_3bTK49",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 83%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 77%)",
 "tipo": "collegato"
 },
 {
@@ -13894,7 +14397,7 @@
 "fm:1509423"
 ],
 "tenuto": "p_26A1Us",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 93%)",
 "tipo": "collegato"
 },
 {
@@ -14081,7 +14584,7 @@
 "fm:1085401"
 ],
 "tenuto": "p_2CTt18",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 95%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 90%)",
 "tipo": "collegato"
 },
 {
@@ -14169,7 +14672,7 @@
 "fm:244811"
 ],
 "tenuto": "p_1l7e5f",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -14279,7 +14782,7 @@
 "fm:686332"
 ],
 "tenuto": "p_4IzzuM",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 50%)",
 "tipo": "collegato"
 },
 {
@@ -14411,7 +14914,7 @@
 "fm:935379"
 ],
 "tenuto": "p_0mZKDV",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 88%)",
 "tipo": "collegato"
 },
 {
@@ -14455,7 +14958,7 @@
 "fm:955947"
 ],
 "tenuto": "p_2DN2BM",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 86%)",
 "tipo": "collegato"
 },
 {
@@ -14466,7 +14969,7 @@
 "fm:1399999"
 ],
 "tenuto": "p_2vQH9E",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 92%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 93%)",
 "tipo": "collegato"
 },
 {
@@ -14873,7 +15376,7 @@
 "fm:1052898"
 ],
 "tenuto": "p_2awCrT",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 89%)",
 "tipo": "collegato"
 },
 {
@@ -14988,7 +15491,7 @@
 },
 {
 "nome": "Diego Díaz",
-"squadra": "FC Andorra",
+"squadra": "Racing Santander",
 "id_uniti": [
 "p_00xJdZ",
 "fm:1693550"
@@ -15203,6 +15706,17 @@
 "fm:282615"
 ],
 "tenuto": "p_0tPZzs",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
+"nome": "Dimitrios Kaloskamis",
+"squadra": "AEK Athens",
+"id_uniti": [
+"p_4ehc9M",
+"fm:1412199"
+],
+"tenuto": "p_4ehc9M",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
@@ -15423,7 +15937,7 @@
 "fm:1186606"
 ],
 "tenuto": "p_3ZA2cl",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 95%)",
 "tipo": "collegato"
 },
 {
@@ -15566,7 +16080,7 @@
 "fm:1316534"
 ],
 "tenuto": "p_1YvntQ",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 92%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 93%)",
 "tipo": "collegato"
 },
 {
@@ -15775,7 +16289,7 @@
 "fm:591734"
 ],
 "tenuto": "p_146Ul2",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 93%)",
 "tipo": "collegato"
 },
 {
@@ -15896,7 +16410,7 @@
 "fm:873557"
 ],
 "tenuto": "p_0o7ctl",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 94%)",
 "tipo": "collegato"
 },
 {
@@ -15951,7 +16465,7 @@
 "fm:1116699"
 ],
 "tenuto": "p_43ZCaq",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 67%)",
 "tipo": "collegato"
 },
 {
@@ -16105,7 +16619,7 @@
 "fm:520348"
 ],
 "tenuto": "p_4UasNU",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 75%)",
 "tipo": "collegato"
 },
 {
@@ -16127,17 +16641,6 @@
 "fm:660301"
 ],
 "tenuto": "p_3lf3TC",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
-"tipo": "collegato"
-},
-{
-"nome": "Dor Hevron",
-"squadra": "Maccabi Petah Tikva",
-"id_uniti": [
-"p_1UrRYR",
-"fm:1661170"
-],
-"tenuto": "p_1UrRYR",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
@@ -16193,6 +16696,17 @@
 "fm:958273"
 ],
 "tenuto": "p_26AmeS",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
+"nome": "Doğucan Haspolat",
+"squadra": "Westerlo",
+"id_uniti": [
+"p_3B5NJc",
+"fm:776258"
+],
+"tenuto": "p_3B5NJc",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
@@ -16270,7 +16784,7 @@
 "fm:1525381"
 ],
 "tenuto": "p_1XVBVF",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 67%)",
 "tipo": "collegato"
 },
 {
@@ -16369,7 +16883,7 @@
 "fm:924935"
 ],
 "tenuto": "p_0zzA9Q",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 88%)",
 "tipo": "collegato"
 },
 {
@@ -16413,7 +16927,7 @@
 "fm:1499651"
 ],
 "tenuto": "p_1pyxN1",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 90%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 91%)",
 "tipo": "collegato"
 },
 {
@@ -16666,7 +17180,7 @@
 "fm:1481909"
 ],
 "tenuto": "p_4Zd1HJ",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 91%)",
 "tipo": "collegato"
 },
 {
@@ -16699,7 +17213,7 @@
 "fm:1348062"
 ],
 "tenuto": "p_3zK1nD",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 92%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 92%)",
 "tipo": "collegato"
 },
 {
@@ -16714,6 +17228,17 @@
 "tipo": "collegato"
 },
 {
+"nome": "Eddy Doué",
+"squadra": "Estrela da Amadora",
+"id_uniti": [
+"p_1AxAmL",
+"fm:1897206"
+],
+"tenuto": "p_1AxAmL",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
 "nome": "Eddy Kouadio",
 "squadra": "Monza",
 "id_uniti": [
@@ -16721,7 +17246,7 @@
 "fm:1676901"
 ],
 "tenuto": "p_13i5DN",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 93%)",
 "tipo": "collegato"
 },
 {
@@ -16820,7 +17345,7 @@
 "fm:1632055"
 ],
 "tenuto": "p_1T5VBc",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 95%)",
 "tipo": "collegato"
 },
 {
@@ -16853,7 +17378,7 @@
 "fm:837089"
 ],
 "tenuto": "p_3cON52",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 93%)",
 "tipo": "collegato"
 },
 {
@@ -16913,7 +17438,7 @@
 },
 {
 "nome": "Edvin Austbø",
-"squadra": "West Ham",
+"squadra": "Viking",
 "id_uniti": [
 "p_40yI5h",
 "fm:1367620"
@@ -16941,6 +17466,17 @@
 "fm:1714279"
 ],
 "tenuto": "p_0epuIA",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
+"nome": "Efe Sarıkaya",
+"squadra": "Gaziantep FK",
+"id_uniti": [
+"p_3aMdl5",
+"fm:1344543"
+],
+"tenuto": "p_3aMdl5",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
@@ -17051,17 +17587,6 @@
 "fm:203548"
 ],
 "tenuto": "p_2sHr55",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
-"tipo": "collegato"
-},
-{
-"nome": "Eitan Tibi",
-"squadra": "Maccabi Petah Tikva",
-"id_uniti": [
-"p_1EwCxn",
-"fm:174225"
-],
-"tenuto": "p_1EwCxn",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
@@ -17293,7 +17818,7 @@
 "fm:763312"
 ],
 "tenuto": "p_0ORJQ7",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 83%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 85%)",
 "tipo": "collegato"
 },
 {
@@ -17437,17 +17962,6 @@
 ],
 "tenuto": "p_1Zrhmr",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
-"tipo": "collegato"
-},
-{
-"nome": "Eloge Koffi Yao Guy",
-"squadra": "Maccabi Petah Tikva",
-"id_uniti": [
-"p_0sFgiJ",
-"fm:665326"
-],
-"tenuto": "p_0sFgiJ",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome contenuto + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -17854,7 +18368,7 @@
 "fm:1357730"
 ],
 "tenuto": "p_1zaJzR",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 50%)",
 "tipo": "collegato"
 },
 {
@@ -17865,7 +18379,7 @@
 "fm:1327747"
 ],
 "tenuto": "p_1QJntS",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 95%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 91%)",
 "tipo": "collegato"
 },
 {
@@ -18074,7 +18588,7 @@
 "fm:1619616"
 ],
 "tenuto": "p_35r4AK",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 50%)",
 "tipo": "collegato"
 },
 {
@@ -18222,7 +18736,7 @@
 },
 {
 "nome": "Ensar Kemaloğlu",
-"squadra": "Kayserispor",
+"squadra": "Gençlerbirliği",
 "id_uniti": [
 "p_3g0aRo",
 "fm:1097441"
@@ -18492,7 +19006,7 @@
 "fm:741561"
 ],
 "tenuto": "p_1pUkKU",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 94%)",
 "tipo": "collegato"
 },
 {
@@ -18679,7 +19193,7 @@
 "fm:1338390"
 ],
 "tenuto": "p_2ISbEC",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 93%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 94%)",
 "tipo": "collegato"
 },
 {
@@ -18734,11 +19248,11 @@
 "fm:1681526"
 ],
 "tenuto": "p_3qcarm",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 93%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 88%)",
 "tipo": "collegato"
 },
 {
-"nome": "Eryk Śledziński",
+"nome": "Eryk Sledzinski",
 "squadra": "Lech Poznań",
 "id_uniti": [
 "p_1tGRCg",
@@ -18866,7 +19380,7 @@
 "fm:1250696"
 ],
 "tenuto": "p_2nqPWZ",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 50%)",
 "tipo": "collegato"
 },
 {
@@ -19152,7 +19666,7 @@
 "fm:1110044"
 ],
 "tenuto": "p_32UVER",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 86%)",
 "tipo": "collegato"
 },
 {
@@ -19328,7 +19842,7 @@
 "fm:1165206"
 ],
 "tenuto": "p_4SqFdF",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 75%)",
 "tipo": "collegato"
 },
 {
@@ -19526,7 +20040,7 @@
 "fm:1965801"
 ],
 "tenuto": "p_3hXpy9",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 50%)",
 "tipo": "collegato"
 },
 {
@@ -19537,7 +20051,7 @@
 "fm:1717353"
 ],
 "tenuto": "p_1D5Xgh",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 75%)",
 "tipo": "collegato"
 },
 {
@@ -19691,7 +20205,7 @@
 "fm:1189288"
 ],
 "tenuto": "p_2HxsKn",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 93%)",
 "tipo": "collegato"
 },
 {
@@ -19757,7 +20271,18 @@
 "fm:951498"
 ],
 "tenuto": "p_3GO77q",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 94%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 95%)",
+"tipo": "collegato"
+},
+{
+"nome": "Felix Baumgartner",
+"squadra": "Grazer AK",
+"id_uniti": [
+"p_3nyxlo",
+"fm:-2000421301"
+],
+"tenuto": "p_3nyxlo",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -19871,6 +20396,17 @@
 "tipo": "collegato"
 },
 {
+"nome": "Ferland Mendy",
+"squadra": "Real Madrid",
+"id_uniti": [
+"p_3Wge4A",
+"fm:623537"
+],
+"tenuto": "p_3Wge4A",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
 "nome": "Fermín López",
 "squadra": "Barcelona",
 "id_uniti": [
@@ -19905,7 +20441,7 @@
 },
 {
 "nome": "Fernando Andrade",
-"squadra": "Bodrum FK",
+"squadra": "Erzurumspor FK",
 "id_uniti": [
 "p_4Hva2S",
 "fm:391035"
@@ -19966,7 +20502,7 @@
 "fm:1102732"
 ],
 "tenuto": "p_3N4jSS",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 95%)",
 "tipo": "collegato"
 },
 {
@@ -20054,7 +20590,7 @@
 "fm:752357"
 ],
 "tenuto": "p_3dtEYF",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 50%)",
 "tipo": "collegato"
 },
 {
@@ -20494,7 +21030,7 @@
 "fm:1614873"
 ],
 "tenuto": "p_3KYnVq",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 50%)",
 "tipo": "collegato"
 },
 {
@@ -20510,7 +21046,7 @@
 },
 {
 "nome": "Filippo Delli Carri",
-"squadra": "Sampdoria",
+"squadra": "Monza",
 "id_uniti": [
 "p_2EYL8D",
 "fm:814284"
@@ -20681,7 +21217,7 @@
 "fm:1187734"
 ],
 "tenuto": "p_12VKqF",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 90%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 91%)",
 "tipo": "collegato"
 },
 {
@@ -20906,7 +21442,7 @@
 },
 {
 "nome": "Fodé Doucouré",
-"squadra": "Nantes",
+"squadra": "Le Havre",
 "id_uniti": [
 "p_0MKFKy",
 "fm:1180696"
@@ -20923,7 +21459,7 @@
 "fm:1577900"
 ],
 "tenuto": "p_305BKA",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 92%)",
 "tipo": "collegato"
 },
 {
@@ -20945,7 +21481,7 @@
 "fm:1229526"
 ],
 "tenuto": "p_2cKpTP",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 88%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 83%)",
 "tipo": "collegato"
 },
 {
@@ -21022,7 +21558,7 @@
 "fm:1402931"
 ],
 "tenuto": "p_4RVBkN",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 92%)",
 "tipo": "collegato"
 },
 {
@@ -21110,7 +21646,7 @@
 "fm:1185336"
 ],
 "tenuto": "p_3QhZtA",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 93%)",
 "tipo": "collegato"
 },
 {
@@ -21297,7 +21833,7 @@
 "fm:1459265"
 ],
 "tenuto": "p_3n6Rmo",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 94%)",
 "tipo": "collegato"
 },
 {
@@ -21462,7 +21998,7 @@
 "fm:630228"
 ],
 "tenuto": "p_48Z0sr",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 95%)",
 "tipo": "collegato"
 },
 {
@@ -21583,7 +22119,7 @@
 "fm:1281021"
 ],
 "tenuto": "p_3eT7EU",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 95%)",
 "tipo": "collegato"
 },
 {
@@ -21748,7 +22284,7 @@
 "fm:1668294"
 ],
 "tenuto": "p_0oBqIG",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 92%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 93%)",
 "tipo": "collegato"
 },
 {
@@ -21995,7 +22531,7 @@
 },
 {
 "nome": "Gabriele Zappa",
-"squadra": "Hellas Verona",
+"squadra": "Cagliari",
 "id_uniti": [
 "p_0Q4Fks",
 "fm:949731"
@@ -22078,7 +22614,7 @@
 "fm:1607324"
 ],
 "tenuto": "p_1tBliX",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 91%)",
 "tipo": "collegato"
 },
 {
@@ -22298,7 +22834,7 @@
 "fm:1120991"
 ],
 "tenuto": "p_38NZ3J",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -22716,7 +23252,7 @@
 "fm:721089"
 ],
 "tenuto": "p_4PRkAL",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -22738,7 +23274,7 @@
 "fm:1029026"
 ],
 "tenuto": "p_29jdjm",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 95%)",
 "tipo": "collegato"
 },
 {
@@ -23079,7 +23615,7 @@
 "fm:1202358"
 ],
 "tenuto": "p_039vzF",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -23310,7 +23846,7 @@
 "fm:857269"
 ],
 "tenuto": "p_0ntBCy",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 95%)",
 "tipo": "collegato"
 },
 {
@@ -23640,7 +24176,7 @@
 "fm:538501"
 ],
 "tenuto": "p_06JU0P",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 94%)",
 "tipo": "collegato"
 },
 {
@@ -23761,7 +24297,7 @@
 "fm:614169"
 ],
 "tenuto": "p_1t6m0W",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 88%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 82%)",
 "tipo": "collegato"
 },
 {
@@ -23937,7 +24473,7 @@
 "fm:1585676"
 ],
 "tenuto": "p_17yWWC",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 93%)",
 "tipo": "collegato"
 },
 {
@@ -23963,28 +24499,6 @@
 "tipo": "collegato"
 },
 {
-"nome": "Guy Amos Deznet",
-"squadra": "Maccabi Petah Tikva",
-"id_uniti": [
-"p_4ExXDt",
-"fm:1599483"
-],
-"tenuto": "p_4ExXDt",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 100%)",
-"tipo": "collegato"
-},
-{
-"nome": "Guy Hadida",
-"squadra": "Maccabi Petah Tikva",
-"id_uniti": [
-"p_2TsPf9",
-"fm:716877"
-],
-"tenuto": "p_2TsPf9",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
-"tipo": "collegato"
-},
-{
 "nome": "Guy Mizrahi",
 "squadra": "Hapoel Beer Sheva",
 "id_uniti": [
@@ -23992,7 +24506,7 @@
 "fm:1238236"
 ],
 "tenuto": "p_4A8eW6",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 80%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 82%)",
 "tipo": "collegato"
 },
 {
@@ -24201,7 +24715,7 @@
 "fm:215158"
 ],
 "tenuto": "p_2E7Gmk",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 91%)",
 "tipo": "collegato"
 },
 {
@@ -24278,7 +24792,7 @@
 "fm:1250882"
 ],
 "tenuto": "p_0Bfqhg",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 50%)",
 "tipo": "collegato"
 },
 {
@@ -24399,17 +24913,6 @@
 "fm:782154"
 ],
 "tenuto": "p_4QRWmt",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
-"tipo": "collegato"
-},
-{
-"nome": "Han-Beom Lee",
-"squadra": "Club Brugge",
-"id_uniti": [
-"p_4LVF8h",
-"fm:1232253"
-],
-"tenuto": "p_4LVF8h",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
@@ -24784,7 +25287,7 @@
 "fm:1110550"
 ],
 "tenuto": "p_1NWQUY",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 94%)",
 "tipo": "collegato"
 },
 {
@@ -24795,7 +25298,7 @@
 "fm:1163230"
 ],
 "tenuto": "p_2s7UEh",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 95%)",
 "tipo": "collegato"
 },
 {
@@ -24828,7 +25331,7 @@
 "fm:440313"
 ],
 "tenuto": "p_3HtpWu",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 94%)",
 "tipo": "collegato"
 },
 {
@@ -24839,7 +25342,7 @@
 "fm:741418"
 ],
 "tenuto": "p_1e6w5R",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 50%)",
 "tipo": "collegato"
 },
 {
@@ -24861,6 +25364,17 @@
 "fm:1192386"
 ],
 "tenuto": "p_2rtknU",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
+"nome": "Henrique Poniewas",
+"squadra": "Estrela da Amadora",
+"id_uniti": [
+"p_2Ir8O2",
+"fm:1796175"
+],
+"tenuto": "p_2Ir8O2",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
@@ -24916,7 +25430,7 @@
 "fm:695405"
 ],
 "tenuto": "p_17mnJL",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 94%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 95%)",
 "tipo": "collegato"
 },
 {
@@ -25103,7 +25617,7 @@
 "fm:1825995"
 ],
 "tenuto": "p_2chQF1",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 94%)",
 "tipo": "collegato"
 },
 {
@@ -25125,7 +25639,7 @@
 "fm:1226783"
 ],
 "tenuto": "p_2skYlG",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 90%)",
 "tipo": "collegato"
 },
 {
@@ -25257,7 +25771,7 @@
 "fm:1000854"
 ],
 "tenuto": "p_1Z73df",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 50%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 50%)",
 "tipo": "collegato"
 },
 {
@@ -25279,7 +25793,7 @@
 "fm:1308414"
 ],
 "tenuto": "p_1nwcrb",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 95%)",
 "tipo": "collegato"
 },
 {
@@ -25313,17 +25827,6 @@
 ],
 "tenuto": "p_2zXn4Z",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (stesse parole del nome + date 100%)",
-"tipo": "collegato"
-},
-{
-"nome": "Hyeon-Gyu Oh",
-"squadra": "Beşiktaş",
-"id_uniti": [
-"p_3MUOwL",
-"fm:1044299"
-],
-"tenuto": "p_3MUOwL",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -25499,6 +26002,17 @@
 "fm:1524518"
 ],
 "tenuto": "p_1yw49Y",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
+"nome": "Hördur Magnússon",
+"squadra": "Atromitos",
+"id_uniti": [
+"p_4Bv8oJ",
+"fm:179759"
+],
+"tenuto": "p_4Bv8oJ",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
@@ -25801,7 +26315,7 @@
 },
 {
 "nome": "Ibrahima Diaby",
-"squadra": "Al Ahli",
+"squadra": "Cercle Brugge",
 "id_uniti": [
 "p_1l7Gb7",
 "fm:1785898"
@@ -25855,17 +26369,6 @@
 "tipo": "collegato"
 },
 {
-"nome": "Ido Cohen",
-"squadra": "Maccabi Petah Tikva",
-"id_uniti": [
-"p_0xGHwg",
-"fm:1664214"
-],
-"tenuto": "p_0xGHwg",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
-"tipo": "collegato"
-},
-{
 "nome": "Ido Oli",
 "squadra": "Hapoel Ramat Gan",
 "id_uniti": [
@@ -25906,7 +26409,7 @@
 "fm:1988578"
 ],
 "tenuto": "p_1fNNO1",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 50%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 67%)",
 "tipo": "collegato"
 },
 {
@@ -25939,7 +26442,7 @@
 "fm:731600"
 ],
 "tenuto": "p_1DlOld",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 83%)",
 "tipo": "collegato"
 },
 {
@@ -26093,7 +26596,7 @@
 "fm:805779"
 ],
 "tenuto": "p_41elXi",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -26159,7 +26662,7 @@
 "fm:1109046"
 ],
 "tenuto": "p_4U0h8j",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 95%)",
 "tipo": "collegato"
 },
 {
@@ -26357,7 +26860,7 @@
 "fm:1515977"
 ],
 "tenuto": "p_1aKu49",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 67%)",
 "tipo": "collegato"
 },
 {
@@ -26478,7 +26981,7 @@
 "fm:681213"
 ],
 "tenuto": "p_3dDD9t",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 95%)",
 "tipo": "collegato"
 },
 {
@@ -26544,6 +27047,17 @@
 "fm:1252642"
 ],
 "tenuto": "p_39y62n",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
+"nome": "Isaac Cissé",
+"squadra": "Sporting Charleroi",
+"id_uniti": [
+"p_16PVxh",
+"fm:1816242"
+],
+"tenuto": "p_16PVxh",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
@@ -26665,7 +27179,7 @@
 "fm:1037037"
 ],
 "tenuto": "p_0QMUu3",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 94%)",
 "tipo": "collegato"
 },
 {
@@ -26720,7 +27234,7 @@
 "fm:1202070"
 ],
 "tenuto": "p_2LUQfK",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 86%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 88%)",
 "tipo": "collegato"
 },
 {
@@ -26845,6 +27359,17 @@
 "tipo": "collegato"
 },
 {
+"nome": "Ismaël Guerti",
+"squadra": "Grazer AK",
+"id_uniti": [
+"p_2sVWEy",
+"fm:1755824"
+],
+"tenuto": "p_2sVWEy",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
 "nome": "Ismaëlo Ganiou",
 "squadra": "Lens",
 "id_uniti": [
@@ -26918,7 +27443,7 @@
 "fm:2064336"
 ],
 "tenuto": "p_2bjsUa",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -26995,7 +27520,7 @@
 "fm:1896941"
 ],
 "tenuto": "p_3qOxnl",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -27171,7 +27696,7 @@
 "fm:1367046"
 ],
 "tenuto": "p_2w5dgp",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 50%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 50%)",
 "tipo": "collegato"
 },
 {
@@ -27259,7 +27784,7 @@
 "fm:308841"
 ],
 "tenuto": "p_1d6mEQ",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 92%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 86%)",
 "tipo": "collegato"
 },
 {
@@ -27297,7 +27822,7 @@
 },
 {
 "nome": "Ivan Šaranić",
-"squadra": "Bursaspor",
+"squadra": "Istra 1961",
 "id_uniti": [
 "p_2Oji32",
 "fm:1337704"
@@ -27479,7 +28004,7 @@
 "fm:604105"
 ],
 "tenuto": "p_1oq1BV",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 93%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 94%)",
 "tipo": "collegato"
 },
 {
@@ -27792,7 +28317,7 @@
 },
 {
 "nome": "Jacques Ekomié",
-"squadra": "Wrexham",
+"squadra": "Angers",
 "id_uniti": [
 "p_1AYuxP",
 "fm:1327156"
@@ -28205,7 +28730,7 @@
 "fm:1438357"
 ],
 "tenuto": "p_20YF87",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -28260,7 +28785,7 @@
 "fm:1385828"
 ],
 "tenuto": "p_0h2ErZ",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 50%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 50%)",
 "tipo": "collegato"
 },
 {
@@ -28275,6 +28800,17 @@
 "tipo": "collegato"
 },
 {
+"nome": "Jakub Majer",
+"squadra": "DAC 1904",
+"id_uniti": [
+"p_21UUr4",
+"fm:2097348"
+],
+"tenuto": "p_21UUr4",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale (rosa))",
+"tipo": "collegato"
+},
+{
 "nome": "Jakub Markovič",
 "squadra": "Slavia Prague",
 "id_uniti": [
@@ -28282,7 +28818,7 @@
 "fm:1085744"
 ],
 "tenuto": "p_3NU3sQ",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 95%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 90%)",
 "tipo": "collegato"
 },
 {
@@ -28429,17 +28965,6 @@
 "tipo": "collegato"
 },
 {
-"nome": "Jakub Łabojko",
-"squadra": "Piast Gliwice",
-"id_uniti": [
-"p_3abe45",
-"fm:851429"
-],
-"tenuto": "p_3abe45",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 50%)",
-"tipo": "collegato"
-},
-{
 "nome": "Jakub Żewłakow",
 "squadra": "Legia Warszawa",
 "id_uniti": [
@@ -28568,7 +29093,7 @@
 "fm:493165"
 ],
 "tenuto": "p_3fAmwG",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 90%)",
 "tipo": "collegato"
 },
 {
@@ -28931,7 +29456,7 @@
 "fm:199441"
 ],
 "tenuto": "p_4BcGYb",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 75%)",
 "tipo": "collegato"
 },
 {
@@ -29030,7 +29555,7 @@
 "fm:1511063"
 ],
 "tenuto": "p_1OTUNA",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 75%)",
 "tipo": "collegato"
 },
 {
@@ -29404,7 +29929,7 @@
 "fm:695062"
 ],
 "tenuto": "p_4TlgGE",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 94%)",
 "tipo": "collegato"
 },
 {
@@ -29415,7 +29940,7 @@
 "fm:1427828"
 ],
 "tenuto": "p_07AzDA",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 94%)",
 "tipo": "collegato"
 },
 {
@@ -29448,7 +29973,7 @@
 "fm:846966"
 ],
 "tenuto": "p_3Bo2XW",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 83%)",
 "tipo": "collegato"
 },
 {
@@ -29459,7 +29984,7 @@
 "fm:1435439"
 ],
 "tenuto": "p_1csmRK",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 94%)",
 "tipo": "collegato"
 },
 {
@@ -29470,7 +29995,7 @@
 "fm:1310440"
 ],
 "tenuto": "p_1CyYzy",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 95%)",
 "tipo": "collegato"
 },
 {
@@ -29525,7 +30050,7 @@
 "fm:919525"
 ],
 "tenuto": "p_3TDC0X",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 82%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 83%)",
 "tipo": "collegato"
 },
 {
@@ -29591,7 +30116,7 @@
 "fm:1453338"
 ],
 "tenuto": "p_1VkCHe",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 92%)",
 "tipo": "collegato"
 },
 {
@@ -29767,7 +30292,7 @@
 "fm:699461"
 ],
 "tenuto": "p_0HYXz5",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 92%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 93%)",
 "tipo": "collegato"
 },
 {
@@ -29822,7 +30347,7 @@
 "fm:1669628"
 ],
 "tenuto": "p_4BzsC7",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 86%)",
 "tipo": "collegato"
 },
 {
@@ -29932,7 +30457,7 @@
 "fm:1377949"
 ],
 "tenuto": "p_0Wh3Cv",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 75%)",
 "tipo": "collegato"
 },
 {
@@ -29954,7 +30479,7 @@
 "fm:741397"
 ],
 "tenuto": "p_4Lc1eb",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 95%)",
 "tipo": "collegato"
 },
 {
@@ -30273,7 +30798,7 @@
 "fm:1037537"
 ],
 "tenuto": "p_2BW3pG",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 88%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 89%)",
 "tipo": "collegato"
 },
 {
@@ -30284,7 +30809,7 @@
 "fm:573756"
 ],
 "tenuto": "p_0jcZK3",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome contenuto + date 95%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome contenuto + date 91%)",
 "tipo": "collegato"
 },
 {
@@ -30350,7 +30875,7 @@
 "fm:860913"
 ],
 "tenuto": "p_0jRR3O",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 94%)",
 "tipo": "collegato"
 },
 {
@@ -30405,6 +30930,17 @@
 "fm:954940"
 ],
 "tenuto": "p_3VTPBw",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
+"nome": "Jismerai Dillema",
+"squadra": "FC Groningen",
+"id_uniti": [
+"p_3hTjZL",
+"fm:1797832"
+],
+"tenuto": "p_3hTjZL",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
@@ -30625,7 +31161,7 @@
 "fm:848345"
 ],
 "tenuto": "p_2521ZL",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 94%)",
 "tipo": "collegato"
 },
 {
@@ -30768,7 +31304,7 @@
 "fm:672803"
 ],
 "tenuto": "p_3ENMZy",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 91%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 87%)",
 "tipo": "collegato"
 },
 {
@@ -30845,7 +31381,7 @@
 "fm:1184777"
 ],
 "tenuto": "p_3g88Jm",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 83%)",
 "tipo": "collegato"
 },
 {
@@ -30977,7 +31513,7 @@
 "fm:295062"
 ],
 "tenuto": "p_3jfbcw",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 92%)",
 "tipo": "collegato"
 },
 {
@@ -31340,7 +31876,7 @@
 "fm:737073"
 ],
 "tenuto": "p_4LEh3t",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 95%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 96%)",
 "tipo": "collegato"
 },
 {
@@ -31472,7 +32008,7 @@
 "fm:1113694"
 ],
 "tenuto": "p_31jM01",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 92%)",
 "tipo": "collegato"
 },
 {
@@ -31934,7 +32470,7 @@
 "fm:1280577"
 ],
 "tenuto": "p_1Dwd31",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 75%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 80%)",
 "tipo": "collegato"
 },
 {
@@ -32143,7 +32679,7 @@
 "fm:902675"
 ],
 "tenuto": "p_3CaYge",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 90%)",
 "tipo": "collegato"
 },
 {
@@ -32231,7 +32767,7 @@
 "fm:344093"
 ],
 "tenuto": "p_15Qzvm",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 95%)",
 "tipo": "collegato"
 },
 {
@@ -32297,7 +32833,7 @@
 "fm:540929"
 ],
 "tenuto": "p_3ZF2ft",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 91%)",
 "tipo": "collegato"
 },
 {
@@ -32313,7 +32849,7 @@
 },
 {
 "nome": "Josué Casimir",
-"squadra": "Dinamo",
+"squadra": "Auxerre",
 "id_uniti": [
 "p_2NH6TX",
 "fm:1199382"
@@ -32386,17 +32922,6 @@
 ],
 "tenuto": "p_2ATTzl",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
-"tipo": "collegato"
-},
-{
-"nome": "José Ricardo Cortés",
-"squadra": "Maccabi Petah Tikva",
-"id_uniti": [
-"p_4PTcxH",
-"fm:1031317"
-],
-"tenuto": "p_4PTcxH",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -32517,7 +33042,7 @@
 "fm:1195872"
 ],
 "tenuto": "p_2q4CXs",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 67%)",
 "tipo": "collegato"
 },
 {
@@ -33265,7 +33790,7 @@
 "fm:1844076"
 ],
 "tenuto": "p_4dQFUw",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 50%)",
 "tipo": "collegato"
 },
 {
@@ -33452,7 +33977,7 @@
 "fm:1460534"
 ],
 "tenuto": "p_3tgbqD",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 88%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 89%)",
 "tipo": "collegato"
 },
 {
@@ -33749,7 +34274,7 @@
 "fm:643229"
 ],
 "tenuto": "p_3fy5rW",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 93%)",
 "tipo": "collegato"
 },
 {
@@ -34123,7 +34648,7 @@
 "fm:1177738"
 ],
 "tenuto": "p_3xJUJL",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 95%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 91%)",
 "tipo": "collegato"
 },
 {
@@ -34156,7 +34681,7 @@
 "fm:1417095"
 ],
 "tenuto": "p_4KGHU6",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 94%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 95%)",
 "tipo": "collegato"
 },
 {
@@ -34189,7 +34714,7 @@
 "fm:1782184"
 ],
 "tenuto": "p_1ORmOs",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 67%)",
 "tipo": "collegato"
 },
 {
@@ -34270,17 +34795,6 @@
 "tipo": "collegato"
 },
 {
-"nome": "Kang-Hee Lee",
-"squadra": "Austria Wien",
-"id_uniti": [
-"p_18MDef",
-"fm:1149438"
-],
-"tenuto": "p_18MDef",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
-"tipo": "collegato"
-},
-{
 "nome": "Kang-In Lee",
 "squadra": "Atlético Madrid",
 "id_uniti": [
@@ -34304,7 +34818,7 @@
 },
 {
 "nome": "Kareem Tunde",
-"squadra": "West Brom",
+"squadra": "Levante",
 "id_uniti": [
 "p_04Degh",
 "fm:1875615"
@@ -34409,7 +34923,7 @@
 "fm:1293688"
 ],
 "tenuto": "p_0hdSeu",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 94%)",
 "tipo": "collegato"
 },
 {
@@ -34468,17 +34982,6 @@
 "tipo": "collegato"
 },
 {
-"nome": "Karol Delikat",
-"squadra": "Lech Poznań",
-"id_uniti": [
-"p_2j5EVM",
-"fm:2092404"
-],
-"tenuto": "p_2j5EVM",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 50%)",
-"tipo": "collegato"
-},
-{
 "nome": "Karol Fila",
 "squadra": "Wieczysta Kraków",
 "id_uniti": [
@@ -34497,7 +35000,7 @@
 "fm:1229528"
 ],
 "tenuto": "p_09p6Eb",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 67%)",
 "tipo": "collegato"
 },
 {
@@ -34805,7 +35308,7 @@
 "fm:887704"
 ],
 "tenuto": "p_1vRs7e",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 93%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 94%)",
 "tipo": "collegato"
 },
 {
@@ -34871,7 +35374,7 @@
 "fm:315814"
 ],
 "tenuto": "p_0Uqzmo",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 94%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 89%)",
 "tipo": "collegato"
 },
 {
@@ -34908,14 +35411,14 @@
 "tipo": "collegato"
 },
 {
-"nome": "Kenan Yildiz",
+"nome": "Kenan Yıldız",
 "squadra": "Juventus",
 "id_uniti": [
 "p_1Fu3UE",
 "fm:1412132"
 ],
 "tenuto": "p_1Fu3UE",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 50%)",
 "tipo": "collegato"
 },
 {
@@ -35014,7 +35517,7 @@
 "fm:1684401"
 ],
 "tenuto": "p_1N8Mw6",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 94%)",
 "tipo": "collegato"
 },
 {
@@ -35601,6 +36104,17 @@
 "tipo": "collegato"
 },
 {
+"nome": "Kim Min-Jae",
+"squadra": "Bayern München",
+"id_uniti": [
+"p_1AGOyg",
+"fm:828159"
+],
+"tenuto": "p_1AGOyg",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (stesse parole del nome + date 100%)",
+"tipo": "collegato"
+},
+{
 "nome": "Kings Kangwa",
 "squadra": "Panathinaikos",
 "id_uniti": [
@@ -35624,7 +36138,7 @@
 },
 {
 "nome": "Kingstone Mutandwa",
-"squadra": "Servette",
+"squadra": "Cagliari",
 "id_uniti": [
 "p_0MpmNr",
 "fm:1498718"
@@ -35707,7 +36221,7 @@
 "fm:940339"
 ],
 "tenuto": "p_46pOdC",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 50%)",
 "tipo": "collegato"
 },
 {
@@ -35861,7 +36375,7 @@
 "fm:1714694"
 ],
 "tenuto": "p_1TYHpk",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 50%)",
 "tipo": "collegato"
 },
 {
@@ -35883,7 +36397,7 @@
 "fm:1276661"
 ],
 "tenuto": "p_1biTcC",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 50%)",
 "tipo": "collegato"
 },
 {
@@ -36026,7 +36540,7 @@
 "fm:872748"
 ],
 "tenuto": "p_1GRM5g",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 50%)",
 "tipo": "collegato"
 },
 {
@@ -36059,12 +36573,12 @@
 "fm:1072068"
 ],
 "tenuto": "p_0gZZhJ",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 93%)",
 "tipo": "collegato"
 },
 {
 "nome": "Korede Osundina",
-"squadra": "Muğlaspor",
+"squadra": "Casa Pia AC",
 "id_uniti": [
 "p_3QkqNx",
 "fm:1341127"
@@ -36235,7 +36749,7 @@
 "fm:964535"
 ],
 "tenuto": "p_4Mwav6",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 94%)",
 "tipo": "collegato"
 },
 {
@@ -36246,7 +36760,7 @@
 "fm:313128"
 ],
 "tenuto": "p_3fmGKI",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 91%)",
 "tipo": "collegato"
 },
 {
@@ -36401,17 +36915,6 @@
 ],
 "tenuto": "p_1NrlRR",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
-"tipo": "collegato"
-},
-{
-"nome": "Kyle Cameron Walter Spence",
-"squadra": "Maccabi Petah Tikva",
-"id_uniti": [
-"p_05ZTqC",
-"fm:578427"
-],
-"tenuto": "p_05ZTqC",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -36796,7 +37299,7 @@
 "fm:1137726"
 ],
 "tenuto": "p_44wrAN",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 50%)",
 "tipo": "collegato"
 },
 {
@@ -36845,7 +37348,7 @@
 },
 {
 "nome": "Lasso Coulibaly",
-"squadra": "Viborg",
+"squadra": "Auxerre",
 "id_uniti": [
 "p_2iWpeK",
 "fm:1276685"
@@ -37071,7 +37574,7 @@
 "fm:169586"
 ],
 "tenuto": "p_2DL4EF",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 92%)",
 "tipo": "collegato"
 },
 {
@@ -37093,7 +37596,7 @@
 "fm:1165261"
 ],
 "tenuto": "p_3YcDcL",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 50%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 50%)",
 "tipo": "collegato"
 },
 {
@@ -37119,6 +37622,17 @@
 "tipo": "collegato"
 },
 {
+"nome": "Lee Han-Beom",
+"squadra": "Club Brugge",
+"id_uniti": [
+"p_4LVF8h",
+"fm:1232253"
+],
+"tenuto": "p_4LVF8h",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (stesse parole del nome + date 100%)",
+"tipo": "collegato"
+},
+{
 "nome": "Lee Jae-Sung",
 "squadra": "Mainz 05",
 "id_uniti": [
@@ -37126,6 +37640,28 @@
 "fm:523749"
 ],
 "tenuto": "p_2tRzr5",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (stesse parole del nome + date 100%)",
+"tipo": "collegato"
+},
+{
+"nome": "Lee Kang-Hee",
+"squadra": "Austria Wien",
+"id_uniti": [
+"p_18MDef",
+"fm:1149438"
+],
+"tenuto": "p_18MDef",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (stesse parole del nome + date 100%)",
+"tipo": "collegato"
+},
+{
+"nome": "Lee Tae-Seok",
+"squadra": "Austria Wien",
+"id_uniti": [
+"p_3KaI7J",
+"fm:1107251"
+],
+"tenuto": "p_3KaI7J",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (stesse parole del nome + date 100%)",
 "tipo": "collegato"
 },
@@ -37291,7 +37827,7 @@
 "fm:822402"
 ],
 "tenuto": "p_2eiT9A",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 89%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 84%)",
 "tipo": "collegato"
 },
 {
@@ -37467,7 +38003,7 @@
 "fm:1415623"
 ],
 "tenuto": "p_35fUXz",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 88%)",
 "tipo": "collegato"
 },
 {
@@ -37654,7 +38190,7 @@
 "fm:709148"
 ],
 "tenuto": "p_4D5fmn",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 93%)",
 "tipo": "collegato"
 },
 {
@@ -37813,7 +38349,7 @@
 },
 {
 "nome": "Liam Millar",
-"squadra": "Birmingham",
+"squadra": "Hull City",
 "id_uniti": [
 "p_07A8fP",
 "fm:932308"
@@ -37973,28 +38509,6 @@
 "fm:1477921"
 ],
 "tenuto": "p_3dZRfe",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
-"tipo": "collegato"
-},
-{
-"nome": "Lior Kasa",
-"squadra": "Maccabi Petah Tikva",
-"id_uniti": [
-"p_2UqvfU",
-"fm:1618922"
-],
-"tenuto": "p_2UqvfU",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
-"tipo": "collegato"
-},
-{
-"nome": "Liran Hazan",
-"squadra": "Maccabi Petah Tikva",
-"id_uniti": [
-"p_4Ugowy",
-"fm:1607439"
-],
-"tenuto": "p_4Ugowy",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
@@ -38336,7 +38850,7 @@
 "fm:1299490"
 ],
 "tenuto": "p_3eSsZu",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 67%)",
 "tipo": "collegato"
 },
 {
@@ -38578,7 +39092,7 @@
 "fm:949216"
 ],
 "tenuto": "p_2sP9jG",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 86%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 87%)",
 "tipo": "collegato"
 },
 {
@@ -39029,7 +39543,7 @@
 "fm:1137106"
 ],
 "tenuto": "p_0SYHW1",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 89%)",
 "tipo": "collegato"
 },
 {
@@ -39051,7 +39565,7 @@
 "fm:1686118"
 ],
 "tenuto": "p_2MxTw5",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 90%)",
 "tipo": "collegato"
 },
 {
@@ -39117,6 +39631,17 @@
 "fm:1607371"
 ],
 "tenuto": "p_4CEDmk",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
+"nome": "Lucas Mincarelli Davin",
+"squadra": "Estrela da Amadora",
+"id_uniti": [
+"p_0aEurv",
+"fm:1526773"
+],
+"tenuto": "p_0aEurv",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
@@ -39348,7 +39873,7 @@
 "fm:1636112"
 ],
 "tenuto": "p_0DojTs",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 86%)",
 "tipo": "collegato"
 },
 {
@@ -39491,7 +40016,7 @@
 "fm:881626"
 ],
 "tenuto": "p_1GEuwJ",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 95%)",
 "tipo": "collegato"
 },
 {
@@ -39590,7 +40115,7 @@
 "fm:688297"
 ],
 "tenuto": "p_33ThkR",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 94%)",
 "tipo": "collegato"
 },
 {
@@ -39810,7 +40335,7 @@
 "fm:951243"
 ],
 "tenuto": "p_3Yj3Bn",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 50%)",
 "tipo": "collegato"
 },
 {
@@ -39854,7 +40379,7 @@
 "fm:1254292"
 ],
 "tenuto": "p_2RPQTN",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 95%)",
 "tipo": "collegato"
 },
 {
@@ -40068,7 +40593,7 @@
 },
 {
 "nome": "Lukás Haraslín",
-"squadra": "Al Fateh FC",
+"squadra": "Sparta Prague",
 "id_uniti": [
 "p_16xPG6",
 "fm:518628"
@@ -40118,7 +40643,7 @@
 "fm:350592"
 ],
 "tenuto": "p_0CxLwT",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 75%)",
 "tipo": "collegato"
 },
 {
@@ -40129,7 +40654,7 @@
 "fm:1203923"
 ],
 "tenuto": "p_0HIMsT",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 75%)",
 "tipo": "collegato"
 },
 {
@@ -40239,7 +40764,7 @@
 "fm:464299"
 ],
 "tenuto": "p_3hlWzP",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 75%)",
 "tipo": "collegato"
 },
 {
@@ -40702,6 +41227,17 @@
 ],
 "tenuto": "p_3rZ092",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
+"nome": "Magnus Kofod Andersen",
+"squadra": "Sparta Prague",
+"id_uniti": [
+"p_1UsciJ",
+"fm:824624"
+],
+"tenuto": "p_1UsciJ",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -41328,7 +41864,7 @@
 "fm:1016132"
 ],
 "tenuto": "p_0Mx0nV",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (date e minuti uguali in 13/13 partite)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (date e minuti uguali in 14/14 partite)",
 "tipo": "collegato"
 },
 {
@@ -41702,7 +42238,7 @@
 "fm:890892"
 ],
 "tenuto": "p_21xmtZ",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 75%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 80%)",
 "tipo": "collegato"
 },
 {
@@ -41839,7 +42375,7 @@
 },
 {
 "nome": "Marco Essimi",
-"squadra": "Rodez",
+"squadra": "Alverca",
 "id_uniti": [
 "p_1YSqSK",
 "fm:1108006"
@@ -41955,7 +42491,7 @@
 "fm:1669450"
 ],
 "tenuto": "p_1ZTKdm",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 67%)",
 "tipo": "collegato"
 },
 {
@@ -41966,7 +42502,7 @@
 "fm:212630"
 ],
 "tenuto": "p_0MNxIF",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -41977,7 +42513,7 @@
 "fm:1156880"
 ],
 "tenuto": "p_0PIopl",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 75%)",
 "tipo": "collegato"
 },
 {
@@ -41995,22 +42531,11 @@
 "nome": "Marco Wolff",
 "squadra": "Hapoel Beer Sheva",
 "id_uniti": [
-"p_0ca5Ug",
+"p_0JfFEP",
 "fm:907296"
 ],
-"tenuto": "p_0ca5Ug",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
-"tipo": "collegato"
-},
-{
-"nome": "Marco Wolff",
-"squadra": "Hapoel Beer Sheva",
-"id_uniti": [
-"p_0JfFEP",
-"fm:0"
-],
 "tenuto": "p_0JfFEP",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (date e minuti uguali in 3/3 partite)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 50%)",
 "tipo": "collegato"
 },
 {
@@ -42021,7 +42546,7 @@
 "fm:196169"
 ],
 "tenuto": "p_1xnBHz",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 95%)",
 "tipo": "collegato"
 },
 {
@@ -42043,7 +42568,7 @@
 "fm:1407741"
 ],
 "tenuto": "p_2l3bne",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 92%)",
 "tipo": "collegato"
 },
 {
@@ -42098,7 +42623,7 @@
 "fm:785411"
 ],
 "tenuto": "p_4Ic9OK",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 80%)",
 "tipo": "collegato"
 },
 {
@@ -42186,7 +42711,7 @@
 "fm:127723"
 ],
 "tenuto": "p_3PRPjH",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 67%)",
 "tipo": "collegato"
 },
 {
@@ -42659,7 +43184,7 @@
 "fm:310765"
 ],
 "tenuto": "p_3HBEoM",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 50%)",
 "tipo": "collegato"
 },
 {
@@ -42758,7 +43283,7 @@
 "fm:294490"
 ],
 "tenuto": "p_2eggBS",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 67%)",
 "tipo": "collegato"
 },
 {
@@ -43286,7 +43811,7 @@
 "fm:1357994"
 ],
 "tenuto": "p_181fO0",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 67%)",
 "tipo": "collegato"
 },
 {
@@ -43396,7 +43921,7 @@
 "fm:841180"
 ],
 "tenuto": "p_3nBXmK",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 67%)",
 "tipo": "collegato"
 },
 {
@@ -43462,7 +43987,7 @@
 "fm:712814"
 ],
 "tenuto": "p_0X7AhN",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 67%)",
 "tipo": "collegato"
 },
 {
@@ -43763,6 +44288,17 @@
 "tipo": "collegato"
 },
 {
+"nome": "Massimo Decoene",
+"squadra": "KV Mechelen",
+"id_uniti": [
+"p_0U65Qu",
+"fm:1388036"
+],
+"tenuto": "p_0U65Qu",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
 "nome": "Massimo Pessina",
 "squadra": "Bologna",
 "id_uniti": [
@@ -43792,7 +44328,7 @@
 "fm:809171"
 ],
 "tenuto": "p_0JNiVv",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 89%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 90%)",
 "tipo": "collegato"
 },
 {
@@ -43858,7 +44394,7 @@
 "fm:1549462"
 ],
 "tenuto": "p_0n4lGO",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -43869,7 +44405,7 @@
 "fm:1022838"
 ],
 "tenuto": "p_0WYz6f",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 50%)",
 "tipo": "collegato"
 },
 {
@@ -44078,7 +44614,7 @@
 "fm:630036"
 ],
 "tenuto": "p_1xN2F9",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 91%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 87%)",
 "tipo": "collegato"
 },
 {
@@ -44100,7 +44636,7 @@
 "fm:1042022"
 ],
 "tenuto": "p_3Ew1RH",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 89%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 85%)",
 "tipo": "collegato"
 },
 {
@@ -44413,7 +44949,7 @@
 },
 {
 "nome": "Mathis Saka",
-"squadra": "Rodez",
+"squadra": "Toulouse",
 "id_uniti": [
 "p_1QuHWA",
 "fm:1664718"
@@ -44463,7 +44999,7 @@
 "fm:1288111"
 ],
 "tenuto": "p_0q6dxA",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 89%)",
 "tipo": "collegato"
 },
 {
@@ -44595,7 +45131,7 @@
 "fm:892414"
 ],
 "tenuto": "p_3JXRy1",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 67%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 75%)",
 "tipo": "collegato"
 },
 {
@@ -44683,7 +45219,7 @@
 "fm:280507"
 ],
 "tenuto": "p_2R2GBR",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 91%)",
 "tipo": "collegato"
 },
 {
@@ -44793,7 +45329,7 @@
 "fm:1697348"
 ],
 "tenuto": "p_3MjkD4",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 67%)",
 "tipo": "collegato"
 },
 {
@@ -44837,7 +45373,7 @@
 "fm:566654"
 ],
 "tenuto": "p_0E3rtw",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 75%)",
 "tipo": "collegato"
 },
 {
@@ -44870,7 +45406,7 @@
 "fm:1628516"
 ],
 "tenuto": "p_0iTS3g",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 94%)",
 "tipo": "collegato"
 },
 {
@@ -45095,7 +45631,7 @@
 },
 {
 "nome": "Mattia Perin",
-"squadra": "Palermo",
+"squadra": "Juventus",
 "id_uniti": [
 "p_4D8VKP",
 "fm:181910"
@@ -45211,7 +45747,7 @@
 "fm:1213713"
 ],
 "tenuto": "p_2PIM8v",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 50%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 67%)",
 "tipo": "collegato"
 },
 {
@@ -45464,7 +46000,7 @@
 "fm:724949"
 ],
 "tenuto": "p_2UUIR1",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 75%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 80%)",
 "tipo": "collegato"
 },
 {
@@ -45475,7 +46011,7 @@
 "fm:1020816"
 ],
 "tenuto": "p_3uzXtG",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 75%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 80%)",
 "tipo": "collegato"
 },
 {
@@ -45486,7 +46022,7 @@
 "fm:1215062"
 ],
 "tenuto": "p_2i8Tl2",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 91%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 92%)",
 "tipo": "collegato"
 },
 {
@@ -45607,7 +46143,7 @@
 "fm:1298565"
 ],
 "tenuto": "p_3KFPR9",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 67%)",
 "tipo": "collegato"
 },
 {
@@ -45783,6 +46319,17 @@
 "fm:1286065"
 ],
 "tenuto": "p_1pnMo3",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
+"nome": "Maxim Kireev",
+"squadra": "KV Mechelen",
+"id_uniti": [
+"p_1s2wsW",
+"fm:1617968"
+],
+"tenuto": "p_1s2wsW",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
@@ -46564,7 +47111,7 @@
 "fm:806551"
 ],
 "tenuto": "p_2HJVPA",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 95%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 91%)",
 "tipo": "collegato"
 },
 {
@@ -46795,7 +47342,7 @@
 "fm:1097466"
 ],
 "tenuto": "p_1CWLbS",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 92%)",
 "tipo": "collegato"
 },
 {
@@ -46927,7 +47474,7 @@
 "fm:96937"
 ],
 "tenuto": "p_0GHboi",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 93%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 94%)",
 "tipo": "collegato"
 },
 {
@@ -46949,7 +47496,7 @@
 "fm:396949"
 ],
 "tenuto": "p_3rrAwR",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 93%)",
 "tipo": "collegato"
 },
 {
@@ -47059,7 +47606,7 @@
 "fm:200601"
 ],
 "tenuto": "p_2JFYy0",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 92%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 86%)",
 "tipo": "collegato"
 },
 {
@@ -47246,7 +47793,7 @@
 "fm:1405567"
 ],
 "tenuto": "p_3K1SrB",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 94%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 88%)",
 "tipo": "collegato"
 },
 {
@@ -47312,7 +47859,7 @@
 "fm:1452723"
 ],
 "tenuto": "p_4gO51L",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 67%)",
 "tipo": "collegato"
 },
 {
@@ -47328,7 +47875,7 @@
 },
 {
 "nome": "Milan Robin",
-"squadra": "Estoril",
+"squadra": "Le Mans",
 "id_uniti": [
 "p_44Sq17",
 "fm:1359270"
@@ -47503,17 +48050,6 @@
 "tipo": "collegato"
 },
 {
-"nome": "Min-Jae Kim",
-"squadra": "Bayern München",
-"id_uniti": [
-"p_1AGOyg",
-"fm:828159"
-],
-"tenuto": "p_1AGOyg",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
-"tipo": "collegato"
-},
-{
 "nome": "Min-Kyu Song",
 "squadra": "Nacional",
 "id_uniti": [
@@ -47587,7 +48123,7 @@
 "fm:184595"
 ],
 "tenuto": "p_2V7b12",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 94%)",
 "tipo": "collegato"
 },
 {
@@ -47752,7 +48288,7 @@
 "fm:1231090"
 ],
 "tenuto": "p_0AJ3rl",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 93%)",
 "tipo": "collegato"
 },
 {
@@ -47763,7 +48299,7 @@
 "fm:1257872"
 ],
 "tenuto": "p_3BbSOX",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 50%)",
 "tipo": "collegato"
 },
 {
@@ -48010,7 +48546,7 @@
 },
 {
 "nome": "Mohammed Fuseini",
-"squadra": "Derby",
+"squadra": "Union St.Gilloise",
 "id_uniti": [
 "p_32mqiJ",
 "fm:1385177"
@@ -48038,7 +48574,7 @@
 "fm:891743"
 ],
 "tenuto": "p_1qIZBJ",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 93%)",
 "tipo": "collegato"
 },
 {
@@ -48086,7 +48622,7 @@
 "tipo": "collegato"
 },
 {
-"nome": "Moisés Ramirez",
+"nome": "Moisés Ramírez",
 "squadra": "Kifisia FC",
 "id_uniti": [
 "p_17xfTn",
@@ -48104,7 +48640,7 @@
 "fm:988769"
 ],
 "tenuto": "p_0MrhBr",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 95%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 90%)",
 "tipo": "collegato"
 },
 {
@@ -48148,7 +48684,7 @@
 "fm:846392"
 ],
 "tenuto": "p_142BTs",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 92%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 93%)",
 "tipo": "collegato"
 },
 {
@@ -48258,7 +48794,7 @@
 "fm:1494521"
 ],
 "tenuto": "p_06Ruzv",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 95%)",
 "tipo": "collegato"
 },
 {
@@ -48522,7 +49058,7 @@
 "fm:1840847"
 ],
 "tenuto": "p_057n6L",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 92%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 85%)",
 "tipo": "collegato"
 },
 {
@@ -48533,7 +49069,7 @@
 "fm:1497826"
 ],
 "tenuto": "p_3DNAlc",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 75%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 78%)",
 "tipo": "collegato"
 },
 {
@@ -48984,7 +49520,7 @@
 "fm:715555"
 ],
 "tenuto": "p_0qYesI",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -49622,7 +50158,7 @@
 "fm:1106563"
 ],
 "tenuto": "p_49TKtA",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 95%)",
 "tipo": "collegato"
 },
 {
@@ -49748,7 +50284,7 @@
 },
 {
 "nome": "Nico Serrano",
-"squadra": "RC Deportivo Fabril",
+"squadra": "Athletic Club",
 "id_uniti": [
 "p_2jBlrX",
 "fm:1203614"
@@ -49825,7 +50361,7 @@
 },
 {
 "nome": "Nicolas Galazzi",
-"squadra": "Padova",
+"squadra": "Monza",
 "id_uniti": [
 "p_0UYmdW",
 "fm:1189402"
@@ -49985,7 +50521,7 @@
 "fm:841672"
 ],
 "tenuto": "p_1j4hjI",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 92%)",
 "tipo": "collegato"
 },
 {
@@ -49996,7 +50532,7 @@
 "fm:195750"
 ],
 "tenuto": "p_12ooLm",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 90%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 91%)",
 "tipo": "collegato"
 },
 {
@@ -50161,7 +50697,7 @@
 "fm:1186446"
 ],
 "tenuto": "p_4UunzZ",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 95%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 90%)",
 "tipo": "collegato"
 },
 {
@@ -50183,7 +50719,7 @@
 "fm:625360"
 ],
 "tenuto": "p_0FhSfv",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 94%)",
 "tipo": "collegato"
 },
 {
@@ -50216,7 +50752,7 @@
 "fm:1636186"
 ],
 "tenuto": "p_3NGRpm",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 90%)",
 "tipo": "collegato"
 },
 {
@@ -50634,7 +51170,7 @@
 "fm:1336754"
 ],
 "tenuto": "p_3RhDUW",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 92%)",
 "tipo": "collegato"
 },
 {
@@ -50810,7 +51346,7 @@
 "fm:1605895"
 ],
 "tenuto": "p_3vfX8l",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 83%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 85%)",
 "tipo": "collegato"
 },
 {
@@ -50953,7 +51489,7 @@
 "fm:1097446"
 ],
 "tenuto": "p_2M5iBb",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 92%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 93%)",
 "tipo": "collegato"
 },
 {
@@ -51052,7 +51588,7 @@
 "fm:1225704"
 ],
 "tenuto": "p_1GVseZ",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 83%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 86%)",
 "tipo": "collegato"
 },
 {
@@ -51151,7 +51687,7 @@
 "fm:1072198"
 ],
 "tenuto": "p_27wcKo",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -51217,7 +51753,7 @@
 "fm:1428427"
 ],
 "tenuto": "p_36GlrL",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 92%)",
 "tipo": "collegato"
 },
 {
@@ -51261,7 +51797,7 @@
 "fm:1668203"
 ],
 "tenuto": "p_1TRH8f",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 91%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 92%)",
 "tipo": "collegato"
 },
 {
@@ -51277,7 +51813,7 @@
 },
 {
 "nome": "Nolan Martens",
-"squadra": "De Graafschap",
+"squadra": "Excelsior",
 "id_uniti": [
 "p_2r4LfC",
 "fm:1587680"
@@ -51316,7 +51852,7 @@
 "fm:1156126"
 ],
 "tenuto": "p_1XUbLv",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 93%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 87%)",
 "tipo": "collegato"
 },
 {
@@ -51613,7 +52149,7 @@
 "fm:917774"
 ],
 "tenuto": "p_2DaqGz",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 94%)",
 "tipo": "collegato"
 },
 {
@@ -51760,6 +52296,28 @@
 "tipo": "collegato"
 },
 {
+"nome": "Ogün Özçiçek",
+"squadra": "Gaziantep FK",
+"id_uniti": [
+"p_4gMo7N",
+"fm:1289513"
+],
+"tenuto": "p_4gMo7N",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
+"nome": "Oh Hyeon-Gyu",
+"squadra": "Beşiktaş",
+"id_uniti": [
+"p_3MUOwL",
+"fm:1044299"
+],
+"tenuto": "p_3MUOwL",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (stesse parole del nome + date 100%)",
+"tipo": "collegato"
+},
+{
 "nome": "Oier Zarraga",
 "squadra": "Udinese",
 "id_uniti": [
@@ -51811,7 +52369,7 @@
 "fm:837066"
 ],
 "tenuto": "p_2yER81",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 95%)",
 "tipo": "collegato"
 },
 {
@@ -51866,7 +52424,7 @@
 "fm:1086551"
 ],
 "tenuto": "p_0ofY58",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 95%)",
 "tipo": "collegato"
 },
 {
@@ -51954,7 +52512,7 @@
 "fm:509151"
 ],
 "tenuto": "p_1PfXEl",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 93%)",
 "tipo": "collegato"
 },
 {
@@ -52273,7 +52831,7 @@
 "fm:839204"
 ],
 "tenuto": "p_0RQJnC",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 93%)",
 "tipo": "collegato"
 },
 {
@@ -52449,7 +53007,7 @@
 "fm:1395201"
 ],
 "tenuto": "p_4ZyicD",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 89%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 90%)",
 "tipo": "collegato"
 },
 {
@@ -52607,6 +53165,17 @@
 "tipo": "collegato"
 },
 {
+"nome": "Ortwin de Wolf",
+"squadra": "KV Mechelen",
+"id_uniti": [
+"p_2fF9rW",
+"fm:836791"
+],
+"tenuto": "p_2fF9rW",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
 "nome": "Osame Sahraoui",
 "squadra": "Lille",
 "id_uniti": [
@@ -52702,7 +53271,7 @@
 "fm:1782189"
 ],
 "tenuto": "p_1jNxzz",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 93%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 88%)",
 "tipo": "collegato"
 },
 {
@@ -52790,7 +53359,7 @@
 "fm:1388271"
 ],
 "tenuto": "p_2BUBRV",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 75%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 80%)",
 "tipo": "collegato"
 },
 {
@@ -52834,7 +53403,7 @@
 "fm:463993"
 ],
 "tenuto": "p_0bo5pu",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 67%)",
 "tipo": "collegato"
 },
 {
@@ -52982,7 +53551,7 @@
 },
 {
 "nome": "Oumar Konaté",
-"squadra": "Laval",
+"squadra": "Monaco",
 "id_uniti": [
 "p_1LQCfr",
 "fm:1651122"
@@ -53087,7 +53656,7 @@
 "fm:1673762"
 ],
 "tenuto": "p_4Zh0ln",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 94%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 88%)",
 "tipo": "collegato"
 },
 {
@@ -53263,7 +53832,7 @@
 "fm:1322858"
 ],
 "tenuto": "p_0wecLh",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 94%)",
 "tipo": "collegato"
 },
 {
@@ -53384,7 +53953,7 @@
 "fm:1100266"
 ],
 "tenuto": "p_2H97eK",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 94%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 89%)",
 "tipo": "collegato"
 },
 {
@@ -53730,7 +54299,7 @@
 },
 {
 "nome": "Patrice Čović",
-"squadra": "Dynamo Dresden",
+"squadra": "Werder Bremen",
 "id_uniti": [
 "p_11DwWv",
 "fm:1646943"
@@ -53769,7 +54338,7 @@
 "fm:530635"
 ],
 "tenuto": "p_0jfRin",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 95%)",
 "tipo": "collegato"
 },
 {
@@ -53791,7 +54360,7 @@
 "fm:639671"
 ],
 "tenuto": "p_1JDZYF",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 89%)",
 "tipo": "collegato"
 },
 {
@@ -53835,7 +54404,7 @@
 "fm:1136261"
 ],
 "tenuto": "p_0JRdX1",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 67%)",
 "tipo": "collegato"
 },
 {
@@ -53956,7 +54525,7 @@
 "fm:1477311"
 ],
 "tenuto": "p_0g5joz",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 67%)",
 "tipo": "collegato"
 },
 {
@@ -53967,7 +54536,7 @@
 "fm:848346"
 ],
 "tenuto": "p_3dGsRD",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 67%)",
 "tipo": "collegato"
 },
 {
@@ -54033,7 +54602,7 @@
 "fm:1134825"
 ],
 "tenuto": "p_189RDt",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 89%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 85%)",
 "tipo": "collegato"
 },
 {
@@ -54313,7 +54882,7 @@
 },
 {
 "nome": "Paulinho",
-"squadra": "Académico Viseu",
+"squadra": "Wieczysta Kraków",
 "id_uniti": [
 "p_0vUDCy",
 "fm:1209573"
@@ -54396,7 +54965,7 @@
 "fm:212156"
 ],
 "tenuto": "p_1bY4BQ",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 89%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 90%)",
 "tipo": "collegato"
 },
 {
@@ -54407,7 +54976,7 @@
 "fm:1585595"
 ],
 "tenuto": "p_2Sq0GJ",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 93%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 87%)",
 "tipo": "collegato"
 },
 {
@@ -54462,7 +55031,7 @@
 "fm:923481"
 ],
 "tenuto": "p_1DJPCK",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 89%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 89%)",
 "tipo": "collegato"
 },
 {
@@ -54638,7 +55207,7 @@
 "fm:941573"
 ],
 "tenuto": "p_0nWmNM",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 90%)",
 "tipo": "collegato"
 },
 {
@@ -54693,7 +55262,7 @@
 "fm:1585726"
 ],
 "tenuto": "p_3jd4hj",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 92%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 93%)",
 "tipo": "collegato"
 },
 {
@@ -54913,7 +55482,7 @@
 "fm:955759"
 ],
 "tenuto": "p_3DAXAR",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 95%)",
 "tipo": "collegato"
 },
 {
@@ -54979,7 +55548,7 @@
 "fm:951951"
 ],
 "tenuto": "p_0ah1cR",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 95%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 90%)",
 "tipo": "collegato"
 },
 {
@@ -55001,7 +55570,7 @@
 "fm:1531597"
 ],
 "tenuto": "p_2CNT6R",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 75%)",
 "tipo": "collegato"
 },
 {
@@ -55012,7 +55581,7 @@
 "fm:1247329"
 ],
 "tenuto": "p_2w3h7n",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 50%)",
 "tipo": "collegato"
 },
 {
@@ -55221,7 +55790,7 @@
 "fm:1481059"
 ],
 "tenuto": "p_4V9Ul5",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 67%)",
 "tipo": "collegato"
 },
 {
@@ -55276,7 +55845,7 @@
 "fm:1131217"
 ],
 "tenuto": "p_3Uhvog",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 94%)",
 "tipo": "collegato"
 },
 {
@@ -55397,7 +55966,7 @@
 "fm:750031"
 ],
 "tenuto": "p_3fZNNn",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 92%)",
 "tipo": "collegato"
 },
 {
@@ -55518,7 +56087,7 @@
 "fm:2091129"
 ],
 "tenuto": "p_2K2NkB",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 50%)",
 "tipo": "collegato"
 },
 {
@@ -55639,7 +56208,7 @@
 "fm:708012"
 ],
 "tenuto": "p_43aP4U",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 50%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 50%)",
 "tipo": "collegato"
 },
 {
@@ -55672,7 +56241,7 @@
 "fm:1393669"
 ],
 "tenuto": "p_1Df5Lt",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 90%)",
 "tipo": "collegato"
 },
 {
@@ -55699,7 +56268,7 @@
 },
 {
 "nome": "Rachid Kouda",
-"squadra": "Mantova",
+"squadra": "Parma",
 "id_uniti": [
 "p_3PHs3M",
 "fm:1439776"
@@ -55738,7 +56307,7 @@
 "fm:412981"
 ],
 "tenuto": "p_2XGuWG",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 90%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 86%)",
 "tipo": "collegato"
 },
 {
@@ -56057,7 +56626,7 @@
 "fm:1239580"
 ],
 "tenuto": "p_1Td8HS",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 94%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 89%)",
 "tipo": "collegato"
 },
 {
@@ -56200,7 +56769,7 @@
 "fm:902651"
 ],
 "tenuto": "p_2cPY9s",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -56589,6 +57158,17 @@
 "tipo": "collegato"
 },
 {
+"nome": "Raúl García",
+"squadra": "Osasuna",
+"id_uniti": [
+"p_4KzVO9",
+"fm:384413"
+],
+"tenuto": "p_4KzVO9",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 94%)",
+"tipo": "collegato"
+},
+{
 "nome": "Raúl Moro",
 "squadra": "Osasuna",
 "id_uniti": [
@@ -56673,7 +57253,7 @@
 "fm:807930"
 ],
 "tenuto": "p_3unUtY",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 93%)",
 "tipo": "collegato"
 },
 {
@@ -56761,7 +57341,7 @@
 "fm:1471333"
 ],
 "tenuto": "p_3bfVAb",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 94%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 95%)",
 "tipo": "collegato"
 },
 {
@@ -56959,7 +57539,7 @@
 "fm:824655"
 ],
 "tenuto": "p_0VDlUJ",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 93%)",
 "tipo": "collegato"
 },
 {
@@ -57074,7 +57654,7 @@
 },
 {
 "nome": "Richard Ríos",
-"squadra": "Al Ittihad",
+"squadra": "Benfica",
 "id_uniti": [
 "p_3OY7rK",
 "fm:1174630"
@@ -57333,7 +57913,7 @@
 "fm:215415"
 ],
 "tenuto": "p_1oBK1x",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 91%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 92%)",
 "tipo": "collegato"
 },
 {
@@ -57388,7 +57968,7 @@
 "fm:731338"
 ],
 "tenuto": "p_0d3aHz",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 87%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 81%)",
 "tipo": "collegato"
 },
 {
@@ -57399,7 +57979,7 @@
 "fm:1093747"
 ],
 "tenuto": "p_3yuigN",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 50%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 67%)",
 "tipo": "collegato"
 },
 {
@@ -57432,7 +58012,7 @@
 "fm:1011117"
 ],
 "tenuto": "p_0mmVRA",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 92%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 93%)",
 "tipo": "collegato"
 },
 {
@@ -57487,7 +58067,7 @@
 "fm:1252373"
 ],
 "tenuto": "p_3B8j1A",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 94%)",
 "tipo": "collegato"
 },
 {
@@ -57756,7 +58336,7 @@
 },
 {
 "nome": "Rodinei",
-"squadra": "Santos",
+"squadra": "Olympiacos",
 "id_uniti": [
 "p_2sQXeQ",
 "fm:400256"
@@ -57817,7 +58397,7 @@
 "fm:620618"
 ],
 "tenuto": "p_3ppLKZ",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 90%)",
 "tipo": "collegato"
 },
 {
@@ -57828,7 +58408,7 @@
 "fm:980264"
 ],
 "tenuto": "p_3EPPwB",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 95%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 91%)",
 "tipo": "collegato"
 },
 {
@@ -57971,7 +58551,7 @@
 "fm:1727689"
 ],
 "tenuto": "p_4740yL",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 92%)",
 "tipo": "collegato"
 },
 {
@@ -58158,7 +58738,7 @@
 "fm:1338948"
 ],
 "tenuto": "p_3AlIcp",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 86%)",
 "tipo": "collegato"
 },
 {
@@ -58466,12 +59046,12 @@
 "fm:1125076"
 ],
 "tenuto": "p_1VEqfS",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 92%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 93%)",
 "tipo": "collegato"
 },
 {
 "nome": "Ruben Kristensen Alte",
-"squadra": "Viborg",
+"squadra": "Viking",
 "id_uniti": [
 "p_2A6nix",
 "fm:1172556"
@@ -58521,17 +59101,6 @@
 "fm:1359970"
 ],
 "tenuto": "p_22INsL",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
-"tipo": "collegato"
-},
-{
-"nome": "Rubén García",
-"squadra": "Osasuna",
-"id_uniti": [
-"p_0xRVjE",
-"fm:384413"
-],
-"tenuto": "p_0xRVjE",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
@@ -58598,6 +59167,17 @@
 "fm:361717"
 ],
 "tenuto": "p_4QwlB4",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
+"nome": "Ruslan Malinovsky",
+"squadra": "Trabzonspor",
+"id_uniti": [
+"p_29mCx7",
+"fm:459658"
+],
+"tenuto": "p_29mCx7",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
@@ -58697,7 +59277,7 @@
 "fm:933635"
 ],
 "tenuto": "p_1KjmXK",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 93%)",
 "tipo": "collegato"
 },
 {
@@ -58730,6 +59310,17 @@
 "fm:1609381"
 ],
 "tenuto": "p_3x8lHG",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
+"nome": "Ryan Metu",
+"squadra": "FC Groningen",
+"id_uniti": [
+"p_0N10tK",
+"fm:1895145"
+],
+"tenuto": "p_0N10tK",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
@@ -58818,7 +59409,7 @@
 "fm:1793704"
 ],
 "tenuto": "p_40oflE",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 83%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 86%)",
 "tipo": "collegato"
 },
 {
@@ -58961,7 +59552,7 @@
 "fm:1507697"
 ],
 "tenuto": "p_0KaUn4",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 90%)",
 "tipo": "collegato"
 },
 {
@@ -58983,6 +59574,17 @@
 "fm:1179368"
 ],
 "tenuto": "p_2piRG0",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
+"nome": "Sabahattin Destici",
+"squadra": "Gaziantep FK",
+"id_uniti": [
+"p_1VoOwB",
+"fm:1564576"
+],
+"tenuto": "p_1VoOwB",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
@@ -59379,7 +59981,7 @@
 "fm:1269276"
 ],
 "tenuto": "p_0T2Fm9",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 50%)",
 "tipo": "collegato"
 },
 {
@@ -59538,7 +60140,7 @@
 },
 {
 "nome": "Samuel Gueulette",
-"squadra": "UTA Arad",
+"squadra": "RAAL La Louvière",
 "id_uniti": [
 "p_1mxbpO",
 "fm:1500007"
@@ -59555,7 +60157,7 @@
 "fm:1744791"
 ],
 "tenuto": "p_0SZVwB",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 93%)",
 "tipo": "collegato"
 },
 {
@@ -59567,17 +60169,6 @@
 ],
 "tenuto": "p_4H4fdZ",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
-"tipo": "collegato"
-},
-{
-"nome": "Samuel Kwame Owusu",
-"squadra": "Maccabi Petah Tikva",
-"id_uniti": [
-"p_0vtiKa",
-"fm:683748"
-],
-"tenuto": "p_0vtiKa",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -59632,7 +60223,7 @@
 "fm:1435842"
 ],
 "tenuto": "p_05f7ot",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 50%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 50%)",
 "tipo": "collegato"
 },
 {
@@ -59852,7 +60443,7 @@
 "fm:1174725"
 ],
 "tenuto": "p_039AM9",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 50%)",
 "tipo": "collegato"
 },
 {
@@ -59951,7 +60542,7 @@
 "fm:1045565"
 ],
 "tenuto": "p_0mGIEV",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 94%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 88%)",
 "tipo": "collegato"
 },
 {
@@ -60281,7 +60872,7 @@
 "fm:551805"
 ],
 "tenuto": "p_4NB15S",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 91%)",
 "tipo": "collegato"
 },
 {
@@ -60424,7 +61015,7 @@
 "fm:448806"
 ],
 "tenuto": "p_3AbB8g",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -60435,7 +61026,7 @@
 "fm:539585"
 ],
 "tenuto": "p_4Twjty",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 67%)",
 "tipo": "collegato"
 },
 {
@@ -60710,7 +61301,7 @@
 "fm:410836"
 ],
 "tenuto": "p_2G44d3",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 93%)",
 "tipo": "collegato"
 },
 {
@@ -60737,7 +61328,7 @@
 },
 {
 "nome": "Semuel Pizzignacco",
-"squadra": "Carrarese",
+"squadra": "Monza",
 "id_uniti": [
 "p_0QgMZj",
 "fm:917464"
@@ -60847,7 +61438,7 @@
 },
 {
 "nome": "Serdar Gürler",
-"squadra": "Iğdır FK",
+"squadra": "Çorum FK",
 "id_uniti": [
 "p_2uKRib",
 "fm:186919"
@@ -60908,7 +61499,7 @@
 "fm:1665435"
 ],
 "tenuto": "p_30L9Ol",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 94%)",
 "tipo": "collegato"
 },
 {
@@ -60974,7 +61565,7 @@
 "fm:1106742"
 ],
 "tenuto": "p_3Mqj9i",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 95%)",
 "tipo": "collegato"
 },
 {
@@ -61183,7 +61774,7 @@
 "fm:939043"
 ],
 "tenuto": "p_1Szx8U",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -61418,14 +62009,14 @@
 "tipo": "collegato"
 },
 {
-"nome": "Sidny Lopes Cabral",
+"nome": "Sidny Cabral",
 "squadra": "Trabzonspor",
 "id_uniti": [
 "p_3f54XB",
 "fm:1441786"
 ],
 "tenuto": "p_3f54XB",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -61524,7 +62115,7 @@
 "fm:1267374"
 ],
 "tenuto": "p_087FvL",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 95%)",
 "tipo": "collegato"
 },
 {
@@ -61634,7 +62225,7 @@
 "fm:438572"
 ],
 "tenuto": "p_03Iehs",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 67%)",
 "tipo": "collegato"
 },
 {
@@ -61656,7 +62247,7 @@
 "fm:240242"
 ],
 "tenuto": "p_3hDnie",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 67%)",
 "tipo": "collegato"
 },
 {
@@ -61865,7 +62456,7 @@
 "fm:662946"
 ],
 "tenuto": "p_3gYysg",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 67%)",
 "tipo": "collegato"
 },
 {
@@ -61892,7 +62483,7 @@
 },
 {
 "nome": "Soliu Afolabi",
-"squadra": "FC Zbrojovka Brno",
+"squadra": "Zbrojovka Brno",
 "id_uniti": [
 "p_4FJOLz",
 "fm:1684525"
@@ -61931,7 +62522,7 @@
 "fm:1160076"
 ],
 "tenuto": "p_1yx9qG",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 94%)",
 "tipo": "collegato"
 },
 {
@@ -61953,7 +62544,7 @@
 "fm:540975"
 ],
 "tenuto": "p_0rm6Mp",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 95%)",
 "tipo": "collegato"
 },
 {
@@ -61986,7 +62577,7 @@
 "fm:532090"
 ],
 "tenuto": "p_0TV4yg",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 50%)",
 "tipo": "collegato"
 },
 {
@@ -62041,7 +62632,7 @@
 "fm:812982"
 ],
 "tenuto": "p_3ZTLLa",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 90%)",
 "tipo": "collegato"
 },
 {
@@ -62085,7 +62676,7 @@
 "fm:1338846"
 ],
 "tenuto": "p_3khjKj",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 92%)",
 "tipo": "collegato"
 },
 {
@@ -62184,7 +62775,7 @@
 "fm:1107257"
 ],
 "tenuto": "p_3JNLfM",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 90%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 91%)",
 "tipo": "collegato"
 },
 {
@@ -62206,7 +62797,7 @@
 "fm:1180547"
 ],
 "tenuto": "p_1MRgeL",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 83%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 71%)",
 "tipo": "collegato"
 },
 {
@@ -62261,7 +62852,7 @@
 "fm:1382364"
 ],
 "tenuto": "p_1PhVyI",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 80%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 83%)",
 "tipo": "collegato"
 },
 {
@@ -62426,6 +63017,17 @@
 "fm:195206"
 ],
 "tenuto": "p_3yEOwH",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
+"nome": "Stefan Leković",
+"squadra": "Estrela da Amadora",
+"id_uniti": [
+"p_4fEOFz",
+"fm:1376137"
+],
+"tenuto": "p_4fEOFz",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
@@ -62629,7 +63231,7 @@
 },
 {
 "nome": "Stephen Eustaquio",
-"squadra": "Swansea",
+"squadra": "FC Porto",
 "id_uniti": [
 "p_30p4vN",
 "fm:816223"
@@ -62844,7 +63446,7 @@
 "fm:653982"
 ],
 "tenuto": "p_2bXNbb",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 90%)",
 "tipo": "collegato"
 },
 {
@@ -62965,7 +63567,7 @@
 "fm:1206542"
 ],
 "tenuto": "p_2voPug",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 94%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 89%)",
 "tipo": "collegato"
 },
 {
@@ -63064,7 +63666,7 @@
 "fm:922722"
 ],
 "tenuto": "p_2GGH19",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 94%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 89%)",
 "tipo": "collegato"
 },
 {
@@ -63207,7 +63809,7 @@
 "fm:1306211"
 ],
 "tenuto": "p_3NPyKQ",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 95%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 90%)",
 "tipo": "collegato"
 },
 {
@@ -63251,17 +63853,6 @@
 "fm:1814264"
 ],
 "tenuto": "p_0MALck",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
-"tipo": "collegato"
-},
-{
-"nome": "Tae-Seok Lee",
-"squadra": "Austria Wien",
-"id_uniti": [
-"p_3KaI7J",
-"fm:1107251"
-],
-"tenuto": "p_3KaI7J",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
@@ -63443,7 +64034,7 @@
 },
 {
 "nome": "Tamar Svetlin",
-"squadra": "Saint-Étienne",
+"squadra": "Korona Kielce",
 "id_uniti": [
 "p_4XZH1r",
 "fm:941535"
@@ -63559,7 +64150,7 @@
 "fm:1057433"
 ],
 "tenuto": "p_1QJNCa",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 94%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 95%)",
 "tipo": "collegato"
 },
 {
@@ -63790,7 +64381,7 @@
 "fm:1375810"
 ],
 "tenuto": "p_4VAeHS",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 93%)",
 "tipo": "collegato"
 },
 {
@@ -63823,7 +64414,7 @@
 "fm:866516"
 ],
 "tenuto": "p_4PRy5v",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 95%)",
 "tipo": "collegato"
 },
 {
@@ -63872,7 +64463,7 @@
 },
 {
 "nome": "Thelonius Bair",
-"squadra": "Bolton",
+"squadra": "Auxerre",
 "id_uniti": [
 "p_4bX3b1",
 "fm:942893"
@@ -64208,7 +64799,7 @@
 "fm:1190029"
 ],
 "tenuto": "p_30OqCr",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -64274,6 +64865,17 @@
 "fm:403049"
 ],
 "tenuto": "p_2hyITt",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
+"nome": "Thomas Van den Keybus",
+"squadra": "Westerlo",
+"id_uniti": [
+"p_4bq30L",
+"fm:1126079"
+],
+"tenuto": "p_4bq30L",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
@@ -64362,7 +64964,7 @@
 "fm:1292354"
 ],
 "tenuto": "p_4B8UbA",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 89%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 90%)",
 "tipo": "collegato"
 },
 {
@@ -64593,7 +65195,7 @@
 "fm:552700"
 ],
 "tenuto": "p_21QCV4",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 95%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 91%)",
 "tipo": "collegato"
 },
 {
@@ -65099,7 +65701,7 @@
 "fm:1636182"
 ],
 "tenuto": "p_4Pz8ta",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 95%)",
 "tipo": "collegato"
 },
 {
@@ -65445,7 +66047,7 @@
 },
 {
 "nome": "Tommaso Macchioni",
-"squadra": "Carrarese",
+"squadra": "Sassuolo",
 "id_uniti": [
 "p_1dqh6G",
 "fm:1858596"
@@ -65517,7 +66119,7 @@
 "fm:306168"
 ],
 "tenuto": "p_2ptM8N",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 94%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 89%)",
 "tipo": "collegato"
 },
 {
@@ -65539,7 +66141,7 @@
 "fm:211545"
 ],
 "tenuto": "p_4Pq3Nm",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 75%)",
 "tipo": "collegato"
 },
 {
@@ -65616,7 +66218,7 @@
 "fm:979540"
 ],
 "tenuto": "p_4Mm7NN",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 94%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 89%)",
 "tipo": "collegato"
 },
 {
@@ -65891,7 +66493,7 @@
 "fm:683402"
 ],
 "tenuto": "p_0oYd8r",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 67%)",
 "tipo": "collegato"
 },
 {
@@ -66210,7 +66812,7 @@
 "fm:1181101"
 ],
 "tenuto": "p_3CZU1b",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 92%)",
 "tipo": "collegato"
 },
 {
@@ -66364,7 +66966,7 @@
 "fm:310763"
 ],
 "tenuto": "p_1M4ad7",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 94%)",
 "tipo": "collegato"
 },
 {
@@ -66413,7 +67015,7 @@
 },
 {
 "nome": "Umaru Konare",
-"squadra": "AD Ceuta FC",
+"squadra": "Elche",
 "id_uniti": [
 "p_2HiViU",
 "fm:1859341"
@@ -66463,7 +67065,7 @@
 "fm:1366006"
 ],
 "tenuto": "p_0lMJxr",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 90%)",
 "tipo": "collegato"
 },
 {
@@ -66529,7 +67131,7 @@
 "fm:660625"
 ],
 "tenuto": "p_1h7YCK",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 93%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 94%)",
 "tipo": "collegato"
 },
 {
@@ -66760,7 +67362,7 @@
 "fm:1646944"
 ],
 "tenuto": "p_2RsJ94",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 94%)",
 "tipo": "collegato"
 },
 {
@@ -66881,7 +67483,7 @@
 "fm:955204"
 ],
 "tenuto": "p_2OauM8",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 89%)",
 "tipo": "collegato"
 },
 {
@@ -67101,7 +67703,7 @@
 "fm:1585827"
 ],
 "tenuto": "p_0SCag8",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 93%)",
 "tipo": "collegato"
 },
 {
@@ -67233,7 +67835,7 @@
 "fm:1377069"
 ],
 "tenuto": "p_1YQ6oh",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 50%)",
 "tipo": "collegato"
 },
 {
@@ -67475,7 +68077,7 @@
 "fm:1640211"
 ],
 "tenuto": "p_198Ajz",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 67%)",
 "tipo": "collegato"
 },
 {
@@ -68212,7 +68814,7 @@
 "fm:848266"
 ],
 "tenuto": "p_0zmIVN",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 94%)",
 "tipo": "collegato"
 },
 {
@@ -68256,7 +68858,7 @@
 "fm:1395322"
 ],
 "tenuto": "p_2tjso1",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 95%)",
 "tipo": "collegato"
 },
 {
@@ -68366,7 +68968,7 @@
 "fm:964391"
 ],
 "tenuto": "p_216Zoq",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -68454,7 +69056,7 @@
 "fm:1272740"
 ],
 "tenuto": "p_32XImW",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 95%)",
 "tipo": "collegato"
 },
 {
@@ -68751,7 +69353,7 @@
 "fm:1161563"
 ],
 "tenuto": "p_2Uj30x",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 67%)",
 "tipo": "collegato"
 },
 {
@@ -68839,7 +69441,7 @@
 "fm:1792975"
 ],
 "tenuto": "p_3X6yqF",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -69020,7 +69622,7 @@
 },
 {
 "nome": "Yanis Zouaoui",
-"squadra": "Montpellier",
+"squadra": "Le Havre",
 "id_uniti": [
 "p_1bOTg3",
 "fm:1098243"
@@ -69092,7 +69694,7 @@
 "fm:1307326"
 ],
 "tenuto": "p_44kYN1",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 91%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 87%)",
 "tipo": "collegato"
 },
 {
@@ -69565,18 +70167,7 @@
 "fm:913574"
 ],
 "tenuto": "p_4O1Qvo",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
-"tipo": "collegato"
-},
-{
-"nome": "Yoav Koren",
-"squadra": "Maccabi Petah Tikva",
-"id_uniti": [
-"p_3m4HCQ",
-"fm:1737605"
-],
-"tenuto": "p_3m4HCQ",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -69598,7 +70189,7 @@
 "fm:1578176"
 ],
 "tenuto": "p_1RdgwV",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 94%)",
 "tipo": "collegato"
 },
 {
@@ -69631,7 +70222,7 @@
 "fm:940453"
 ],
 "tenuto": "p_3TY14c",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 95%)",
 "tipo": "collegato"
 },
 {
@@ -69851,7 +70442,7 @@
 "fm:934952"
 ],
 "tenuto": "p_1sHqE9",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 93%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 87%)",
 "tipo": "collegato"
 },
 {
@@ -69906,7 +70497,7 @@
 "fm:80295"
 ],
 "tenuto": "p_1XSPGx",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 92%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 93%)",
 "tipo": "collegato"
 },
 {
@@ -70071,7 +70662,7 @@
 "fm:274787"
 ],
 "tenuto": "p_05xg1x",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 92%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 93%)",
 "tipo": "collegato"
 },
 {
@@ -70126,7 +70717,7 @@
 "fm:1899615"
 ],
 "tenuto": "p_47EWCa",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 50%)",
 "tipo": "collegato"
 },
 {
@@ -70159,7 +70750,7 @@
 "fm:1202240"
 ],
 "tenuto": "p_0QYxoI",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 75%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 78%)",
 "tipo": "collegato"
 },
 {
@@ -70280,7 +70871,7 @@
 "fm:867225"
 ],
 "tenuto": "p_0QTf2M",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 94%)",
 "tipo": "collegato"
 },
 {
@@ -70368,7 +70959,7 @@
 "fm:1106943"
 ],
 "tenuto": "p_2v0n24",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 93%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 88%)",
 "tipo": "collegato"
 },
 {
@@ -70434,7 +71025,7 @@
 "fm:177711"
 ],
 "tenuto": "p_3vysrV",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -70445,7 +71036,7 @@
 "fm:279191"
 ],
 "tenuto": "p_2RAJA1",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 95%)",
 "tipo": "collegato"
 },
 {
@@ -70846,7 +71437,7 @@
 },
 {
 "nome": "Ángel Baena",
-"squadra": "Sabadell",
+"squadra": "Widzew Łódź",
 "id_uniti": [
 "p_1mFLuF",
 "fm:936551"
@@ -70863,7 +71454,7 @@
 "fm:1184772"
 ],
 "tenuto": "p_0HvUqJ",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 89%)",
 "tipo": "collegato"
 },
 {
@@ -71260,6 +71851,17 @@
 ],
 "tenuto": "p_2kk1Bx",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
+"nome": "Šimon Gabriel",
+"squadra": "Slovan Liberec",
+"id_uniti": [
+"p_49tFhf",
+"fm:1132549"
+],
+"tenuto": "p_49tFhf",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale (rosa))",
 "tipo": "collegato"
 },
 {
