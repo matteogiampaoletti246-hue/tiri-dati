@@ -326,3 +326,8 @@ Per ogni partita FINITA che l'archivio (`partite/<lega>/<stagione>.json.gz`) con
 - `prewarm_fx.py 96` (in `formazioni.yml`, ogni mezz'ora) scalda `/fx` delle prossime 96 ore con nuovi tentativi su 502/1102.
 - Prova dopo ogni modifica: tutte le partite del weekend dei campionati principali devono dare 200 con 11+11 giocatori.
 - Memoria del worker (10/12/2026): l'errore 1102 era soprattutto memoria dell'isolato. Archivi `partite/*.json.gz` decompressi al massimo 2 in memoria, cache `/fx` ridotte (150/150/80), elenchi giorno di 365Scores e LiveScore condivisi tra le richieste (`bigJson`). Resta qualche 1102 isolato sulla prima richiesta a freddo: l'app ritenta 3 volte e `prewarm_fx.py 96` scalda in anticipo. Copertura weekend 12-13/12 verificata: tutte le partite dei campionati principali hanno la probabile; senza nessuna fonte (divisioni regionali spagnole 8968/9253 ecc.) resta "Formazioni non ancora disponibili".
+
+
+## Mappa tiri: "bloccato" resta bloccato (regola fissa, 14/12/2026)
+- Un tiro che ESPN segna "Attempt blocked" e' bloccato, mai "in porta", anche se il punto d'arresto e' sulla linea di porta (Maddison 60' Hull-Tottenham: bloccato, non in porta).
+- Solo se le statistiche squadra (diretta/FotMob) contano PIU' tiri in porta di quelli in mappa, i bloccati fermati sulla linea dentro i pali (parata segnata come blocco, Milan-Parma 6/12) diventano "parato", e solo quanti ne mancano (i piu' vicini al centro della porta). Vale in `worker/index.js` (`espnShots`) e `tiri_espn.py`.
