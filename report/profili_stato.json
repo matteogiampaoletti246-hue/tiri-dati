@@ -423,9 +423,9 @@
    3
   ]
  ],
- "hit_rate_con_stagione_passata": 7209,
- "hit_rate_sotto_5": 8949,
- "hit_rate_0_partite": 3508,
+ "hit_rate_con_stagione_passata": 7208,
+ "hit_rate_sotto_5": 8960,
+ "hit_rate_0_partite": 3511,
  "stagione_passata_non_scaricata": [],
  "kv_terze_parti": true,
  "trasferiti": 68,
@@ -363313,6 +363313,10 @@
   ],
   "fm~9986~2026~1600973": [
    [
+    "2026-12-14",
+    441
+   ],
+   [
     "2026-11-17",
     10608
    ],
@@ -363327,10 +363331,6 @@
    [
     "2026-09-29",
     10608
-   ],
-   [
-    "2026-07-24",
-    9986
    ]
   ],
   "fm~9986~2026~1633941": [
