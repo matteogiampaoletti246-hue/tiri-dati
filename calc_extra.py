@@ -320,7 +320,7 @@ def main_tutte():
         key = SLUG.get(fm) or f"fm-{fm}"
         cal, par = load(f"arch/{fm}/{sk}.json"), load(f"partite/{fm}/{sk}.json.gz").get("m", {})
         tname = {str(tid): tutte_name(tid, n, women, d["c"]) for tid, n in (cal.get("teams") or {}).items() if not NOT_TEAM.search(str(n))}
-        T = {n: {"for": [], "ag": [], "sf": [], "sa": []} for n in tname.values()}
+        T = {n: {"for": [], "ag": [], "sf": [], "sa": [], "c": [], "t": []} for n in tname.values()}
         rows, n_fin = {}, 0
         for r in cal.get("fix") or []:
             mid, hid, aid, utc, fin = str(r[0]), str(r[2]), str(r[3]), r[4], r[7]
@@ -335,6 +335,7 @@ def main_tutte():
             h, a = tname[hid], tname[aid]
             T[h]["for"].append(sh[0]); T[h]["ag"].append(sh[1]); T[h]["sf"].append(so[0]); T[h]["sa"].append(so[1])
             T[a]["for"].append(sh[1]); T[a]["ag"].append(sh[0]); T[a]["sf"].append(so[1]); T[a]["sa"].append(so[0])
+            T[h]["c"].append((sh[0], sh[1], so[0], so[1])); T[a]["t"].append((sh[1], sh[0], so[1], so[0]))   # split casa / trasferta (coppe nazionali, 14/12/2026)
             side = {}
             for sd, tid in (("h", hid), ("a", aid)):
                 lu = m.get(sd) or {}
@@ -361,6 +362,11 @@ def main_tutte():
             if g < (MIN_PARTITE_SQ_COPPA if dom_cup else MIN_PARTITE_SQ):
                 continue
             teams[n] = {"games": g, "totalFor": r3(sum(t["for"]) / g), "totalAgainst": r3(sum(t["ag"]) / g), "sotFor": r3(sum(t["sf"]) / g), "sotAgainst": r3(sum(t["sa"]) / g)}
+            if dom_cup:
+                # medie della coppa solo in casa (c) e solo in trasferta (t): [partite, tiri fatti, tiri subiti, in porta fatti, in porta subiti]; lato senza partite = assente
+                cs = {k: [len(t[k])] + [r3(sum(x[i] for x in t[k]) / len(t[k])) for i in range(4)] for k in ("c", "t") if t[k]}
+                if cs:
+                    teams[n]["cs"] = cs
             logos[n] = f"https://images.fotmob.com/image_resources/logo/teamlogo/{fmid[n]}.png"
         if len(teams) < (1 if dom_cup else 2):
             print(f"{d['name']} ({d['c']}): meno di 2 squadre con {MIN_PARTITE_SQ} partite, salto")

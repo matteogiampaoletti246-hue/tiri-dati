@@ -33,6 +33,8 @@ const nameOfKey = (k) => {
   return (l && l.arch && l.name) || (LD[k] && LD[k].label) || '';
 };
 export const calcLeagues = () => ALL_KEYS.filter((k) => LD[k]).map((k) => ({ id: k, name: nameOfKey(k), cup: CUPS.includes(k) }));
+// nome corto del campionato per i chip (Premier League -> Premier)
+export const shortLeague = (key) => (leagueName(key) || 'Camp.').replace(/^Premier League$/, 'Premier');
 export const leagueName = (leagueId) => (LD[leagueId] ? nameOfKey(leagueId) : LABELS[leagueId] || '');
 export const calcTeamsOf = (leagueId) => (LD[leagueId] ? Object.keys(LD[leagueId].teams) : []);
 // coppa europea della squadra (Champions o Europa League): tasto Prossima partita con Competizione = Coppa europea
@@ -57,7 +59,7 @@ export function buildCalcData() {
     const h = src.handicap || null;
     const teams = {};
     Object.entries(src.teams || {}).forEach(([n, t]) => {
-      teams[n] = { totalFor: t.totalFor, totalAgainst: t.totalAgainst, sotFor: t.sotFor, sotAgainst: t.sotAgainst };
+      teams[n] = { totalFor: t.totalFor, totalAgainst: t.totalAgainst, sotFor: t.sotFor, sotAgainst: t.sotAgainst, cs: t.cs || null };
     });
     // dcup = coppa (anche internazionale, fuori dai campionati); dom = coppa NAZIONALE di un paese: media tra campionato e coppa (29/11/2026, vedi blendDomCup)
     LD[k] = { label: src.label || src.name || k, teams, avg: h ? src.league_avg : null, strength: 1, hcap: h, cup: CUPS.includes(k), dcup: !!src.cup, dom: !!(src.cup && src.country && src.country !== 'INT') };
@@ -161,6 +163,12 @@ const splitEx = (team, compKey, field, side) => {
   return { casa: e[side][1] ? e[side][1][0] : null, trasferta: e[side][2] ? e[side][2][0] : null };
 };
 
+// [campionato (con handicap), coppa] dei due riquadri grandi; solo se la squadra ha entrambe le parti (altrimenti niente chip)
+const tileParts = (t, o) => ({
+  totali: t && t.domKey && t.domVal != null && t.cupVal != null ? [t.domVal, t.cupVal] : null,
+  inPorta: o && o.domKey && o.domVal != null && o.cupVal != null ? [o.domVal, o.cupVal] : null,
+});
+
 // Statistiche di una squadra per il calcolo, nel campionato scelto.
 export function teamShots(teamId, leagueId) {
   const team = teamById(teamId);
@@ -182,6 +190,36 @@ export function teamShots(teamId, leagueId) {
   const aSplitTot = cupSplit ? splitEx(name, leagueId, 'total_shots', 1) : own ? split(name, own, 'sh', 1) : null;
   const aSplitSot = cupSplit ? splitEx(name, leagueId, 'ShotsOnTarget', 1) : own ? split(name, own, 'st', 1) : null;
   const cup = LD[leagueId].cup || domCup;
+  // Casa / Trasferta = media tra campionato (con handicap) e coppa, come le medie (14/12/2026, richiesta utente): `parts` = [campionato, coppa] per i chip del concept B
+  const mixed = (mode) => {
+    const against = mode === 'against';
+    const hc = dom && LD[dom] ? LD[dom].hcap : null;
+    const f = against ? 1 : 0;
+    const out = { casa: {}, trasferta: {}, parts: { casa: {}, trasferta: {} } };
+    [['casa', 'casa', 1], ['trasferta', 'trasferta', 2]].forEach(([side, sk, ci]) => {
+      [['totali', 'sh', 'total_shots', against ? 2 : 1, 'totalFor'], ['inPorta', 'st', 'ShotsOnTarget', against ? 4 : 3, 'sotFor']].forEach(([fam, lf, ef, cIdx]) => {
+        const lg = dom ? split(name, dom, lf, f) : null;
+        const lv0 = lg ? lg[sk] : null;
+        const lv = lv0 == null ? null : hc ? (against ? lv0 / hc : lv0 * hc) : lv0;
+        let cv = null;
+        if (domCup) {
+          const c = LD[leagueId].teams[name] && LD[leagueId].teams[name].cs;
+          const e = c && c[ci === 1 ? 'c' : 't'];
+          cv = e ? e[cIdx] : null;
+        } else {
+          const sp = splitEx(name, leagueId, ef, f);
+          cv = sp ? sp[sk] : null;
+        }
+        // coppa nazionale senza split del campionato (squadre fuori dai top 5): niente riquadro, come prima (la sola coppa sono 1-2 partite)
+        if (domCup && lv == null) { out[sk][fam] = null; out.parts[sk][fam] = null; return; }
+        out[sk][fam] = lv == null ? cv : cv == null ? lv : (lv + cv) / 2;
+        out.parts[sk][fam] = lv == null && cv == null ? null : [lv, cv];   // lato senza partite in coppa (o senza split del campionato): resta un solo chip
+      });
+    });
+    return out;
+  };
+  const mixFor = cup && dom ? mixed('for') : null;
+  const mixAg = cup && dom ? mixed('against') : null;
   // coppa nazionale: posizione e dimensione sono quelle del campionato della squadra (nella coppa le squadre hanno 1-3 partite)
   const rl = domCup && dom ? dom : leagueId;
   const size = Object.keys(LD[rl].teams).length;
@@ -189,10 +227,11 @@ export function teamShots(teamId, leagueId) {
   return {
     leagueId,
     cup,
+    domKey: cup && dom ? dom : null,
     strength: fTot.str,
     size,
-    for: { totali: fTot.v, inPorta: fSot.v, casa: { totali: sTot && sTot.casa, inPorta: sSot && sSot.casa }, trasferta: { totali: sTot && sTot.trasferta, inPorta: sSot && sSot.trasferta } },
-    against: { totali: aTot.v, inPorta: aSot.v, casa: { totali: aSplitTot && aSplitTot.casa, inPorta: aSplitSot && aSplitSot.casa }, trasferta: { totali: aSplitTot && aSplitTot.trasferta, inPorta: aSplitSot && aSplitSot.trasferta } },
+    for: { totali: fTot.v, inPorta: fSot.v, casa: mixFor ? mixFor.casa : { totali: sTot && sTot.casa, inPorta: sSot && sSot.casa }, trasferta: mixFor ? mixFor.trasferta : { totali: sTot && sTot.trasferta, inPorta: sSot && sSot.trasferta }, parts: mixFor ? { ...mixFor.parts, ...tileParts(fTot, fSot) } : null },
+    against: { totali: aTot.v, inPorta: aSot.v, casa: mixAg ? mixAg.casa : { totali: aSplitTot && aSplitTot.casa, inPorta: aSplitSot && aSplitSot.casa }, trasferta: mixAg ? mixAg.trasferta : { totali: aSplitTot && aSplitTot.trasferta, inPorta: aSplitSot && aSplitSot.trasferta }, parts: mixAg ? { ...mixAg.parts, ...tileParts(aTot, aSot) } : null },
     avg: { for: { totali: fTot.avg, inPorta: fSot.avg }, against: { totali: aTot.avg, inPorta: aSot.avg } },
     // posizione nella statistica DENTRO la competizione scelta, anche in coppa (Champions/Europa: tra le squadre della coppa) — 23/11/2026
     rankFor: ranks(rl, 'totalFor')[name],
@@ -210,7 +249,7 @@ export const rankNote = (stats, mode) => {
     const b = stats.breakdown[mode];
     if (!b.domKey) return `Campionato non presente nel database: uso la sola media di coppa (${comma(b.cupVal, 2)})`;
     if (b.cupVal == null) return `Media di campionato (${comma(b.domVal, 2)}): la squadra non ha ancora partite in coppa`;
-    return `Media tra campionato (${comma(b.domVal, 2)}) e coppa (${comma(b.cupVal, 2)})`;
+    return 'Media tra campionato e coppa (nel calcolo)';
   }
   const rank = mode === 'against' ? stats.rankAgainst : stats.rankFor;
   const metric = mode === 'against' ? 'tiri subiti' : 'tiri fatti';
@@ -224,10 +263,25 @@ export const splitBoxes = (stats, mode, family) => {
   if (!stats) return [];
   const s = stats[mode];
   const out = [];
-  if (s.casa[family] !== null && s.casa[family] !== undefined) out.push({ label: 'Casa', value: comma(s.casa[family], 1) });
-  if (s.trasferta[family] !== null && s.trasferta[family] !== undefined) out.push({ label: 'Trasferta', value: comma(s.trasferta[family], 1) });
+  const add = (label, side) => {
+    const v = s[side][family];
+    if (v === null || v === undefined) return;
+    out.push({ label, value: comma(v, 1), parts: s.parts && s.parts[side] && s.parts[side][family] ? chipParts(stats, s.parts[side][family], 1) : null });
+  };
+  add('Casa', 'casa');
+  add('Trasferta', 'trasferta');
   return out;
 };
+
+// chip del concept B (14/12/2026): [{ k: 'camp' | 'coppa', label, value }]; etichetta del campionato = nome corto del campionato della squadra
+export const chipParts = (stats, pair, dp = 2) => {
+  if (!pair || !stats || !stats.domKey) return null;
+  const out = [];
+  if (pair[0] != null) out.push({ k: 'camp', label: shortLeague(stats.domKey), value: comma(pair[0], dp) });
+  if (pair[1] != null) out.push({ k: 'coppa', label: 'Coppa', value: comma(pair[1], dp) });
+  return out.length ? out : null;
+};
+export const tileChips = (stats, mode, family) => (stats && stats[mode] && stats[mode].parts ? chipParts(stats, stats[mode].parts[family], 2) : null);
 
 // valore corretto per la forza del campionato (campionati minori pesano meno)
 export const adjustedValue = (value, avg, strength) => (value > 0 && strength < 1 && avg > 0 ? adj(value, avg, strength) : value);

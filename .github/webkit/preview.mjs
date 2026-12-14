@@ -1,6 +1,6 @@
 // Prova dell'app costruita in locale, in WebKit (motore di Safari) con emulazione iPhone 13.
 // Salva screenshot e un rapporto: serve a controllare le modifiche PRIMA di pubblicarle sul link vero.
-import { webkit, devices } from 'playwright';
+import { webkit, chromium, devices } from 'playwright';
 import fs from 'fs';
 
 const BASE = process.env.BASE || 'http://localhost:8080/';
@@ -11,7 +11,8 @@ fs.mkdirSync(OUT, { recursive: true });
 const report = { when: new Date().toISOString(), checks: [], errors: [], console: [], failed: [] };
 const ok = (name, pass, extra = {}) => { report.checks.push({ name, pass: !!pass, ...extra }); if (!pass) report.failed.push(name); };
 
-const b = await webkit.launch();
+// BROWSER=chromium: prova locale dove WebKit non si puo' scaricare (in CI resta WebKit)
+const b = await (process.env.BROWSER === 'chromium' ? chromium : webkit).launch();
 const ctx = await b.newContext({ ...devices['iPhone 13'], locale: 'it-IT', timezoneId: 'Europe/Rome' });
 const pg = await ctx.newPage();
 // il Worker accetta solo l'origine del sito pubblicato: dal test lo si raggiunge dal lato server aggiungendo l'header CORS
@@ -2252,6 +2253,32 @@ await step('calcolatore: sede, competizione a banner, icone, medie, squadra e ca
 // Calcolatore: niente riga coppa europea per chi non gioca Champions/Europa League (es. Matanovic, Freiburg) e scelta della nazionale a banner
 // 9/11/2026: in Nations League i falli hanno la riga Nations League (prima la media della nazionale finiva nella riga del campionato e
 // l'Hit Rate scendeva a 3 partite), e compare l'Hit Rate con la nazionale ("2/2") che pesa insieme a quello normale
+// Medie squadra con coppa: chip campionato / coppa nei riquadri e in Casa / Trasferta, per entrambe le squadre (concept B scelto dall'utente il 14/12/2026)
+await step('calcolatore: chip campionato e coppa nelle medie squadra (coppe nazionali ed europee)', async () => {
+  const run = async (lab, lg, a, b) => {
+    await pg.goto(APP);
+    await pg.evaluate(([lg, a, b]) => localStorage.setItem('sl-calc-keep', JSON.stringify({ team: { tipoTiri: 'totali', lineType: 'over', line: '9,5', odds: '', sede: 'neutro', team: { leagueId: lg, id: a, totali: '', inPorta: '' }, opp: { leagueId: lg, id: b, totali: '', inPorta: '' } }, player: null, index: 1, stKey: '', at: Date.now() })), [lg, a, b]);
+    await go('#/calcolatore', 5000);
+    const r = await pg.evaluate(() => ({
+      chips: document.querySelectorAll('[data-mix]').length,
+      note: [...document.querySelectorAll('p')].filter((p) => /Media tra campionato e coppa \(nel calcolo\)/.test(p.textContent)).length,
+      txt: [...document.querySelectorAll('[data-mix]')].map((m) => m.textContent.replace(/\s+/g, ' ').trim()),
+      over: document.documentElement.scrollWidth > innerWidth + 1,
+    }));
+    await pg.evaluate(() => window.scrollTo(0, 0));
+    await shot('calc-chip-' + lab);
+    // parte bassa: Casa / Trasferta e squadra avversaria
+    const sc = (i) => pg.evaluate((i) => { const m = document.querySelectorAll('[data-mix]')[i]; if (m) m.scrollIntoView({ block: 'center' }); }, i);
+    await sc(2); await wait(400); await shot('calc-chip-' + lab + '-casa');
+    await sc(6); await wait(400); await shot('calc-chip-' + lab + '-avversaria');
+    return r;
+  };
+  const n = await run('efl', 'efl-cup', 'afc-bournemouth', 'liverpool');
+  const e = await run('champions', 'champions-league', 'arsenal', 'napoli');
+  ok('calcolatore coppa nazionale: chip campionato/coppa nei riquadri e in Casa/Trasferta di entrambe le squadre + nota', n.chips >= 6 && n.note >= 2 && !n.over, n);
+  ok('calcolatore coppa europea: chip campionato/coppa anche per Casa/Trasferta e l\'avversaria', e.chips >= 8 && e.note >= 2 && !e.over, e);
+});
+
 await step('calcolatore: Nations League, falli e hit rate nazionale', async () => {
   const G = await getJson('giocatori.json');
   const X = await getJson('calc_extra.json');

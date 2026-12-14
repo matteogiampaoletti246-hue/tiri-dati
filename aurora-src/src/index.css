@@ -64,6 +64,9 @@
   --u-r2: #FB923C;
   --u-r1: #DC2626;
   --hair: rgba(15, 23, 42, .08);
+  /* chip campionato / coppa del Calcolatore (concept B, 14/12/2026) */
+  --mix-lg: rgba(124, 58, 237, .13);
+  --mix-cup: rgba(5, 150, 105, .13);
   --hair-2: rgba(15, 23, 42, .06);
   --sky-1: #FBFCFE;
   --sky-2: #F7F9FC;
@@ -151,6 +154,8 @@
   --u-r2: #FB923C;
   --u-r1: #EF4444;
   --hair: rgba(255, 255, 255, .10);
+  --mix-lg: rgba(139, 92, 246, .24);
+  --mix-cup: rgba(16, 185, 129, .22);
   --hair-2: rgba(255, 255, 255, .07);
   --sky-1: #05070D;
   --sky-2: #070A12;

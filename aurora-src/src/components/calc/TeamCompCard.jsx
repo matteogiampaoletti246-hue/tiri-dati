@@ -3,6 +3,7 @@ import { ArrowLeftRight, ChevronDown, ChevronRight } from 'lucide-react';
 import Crest from '@/components/Crest';
 import { teamColor } from '@/lib/tint';
 import NumInput from './NumInput';
+import MixChips from './MixChips';
 import { CompLogo } from './CompBannerSelect';
 import { calcComp, compAccent, compBg } from './calcComp';
 
@@ -10,7 +11,7 @@ import { calcComp, compAccent, compBg } from './calcComp';
 // (logo + nome, apre la scelta), un filo nel colore della competizione la collega alla scheda della squadra nei colori della squadra
 // (stemma, nome che apre la scheda squadra, tasto per cambiarla) con le medie in due tessere (posizione + valore modificabile).
 // Sotto, `children` (es. tasto Prossima partita). Stesso componente per tiri e falli.
-// tiles: [{ key, label, rank: { r, size, col } | null, value, onChange }]
+// tiles: [{ key, label, rank: { r, size, col } | null, value, onChange, chips? }]
 export default function TeamCompCard({ leagueId, team, sub, tiles = [], onLeague, onTeam, children }) {
   const navigate = useNavigate();
   const comp = calcComp(leagueId);
@@ -63,6 +64,7 @@ export default function TeamCompCard({ leagueId, team, sub, tiles = [], onLeague
                   <div className="mt-1.5">
                     <NumInput value={t.value} tint={t.rank ? t.rank.col : null} onChange={t.onChange} width="100%" ariaLabel={t.label} />
                   </div>
+                  <MixChips items={t.chips} />
                 </div>
               ))}
             </div>

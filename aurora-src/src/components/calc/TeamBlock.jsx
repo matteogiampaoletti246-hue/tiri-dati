@@ -4,7 +4,7 @@ import { teamRow } from '@/data/standings';
 import { NextMatchButton } from './PlayerPickPanel';
 import Crest from '@/components/Crest';
 import PanelTitle from '@/components/PanelTitle';
-import { CUPS, calcTeamsOf, leagueName, prefillShots, rankNote, splitBoxes, teamShots } from '@/data/calcData';
+import { CUPS, calcTeamsOf, leagueName, prefillShots, rankNote, splitBoxes, teamShots, tileChips } from '@/data/calcData';
 import { teamById, teamByName } from '@/data/teams';
 import PickerSheet from './PickerSheet';
 import StatBox from './StatBox';
@@ -62,8 +62,8 @@ export default function TeamBlock({ title, mode = 'for', family = 'totali', bloc
           onLeague={() => setPicker('league')}
           onTeam={() => setPicker('team')}
           tiles={[
-            { key: 'tot', label: `${shotsLabel} totali`, rank: rankTot ? { ...rankTot, size: stats.size } : null, value: block.totali, onChange: (v) => onChange({ totali: v }) },
-            { key: 'sot', label: `${shotsLabel} in porta`, rank: rankSot ? { ...rankSot, size: stats.size } : null, value: block.inPorta, onChange: (v) => onChange({ inPorta: v }) },
+            { key: 'tot', label: `${shotsLabel} totali`, rank: rankTot ? { ...rankTot, size: stats.size } : null, value: block.totali, chips: tileChips(stats, mode, 'totali'), onChange: (v) => onChange({ totali: v }) },
+            { key: 'sot', label: `${shotsLabel} in porta`, rank: rankSot ? { ...rankSot, size: stats.size } : null, value: block.inPorta, chips: tileChips(stats, mode, 'inPorta'), onChange: (v) => onChange({ inPorta: v }) },
           ]}
         >
           {team ? <NextMatchButton glass ownId={team.id} oppId={vsId} comp={matchComp || block.leagueId} onOpen={(id) => navigate(`/match/${id}`)} /> : null}
@@ -84,7 +84,7 @@ export default function TeamBlock({ title, mode = 'for', family = 'totali', bloc
             {boxes.length ? (
               <div className="mt-3 flex gap-2">
                 {boxes.map((b) => (
-                  <StatBox key={b.label} label={b.label} value={b.value} />
+                  <StatBox key={b.label} label={b.label} value={b.value} parts={b.parts} />
                 ))}
               </div>
             ) : null}

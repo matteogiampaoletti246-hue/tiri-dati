@@ -17,7 +17,7 @@ import { useUpcoming, loadUpcoming } from '../shared/useUpcoming';
 import { allTeamMatches, nextMatchOf, nextMatchVs } from '@/data/extras';
 import { prepareMatch } from '@/data/prepare';
 import { romeDay, logoFm } from '@/data/util';
-import { NATIONS_KEYS, cupPref, calcTeamsOf, calcLeagues, leagueName, cupOf, domesticKey, nextFixture, fixtureAt, pickLeagueKey, prefillShots, splitBoxes, teamShots } from '@/data/calcData';
+import { NATIONS_KEYS, cupPref, calcTeamsOf, calcLeagues, leagueName, cupOf, domesticKey, nextFixture, fixtureAt, pickLeagueKey, prefillShots, splitBoxes, teamShots, tileChips, rankNote } from '@/data/calcData';
 import { emptyFouls, fillFrom, hitFromValues, hitRows, initialForm, isFouls, natHitOf, resultFromForm, resultFromFouls, viewFor } from '@/data/calcPlayer';
 import { fmTeamIn, foulKeysFor, foulSeasonOf, leaguePlayerAvg, playerFoulsOf, rosterFouls, teamFoulStats, useFouls } from '@/data/calcFouls';
 import { ROLE_KEYS, loadFalli, cardRole, autoDuelIds, falliKeysFor, playerRoles, roleBreakdown, useFalli } from '@/data/calcRoles';
@@ -882,13 +882,14 @@ export function ShotsTeam({ C, title, mode, family, block, onChange, openRoute, 
   const sl = mode === 'against' ? 'Tiri subiti' : 'Tiri fatti';
   const rk = (r) => (stats && r ? { r, size: stats.size, col: BAND_COLORS[bandOf(stats.size > 1 ? (stats.size - r) / (stats.size - 1) : 1)] } : null);
   const row = team ? teamRow(block.leagueId, team.id) : null;
-  const tiles = [['tot', `${sl} totali`, block.totali, (v) => onChange({ totali: v }), rk(mode === 'against' ? stats && stats.rankAgainst : stats && stats.rankFor)], ['sot', `${sl} in porta`, block.inPorta, (v) => onChange({ inPorta: v }), rk(mode === 'against' ? stats && stats.rankSotAgainst : stats && stats.rankSotFor)]];
+  const tiles = [['tot', `${sl} totali`, block.totali, (v) => onChange({ totali: v }), rk(mode === 'against' ? stats && stats.rankAgainst : stats && stats.rankFor), tileChips(stats, mode, 'totali')], ['sot', `${sl} in porta`, block.inPorta, (v) => onChange({ inPorta: v }), rk(mode === 'against' ? stats && stats.rankSotAgainst : stats && stats.rankSotFor), tileChips(stats, mode, 'inPorta')]];
   return (
     <TeamCard C={C} openRoute={openRoute} oppId={vsId} matchComp={matchComp} sub={row && row.played > 0 ? `${row.rank}° in classifica` : null} title={title} right={`Nel calcolo: ${family === 'inPorta' ? 'In porta' : 'Totali'}`} block={block} team={team} tiles={tiles}
-      footer={stats && boxes.length ? (
+      footer={stats && (boxes.length || stats.cup || stats.strength < 1) ? (
         <View style={{ paddingHorizontal: 20, paddingBottom: 18, paddingTop: 2 }}>
+          {stats.cup ? <Text style={{ color: C.ink3, fontSize: 11.5 }}>{rankNote(stats, mode)}</Text> : null}
           {stats.strength < 1 ? <Text style={{ color: C.ink3, fontSize: 11.5 }}>Campionato meno prestigioso: lo scarto dalla media pesa ×{String(stats.strength).replace('.', ',')}.</Text> : null}
-          <View style={{ flexDirection: 'row', gap: 8, marginTop: 10 }}>{boxes.map((b) => <Box key={b.label} C={C} label={b.label} value={b.value} />)}</View>
+          {boxes.length ? <View style={{ flexDirection: 'row', gap: 8, marginTop: 10 }}>{boxes.map((b) => <Box key={b.label} C={C} label={b.label} value={b.value} parts={b.parts} />)}</View> : null}
         </View>
       ) : null}
       picker={picker} setPicker={setPicker}
@@ -897,10 +898,23 @@ export function ShotsTeam({ C, title, mode, family, block, onChange, openRoute, 
   );
 }
 
-const Box = ({ C, label, value }) => (
+// concept B (14/12/2026): sotto la media due chip, campionato (con handicap) e coppa; colori dai temi
+const MixChips = ({ C, items }) => (items ? (
+  <View style={{ flexDirection: 'row', gap: 6, marginTop: 8 }}>
+    {items.map((x) => (
+      <View key={x.k} style={{ flex: 1, minWidth: 0, borderRadius: 9, paddingVertical: 4, paddingHorizontal: 4, alignItems: 'center', backgroundColor: x.k === 'coppa' ? C.mixCup : C.mixLg }}>
+        <Text numberOfLines={1} style={{ color: C.ink2, fontSize: 10.5 }}>{x.label}</Text>
+        <Text style={{ color: C.ink, fontSize: 12.5, fontWeight: '700' }}>{x.value}</Text>
+      </View>
+    ))}
+  </View>
+) : null);
+
+const Box = ({ C, label, value, parts }) => (
   <View style={{ flex: 1, borderRadius: 12, padding: 10, backgroundColor: C.tileBg, borderWidth: 1, borderColor: C.hair }}>
     <Text style={{ color: C.ink3, fontSize: 10.5 }}>{label}</Text>
     <Text style={{ color: C.ink, fontSize: 16, fontWeight: '700', marginTop: 2 }}>{value}</Text>
+    <MixChips C={C} items={parts} />
   </View>
 );
 
@@ -952,13 +966,14 @@ function TeamCard({ C, title, right, block, team, sub, tiles, matchComp, oppId, 
                 <Pressable onPress={() => setPicker('team')} hitSlop={8} style={{ width: 34, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center', backgroundColor: C.chip }}><Ionicons name="swap-horizontal" size={17} color={C.ink} /></Pressable>
               </View>
               <View style={{ flexDirection: 'row', gap: 8, marginTop: 12 }}>
-                {tiles.map(([k, l, v, f, rk]) => (
+                {tiles.map(([k, l, v, f, rk, chips]) => (
                   <View key={k} style={{ flex: 1, borderRadius: 12, padding: 10, backgroundColor: C.tileBg, borderWidth: 1, borderColor: C.hair }}>
                     <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 4 }}>
                       <Text numberOfLines={1} style={{ flex: 1, color: C.ink2, fontSize: 11, fontWeight: '600' }}>{l}</Text>
                       {rk ? <Text style={{ color: rk.col || C.ink, fontSize: 11, fontWeight: '700' }}>{rk.r}°<Text style={{ color: C.ink3, fontWeight: '400' }}>/{rk.size}</Text></Text> : null}
                     </View>
                     <View style={{ marginTop: 6 }}><NumInput C={C} value={v} onChange={f} ring tint={rk && rk.col} width="100%" /></View>
+                    <MixChips C={C} items={chips} />
                   </View>
                 ))}
               </View>
