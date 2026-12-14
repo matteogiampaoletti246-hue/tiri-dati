@@ -1,79 +1,8 @@
 {
 "nota": "unioni di profili doppi (stesso giocatore con piu' id) e collegamenti PitchAPI -> FotMob",
-"doppi_uniti": 7,
+"doppi_uniti": 0,
 "collegati": 6490,
-"unioni": [
-{
-"nome": "Dan-Axel Zagadou",
-"squadra": "VfB Stuttgart II",
-"id_uniti": [
-"p_3qWZLs",
-"fm~208~2026-2027~852347"
-],
-"tenuto": "p_3qWZLs",
-"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
-},
-{
-"nome": "Macauley Zepa",
-"squadra": "Fulham U21",
-"id_uniti": [
-"p_0XUXMs",
-"fm~142~2026-2027~1631628"
-],
-"tenuto": "p_0XUXMs",
-"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
-},
-{
-"nome": "Alexander Meyer",
-"squadra": "Borussia Dortmund",
-"id_uniti": [
-"p_1slwEd",
-"fm~209~2026-2027~743381"
-],
-"tenuto": "p_1slwEd",
-"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
-},
-{
-"nome": "Ron-Robert Zieler",
-"squadra": "1. FC Köln",
-"id_uniti": [
-"p_3F1knk",
-"fm~209~2026-2027~41087"
-],
-"tenuto": "p_3F1knk",
-"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
-},
-{
-"nome": "Mohamed Abdalla",
-"squadra": "Ajax",
-"id_uniti": [
-"fm~57~2026-2027~1830820",
-"fm~111~2026-2027~1830820"
-],
-"tenuto": "fm~57~2026-2027~1830820",
-"motivo": "stesso id FotMob in due campionati aggiunti (trasferimento): resta la squadra della partita piu' recente"
-},
-{
-"nome": "Dimitrios Kaloskamis",
-"squadra": "AEK Athens",
-"id_uniti": [
-"fm~135~2026-2027~1412199",
-"fm~145~2026-2027~1412199"
-],
-"tenuto": "fm~135~2026-2027~1412199",
-"motivo": "stesso id FotMob in due campionati aggiunti (trasferimento): resta la squadra della partita piu' recente"
-},
-{
-"nome": "Khusniddin Alikulov",
-"squadra": "Rizespor",
-"id_uniti": [
-"fm~71~2026-2027~1135987",
-"fm~10197~2023-2025~1135987"
-],
-"tenuto": "fm~71~2026-2027~1135987",
-"motivo": "stesso id FotMob in due campionati aggiunti (trasferimento): resta la squadra della partita piu' recente"
-}
-],
+"unioni": [],
 "collegamenti": [
 {
 "nome": "Aaron Bibout",
