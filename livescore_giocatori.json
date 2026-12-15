@@ -1,5 +1,51 @@
 {
- "competizioni": {},
- "codici_it_visti": {},
- "partite_completate_in_questo_giro": 0
+ "competizioni": {
+  "Premier League 2026-2027": {
+   "partite_completate": 2,
+   "giocatori": 43,
+   "da_fare": 2
+  },
+  "1. Division 2026-2027": {
+   "partite_completate": 2,
+   "giocatori": 67,
+   "da_fare": 2
+  },
+  "Serie C 2026-2027": {
+   "partite_completate": 1,
+   "giocatori": 26,
+   "da_fare": 2
+  },
+  "1. Lig 2026-2027": {
+   "partite_completate": 1,
+   "giocatori": 30,
+   "da_fare": 1
+  },
+  "Liga Portugal 2 2026-2027": {
+   "partite_completate": 0,
+   "giocatori": 0,
+   "da_fare": 1
+  },
+  "Liga I 2026-2027": {
+   "partite_completate": 1,
+   "giocatori": 30,
+   "da_fare": 1
+  },
+  "Nemzeti Bajnokság I 2026-2027": {
+   "partite_completate": 1,
+   "giocatori": 36,
+   "da_fare": 1
+  }
+ },
+ "codici_it_visti": {
+  "4": 73,
+  "5": 73,
+  "36": 19,
+  "37": 1,
+  "39": 2,
+  "43": 33,
+  "44": 2,
+  "62": 1,
+  "63": 2
+ },
+ "partite_completate_in_questo_giro": 9
 }
