@@ -1,7 +1,7 @@
 {
 "nota": "unioni di profili doppi (stesso giocatore con piu' id) e collegamenti PitchAPI -> FotMob",
-"doppi_uniti": 1,
-"collegati": 6509,
+"doppi_uniti": 2,
+"collegati": 6523,
 "unioni": [
 {
 "nome": "Raúl García",
@@ -12,6 +12,16 @@
 ],
 "tenuto": "p_4KzVO9",
 "motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
+},
+{
+"nome": "Argyris Argyriou",
+"squadra": "AEK Athens",
+"id_uniti": [
+"fm~135~2026-2027~2183546",
+"fm~145~2026-2027~2183546"
+],
+"tenuto": "fm~135~2026-2027~2183546",
+"motivo": "stesso id FotMob in due campionati aggiunti (trasferimento): resta la squadra della partita piu' recente"
 }
 ],
 "collegamenti": [
