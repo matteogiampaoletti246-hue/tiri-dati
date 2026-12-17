@@ -1,7 +1,23 @@
 {
- "competizioni": {},
- "partite_completate": 0,
- "giocatori": 0,
+ "competizioni": {
+  "Premier League 2026-2027": {
+   "partite_completate": 2,
+   "giocatori": 41,
+   "da_fare": 2
+  },
+  "First Division B 2026-2027": {
+   "partite_completate": 1,
+   "giocatori": 32,
+   "da_fare": 1
+  },
+  "Saudi Pro League 2026-2027": {
+   "partite_completate": 1,
+   "giocatori": 25,
+   "da_fare": 1
+  }
+ },
+ "partite_completate": 4,
+ "giocatori": 98,
  "senza_abbinamento": 0,
  "senza_formazioni_diretta": 0
 }
