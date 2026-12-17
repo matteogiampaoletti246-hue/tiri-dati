@@ -164,7 +164,7 @@
   "Saudi Pro League (KSA) 2026-2027": {
    "lega_pitch": "Saudi Pro League",
    "partite_completate": 1,
-   "giocatori": 31,
+   "giocatori": 29,
    "senza_abbinamento": 0,
    "da_fare": 2
   },
@@ -407,13 +407,6 @@
    "da_fare": 3
   }
  },
- "senza_lega_pitch": [
-  [
-   "174",
-   "Slovenia Cup (SVN) 2026-2027",
-   8,
-   0
-  ]
- ],
+ "senza_lega_pitch": [],
  "partite_completate_in_questo_giro": 1
 }
