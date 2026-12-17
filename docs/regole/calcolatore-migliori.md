@@ -326,3 +326,8 @@ Testo completo delle regole fisse di quest'area (indice in CLAUDE.md). Valgono p
 - Lato senza partite in coppa (es. 2 partite entrambe in casa): resta il solo chip del campionato; mai numeri inventati. Squadre fuori dai top 5 (campionato senza split in `squadre.json`): in coppa nazionale niente Casa/Trasferta (come prima: la sola coppa sono 1-2 partite); in coppa europea resta lo split di coppa con il solo chip "Coppa".
 - Riquadri grandi: chip solo se la squadra ha sia campionato sia coppa; altrimenti resta la nota di `rankNote` (campionato assente / nessuna partita in coppa). Posizione "x°/N" e "n° in classifica" restano quelle del campionato della squadra.
 - Prova: `preview.mjs` passo "chip campionato e coppa" (EFL Cup Bournemouth-Liverpool, Champions Arsenal-Napoli); `BROWSER=chromium` per provare dove WebKit non si scarica.
+
+
+## Conference League come coppa europea (17/12/2026)
+- `CUPS` (calcData.js) comprende `conference-league`: tendina Competizione del giocatore (voce "Coppa europea"), medie tra campionato (con handicap) e coppa, chip, Prossima partita, Migliori Giocatori/Matchup come Champions ed Europa League.
+- Dati: `calc_tutte.json` (calc_extra.py --tutte); Casa/Trasferta della coppa dal campo `cs` delle squadre (emesso anche per fm 10216), perche' la Conference non e' in `squadre_ex.json` (`splitEx` ripiega su `cs`).

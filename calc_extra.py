@@ -362,7 +362,7 @@ def main_tutte():
             if g < (MIN_PARTITE_SQ_COPPA if dom_cup else MIN_PARTITE_SQ):
                 continue
             teams[n] = {"games": g, "totalFor": r3(sum(t["for"]) / g), "totalAgainst": r3(sum(t["ag"]) / g), "sotFor": r3(sum(t["sf"]) / g), "sotAgainst": r3(sum(t["sa"]) / g)}
-            if dom_cup:
+            if dom_cup or fm == 10216:   # Conference League: Casa/Trasferta come Champions ed Europa League (17/12/2026)
                 # medie della coppa solo in casa (c) e solo in trasferta (t): [partite, tiri fatti, tiri subiti, in porta fatti, in porta subiti]; lato senza partite = assente
                 cs = {k: [len(t[k])] + [r3(sum(x[i] for x in t[k]) / len(t[k])) for i in range(4)] for k in ("c", "t") if t[k]}
                 if cs:

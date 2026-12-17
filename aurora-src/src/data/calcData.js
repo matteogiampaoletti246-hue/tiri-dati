@@ -13,7 +13,7 @@ export const EXTRA_KEYS = ['eredivisie', 'pro-league', 'fm-46', 'gre-super-leagu
 export const CALC_KEYS = ['serie-a', 'premier-league', 'bundesliga', 'la-liga', 'ligue-1', ...EXTRA_KEYS, 'champions-league', 'europa-league'];
 // Nations League (leghe A-D): le squadre sono nazionali, il giocatore di club ha un profilo collegato con le sole statistiche della nazionale
 export const NATIONS_KEYS = ['fm-9806', 'fm-9807', 'fm-9808', 'fm-9809', 'fm-114'];
-export const CUPS = ['champions-league', 'europa-league'];
+export const CUPS = ['champions-league', 'europa-league', 'conference-league'];
 // handicap del campionato di una squadra (null = nessuno): serve alle Previste delle partite di coppa (08/12/2026)
 export const leagueHcap = (key) => (key && LD[key] && LD[key].hcap) || null;
 // Coppe nazionali che entrano in Migliori Giocatori e Migliori Matchup (02/12/2026): Coppa Italia, DFB Pokal, EFL Cup, FA Cup. Copa del Rey fuori (turni con squadre di serie bassissime senza statistiche)
@@ -159,7 +159,14 @@ const split = (team, leagueKey, field, side) => {
 // split casa / trasferta di una competizione da squadre_ex.json (coppe europee): [[totale,partite],[casa],[trasferta]] per fatti (0) e subiti (1)
 const splitEx = (team, compKey, field, side) => {
   const e = RAW.squadreEx && RAW.squadreEx.lg && RAW.squadreEx.lg[compKey] && RAW.squadreEx.lg[compKey][team] && RAW.squadreEx.lg[compKey][team][field];
-  if (!e || !e[side]) return null;
+  if (!e) {
+    // Conference League (17/12/2026): niente squadre_ex.json, Casa/Trasferta dalle sue partite in calc_tutte.json (`cs`)
+    const cs = LD[compKey] && LD[compKey].teams[team] && LD[compKey].teams[team].cs;
+    const i = field === 'total_shots' ? 1 + side : field === 'ShotsOnTarget' ? 3 + side : -1;
+    if (!cs || i < 0 || !(cs.c || cs.t)) return null;
+    return { casa: cs.c ? cs.c[i] : null, trasferta: cs.t ? cs.t[i] : null };
+  }
+  if (!e[side]) return null;
   return { casa: e[side][1] ? e[side][1][0] : null, trasferta: e[side][2] ? e[side][2][0] : null };
 };
 
