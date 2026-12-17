@@ -11,7 +11,7 @@ NLAST = int(os.environ.get("NLAST", "0"))       # 0 = tutte le partite della sta
 MIN_G = int(os.environ.get("MIN_G", "1"))       # partite minime per sede per entrare in classifica
 DAYS = int(os.environ.get("DAYS_AHEAD", "8"))   # giorni in avanti da mostrare
 TOP = int(os.environ.get("TOP", "5"))           # massimo partite per categoria e per giorno
-CUPS = {"champions-league", "europa-league"}
+CUPS = {"champions-league", "europa-league", "conference-league"}   # Conference League aggiunta il 17/12/2026 (Migliori Matchup)
 # fattore casa/trasferta (25/11/2026): +15% casa, -15% trasferta SOLO su angoli, tiri e tiri in porta (come le Previste della partita)
 HOME_F, AWAY_F = 1.15, 0.85
 TOP5 = {"serie-a", "premier-league", "bundesliga", "la-liga", "ligue-1"}   # tutte le squadre; gli altri campionati: solo squadre europee
@@ -140,7 +140,8 @@ def main():
         recs[mid] = rec
         reg(m["home_team"]); reg(m["away_team"])
 
-    todo = [(k, cc, rx, ex, False) for k, cc, rx, ex in WANTED] + [(k, cc, rx, ex, True) for k, cc, rx, ex in EXTRA]
+    CONF = ("conference-league", None, r"conference league", r"women|qualif|youth|afc|caf")
+    todo = [(k, cc, rx, ex, False) for k, cc, rx, ex in WANTED if k != "conference-league"] + [(*CONF, False)] + [(k, cc, rx, ex, True) for k, cc, rx, ex in EXTRA]
     todo.sort(key=lambda t: t[0] not in CUPS)   # prima le coppe: servono per sapere quali sono le squadre europee
     for key, cc, rx, ex, fallback in todo:
         cand = find_league(leagues, cc, rx, ex)
