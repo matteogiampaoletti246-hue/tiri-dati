@@ -601,17 +601,17 @@
    "handicap": 0.8,
    "label": "Ekstraklasa",
    "league_avg": {
-    "sotAgainst": 4.647,
-    "sotFor": 5.412,
-    "totalAgainst": 13.794,
-    "totalFor": 16.677
+    "sotAgainst": 4.651,
+    "sotFor": 5.371,
+    "totalAgainst": 13.846,
+    "totalFor": 16.556
    },
    "logo": "https://cdn.pitchapi.dev/images/leagues/2289755df60e9dd84b250dab0fe6d1927b7c92f7ad81e1b311c633b8e234af22.webp",
    "logos": {
     "Jagiellonia Białystok": "https://cdn.pitchapi.dev/images/teams/47e1867f61861e48792173502c2a38955d41403b5a2e2e9297259602d2a93ec2.webp",
     "Lech Poznań": "https://cdn.pitchapi.dev/images/teams/fd3bdf85190407a7f7bb4182d58a1240186a2b105c4af98b4278d48aadd119ff.webp"
    },
-   "matches": 33,
+   "matches": 34,
    "matches_without_stats": 0,
    "name": "Ekstraklasa",
    "restricted": true,
@@ -619,11 +619,11 @@
    "size": 2,
    "teams": {
     "Jagiellonia Białystok": {
-     "games": 17,
-     "sotAgainst": 4.882,
-     "sotFor": 4.471,
-     "totalAgainst": 15.118,
-     "totalFor": 16.353
+     "games": 18,
+     "sotAgainst": 4.889,
+     "sotFor": 4.389,
+     "totalAgainst": 15.222,
+     "totalFor": 16.111
     },
     "Lech Poznań": {
      "games": 17,
@@ -1002,10 +1002,10 @@
    "handicap": 0.8,
    "label": "Super League 1 (GRE)",
    "league_avg": {
-    "sotAgainst": 3.405,
-    "sotFor": 5.236,
-    "totalAgainst": 11.338,
-    "totalFor": 15.353
+    "sotAgainst": 3.365,
+    "sotFor": 5.224,
+    "totalAgainst": 11.342,
+    "totalFor": 15.163
    },
    "logo": "https://cdn.pitchapi.dev/images/leagues/aa6a914490792f6f8c2e59184934e3b1913f63d8becaa4a50c8a4e32c297eaf2.webp",
    "logos": {
@@ -1013,7 +1013,7 @@
     "OFI Crete": "https://cdn.pitchapi.dev/images/teams/aa9039a0708e4abc0ffb051bd797d785c097ca5cb2fab9218058f9eb34def5bf.webp",
     "Olympiacos": "https://cdn.pitchapi.dev/images/teams/ea1fefc2563aefd76618df1445958002c0e5a43626a3e4a9054d99ade2d224df.webp"
    },
-   "matches": 37,
+   "matches": 38,
    "matches_without_stats": 0,
    "name": "Super League 1",
    "restricted": true,
@@ -1021,11 +1021,11 @@
    "size": 3,
    "teams": {
     "AEK Athens": {
-     "games": 12,
-     "sotAgainst": 2.583,
-     "sotFor": 6.5,
-     "totalAgainst": 9.833,
-     "totalFor": 18.417
+     "games": 13,
+     "sotAgainst": 2.462,
+     "sotFor": 6.462,
+     "totalAgainst": 9.846,
+     "totalFor": 17.846
     },
     "OFI Crete": {
      "games": 14,
@@ -2027,5 +2027,5 @@
   }
  },
  "season_start": "2026",
- "updated_at": "2026-12-16T15:52:17+00:00"
+ "updated_at": "2026-12-17T03:08:34+00:00"
 }
