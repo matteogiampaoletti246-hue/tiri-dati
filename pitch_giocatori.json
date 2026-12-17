@@ -163,10 +163,10 @@
   },
   "Saudi Pro League (KSA) 2026-2027": {
    "lega_pitch": "Saudi Pro League",
-   "partite_completate": 1,
-   "giocatori": 29,
+   "partite_completate": 0,
+   "giocatori": 0,
    "senza_abbinamento": 0,
-   "da_fare": 2
+   "da_fare": 1
   },
   "Série B (BRA) 2026": {
    "lega_pitch": "Serie B",
@@ -408,5 +408,5 @@
   }
  },
  "senza_lega_pitch": [],
- "partite_completate_in_questo_giro": 1
+ "partite_completate_in_questo_giro": 0
 }
