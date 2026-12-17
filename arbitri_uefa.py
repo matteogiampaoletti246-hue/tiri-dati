@@ -47,6 +47,13 @@ def same_team(a, b):
     return all(any(t[:5] == u[:5] for u in long_) for t in short) and all(len(t) >= 4 for t in short)
 
 
+def strong(a, b):
+    """Stessa squadra con nomi scritti diversi (UEFA "L. Red Imps" / FotMob "Lincoln Red Imps FC"): nome uguale o una parola distintiva (6+ lettere) in comune."""
+    if same_team(a, b):
+        return True
+    return bool({w for w in words(a) if len(w) >= 6} & {w for w in words(b) if len(w) >= 6})
+
+
 def person_name(p):
     tr = (p.get("translations") or {}).get("name") or {}
     return tr.get("EN") or p.get("name") or next(iter(tr.values()), "") or " ".join(x for x in (p.get("firstName"), p.get("lastName")) if x)
@@ -172,7 +179,12 @@ def main():
             ko = ((m.get("kickOffTime") or {}).get("dateTime") or "")[:16]
             hn = (m.get("homeTeam") or {}).get("internationalName") or ""
             an = (m.get("awayTeam") or {}).get("internationalName") or ""
-            hits = [c for c in by_time.get(ko, []) if same_team(hn, c[1]) and same_team(an, c[2])]
+            cands = by_time.get(ko, [])
+            hits = [c for c in cands if same_team(hn, c[1]) and same_team(an, c[2])]
+            if not hits:   # nomi scritti diversi: stesso orario e almeno una squadra riconosciuta, abbinamento unico (mai due partite possibili)
+                hits = [c for c in cands if strong(hn, c[1]) and strong(an, c[2])]
+            if not hits:
+                hits = [c for c in cands if strong(hn, c[1]) or strong(an, c[2])]
             if len(hits) == 1:
                 prev = old.get(hits[0][0])
                 out[hits[0][0]] = {"n": name, "src": "uefa", "at": (prev or {}).get("at") if prev and prev.get("n") == name else datetime.now(timezone.utc).isoformat(timespec="seconds")}
