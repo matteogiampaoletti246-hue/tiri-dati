@@ -423,7 +423,7 @@
    1
   ]
  ],
- "hit_rate_con_stagione_passata": 7178,
+ "hit_rate_con_stagione_passata": 7179,
  "hit_rate_sotto_5": 8999,
  "hit_rate_0_partite": 3546,
  "stagione_passata_non_scaricata": [],
@@ -280727,6 +280727,10 @@
    ],
    [
     "2026-09-19",
+    264
+   ],
+   [
+    "2026-01-28",
     264
    ]
   ],
