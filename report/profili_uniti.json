@@ -1,13 +1,13 @@
 {
 "nota": "unioni di profili doppi (stesso giocatore con piu' id) e collegamenti PitchAPI -> FotMob",
 "doppi_uniti": 1,
-"collegati": 6518,
+"collegati": 6507,
 "unioni": [
 {
 "nome": "Argyris Argyriou",
 "squadra": "AEK Athens",
 "id_uniti": [
-"fm~135~2026-2027~2183546",
+"p_0iXdKj",
 "fm~145~2026-2027~2183546"
 ],
 "tenuto": "fm~135~2026-2027~2183546",
