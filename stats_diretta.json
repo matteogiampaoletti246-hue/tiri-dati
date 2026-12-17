@@ -1,25 +1,13 @@
 {
  "competizioni": {
-  "Cymru Premier 2026-2027": {
+  "Serie C 2026-2027": {
    "con_statistiche": 1,
-   "da_fare": 3
+   "da_fare": 2
   },
-  "Turkish Cup 2026-2027": {
-   "con_statistiche": 6,
-   "da_fare": 15
-  },
-  "Kategoria Superiore 2026-2027": {
-   "con_statistiche": 2,
-   "da_fare": 5
-  },
-  "Erovnuli Liga 2026": {
+  "Primera Federación 2026-2027": {
    "con_statistiche": 1,
-   "da_fare": 6
-  },
-  "Ligue 1 2026-2027": {
-   "con_statistiche": 2,
-   "da_fare": 8
+   "da_fare": 4
   }
  },
- "partite_in_questo_giro": 211
+ "partite_in_questo_giro": 51
 }
