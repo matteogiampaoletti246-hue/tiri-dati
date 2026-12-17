@@ -1,37 +1,17 @@
 {
 "nota": "unioni di profili doppi (stesso giocatore con piu' id) e collegamenti PitchAPI -> FotMob",
-"doppi_uniti": 3,
-"collegati": 6507,
+"doppi_uniti": 1,
+"collegati": 6518,
 "unioni": [
 {
 "nome": "Argyris Argyriou",
 "squadra": "AEK Athens",
 "id_uniti": [
-"p_0iXdKj",
-"fm~135~2026-2027~2183546"
-],
-"tenuto": "p_0iXdKj",
-"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
-},
-{
-"nome": "Petros Tsagdis",
-"squadra": "Atromitos",
-"id_uniti": [
-"p_11wbC6",
-"fm~135~2026-2027~2209586"
-],
-"tenuto": "p_11wbC6",
-"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
-},
-{
-"nome": "Argyris Argyriou",
-"squadra": "AEK Athens",
-"id_uniti": [
-"p_0iXdKj",
+"fm~135~2026-2027~2183546",
 "fm~145~2026-2027~2183546"
 ],
-"tenuto": "p_0iXdKj",
-"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
+"tenuto": "fm~135~2026-2027~2183546",
+"motivo": "stesso id FotMob in due campionati aggiunti (trasferimento): resta la squadra della partita piu' recente"
 }
 ],
 "collegamenti": [
@@ -6405,17 +6385,6 @@
 "tipo": "collegato"
 },
 {
-"nome": "Argyris Argyriou",
-"squadra": "AEK Athens",
-"id_uniti": [
-"p_0iXdKj",
-"fm:2183546"
-],
-"tenuto": "p_0iXdKj",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
-"tipo": "collegato"
-},
-{
 "nome": "Arial Mendy",
 "squadra": "Hapoel Haifa",
 "id_uniti": [
@@ -9893,7 +9862,7 @@
 },
 {
 "nome": "Calegari",
-"squadra": "Eyüpspor",
+"squadra": "LA Galaxy",
 "id_uniti": [
 "p_01Elb2",
 "fm:1070331"
@@ -54277,17 +54246,6 @@
 "tipo": "collegato"
 },
 {
-"nome": "Patryk Paryzek",
-"squadra": "Pogoń Szczecin",
-"id_uniti": [
-"p_1x86RF",
-"fm:1596043"
-],
-"tenuto": "p_1x86RF",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale (rosa))",
-"tipo": "collegato"
-},
-{
 "nome": "Patson Daka",
 "squadra": "Hamburger SV",
 "id_uniti": [
@@ -55252,17 +55210,6 @@
 "fm:184639"
 ],
 "tenuto": "p_37B2tt",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
-"tipo": "collegato"
-},
-{
-"nome": "Petros Tsagdis",
-"squadra": "Atromitos",
-"id_uniti": [
-"p_11wbC6",
-"fm:2209586"
-],
-"tenuto": "p_11wbC6",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
