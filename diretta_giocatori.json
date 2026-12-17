@@ -1,13 +1,7 @@
 {
- "competizioni": {
-  "Taça de Portugal 2026-2027": {
-   "partite_completate": 2,
-   "giocatori": 55,
-   "da_fare": 2
-  }
- },
- "partite_completate": 2,
- "giocatori": 55,
+ "competizioni": {},
+ "partite_completate": 0,
+ "giocatori": 0,
  "senza_abbinamento": 0,
  "senza_formazioni_diretta": 0
 }
