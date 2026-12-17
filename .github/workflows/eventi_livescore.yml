@@ -4,7 +4,7 @@ on:
   schedule:
     - cron: "17 */3 * * *"
 concurrency:
-  group: partite-main
+  group: eventi-livescore
   cancel-in-progress: false
 permissions:
   contents: write

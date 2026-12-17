@@ -9,7 +9,7 @@ on:
     - cron: "40 23 * * *"
   workflow_dispatch:
 concurrency:
-  group: partite-main
+  group: falli-stat
   cancel-in-progress: false
 permissions:
   contents: write

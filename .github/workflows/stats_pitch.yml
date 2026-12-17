@@ -4,7 +4,7 @@ on:
   schedule:
     - cron: "12 * * * *"
 concurrency:
-  group: partite-main
+  group: stats-pitch
   cancel-in-progress: false
 permissions:
   contents: write
