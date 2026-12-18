@@ -1,9 +1,4 @@
 {
- "competizioni": {
-  "Serie C 2026-2027": {
-   "con_statistiche": 1,
-   "da_fare": 2
-  }
- },
- "partite_in_questo_giro": 49
+ "competizioni": {},
+ "partite_in_questo_giro": 0
 }
