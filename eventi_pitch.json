@@ -1,6 +1,60 @@
 {
- "competizioni": {},
- "tipi_visti": {},
- "partite_in_questo_giro": 0,
- "orientamento_cambi": "non verificato"
+ "competizioni": {
+  "Eerste Divisie 2026-2027": {
+   "partite_con_eventi": 1,
+   "da_fare": 1
+  },
+  "Super Liga 2026-2027": {
+   "partite_con_eventi": 0,
+   "da_fare": 1
+  },
+  "Ekstraklasa 2026-2027": {
+   "partite_con_eventi": 1,
+   "da_fare": 1
+  },
+  "Virsliga 2026": {
+   "partite_con_eventi": 0,
+   "da_fare": 1
+  },
+  "Primera Division 2026": {
+   "partite_con_eventi": 0,
+   "da_fare": 1
+  },
+  "Premier League 2026-2027": {
+   "partite_con_eventi": 1,
+   "da_fare": 1
+  },
+  "Championship 2025-2026": {
+   "partite_con_eventi": 0,
+   "da_fare": 3
+  },
+  "Ligue 1 2025-2026": {
+   "partite_con_eventi": 0,
+   "da_fare": 1
+  },
+  "Super League 2025-2026": {
+   "partite_con_eventi": 0,
+   "da_fare": 1
+  },
+  "Ligat ha'Al 2025-2026": {
+   "partite_con_eventi": 0,
+   "da_fare": 1
+  },
+  "Serie A 2025": {
+   "partite_con_eventi": 0,
+   "da_fare": 1
+  },
+  "Primera Division 2025": {
+   "partite_con_eventi": 16,
+   "da_fare": 18
+  }
+ },
+ "tipi_visti": {
+  "goal": 9,
+  "substitution": 181,
+  "yellowcard": 97,
+  "redcard": 1
+ },
+ "partite_in_questo_giro": 20,
+ "orientamento_cambi": "player esce"
 }
