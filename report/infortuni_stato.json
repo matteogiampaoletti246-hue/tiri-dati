@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-18T05:57:03Z",
+ "updated_at": "2026-12-18T13:24:31Z",
  "giocatori": 7131,
  "letti_fotmob": 5871,
  "squadre": 310,
@@ -11,16 +11,16 @@
  "solo_fotmob": {
   "inj": 253,
   "sus": 0,
-  "abs": 1658,
+  "abs": 1613,
   "rientrati": 0,
   "dubbi": 0
  },
  "completo": {
-  "inj": 392,
+  "inj": 396,
   "sus": 14,
-  "abs": 393,
+  "abs": 391,
   "rientrati": 61,
-  "dubbi": 8
+  "dubbi": 7
  },
  "kv_scritto": true,
  "minuti": 1.9
