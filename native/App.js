@@ -37,7 +37,8 @@ import TiriSquadrePage from './pages/TiriSquadre';
 import { searchN } from './shared/searchN';
 import { FlagN, useNatFor } from './shared/FlagN';
 import { bootShared } from './shared/boot';
-import { rememberFeedRow } from '@/data/feedRows';
+import { rememberFeedRow, peekLive, publishLive, onLive } from '@/data/feedRows';
+import { fxScore } from '@/data/fotmob';
 import { ArchTeamRoute, ArchPlayerRoute } from './pages/ArchiveRoute';
 // pagine gia' native (migrazione a tappe): la rotta si apre senza WebView
 const NATIVE_PAGES = { '/linee-guida': GuidelinesPage, '/calcolatore': CalcolatorePage, '/migliori-giocatori': TopPlayersPage, '/migliori-matchup': TopMatchupsPage, '/competizioni': CompetizioniPage, '/tiri-squadre': TiriSquadrePage };
@@ -1059,7 +1060,28 @@ async function liveUpdates(iso, getRows, now, fPre) {
       } catch (e) { /* si riprova al prossimo giro */ }
     }
   };
-  await Promise.all([worker(), worker(), worker()]);
+  // 18/12/2026 (regola fissa): le partite LIVE della lista /f hanno il risultato dell'intestazione, che arriva dopo gol e mappa tiri; la pagina partita usa
+  // `fxScore` (intestazione, ultimo gol, gol della mappa). Home e pagina devono mostrare lo stesso risultato nello stesso momento: stesso dettaglio, stessa funzione.
+  const liveOne = rows0.filter((m) => { const u = upd.get(String(m[0])); return u && u.st === 'l'; })
+    .sort((a, b) => (peekLive(a[0]) ? 1 : 0) - (peekLive(b[0]) ? 1 : 0)).slice(0, 6);
+  let kl = 0;
+  const workerLive = async () => {
+    while (kl < liveOne.length) {
+      const m = liveOne[kl++];
+      try {
+        const d = await getF(`${WORKER}/fx?id=${m[0]}`);
+        const fs = d.st && !d.fin ? fxScore(d) : null;
+        if (!fs) continue;
+        const lt = clockOf(d.clk, d.ht);
+        const u0 = upd.get(String(m[0])) || {};
+        const u = { ...u0, st: 'l', score: `${fs[0]}-${fs[1]}`, lt: lt !== undefined ? lt : u0.lt, rc: d.rc || u0.rc };
+        upd.set(String(m[0]), u);
+        LIVE_MEM.set(String(m[0]), { ...u, t: now }); memSave();
+        publishLive(m[0], fs, u.lt);
+      } catch (e) { /* si riprova al prossimo giro */ }
+    }
+  };
+  await Promise.all([worker(), worker(), worker(), workerLive(), workerLive()]);
   return { upd, rows0 };
 }
 // applica gli aggiornamenti alle righe di un giorno
@@ -1069,11 +1091,16 @@ function mergeUpd(rows, upd, now) {
     let u = upd.get(String(m[0]));
     // ultimo risultato noto (anche dopo aver cambiato giorno e ricostruito le righe): mai "live" senza gol se lo conosciamo
     if (!u && m[8] === 'l' && !/\d/.test(m[7] || '')) { const mem = LIVE_MEM.get(String(m[0])); if (mem && now - mem.t < MEM_TTL) u = mem; }
-    if (!u) return m;
+    if (!u && !(m[8] === 'l' && peekLive(m[0]))) return m;
+    u = u || {};
     let st = m[8]; let score = m[7]; let lt = m[10];
     if (u.st === 'f' && u.score) { st = 'f'; score = u.score; lt = undefined; }
     else if (u.st === 'l') { st = 'l'; if (u.score) score = u.score; lt = u.lt; }
     else if (u.st === 'n' && st === 'l') { st = 'n'; score = ''; lt = undefined; }
+    if (st === 'l') { // risultato/minuto condiviso con la pagina partita (se piu' recente e non piu' basso)
+      const sh = peekLive(m[0]);
+      if (sh) { const cur = /(\d+)\s*-\s*(\d+)/.exec(score || ''); if (!cur || sh.score[0] + sh.score[1] >= Number(cur[1]) + Number(cur[2])) { score = `${sh.score[0]}-${sh.score[1]}`; if (sh.lt !== undefined) lt = sh.lt; } }
+    }
     const rc = u.rc && (u.rc[0] || u.rc[1]) ? `${u.rc[0]}-${u.rc[1]}` : m[12]; // cartellini rossi "casa-ospite" (si tengono anche se un giro non li porta)
     const t2 = u.t && st !== 'f' && Date.parse(u.t) !== Date.parse(m[2]) ? u.t : m[2];
     if (st === m[8] && score === m[7] && lt === m[10] && rc === m[12] && t2 === m[2]) return m;
@@ -1388,6 +1415,13 @@ function Screen({ onTheme, onReset, themePref }) {
     return () => { on = false; };
   }, [center, x, dayTick]);
 
+  // risultato condiviso (18/12/2026): quando la pagina partita riceve un risultato nuovo la Home lo applica nello stesso istante, senza rete
+  useEffect(() => onLive(() => {
+    const v = viewRef.current; if (!v) return;
+    const now = Date.now(); let ch = false;
+    const data = v.data.map((rows) => { if (!rows || !rows.some((m) => m[8] === 'l')) return rows; const mg = mergeUpd(rows, new Map(), now); if (mg.changed) { ch = true; return mg.rows; } return rows; });
+    if (ch) setView((p) => (p && p.keys === v.keys ? { ...p, data } : p));
+  }), []);
   // stato, risultato e minuto live veri (come la Home web): /f del giorno per top campionati e coppe europee, /fx per le altre partite
   // iniziate da meno di 5 ore, giorni/<data>.json per quelle piu' vecchie. Mai "live" per una partita finita.
   const refresh = useCallback(async (iso) => {

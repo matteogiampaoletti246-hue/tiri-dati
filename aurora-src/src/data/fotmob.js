@@ -14,6 +14,7 @@ import { applyRefExtra } from './archiveMatch';
 import { lineupWindowMs, lineupIsOfficial } from './lineupWindow';
 import { realName, renameEvents } from './realNames';
 import { sheetDataChanged } from './sheetTick';
+import { publishLive, peekLive } from './feedRows';
 
 // Coppe europee: la formazione ufficiale esce prima dal sito UEFA (worker /lu) che da FotMob; FotMob la sostituisce appena la pubblica
 const UEFA_LG = { 'champions-league': 'ucl', 'europa-league': 'uel', 'conference-league': 'uecl' };
@@ -307,6 +308,8 @@ export function applyFm(m, d, playerLookup) {
   if (d.sc && d.sc[0] != null) {
     if (d.st && !d.fin) { // finita = mai "in corso" (il ripiego senza FotMob manda st anche a partita finita)
       m.liveScore = fxScore(d);
+      if (m.fmId) publishLive(m.fmId, m.liveScore, d.ht ? 'HT' : Number.isFinite(parseInt(String(d.clk), 10)) ? String(parseInt(String(d.clk), 10)) : undefined); // la Home nativa applica lo stesso risultato all'istante
+      { const sh = peekLive(m.fmId); if (sh && sh.score[0] + sh.score[1] > m.liveScore[0] + m.liveScore[1]) m.liveScore = sh.score; } // se la Home l'ha gia' avuto piu' alto (stessa funzione), vale quello
       const mm = parseInt(String(d.clk), 10);
       if (Number.isFinite(mm)) m.liveMinute = mm;
       m.liveHalf = !!d.ht;
