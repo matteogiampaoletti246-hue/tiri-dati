@@ -1,19 +1,8 @@
 {
 "nota": "unioni di profili doppi (stesso giocatore con piu' id) e collegamenti PitchAPI -> FotMob",
-"doppi_uniti": 1,
-"collegati": 6519,
-"unioni": [
-{
-"nome": "Raúl García",
-"squadra": "Osasuna",
-"id_uniti": [
-"p_4KzVO9",
-"fm~138~2026-2027~1094778"
-],
-"tenuto": "p_4KzVO9",
-"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
-}
-],
+"doppi_uniti": 0,
+"collegati": 6520,
+"unioni": [],
 "collegamenti": [
 {
 "nome": "Aaron Bibout",
@@ -3840,7 +3829,7 @@
 "fm:1489096"
 ],
 "tenuto": "p_4ChZZG",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome contenuto + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -6766,7 +6755,7 @@
 "fm:823293"
 ],
 "tenuto": "p_09STij",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 88%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -9021,7 +9010,7 @@
 "fm:1083204"
 ],
 "tenuto": "p_2BsbQf",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -16380,7 +16369,7 @@
 "fm:1271367"
 ],
 "tenuto": "p_2Qg48x",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (date e minuti uguali in 6/6 partite)",
 "tipo": "collegato"
 },
 {
@@ -21308,7 +21297,7 @@
 "fm:919374"
 ],
 "tenuto": "p_3Qfijq",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -23607,7 +23596,7 @@
 "fm:1597917"
 ],
 "tenuto": "p_3q5MuI",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -29745,7 +29734,7 @@
 "fm:759814"
 ],
 "tenuto": "p_3haTq6",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 92%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -42278,6 +42267,17 @@
 "tipo": "collegato"
 },
 {
+"nome": "Marco Wolff",
+"squadra": "Hapoel Beer Sheva",
+"id_uniti": [
+"p_0JfFEP",
+"fm:0"
+],
+"tenuto": "p_0JfFEP",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (date e minuti uguali in 4/4 partite)",
+"tipo": "collegato"
+},
+{
 "nome": "Marcos Alonso",
 "squadra": "Celta Vigo",
 "id_uniti": [
@@ -43440,7 +43440,7 @@
 "fm:1404949"
 ],
 "tenuto": "p_16cOKI",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -49534,7 +49534,7 @@
 "fm:902383"
 ],
 "tenuto": "p_1z0536",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -56890,10 +56890,10 @@
 "squadra": "Osasuna",
 "id_uniti": [
 "p_4KzVO9",
-"fm:1094778"
+"fm:384413"
 ],
 "tenuto": "p_4KzVO9",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 94%)",
 "tipo": "collegato"
 },
 {
@@ -64263,7 +64263,7 @@
 "fm:1796908"
 ],
 "tenuto": "p_3oOvTy",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome contenuto + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -69730,7 +69730,7 @@
 "fm:1157236"
 ],
 "tenuto": "p_4dgH0u",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 92%)",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
 {
