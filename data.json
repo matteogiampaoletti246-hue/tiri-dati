@@ -601,17 +601,17 @@
    "handicap": 0.8,
    "label": "Ekstraklasa",
    "league_avg": {
-    "sotAgainst": 4.651,
-    "sotFor": 5.371,
-    "totalAgainst": 13.846,
-    "totalFor": 16.556
+    "sotAgainst": 4.723,
+    "sotFor": 5.361,
+    "totalAgainst": 13.916,
+    "totalFor": 16.444
    },
    "logo": "https://cdn.pitchapi.dev/images/leagues/2289755df60e9dd84b250dab0fe6d1927b7c92f7ad81e1b311c633b8e234af22.webp",
    "logos": {
     "Jagiellonia Białystok": "https://cdn.pitchapi.dev/images/teams/47e1867f61861e48792173502c2a38955d41403b5a2e2e9297259602d2a93ec2.webp",
     "Lech Poznań": "https://cdn.pitchapi.dev/images/teams/fd3bdf85190407a7f7bb4182d58a1240186a2b105c4af98b4278d48aadd119ff.webp"
    },
-   "matches": 34,
+   "matches": 35,
    "matches_without_stats": 0,
    "name": "Ekstraklasa",
    "restricted": true,
@@ -626,11 +626,11 @@
      "totalFor": 16.111
     },
     "Lech Poznań": {
-     "games": 17,
-     "sotAgainst": 4.412,
-     "sotFor": 6.353,
-     "totalAgainst": 12.471,
-     "totalFor": 17.0
+     "games": 18,
+     "sotAgainst": 4.556,
+     "sotFor": 6.333,
+     "totalAgainst": 12.611,
+     "totalFor": 16.778
     }
    }
   },
@@ -2027,5 +2027,5 @@
   }
  },
  "season_start": "2026",
- "updated_at": "2026-12-17T03:08:34+00:00"
+ "updated_at": "2026-12-18T02:00:37+00:00"
 }
