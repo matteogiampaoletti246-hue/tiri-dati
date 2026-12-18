@@ -91,6 +91,13 @@
    "senza_abbinamento": 0,
    "da_fare": 8
   },
+  "A-League (AUS) 2026-2027": {
+   "lega_pitch": "A-League",
+   "partite_completate": 1,
+   "giocatori": 30,
+   "senza_abbinamento": 0,
+   "da_fare": 1
+  },
   "Ligat ha'Al (ISR) 2026-2027": {
    "lega_pitch": "Ligat ha'Al",
    "partite_completate": 0,
@@ -408,5 +415,5 @@
   }
  },
  "senza_lega_pitch": [],
- "partite_completate_in_questo_giro": 0
+ "partite_completate_in_questo_giro": 1
 }
