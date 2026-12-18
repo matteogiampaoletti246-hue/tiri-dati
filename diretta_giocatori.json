@@ -1,63 +1,13 @@
 {
  "competizioni": {
-  "Kategoria Superiore 2026-2027": {
-   "partite_completate": 0,
-   "giocatori": 0,
-   "da_fare": 1
-  },
-  "Premier League 2026-2027": {
-   "partite_completate": 1,
-   "giocatori": 22,
-   "da_fare": 1
-  },
-  "Serie C 2026-2027": {
+  "Taça de Portugal 2026-2027": {
    "partite_completate": 1,
    "giocatori": 27,
    "da_fare": 1
-  },
-  "FA Trophy 2026-2027": {
-   "partite_completate": 0,
-   "giocatori": 0,
-   "da_fare": 5
-  },
-  "3. Liga 2026-2027": {
-   "partite_completate": 5,
-   "giocatori": 147,
-   "da_fare": 5
-  },
-  "Liga Portugal 2 2026-2027": {
-   "partite_completate": 2,
-   "giocatori": 51,
-   "da_fare": 2
-  },
-  "Liga I 2026-2027": {
-   "partite_completate": 1,
-   "giocatori": 31,
-   "da_fare": 1
-  },
-  "1. Division 2026-2027": {
-   "partite_completate": 0,
-   "giocatori": 0,
-   "da_fare": 3
-  },
-  "Ligat ha'Al 2026-2027": {
-   "partite_completate": 1,
-   "giocatori": 23,
-   "da_fare": 1
-  },
-  "Premiership 2026-2027": {
-   "partite_completate": 0,
-   "giocatori": 0,
-   "da_fare": 4
-  },
-  "Saudi Pro League 2026-2027": {
-   "partite_completate": 0,
-   "giocatori": 0,
-   "da_fare": 1
   }
  },
- "partite_completate": 13,
- "giocatori": 325,
- "senza_abbinamento": 1,
- "senza_formazioni_diretta": 13
+ "partite_completate": 1,
+ "giocatori": 27,
+ "senza_abbinamento": 0,
+ "senza_formazioni_diretta": 0
 }
