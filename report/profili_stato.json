@@ -1,7 +1,7 @@
 {
- "giocatori": 6670,
- "con_id_fotmob": 6524,
- "senza_id_fotmob": 146,
+ "giocatori": 6661,
+ "con_id_fotmob": 6526,
+ "senza_id_fotmob": 135,
  "squadre_pitchapi": 300,
  "squadre_abbinate": 298,
  "squadre_non_abbinate": [
@@ -19,8 +19,8 @@
    ]
   ]
  ],
- "doppi_uniti": 4,
- "giocatori_con_partite_aggiunte": 0,
+ "doppi_uniti": 1,
+ "giocatori_con_partite_aggiunte": 1,
  "competizioni_partite_aggiunte": [
   [
    "EFL Cup",
@@ -100,7 +100,7 @@
   ],
   [
    "Copa del Rey",
-   728
+   727
   ],
   [
    "Série A",
@@ -268,7 +268,7 @@
   ],
   [
    "Super League 1",
-   308
+   310
   ],
   [
    "Premiership",
@@ -427,9 +427,9 @@
    1
   ]
  ],
- "hit_rate_con_stagione_passata": 7163,
- "hit_rate_sotto_5": 9019,
- "hit_rate_0_partite": 3581,
+ "hit_rate_con_stagione_passata": 7162,
+ "hit_rate_sotto_5": 9014,
+ "hit_rate_0_partite": 3577,
  "stagione_passata_non_scaricata": [],
  "kv_terze_parti": true,
  "trasferiti": 63,
@@ -1102,10 +1102,6 @@
    "Kalamata"
   ],
   [
-   "Babatunde Akinsola",
-   "Cercle Brugge"
-  ],
-  [
    "Bartłomiej Smolarczyk",
    "Korona Kielce"
   ],
@@ -1146,10 +1142,6 @@
    "Heart of Midlothian"
   ],
   [
-   "Collins Sor",
-   "Amed Sportif"
-  ],
-  [
    "Daniel Paraschiv",
    "Bnei Sakhnin"
   ],
@@ -1176,10 +1168,6 @@
   [
    "Djibril Diallo",
    "Parma"
-  ],
-  [
-   "Djé Tavares",
-   "Santa Clara"
   ],
   [
    "Dor Hugi",
@@ -1258,10 +1246,6 @@
    "Heart of Midlothian"
   ],
   [
-   "Jacek Czapliński",
-   "Pogoń Szczecin"
-  ],
-  [
    "James Wilson",
    "Heart of Midlothian"
   ],
@@ -1314,10 +1298,6 @@
    "Málaga"
   ],
   [
-   "Kamil Grosicki",
-   "Pogoń Szczecin"
-  ],
-  [
    "Kamil Lukoszek",
    "Motor Lublin"
   ],
@@ -1358,10 +1338,6 @@
    "Sarpsborg 08"
   ],
   [
-   "Lukas Willen",
-   "Pogoń Szczecin"
-  ],
-  [
    "Maksym Khiminets",
    "Podbrezová"
   ],
@@ -1372,6 +1348,30 @@
   [
    "Mamoudou Cissokho",
    "Auxerre"
+  ],
+  [
+   "Marco Wolff",
+   "Hapoel Beer Sheva"
+  ],
+  [
+   "Marijan Čabraja",
+   "Lokomotiva Zagreb"
+  ],
+  [
+   "Marko Vešović",
+   "Lokomotiva Zagreb"
+  ],
+  [
+   "Maroun Gantus",
+   "Bnei Sakhnin"
+  ],
+  [
+   "Martin Bednár",
+   "Zemplín Michalovce"
+  ],
+  [
+   "Martin Jenčuš",
+   "DAC 1904"
   ]
  ],
  "partite_hit_rate": {
@@ -3126,28 +3126,6 @@
    [
     "2026-05-03",
     253
-   ]
-  ],
-  "p_1ygT87": [
-   [
-    "2026-12-17",
-    196
-   ],
-   [
-    "2026-12-11",
-    196
-   ],
-   [
-    "2026-12-07",
-    196
-   ],
-   [
-    "2026-11-27",
-    196
-   ],
-   [
-    "2026-11-22",
-    196
    ]
   ],
   "p_3u94qF": [
@@ -13883,7 +13861,6 @@
     145
    ]
   ],
-  "p_0iXdKj": [],
   "p_2J1c2g": [
    [
     "2026-12-14",
@@ -56104,7 +56081,6 @@
    ]
   ],
   "p_4dnaKL": [],
-  "p_22VXD0": [],
   "p_0aRUSA": [
    [
     "2026-12-04",
@@ -69517,7 +69493,6 @@
     54
    ]
   ],
-  "p_2EfDCp": [],
   "p_1ORmOs": [
    [
     "2026-12-13",
@@ -80971,7 +80946,6 @@
     54
    ]
   ],
-  "p_2rZJbW": [],
   "p_2gYk55": [],
   "p_4TDoBu": [
    [
@@ -99054,7 +99028,6 @@
     87
    ]
   ],
-  "p_2UTP8e": [],
   "p_128Ya0": [
    [
     "2026-12-13",
@@ -109161,12 +109134,6 @@
     196
    ]
   ],
-  "p_1x86RF": [
-   [
-    "2025-08-02",
-    196
-   ]
-  ],
   "p_3S9VXQ": [
    [
     "2026-12-05",
@@ -111098,12 +111065,6 @@
    [
     "2026-09-20",
     135
-   ]
-  ],
-  "p_11wbC6": [
-   [
-    "2026-12-02",
-    145
    ]
   ],
   "p_4gXfZ5": [
@@ -118071,28 +118032,6 @@
    [
     "2026-11-28",
     57
-   ]
-  ],
-  "p_0xRVjE": [
-   [
-    "2026-12-06",
-    87
-   ],
-   [
-    "2026-11-22",
-    87
-   ],
-   [
-    "2026-11-07",
-    87
-   ],
-   [
-    "2026-10-26",
-    87
-   ],
-   [
-    "2026-10-18",
-    87
    ]
   ],
   "p_2PFhSx": [
@@ -152670,6 +152609,13 @@
    [
     "2026-12-13",
     135
+   ]
+  ],
+  "fm~135~2026-2027~2183546": [],
+  "fm~135~2026-2027~2209586": [
+   [
+    "2026-12-02",
+    145
    ]
   ],
   "fm~61~2026-2027~1031759": [
@@ -505267,6 +505213,28 @@
    [
     "2026-11-17",
     10608
+   ]
+  ],
+  "fm~196~2026-2027~764505": [
+   [
+    "2026-12-17",
+    196
+   ],
+   [
+    "2026-12-11",
+    196
+   ],
+   [
+    "2026-12-07",
+    196
+   ],
+   [
+    "2026-11-27",
+    196
+   ],
+   [
+    "2026-11-22",
+    196
    ]
   ],
   "fm~196~2026-2027~1169336": [
