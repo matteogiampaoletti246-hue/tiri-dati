@@ -5,7 +5,7 @@
 "pri": "stampa",
 "u": "https://sport.sky.it/calcio/serie-a/2026/12/16/arbitri-serie-a-designazioni-giornata-16",
 "d": "2026-12-18",
-"at": "2026-12-16T18:19+00:00"
+"at": "2026-12-18T14:04+00:00"
 },
 "5749796": {
 "n": "Juan Luca Sacchi",
@@ -13,7 +13,7 @@
 "pri": "stampa",
 "u": "https://sport.sky.it/calcio/serie-a/2026/12/16/arbitri-serie-a-designazioni-giornata-16",
 "d": "2026-12-18",
-"at": "2026-12-16T18:19+00:00"
+"at": "2026-12-18T14:04+00:00"
 },
 "5749797": {
 "n": "Rosario Abisso",
@@ -21,7 +21,7 @@
 "pri": "stampa",
 "u": "https://sport.sky.it/calcio/serie-a/2026/12/16/arbitri-serie-a-designazioni-giornata-16",
 "d": "2026-12-19",
-"at": "2026-12-16T18:19+00:00"
+"at": "2026-12-18T14:04+00:00"
 },
 "5749790": {
 "n": "Livio Marinelli",
@@ -29,7 +29,7 @@
 "pri": "stampa",
 "u": "https://sport.sky.it/calcio/serie-a/2026/12/16/arbitri-serie-a-designazioni-giornata-16",
 "d": "2026-12-19",
-"at": "2026-12-16T18:19+00:00"
+"at": "2026-12-18T14:04+00:00"
 },
 "5749791": {
 "n": "Andrea Colombo",
@@ -37,7 +37,7 @@
 "pri": "stampa",
 "u": "https://sport.sky.it/calcio/serie-a/2026/12/16/arbitri-serie-a-designazioni-giornata-16",
 "d": "2026-12-19",
-"at": "2026-12-16T18:19+00:00"
+"at": "2026-12-18T14:04+00:00"
 },
 "5749793": {
 "n": "Daniele Chiffi",
@@ -45,7 +45,7 @@
 "pri": "stampa",
 "u": "https://sport.sky.it/calcio/serie-a/2026/12/16/arbitri-serie-a-designazioni-giornata-16",
 "d": "2026-12-20",
-"at": "2026-12-16T18:19+00:00"
+"at": "2026-12-18T14:04+00:00"
 },
 "5749798": {
 "n": "Di Marco",
@@ -53,7 +53,7 @@
 "pri": "stampa",
 "u": "https://sport.sky.it/calcio/serie-a/2026/12/16/arbitri-serie-a-designazioni-giornata-16",
 "d": "2026-12-20",
-"at": "2026-12-16T18:19+00:00"
+"at": "2026-12-18T14:04+00:00"
 },
 "5749799": {
 "n": "Michael Fabbri",
@@ -61,7 +61,7 @@
 "pri": "stampa",
 "u": "https://sport.sky.it/calcio/serie-a/2026/12/16/arbitri-serie-a-designazioni-giornata-16",
 "d": "2026-12-20",
-"at": "2026-12-16T18:19+00:00"
+"at": "2026-12-18T14:04+00:00"
 },
 "5749795": {
 "n": "Daniele Doveri",
@@ -69,7 +69,7 @@
 "pri": "stampa",
 "u": "https://sport.sky.it/calcio/serie-a/2026/12/16/arbitri-serie-a-designazioni-giornata-16",
 "d": "2026-12-20",
-"at": "2026-12-16T18:19+00:00"
+"at": "2026-12-18T14:04+00:00"
 },
 "5749792": {
 "n": "Maurizio Mariani",
@@ -77,7 +77,7 @@
 "pri": "stampa",
 "u": "https://sport.sky.it/calcio/serie-a/2026/12/16/arbitri-serie-a-designazioni-giornata-16",
 "d": "2026-12-20",
-"at": "2026-12-16T18:19+00:00"
+"at": "2026-12-18T14:04+00:00"
 },
 "5881262": {
 "n": "Timo Gerach",
@@ -143,5 +143,21 @@
 "d": "2026-12-20",
 "at": "2026-12-16T18:19+00:00"
 },
-"_at": "2026-12-16T18:19+00:00"
+"5868179": {
+"n": "Jesús Muñoz",
+"src": "Sito ufficiale",
+"pri": "ufficiale",
+"u": "https://rfef.es/sites/default/files/designaciones_1a_division_masculina_-_temp_2026-27_-_jornada_17_sabado.pdf?cb=0fd46cad",
+"d": "2026-12-19",
+"at": "2026-12-18T14:04+00:00"
+},
+"5868180": {
+"n": "Félix Sánchez",
+"src": "Sito ufficiale",
+"pri": "ufficiale",
+"u": "https://rfef.es/sites/default/files/designaciones_1a_division_masculina_-_temp_2026-27_-_jornada_17_sabado.pdf?cb=0fd46cad",
+"d": "2026-12-19",
+"at": "2026-12-18T14:04+00:00"
+},
+"_at": "2026-12-18T14:04+00:00"
 }
