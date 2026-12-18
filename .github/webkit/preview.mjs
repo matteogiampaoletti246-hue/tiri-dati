@@ -2425,8 +2425,8 @@ await step('calcolatore: prossima partita e valori conservati al ritorno', async
   await shot('calcolatore-stato-conservato');
 });
 
-// Formazioni prima del fischio: il riquadro Infortunati sta dopo la Panchina (richiesta utente 07/11/2026)
-await step('formazioni: infortunati dopo la panchina', async () => {
+// Formazioni prima del fischio: la Panchina (rosa restante con voti) sta DOPO il riquadro Infortunati (richiesta utente 18/12/2026, supera quella del 07/11)
+await step('formazioni: panchina dopo gli infortunati', async () => {
   const res = {};
   await go('#/', 6000);
   const cand = await pg.evaluate(() => [...document.querySelectorAll('a[href*="#/match/"]')].map((a) => a.getAttribute('href').split('#/match/')[1]).slice(0, 40));
@@ -2444,9 +2444,9 @@ await step('formazioni: infortunati dopo la panchina', async () => {
       const ib = kids.findIndex((t) => t.startsWith('PANCHINA')); const ii = kids.findIndex((t) => t.startsWith('INFORTUNATI'));
       return { ib, ii };
     });
-    if (r && r.ib >= 0) res[id] = r;
+    if (r && r.ib >= 0 && r.ii >= 0) res[id] = r;
   }
-  ok('formazioni: Infortunati dopo la Panchina', Object.values(res).every((r) => r.ii > r.ib), res);
+  ok('formazioni: Panchina dopo gli Infortunati', Object.keys(res).length > 0 && Object.values(res).every((r) => r.ib > r.ii), res);
 });
 
 // Statistiche a 0 con la barra (dato ricavabile dalle partite) e risultato dal lato del giocatore (richiesta utente 08/11/2026)

@@ -331,3 +331,8 @@ Per ogni partita FINITA che l'archivio (`partite/<lega>/<stagione>.json.gz`) con
 ## Mappa tiri: "bloccato" resta bloccato (regola fissa, 14/12/2026)
 - Un tiro che ESPN segna "Attempt blocked" e' bloccato, mai "in porta", anche se il punto d'arresto e' sulla linea di porta (Maddison 60' Hull-Tottenham: bloccato, non in porta).
 - Nessuna eccezione per coordinate o statistiche squadra: la regola "blocco sulla linea = parata" (6/12) e' stata tolta perche' dava tiri in porta sbagliati.
+
+## Formazioni probabili: panchina dopo gli Infortunati (18/12/2026, supera l'ordine del 07/11)
+- Nelle partite non iniziate l'ordine sotto il campo e' pillola squadra, allenatore, riquadro **Infortunati**, poi **Panchina**.
+- Se la fonte non da' una panchina, questa e' il resto della rosa (non titolari, non infortunati/squalificati, con minuti in stagione), ordinata per minuti (`restOf` in `MatchLineupsPanel.jsx`). Se la fonte ha la panchina vera, resta quella.
+- Voti di affidabilita' con `valOf` (stesso di titolari): cambiano con la tendina statistica e la linea; anche il caricamento dei falli include la panchina. Prova: `formazioni: panchina dopo gli infortunati` in `preview.mjs`.

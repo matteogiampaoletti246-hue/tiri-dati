@@ -231,6 +231,19 @@ function injuredOf(team, lineup, match) {
   return out.sort((a, b) => (a.ext ? 1 : 0) - (b.ext ? 1 : 0) || (b.pl.minutes || 0) - (a.pl.minutes || 0));
 }
 
+// Panchina delle formazioni probabili (18/12/2026): tutti gli altri giocatori della rosa (non titolari, non infortunati/squalificati), con minuti in stagione;
+// stessa riga della panchina vera, voto di affidabilita' calcolato come per i titolari (cambia con statistica e linea).
+function restOf(team, lineup, match) {
+  if (!team || !lineup) return [];
+  const xi = new Set((lineup.xi || []).map((p) => { const pl = plOf(p); return pl ? pl.id : p.playerId; }));
+  const out = new Set(injuredOf(team, lineup, match).map((o) => o.pl.id));
+  return playersByTeam(team.id)
+    .filter((pl) => !xi.has(pl.id) && !out.has(pl.id) && (pl.minutes || 0) > 0)
+    .sort((a, b) => (b.minutes || 0) - (a.minutes || 0))
+    .map((pl) => ({ playerId: pl.id, name: pl.name, fmId: pl.fmId || pl.fm, photo: pl.photo, number: pl.number || '' }));
+}
+const withRest = (lineup, team, match, pre) => (pre && lineup && !(lineup.bench && lineup.bench.length) ? { ...lineup, bench: restOf(team, lineup, match) } : lineup);
+
 function Injured({ list, team }) {
   if (!list.length) return null;
   return (
@@ -288,8 +301,9 @@ function SidePicker({ lh, la, home, away, valOf, match, pre }) {
           {sides.map((x, k) => (
             <div key={x.i} ref={(el) => { boxes.current[k] = el; }} className="flex flex-col gap-3" style={{ width: `${100 / sides.length}%` }} aria-hidden={cur !== k}>
               <CoachPill lineup={x.l} team={x.t} />
+              {pre ? <Injured list={x.inj} team={x.t} /> : null}
               <Bench lineup={x.l} team={x.t} valOf={valOf} match={match} pre={pre} />
-              <Injured list={x.inj} team={x.t} />
+              {pre ? null : <Injured list={x.inj} team={x.t} />}
             </div>
           ))}
         </div>
@@ -386,7 +400,9 @@ export default function MatchLineupsPanel({ match, view, home, away, pre }) {
   const [fouls, setFouls] = useState({});
   const isF = stat === 'fc' || stat === 'fs';
   const last = useRef({});
-  const players = [lh, la].flatMap((l) => (l ? [...(l.xi || []), ...(l.bench || [])] : []));
+  const lhB = withRest(lh, home, match, pre);
+  const laB = withRest(la, away, match, pre);
+  const players = [lhB, laB].flatMap((l) => (l ? [...(l.xi || []), ...(l.bench || [])] : []));
   const pk = players.map((p) => p.playerId).join(',');
   useEffect(() => {
     if (!pre || !isF || fouls[stat]) return undefined;
@@ -491,7 +507,7 @@ export default function MatchLineupsPanel({ match, view, home, away, pre }) {
         </div>
       ) : null}
 
-      <SidePicker lh={lh} la={la} home={home} away={away} valOf={valOf} match={official ? { ...match, officialXI: true } : match} pre={pre} />
+      <SidePicker lh={lhB} la={laB} home={home} away={away} valOf={valOf} match={official ? { ...match, officialXI: true } : match} pre={pre} />
     </div>
     </div>
   );
