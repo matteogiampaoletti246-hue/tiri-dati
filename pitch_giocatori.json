@@ -72,22 +72,15 @@
   },
   "Conference League (INT) 2026-2027": {
    "lega_pitch": "Conference League",
-   "partite_completate": 17,
-   "giocatori": 527,
-   "senza_abbinamento": 1,
-   "da_fare": 19
+   "partite_completate": 0,
+   "giocatori": 0,
+   "senza_abbinamento": 0,
+   "da_fare": 2
   },
   "Premier League (RUS) 2026-2027": {
    "lega_pitch": "Premier League",
    "partite_completate": 0,
    "giocatori": 0,
-   "senza_abbinamento": 0,
-   "da_fare": 1
-  },
-  "League Two (ENG) 2026-2027": {
-   "lega_pitch": "League Two",
-   "partite_completate": 1,
-   "giocatori": 32,
    "senza_abbinamento": 0,
    "da_fare": 1
   },
@@ -100,10 +93,10 @@
   },
   "Ligat ha'Al (ISR) 2026-2027": {
    "lega_pitch": "Ligat ha'Al",
-   "partite_completate": 20,
-   "giocatori": 583,
+   "partite_completate": 0,
+   "giocatori": 0,
    "senza_abbinamento": 0,
-   "da_fare": 22
+   "da_fare": 2
   },
   "Primera Division (BOL) 2026": {
    "lega_pitch": "Primera Division",
@@ -121,24 +114,17 @@
   },
   "Liga I (ROU) 2026-2027": {
    "lega_pitch": "Liga I",
-   "partite_completate": 13,
-   "giocatori": 390,
+   "partite_completate": 0,
+   "giocatori": 0,
    "senza_abbinamento": 0,
-   "da_fare": 15
-  },
-  "Ekstraklasa (POL) 2026-2027": {
-   "lega_pitch": "Ekstraklasa",
-   "partite_completate": 1,
-   "giocatori": 31,
-   "senza_abbinamento": 0,
-   "da_fare": 1
+   "da_fare": 2
   },
   "3. Liga (GER) 2026-2027": {
    "lega_pitch": "3. Liga",
-   "partite_completate": 36,
-   "giocatori": 1095,
+   "partite_completate": 0,
+   "giocatori": 0,
    "senza_abbinamento": 0,
-   "da_fare": 40
+   "da_fare": 4
   },
   "Virsliga (LVA) 2026": {
    "lega_pitch": "Virsliga",
@@ -422,5 +408,5 @@
   }
  },
  "senza_lega_pitch": [],
- "partite_completate_in_questo_giro": 88
+ "partite_completate_in_questo_giro": 0
 }
