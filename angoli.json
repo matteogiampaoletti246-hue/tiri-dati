@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-18T02:02:09+00:00",
+ "updated_at": "2026-12-18T11:02:22+00:00",
  "window": {
   "nlast": 0,
   "min_games": 1,
@@ -3605,59 +3605,6 @@
      ]
     },
     {
-     "id": "m_0KUwqs",
-     "date": "2026-12-19",
-     "time": "2026-12-19",
-     "league": "Premier League",
-     "home": "Manchester City",
-     "away": "Hull City",
-     "corners_home": 8.8,
-     "corners_away": 3.2,
-     "gap": 5.6,
-     "games": [
-      11,
-      7
-     ],
-     "tiri_home": 17.8,
-     "tiri_away": 9.0,
-     "tiri_gap": 8.8,
-     "tiri_games": [
-      21,
-      15
-     ],
-     "sot_home": 6.5,
-     "sot_away": 3.3,
-     "sot_gap": 3.2,
-     "sot_games": [
-      21,
-      15
-     ],
-     "falli_home": 10.2,
-     "falli_away": 12.5,
-     "falli_gap": 2.3,
-     "falli_games": [
-      21,
-      15
-     ],
-     "off_home": 1.8,
-     "off_away": 1.8,
-     "off_gap": 0.0,
-     "off_games": [
-      21,
-      15
-     ],
-     "cards": 4.5,
-     "cards_1t": 1.7,
-     "cards_home": 1.5,
-     "cards_away": 2.9,
-     "cards_1t_home": 0.4,
-     "cards_1t_away": 1.3,
-     "games_k": [
-      21,
-      15
-     ]
-    },
-    {
      "id": "m_1FZZzd",
      "date": "2026-12-19",
      "time": "2026-12-19",
@@ -3705,6 +3652,59 @@
      "cards_away": 1.2,
      "cards_1t_home": 1.0,
      "cards_1t_away": 0.4,
+     "games_k": [
+      21,
+      15
+     ]
+    },
+    {
+     "id": "m_0KUwqs",
+     "date": "2026-12-19",
+     "time": "2026-12-19",
+     "league": "Premier League",
+     "home": "Manchester City",
+     "away": "Hull City",
+     "corners_home": 8.8,
+     "corners_away": 3.2,
+     "gap": 5.6,
+     "games": [
+      11,
+      7
+     ],
+     "tiri_home": 17.8,
+     "tiri_away": 9.0,
+     "tiri_gap": 8.8,
+     "tiri_games": [
+      21,
+      15
+     ],
+     "sot_home": 6.5,
+     "sot_away": 3.3,
+     "sot_gap": 3.2,
+     "sot_games": [
+      21,
+      15
+     ],
+     "falli_home": 10.2,
+     "falli_away": 12.5,
+     "falli_gap": 2.3,
+     "falli_games": [
+      21,
+      15
+     ],
+     "off_home": 1.8,
+     "off_away": 1.8,
+     "off_gap": 0.0,
+     "off_games": [
+      21,
+      15
+     ],
+     "cards": 4.5,
+     "cards_1t": 1.7,
+     "cards_home": 1.5,
+     "cards_away": 2.9,
+     "cards_1t_home": 0.4,
+     "cards_1t_away": 1.3,
      "games_k": [
       21,
       15
@@ -3764,55 +3764,55 @@
      ]
     },
     {
-     "id": "m_1S3Rpv",
+     "id": "m_4CMk2r",
      "date": "2026-12-19",
      "time": "2026-12-19",
      "league": "Bundesliga",
-     "home": "Bayer Leverkusen",
-     "away": "Eintracht Frankfurt",
-     "corners_home": 8.1,
-     "corners_away": 3.7,
-     "gap": 4.4,
+     "home": "Elversberg",
+     "away": "Hamburger SV",
+     "corners_home": 5.3,
+     "corners_away": 5.1,
+     "gap": 0.2,
      "games": [
-      9,
+      6,
       7
      ],
-     "tiri_home": 20.5,
-     "tiri_away": 12.0,
-     "tiri_gap": 8.5,
+     "tiri_home": 17.8,
+     "tiri_away": 13.1,
+     "tiri_gap": 4.7,
      "tiri_games": [
-      19,
+      13,
       13
      ],
-     "sot_home": 7.0,
-     "sot_away": 4.1,
-     "sot_gap": 3.0,
+     "sot_home": 6.1,
+     "sot_away": 3.7,
+     "sot_gap": 2.5,
      "sot_games": [
-      19,
+      13,
       13
      ],
-     "falli_home": 11.4,
-     "falli_away": 10.3,
-     "falli_gap": 1.1,
+     "falli_home": 12.0,
+     "falli_away": 12.7,
+     "falli_gap": 0.7,
      "falli_games": [
-      19,
+      13,
       13
      ],
-     "off_home": 1.3,
-     "off_away": 1.2,
+     "off_home": 1.6,
+     "off_away": 1.6,
      "off_gap": 0.0,
      "off_games": [
-      19,
+      13,
       13
      ],
-     "cards": 4.1,
-     "cards_1t": 1.3,
-     "cards_home": 1.9,
-     "cards_away": 2.2,
+     "cards": 3.5,
+     "cards_1t": 1.2,
+     "cards_home": 1.6,
+     "cards_away": 1.9,
      "cards_1t_home": 0.5,
-     "cards_1t_away": 0.8,
+     "cards_1t_away": 0.7,
      "games_k": [
-      19,
+      13,
       13
      ]
     },
@@ -3870,6 +3870,59 @@
      ]
     },
     {
+     "id": "m_1S3Rpv",
+     "date": "2026-12-19",
+     "time": "2026-12-19",
+     "league": "Bundesliga",
+     "home": "Bayer Leverkusen",
+     "away": "Eintracht Frankfurt",
+     "corners_home": 8.1,
+     "corners_away": 3.7,
+     "gap": 4.4,
+     "games": [
+      9,
+      7
+     ],
+     "tiri_home": 20.5,
+     "tiri_away": 12.0,
+     "tiri_gap": 8.5,
+     "tiri_games": [
+      19,
+      13
+     ],
+     "sot_home": 7.0,
+     "sot_away": 4.1,
+     "sot_gap": 3.0,
+     "sot_games": [
+      19,
+      13
+     ],
+     "falli_home": 11.4,
+     "falli_away": 10.3,
+     "falli_gap": 1.1,
+     "falli_games": [
+      19,
+      13
+     ],
+     "off_home": 1.3,
+     "off_away": 1.2,
+     "off_gap": 0.0,
+     "off_games": [
+      19,
+      13
+     ],
+     "cards": 4.1,
+     "cards_1t": 1.3,
+     "cards_home": 1.9,
+     "cards_away": 2.2,
+     "cards_1t_home": 0.5,
+     "cards_1t_away": 0.8,
+     "games_k": [
+      19,
+      13
+     ]
+    },
+    {
      "id": "m_4fs4yt",
      "date": "2026-12-19",
      "time": "2026-12-19",
@@ -3917,59 +3970,6 @@
      "cards_away": 2.2,
      "cards_1t_home": 1.0,
      "cards_1t_away": 0.5,
-     "games_k": [
-      13,
-      13
-     ]
-    },
-    {
-     "id": "m_4CMk2r",
-     "date": "2026-12-19",
-     "time": "2026-12-19",
-     "league": "Bundesliga",
-     "home": "Elversberg",
-     "away": "Hamburger SV",
-     "corners_home": 5.3,
-     "corners_away": 5.1,
-     "gap": 0.2,
-     "games": [
-      6,
-      7
-     ],
-     "tiri_home": 17.8,
-     "tiri_away": 13.1,
-     "tiri_gap": 4.7,
-     "tiri_games": [
-      13,
-      13
-     ],
-     "sot_home": 6.1,
-     "sot_away": 3.7,
-     "sot_gap": 2.5,
-     "sot_games": [
-      13,
-      13
-     ],
-     "falli_home": 12.0,
-     "falli_away": 12.7,
-     "falli_gap": 0.7,
-     "falli_games": [
-      13,
-      13
-     ],
-     "off_home": 1.6,
-     "off_away": 1.6,
-     "off_gap": 0.0,
-     "off_games": [
-      13,
-      13
-     ],
-     "cards": 3.5,
-     "cards_1t": 1.2,
-     "cards_home": 1.6,
-     "cards_away": 1.9,
-     "cards_1t_home": 0.5,
-     "cards_1t_away": 0.7,
      "games_k": [
       13,
       13
@@ -6963,59 +6963,6 @@
      ]
     },
     {
-     "id": "m_0s01wq",
-     "date": "2026-12-20",
-     "time": "2026-12-20",
-     "league": "LaLiga",
-     "home": "Deportivo Alavés",
-     "away": "Elche",
-     "corners_home": 5.5,
-     "corners_away": 4.2,
-     "gap": 1.3,
-     "games": [
-      8,
-      8
-     ],
-     "tiri_home": 15.6,
-     "tiri_away": 10.4,
-     "tiri_gap": 5.1,
-     "tiri_games": [
-      16,
-      16
-     ],
-     "sot_home": 5.1,
-     "sot_away": 3.6,
-     "sot_gap": 1.5,
-     "sot_games": [
-      16,
-      16
-     ],
-     "falli_home": 13.9,
-     "falli_away": 13.1,
-     "falli_gap": 0.8,
-     "falli_games": [
-      16,
-      16
-     ],
-     "off_home": 3.3,
-     "off_away": 1.6,
-     "off_gap": 1.7,
-     "off_games": [
-      16,
-      16
-     ],
-     "cards": 4.9,
-     "cards_1t": 1.4,
-     "cards_home": 2.4,
-     "cards_away": 2.5,
-     "cards_1t_home": 0.7,
-     "cards_1t_away": 0.8,
-     "games_k": [
-      16,
-      16
-     ]
-    },
-    {
      "id": "m_2hhg1S",
      "date": "2026-12-20",
      "time": "2026-12-20",
@@ -7065,6 +7012,59 @@
      "cards_1t_away": 0.4,
      "games_k": [
       22,
+      16
+     ]
+    },
+    {
+     "id": "m_0s01wq",
+     "date": "2026-12-20",
+     "time": "2026-12-20",
+     "league": "LaLiga",
+     "home": "Deportivo Alavés",
+     "away": "Elche",
+     "corners_home": 5.5,
+     "corners_away": 4.2,
+     "gap": 1.3,
+     "games": [
+      8,
+      8
+     ],
+     "tiri_home": 15.6,
+     "tiri_away": 10.4,
+     "tiri_gap": 5.1,
+     "tiri_games": [
+      16,
+      16
+     ],
+     "sot_home": 5.1,
+     "sot_away": 3.6,
+     "sot_gap": 1.5,
+     "sot_games": [
+      16,
+      16
+     ],
+     "falli_home": 13.9,
+     "falli_away": 13.1,
+     "falli_gap": 0.8,
+     "falli_games": [
+      16,
+      16
+     ],
+     "off_home": 3.3,
+     "off_away": 1.6,
+     "off_gap": 1.7,
+     "off_games": [
+      16,
+      16
+     ],
+     "cards": 4.9,
+     "cards_1t": 1.4,
+     "cards_home": 2.4,
+     "cards_away": 2.5,
+     "cards_1t_home": 0.7,
+     "cards_1t_away": 0.8,
+     "games_k": [
+      16,
       16
      ]
     },
@@ -10171,59 +10171,6 @@
      ]
     },
     {
-     "id": "m_0or3DK",
-     "date": "2026-12-26",
-     "time": "2026-12-26",
-     "league": "Premier League",
-     "home": "Fulham",
-     "away": "Brighton & Hove Albion",
-     "corners_home": 5.9,
-     "corners_away": 3.6,
-     "gap": 2.3,
-     "games": [
-      7,
-      11
-     ],
-     "tiri_home": 13.7,
-     "tiri_away": 14.0,
-     "tiri_gap": 0.3,
-     "tiri_games": [
-      15,
-      21
-     ],
-     "sot_home": 4.5,
-     "sot_away": 4.0,
-     "sot_gap": 0.5,
-     "sot_games": [
-      15,
-      21
-     ],
-     "falli_home": 10.1,
-     "falli_away": 11.3,
-     "falli_gap": 1.2,
-     "falli_games": [
-      15,
-      21
-     ],
-     "off_home": 1.9,
-     "off_away": 1.8,
-     "off_gap": 0.1,
-     "off_games": [
-      15,
-      21
-     ],
-     "cards": 4.4,
-     "cards_1t": 1.8,
-     "cards_home": 2.1,
-     "cards_away": 2.2,
-     "cards_1t_home": 1.1,
-     "cards_1t_away": 0.8,
-     "games_k": [
-      15,
-      21
-     ]
-    },
-    {
      "id": "m_1R9McR",
      "date": "2026-12-26",
      "time": "2026-12-26",
@@ -10277,53 +10224,53 @@
      ]
     },
     {
-     "id": "m_24ElGY",
+     "id": "m_0or3DK",
      "date": "2026-12-26",
      "time": "2026-12-26",
      "league": "Premier League",
-     "home": "Tottenham Hotspur",
-     "away": "AFC Bournemouth",
-     "corners_home": 7.3,
+     "home": "Fulham",
+     "away": "Brighton & Hove Albion",
+     "corners_home": 5.9,
      "corners_away": 3.6,
-     "gap": 3.7,
+     "gap": 2.3,
      "games": [
-      8,
-      10
+      7,
+      11
      ],
-     "tiri_home": 15.1,
-     "tiri_away": 11.6,
-     "tiri_gap": 3.5,
+     "tiri_home": 13.7,
+     "tiri_away": 14.0,
+     "tiri_gap": 0.3,
      "tiri_games": [
       15,
       21
      ],
-     "sot_home": 4.6,
-     "sot_away": 3.8,
-     "sot_gap": 0.7,
+     "sot_home": 4.5,
+     "sot_away": 4.0,
+     "sot_gap": 0.5,
      "sot_games": [
       15,
       21
      ],
-     "falli_home": 13.2,
-     "falli_away": 13.1,
-     "falli_gap": 0.1,
+     "falli_home": 10.1,
+     "falli_away": 11.3,
+     "falli_gap": 1.2,
      "falli_games": [
       15,
       21
      ],
-     "off_home": 2.0,
+     "off_home": 1.9,
      "off_away": 1.8,
-     "off_gap": 0.2,
+     "off_gap": 0.1,
      "off_games": [
       15,
       21
      ],
-     "cards": 4.3,
-     "cards_1t": 1.9,
-     "cards_home": 1.9,
-     "cards_away": 2.3,
-     "cards_1t_home": 0.9,
-     "cards_1t_away": 1.0,
+     "cards": 4.4,
+     "cards_1t": 1.8,
+     "cards_home": 2.1,
+     "cards_away": 2.2,
+     "cards_1t_home": 1.1,
+     "cards_1t_away": 0.8,
      "games_k": [
       15,
       21
@@ -10377,6 +10324,59 @@
      "cards_away": 2.1,
      "cards_1t_home": 0.7,
      "cards_1t_away": 0.9,
+     "games_k": [
+      15,
+      21
+     ]
+    },
+    {
+     "id": "m_24ElGY",
+     "date": "2026-12-26",
+     "time": "2026-12-26",
+     "league": "Premier League",
+     "home": "Tottenham Hotspur",
+     "away": "AFC Bournemouth",
+     "corners_home": 7.3,
+     "corners_away": 3.6,
+     "gap": 3.7,
+     "games": [
+      8,
+      10
+     ],
+     "tiri_home": 15.1,
+     "tiri_away": 11.6,
+     "tiri_gap": 3.5,
+     "tiri_games": [
+      15,
+      21
+     ],
+     "sot_home": 4.6,
+     "sot_away": 3.8,
+     "sot_gap": 0.7,
+     "sot_games": [
+      15,
+      21
+     ],
+     "falli_home": 13.2,
+     "falli_away": 13.1,
+     "falli_gap": 0.1,
+     "falli_games": [
+      15,
+      21
+     ],
+     "off_home": 2.0,
+     "off_away": 1.8,
+     "off_gap": 0.2,
+     "off_games": [
+      15,
+      21
+     ],
+     "cards": 4.3,
+     "cards_1t": 1.9,
+     "cards_home": 1.9,
+     "cards_away": 2.3,
+     "cards_1t_home": 0.9,
+     "cards_1t_away": 1.0,
      "games_k": [
       15,
       21
