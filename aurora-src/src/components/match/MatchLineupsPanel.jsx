@@ -181,11 +181,11 @@ function CoachPill({ lineup, team }) {
 }
 
 // Panchina in colonna (una riga per giocatore)
-function Bench({ lineup, team, valOf, match, pre }) {
+function Bench({ lineup, team, valOf, match, pre, title = 'Panchina' }) {
   if (!lineup || !lineup.bench || !lineup.bench.length) return null;
   return (
     <section className="glass tint-card overflow-hidden rounded-[24px] px-4 py-3" style={{ '--tint': teamColor(team) }}>
-      <p className="mb-1 text-[12.5px] font-extrabold uppercase tracking-wider">Panchina</p>
+      <p className="mb-1 text-[12.5px] font-extrabold uppercase tracking-wider">{title}</p>
       {lineup.bench.map((p, i) => {
         const v = valOf(p);
         return (
@@ -266,7 +266,7 @@ const hasSide = (l) => !!(l && (l.coach || (l.bench && l.bench.length)));
 
 // Selettore squadra sotto il campo (concept Sofascore): due pillole a meta' larghezza, casa a sinistra e ospite a destra;
 // la squadra scelta mostra allenatore e panchina, il passaggio e' uno scorrimento orizzontale (niente componenti ricreati).
-function SidePicker({ lh, la, home, away, valOf, match, pre }) {
+function SidePicker({ lh, la, home, away, valOf, match, pre, rosa }) {
   const sides = [[lh, home], [la, away]].map(([l, t], i) => ({ l, t, i, inj: pre ? injuredOf(t, l, match) : [] })).filter((x) => hasSide(x.l) || x.inj.length);
   const [sel, setSel] = useState(0);
   const boxes = useRef([]);
@@ -302,7 +302,7 @@ function SidePicker({ lh, la, home, away, valOf, match, pre }) {
             <div key={x.i} ref={(el) => { boxes.current[k] = el; }} className="flex flex-col gap-3" style={{ width: `${100 / sides.length}%` }} aria-hidden={cur !== k}>
               <CoachPill lineup={x.l} team={x.t} />
               {pre ? <Injured list={x.inj} team={x.t} /> : null}
-              <Bench lineup={x.l} team={x.t} valOf={valOf} match={match} pre={pre} />
+              <Bench lineup={x.l} team={x.t} valOf={valOf} match={match} pre={pre} title={rosa ? 'Giocatori' : 'Panchina'} />
               {pre ? null : <Injured list={x.inj} team={x.t} />}
             </div>
           ))}
@@ -400,8 +400,9 @@ export default function MatchLineupsPanel({ match, view, home, away, pre }) {
   const [fouls, setFouls] = useState({});
   const isF = stat === 'fc' || stat === 'fs';
   const last = useRef({});
-  const lhB = withRest(lh, home, match, pre);
-  const laB = withRest(la, away, match, pre);
+  const noLine = pre && !hasLineups(view); // nessuna formazione dalle fonti: si mostrano comunque i giocatori della rosa con i voti
+  const lhB = withRest(lh || (noLine ? {} : null), home, match, pre);
+  const laB = withRest(la || (noLine ? {} : null), away, match, pre);
   const players = [lhB, laB].flatMap((l) => (l ? [...(l.xi || []), ...(l.bench || [])] : []));
   const pk = players.map((p) => p.playerId).join(',');
   useEffect(() => {
@@ -456,6 +457,21 @@ export default function MatchLineupsPanel({ match, view, home, away, pre }) {
         <div className="grid grid-cols-2 gap-2"><SkCard h={52} r={26}><span /></SkCard><SkCard h={52} r={26}><span /></SkCard></div>
         <SkCard h={64} r={20}><span /></SkCard>
         <SkCard h={150} r={24} />
+      </div>
+    );
+  }
+  if (!hasLineups(view) && pre && ((lhB && lhB.bench && lhB.bench.length) || (laB && laB.bench && laB.bench.length))) {
+    // 18/12/2026: anche senza formazione le due rose con i voti di affidabilita' (stesse tendine statistica e linea)
+    return (
+      <div className="flex flex-col gap-5 pb-6 pt-3">
+        <div className="px-4">
+          <div className="grid items-center gap-1.5" style={{ gridTemplateColumns: 'minmax(0,1fr) auto minmax(0,1fr)' }}>
+            <div className="flex justify-start"><TopStatPicker side="left" tight options={TOP_STATS} value={stat} onChange={onStat} /></div>
+            <p className="text-center text-[13.5px] font-extrabold">Formazioni non ancora disponibili</p>
+            <div className="flex justify-end"><LinePicker lines={LINES[stat]} value={line} onChange={setLine} /></div>
+          </div>
+        </div>
+        <SidePicker lh={lhB} la={laB} home={home} away={away} valOf={valOf} match={match} pre={pre} rosa />
       </div>
     );
   }
