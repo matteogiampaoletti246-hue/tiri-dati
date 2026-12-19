@@ -1,0 +1,44 @@
+{
+  "when": "2026-12-18T12:38:49.687Z",
+  "checks": [
+    {
+      "name": "formazioni: Panchina dopo gli Infortunati",
+      "pass": true,
+      "f-2026-12-19-sassuolo-parma": {
+        "ib": 2,
+        "ii": 1
+      },
+      "f-2026-12-19-milan-como": {
+        "ib": 2,
+        "ii": 1
+      },
+      "f-2026-12-19-roma-juventus": {
+        "ib": 2,
+        "ii": 1
+      },
+      "f-2026-12-19-brentford-newcastle-united": {
+        "ib": 2,
+        "ii": 1
+      }
+    }
+  ],
+  "errors": [],
+  "console": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ],
+  "failed": [],
+  "matchIds": [
+    "x-9067-1000019468",
+    "x-9067-1000019469",
+    "a-71-2025-2026-4842620"
+  ],
+  "passed": 1,
+  "total": 1
+}

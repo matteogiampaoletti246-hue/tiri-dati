@@ -1023,10 +1023,22 @@ const SWIPE_GAIN = 2.2; // la pagina corre piu' veloce del dito: uno swipe legge
 const scoreStr = (sc) => { const x = /(\d+)\s*-\s*(\d+)/.exec(String(sc || '')); return x ? `${x[1]}-${x[2]}` : null; };
 // con tetto di 10 s: una richiesta rimasta appesa (rete che cambia, iOS) non deve fermare per sempre il giro della Home (12/12/2026)
 const getF = async (p) => { const ac = typeof AbortController !== 'undefined' ? new AbortController() : null; const to = ac ? setTimeout(() => ac.abort(), 10000) : null; try { const r = await fetch(p, ac ? { signal: ac.signal } : undefined); if (!r.ok) throw new Error(p); return await r.json(); } finally { if (to) clearTimeout(to); } };
+// 19/12/2026: la richiesta del live di oggi parte appena si carica l'app (prima partiva dopo i file dei giorni, anche 1-2 s dopo) e il minuto salvato si fa avanzare
+// col tempo passato, cosi' all'apertura il minuto e' gia' quasi giusto prima ancora che arrivi la rete.
+const BOOT_T = Date.now();
+const BOOT_K = (() => { try { return rome(new Date()).replace(/-/g, ''); } catch (e) { return ''; } })();
+const BOOT_F = BOOT_K ? getF(`${WORKER}/f?date=${BOOT_K}&all=1`) : null;
+if (BOOT_F) BOOT_F.catch(() => {});
+const memLt = (mem, now) => {
+  const n = parseInt(mem.lt, 10);
+  if (!Number.isFinite(n) || String(mem.lt) !== String(n)) return mem.lt;
+  const el = Math.max(0, Math.floor((now - mem.t) / 60000));
+  return String(n <= 45 ? Math.min(45, n + el) : Math.min(90, n + el));
+};
 const clockOf = (c, ht) => { if (ht || /^HT$/i.test(String(c || ''))) return 'HT'; const n = parseInt(String(c || ''), 10); return Number.isFinite(n) ? String(n) : undefined; };
 // stato, risultato e minuto live veri di un giorno: /f del giorno per top campionati e coppe europee, /fx per le altre partite iniziate da meno di
 // 5 ore. Lo usano il giro periodico della Home E il primo disegno all'apertura (`fPre` = richiesta /f gia' partita insieme ai file del giorno).
-async function liveUpdates(iso, getRows, now, fPre) {
+async function liveUpdates(iso, getRows, now, fPre, fast) {
   const upd = new Map(); // id partita -> { st, score, lt }
   let allOk = false; // /f?all=1 arrivato: stato di TUTTE le partite del giorno in una risposta (22/11/2026)
   try {
@@ -1040,6 +1052,7 @@ async function liveUpdates(iso, getRows, now, fPre) {
       if (uu.st === 'l' && uu.score) { LIVE_MEM.set(String(y.id), { ...uu, t: now }); memSave(); }
     });
   } catch (e) { /* si riprova al prossimo giro */ }
+  if (fast) return { upd, rows0: getRows() || [] }; // primo disegno: solo la lista /f (una richiesta); i dettagli /fx arrivano subito dopo dal giro periodico
   const rows0 = getRows() || [];
   // altre partite iniziate da meno di 5 ore (campionati e coppe aggiunti): una richiesta per partita, al massimo 12 per giro
   // prima quelle gia' "live" ma senza gol (il risultato deve esserci sempre), poi le altre; al massimo 36 per giro, 6 richieste insieme
@@ -1090,7 +1103,7 @@ function mergeUpd(rows, upd, now) {
   const out = rows.map((m) => {
     let u = upd.get(String(m[0]));
     // ultimo risultato noto (anche dopo aver cambiato giorno e ricostruito le righe): mai "live" senza gol se lo conosciamo
-    if (!u && m[8] === 'l' && !/\d/.test(m[7] || '')) { const mem = LIVE_MEM.get(String(m[0])); if (mem && now - mem.t < MEM_TTL) u = mem; }
+    if (!u && m[8] === 'l' && !/\d/.test(m[7] || '')) { const mem = LIVE_MEM.get(String(m[0])); if (mem && now - mem.t < MEM_TTL) u = { ...mem, lt: memLt(mem, now) }; }
     if (!u && !(m[8] === 'l' && peekLive(m[0]))) return m;
     u = u || {};
     let st = m[8]; let score = m[7]; let lt = m[10];
@@ -1382,35 +1395,60 @@ function Screen({ onTheme, onReset, themePref }) {
     const ks = ds.map(rome);
     const nb = (k, n) => { const d = new Date(k + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
     const fks = [nb(ks[0], -1), ...ks, nb(ks[ks.length - 1], 1)]; // il giorno del telefono puo' cadere a cavallo di due file (file = giorno di Roma)
-    // la richiesta del live di oggi parte insieme ai file del giorno: all'apertura risultati e minuti sono quelli veri, non quelli dell'ultima volta
+    // la richiesta del live di oggi e' gia' partita al caricamento dell'app (BOOT_F): all'apertura risultati e minuti sono quelli veri
     const ti = ks.indexOf(rome(new Date()));
-    const fPre = ti >= 0 ? getF(`${WORKER}/f?date=${ks[ti].replace(/-/g, '')}&all=1`) : null;
+    const fPre = ti >= 0 ? ((BOOT_F && ks[ti].replace(/-/g, '') === BOOT_K && Date.now() - BOOT_T < 30000) ? BOOT_F : getF(`${WORKER}/f?date=${ks[ti].replace(/-/g, '')}&all=1`)) : null;
     if (fPre) fPre.catch(() => {});
+    const DK = (k) => `sl-d-${k}`;
     (async () => {
-      const files = await Promise.all(fks.map((k) => getJ(`giorni/${k}.json`).catch(() => getJ(`giorni_arch/${k}.json`)).catch(() => ({ m: [] }))));
-      const seen = new Set(); const by = {};
-      files.forEach((f) => (f.m || []).forEach((m) => {
-        if (seen.has(m[0]) || m[8] === 'c' || !m[5] || !m[6] || !m[2]) return; seen.add(m[0]);
-        const k = rome(new Date(m[2])); (by[k] = by[k] || []).push(m);
-      }));
-      await MEM_READY;
-      const nowT = Date.now();
-      if (ti >= 0 && by[ks[ti]] && by[ks[ti]].some((m) => m[8] === 'l' || (m[8] !== 'f' && Date.parse(m[2]) <= nowT && nowT - Date.parse(m[2]) < 5 * 3600000))) {
-        const k0 = ks[ti];
-        // al massimo 1,5 s: con la rete lenta si parte comunque (poi il giro periodico aggiorna)
-        const fresh = await Promise.race([liveUpdates(k0, () => by[k0], nowT, fPre), new Promise((res) => setTimeout(() => res(null), 1500))]).catch(() => null);
-        if (fresh) by[k0] = mergeUpd(by[k0], fresh.upd, nowT).rows;
+      const compose = async (files, fresh) => {
+        const seen = new Set(); const by = {};
+        files.forEach((f) => ((f && f.m) || []).forEach((m) => {
+          if (seen.has(m[0]) || m[8] === 'c' || !m[5] || !m[6] || !m[2]) return; seen.add(m[0]);
+          const k = rome(new Date(m[2])); (by[k] = by[k] || []).push(m);
+        }));
+        await MEM_READY;
+        const nowT = Date.now();
+        if (fresh && ti >= 0 && by[ks[ti]] && by[ks[ti]].some((m) => m[8] === 'l' || (m[8] !== 'f' && Date.parse(m[2]) <= nowT && nowT - Date.parse(m[2]) < 5 * 3600000))) {
+          const k0 = ks[ti];
+          // solo la lista /f (gia' in volo dal caricamento dell'app): al massimo 3 s; il resto (/fx) lo aggiorna subito il giro periodico
+          const fr = await Promise.race([liveUpdates(k0, () => by[k0], nowT, fPre, true), new Promise((res) => setTimeout(() => res(null), 3000))]).catch(() => null);
+          if (fr) by[k0] = mergeUpd(by[k0], fr.upd, nowT).rows;
+        }
+        Object.keys(by).forEach((k) => { by[k] = by[k].map((m) => {
+          if (m[8] !== 'l' || /\d/.test(m[7] || '')) return m;
+          const mem = LIVE_MEM.get(String(m[0])); if (!mem || nowT - mem.t >= MEM_TTL || mem.st !== 'l') return m;
+          const n = m.slice(); n[7] = mem.score; n[10] = memLt(mem, nowT); return n;
+        }); });
+        return by;
+      };
+      let lastSig = '';
+      const show = (by, first) => {
+        if (!on) return;
+        const sig = Object.keys(by).sort().map((k) => `${k}:${by[k].length}:${by[k].map((m) => `${m[0]}${m[7] || ''}${m[8]}${m[10] || ''}${m[2]}`).join(',')}`).join('|');
+        if (sig === lastSig) return; lastSig = sig;
+        if (lastCenter.current !== center) { lastCenter.current = center; cancelAnimation(x); x.value = TODAY_INDEX; setCur(TODAY_INDEX); }
+        else if (rollRef.current != null) { const ni = Math.max(0, Math.min(N - 1, rollRef.current)); cancelAnimation(x); x.value = ni; setCur(ni); }
+        rollRef.current = null;
+        setView({ dates: ds, keys: ks, data: ks.map((k) => by[k] || []) });
+        if (first) setTimeout(() => { if (globalThis.__homeLiveNow) globalThis.__homeLiveNow(); }, 0); // subito il giro completo (/fx), senza aspettare i 3-60 s
+      };
+      // 1) SUBITO dalla copia salvata sul telefono (giorni dell'ultima apertura) + ultimo risultato live con il minuto fatto avanzare: nessun caricamento
+      let cached = null;
+      try { const kv = await AsyncStorage.multiGet(fks.map(DK)); const fl = kv.map(([, v]) => (v ? JSON.parse(v) : null)); if (fl.every(Boolean)) cached = fl; } catch (e) { cached = null; }
+      if (cached) {
+        const by0 = await compose(cached, false);
+        if (!on) return;
+        show(by0, true);
+        // 2) appena arriva la lista /f di oggi (di solito meno di 1 s): stato, risultato e minuto veri
+        const by1 = await compose(cached, true);
+        show(by1, false);
       }
-      Object.keys(by).forEach((k) => { by[k] = by[k].map((m) => {
-        if (m[8] !== 'l' || /\d/.test(m[7] || '')) return m;
-        const mem = LIVE_MEM.get(String(m[0])); if (!mem || nowT - mem.t >= MEM_TTL || mem.st !== 'l') return m;
-        const n = m.slice(); n[7] = mem.score; n[10] = mem.lt; return n;
-      }); });
-      if (!on) return;
-      if (lastCenter.current !== center) { lastCenter.current = center; cancelAnimation(x); x.value = TODAY_INDEX; setCur(TODAY_INDEX); }
-      else if (rollRef.current != null) { const ni = Math.max(0, Math.min(N - 1, rollRef.current)); cancelAnimation(x); x.value = ni; setCur(ni); }
-      rollRef.current = null;
-      setView({ dates: ds, keys: ks, data: ks.map((k) => by[k] || []) });
+      // 3) file dei giorni aggiornati dalla rete (e salvati per la prossima apertura)
+      const files = await Promise.all(fks.map((k) => getJ(`giorni/${k}.json`).catch(() => getJ(`giorni_arch/${k}.json`)).catch(() => ({ m: [] }))));
+      AsyncStorage.multiSet(fks.map((k, i) => [DK(k), JSON.stringify(files[i])])).catch(() => {});
+      const by2 = await compose(files, true);
+      show(by2, !cached);
     })();
     return () => { on = false; };
   }, [center, x, dayTick]);
@@ -1454,7 +1492,7 @@ function Screen({ onTheme, onReset, themePref }) {
       }
       const v3 = viewRef.current;
       const nowT2 = Date.now(); const anyLive = !!v3 && v3.data.some((d) => d.some((m) => m[8] === 'l' || (m[8] === 'n' && Date.parse(m[2]) <= nowT2 && nowT2 - Date.parse(m[2]) < 3 * 3600000))); // anche le partite gia' iniziate ma ancora segnate 'in programma' (file del giorno vecchio)
-      if (alive) t = setTimeout(tick, anyLive ? 3000 : 60000);
+      if (alive) t = setTimeout(tick, !v3 ? 400 : anyLive ? 3000 : 60000); // vista non ancora pronta: si riprova subito (prima: 60 s)
     };
     tick();
     globalThis.__homeLiveNow = () => { clearTimeout(t); t = setTimeout(tick, 0); };

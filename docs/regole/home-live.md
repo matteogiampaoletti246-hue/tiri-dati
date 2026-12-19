@@ -143,3 +143,10 @@ Man United-Coventry (previsto 16:00, inizio 17:35; "Manchester Utd" e "Man Unite
 - Prima la Home nativa usava il risultato dell'intestazione della lista `/f` (in ritardo su gol e mappa tiri), la pagina partita `fxScore`: es. Home 0-5 al 66' e pagina 0-6 al 65:41.
 - Ora: (1) `liveUpdates` (`native/App.js`) chiede `/fx` anche per le partite gia' live nella lista `/f` (max 6 per giro, 2 richieste insieme) e usa `fxScore`, come la pagina; (2) archivio condiviso `publishLive`/`peekLive`/`onLive` in `data/feedRows.js`: la pagina partita pubblica risultato e minuto a ogni giro (`applyFm`), `mergeUpd` li applica alla riga della Home (mai un risultato piu' basso di uno recente, 45 s) e la Home si ridisegna subito via `onLive`, senza rete; la pagina partita usa a sua volta il valore piu' alto gia' ricevuto dalla Home.
 - Vale anche per il minuto. Non reintrodurre un secondo calcolo del risultato live: si passa sempre da `fxScore`.
+
+## Home nativa: risultato e minuto veri subito all'apertura (19/12/2026, regola fissa)
+- Obiettivo dell'utente: all'apertura (e al ritorno dal background) risultato e minuto live giusti entro 1 s, senza schermata di caricamento.
+- La richiesta `/f?date=oggi&all=1` parte al caricamento del modulo (`BOOT_F` in `native/App.js`), prima dei file dei giorni; il primo disegno la riusa.
+- I file dei giorni si salvano sul telefono (`sl-d-<data>`): all'apertura la Home si disegna SUBITO da quella copia con l'ultimo risultato live ricordato (`LIVE_MEM`) e il minuto fatto avanzare col tempo passato (`memLt`); appena arriva `/f` (di solito < 1 s) si ridisegna con i valori veri, poi i file di rete.
+- Subito dopo il primo disegno parte il giro completo (`__homeLiveNow`, con i `/fx`); se la vista non e' ancora pronta il giro si riprova dopo 400 ms (prima 60 s).
+- Il primo disegno aspetta `/f` al massimo 3 s e usa solo la lista (`liveUpdates(..., fast)`), mai i `/fx` uno a uno.
