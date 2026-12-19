@@ -24,6 +24,16 @@ def vuota(x):
 def completa(x):
     x = x or {}
     return bool(x.get("h") and x.get("p") and "sx" in x)
+def mappa_incompleta(x):
+    """Mappa tiri con MENO tiri della riga "Tiri totali" delle statistiche (regola 19/12/2026: mappa e statistiche devono coincidere): la partita si rilegge,
+    il worker prova le altre fonti (365Scores) e tiene la mappa piu' completa."""
+    try:
+        t = ((x or {}).get("s") or {}).get("total_shots")
+        sx = (x or {}).get("sx")
+        if not t or sx is None: return False
+        want = sum(int(str(v).split()[0]) for v in t if v is not None)
+        return len(sx) < want
+    except Exception: return False
 def senza_minuti(x):
     P = (x or {}).get("p") or {}
     return bool(P) and not any((v or {}).get("minutes_played") for v in P.values())
@@ -247,8 +257,8 @@ def main():
         p = "partite/%s/%s.json.gz" % (lg, sk)
         if p not in cache: cache[p] = load(p) if os.path.exists(p) else {"done": False, "m": {}}
         cur = cache[p]["m"].get(mid)
-        if cur and not vuota(cur) and ((completa(cur) and not (cur.get("alt") and senza_minuti(cur))) or not cur.get("alt")): continue   # senza minuti si rilegge: la partita non conta per Hit Rate e profili
-        if cur and cur.get("alt") and (cur.get("rt") or 0) >= 4: continue
+        if cur and not vuota(cur) and ((completa(cur) and not (cur.get("alt") and (senza_minuti(cur) or mappa_incompleta(cur)))) or not cur.get("alt")): continue   # senza minuti si rilegge: la partita non conta per Hit Rate e profili
+        if cur and cur.get("alt") and (cur.get("rt") or 0) >= (8 if mappa_incompleta(cur) else 4): continue
         todo.append((day, lg, mid, r[5], r[6], r[2], r[3], r[4], sk))
     todo.sort(reverse=True)
     print(len(rows), "finite;", len(todo), "da riempire", flush=True)

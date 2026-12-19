@@ -346,3 +346,7 @@ Per ogni partita FINITA che l'archivio (`partite/<lega>/<stagione>.json.gz`) con
 - La scheda Formazioni della partita e' NATIVA (`native/pages/PartitaLineups.js`), separata dal sito: ogni regola sulle formazioni va applicata in tutti e due (il sito da solo non basta).
 - Partita non iniziata: sotto l'allenatore, prima gli Infortunati e poi la Panchina (`restOf`/`withRest`: resto della rosa, non titolari ne' infortunati, con minuti in stagione), ogni riga con l'affidabilita' che cambia con statistica e linea come per i titolari (anche Falli commessi/subiti).
 - Senza nessuna formazione: scelta statistica/linea, "Formazioni non ancora disponibili" e la sezione "Giocatori" con tutta la rosa e le affidabilita'.
+
+## Mappa tiri e statistiche coincidono (regola fissa, 19/12/2026)
+- "Tiri totali" e "Tiri in porta" delle statistiche e i punti della mappa tiri devono essere gli stessi numeri. Se la mappa ha MENO tiri delle statistiche (ESPN omette tiri senza coordinate) il worker prova 365Scores/LiveScore e tiene la mappa piu' completa (`shNeed`).
+- Le partite d'archivio con mappa incompleta (`mappa_incompleta` in `partite_alt.py`) si rileggono (fino a 8 volte) finche' la mappa non e' completa; mai tiri inventati.
