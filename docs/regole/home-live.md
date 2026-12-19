@@ -150,3 +150,8 @@ Man United-Coventry (previsto 16:00, inizio 17:35; "Manchester Utd" e "Man Unite
 - I file dei giorni si salvano sul telefono (`sl-d-<data>`): all'apertura la Home si disegna SUBITO da quella copia con l'ultimo risultato live ricordato (`LIVE_MEM`) e il minuto fatto avanzare col tempo passato (`memLt`); appena arriva `/f` (di solito < 1 s) si ridisegna con i valori veri, poi i file di rete.
 - Subito dopo il primo disegno parte il giro completo (`__homeLiveNow`, con i `/fx`); se la vista non e' ancora pronta il giro si riprova dopo 400 ms (prima 60 s).
 - Il primo disegno aspetta `/f` al massimo 3 s e usa solo la lista (`liveUpdates(..., fast)`), mai i `/fx` uno a uno.
+
+## Partite mai sparite dalla Home (regola fissa, 19/12/2026)
+- Causa dell'errore Celta Vigo-Atletico Madrid: il ripiego diretta.it abbinava le righe del calendario per somiglianza dei nomi e la partita finiva su "Celtiga-Atletico Arteixo" (Tercera RFEF): data 19/12 e "finita 0-0", quindi spariva dal 20/12. "Atl. Madrid" non era riconosciuto come Atletico.
+- Regole: una lega senior (`FM_TOP` in `risultati.py`, `FB_SENIOR` nel worker) non si abbina mai a serie minori, femminili, giovanili o a un'altra lega (`lg_ok` / `fbLgOk`); "Atl." = Atletico.
+- Controllo a ogni giro (`controllo_completezza()` in `risultati.py` -> `controllo_completezza.json`): ogni partita dei top campionati e delle coppe europee elencata da diretta.it per i prossimi 14 giorni deve stare nel giorno giusto di `giorni/`; se e' nel giorno/ora sbagliati la corregge (anche in `arch/`), se manca il passaggio "Controllo partite mancanti" del workflow `risultati.yml` fallisce (giro rosso).
