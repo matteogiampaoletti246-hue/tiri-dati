@@ -20,7 +20,7 @@
   ]
  ],
  "doppi_uniti": 2,
- "giocatori_con_partite_aggiunte": 151,
+ "giocatori_con_partite_aggiunte": 63,
  "competizioni_partite_aggiunte": [
   [
    "EFL Cup",
@@ -295,8 +295,12 @@
    278
   ],
   [
-   "Ligat ha'Al",
-   274
+   "Bundesliga",
+   262
+  ],
+  [
+   "Swiss Cup",
+   261
   ],
   [
    "Swiss Cup",
@@ -427,9 +431,9 @@
    2
   ]
  ],
- "hit_rate_con_stagione_passata": 7109,
- "hit_rate_sotto_5": 8967,
- "hit_rate_0_partite": 3517,
+ "hit_rate_con_stagione_passata": 7113,
+ "hit_rate_sotto_5": 8987,
+ "hit_rate_0_partite": 3522,
  "stagione_passata_non_scaricata": [],
  "kv_terze_parti": true,
  "trasferiti": 71,
