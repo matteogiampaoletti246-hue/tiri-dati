@@ -32,6 +32,13 @@ export function findInMatch(match, name, fmId) {
     const hit = all.find((p) => (fmId && String(p.fmId) === String(fmId)) || norm(p.name) === n || (p.rawName && norm(p.rawName) === n)) || all.find((p) => n && norm(p.name).split(' ').slice(-1)[0] === n.split(' ').slice(-1)[0] && norm(p.name)[0] === n[0]);
     if (hit) return { side, entry: hit, team: teamById(side === 'home' ? match.homeId : match.awayId), fmId: hit.fmId || fmId || null };
   }
+  // nome diverso ("Tasos" / "Anastasios" Douvikas): stesso cognome, unico tra i giocatori della partita
+  const sn = n.split(' ').slice(-1)[0];
+  if (sn && sn.length > 2) {
+    const c = [];
+    ['home', 'away'].forEach((side) => { const lu = match.lineup && match.lineup[side]; if (lu) [...(lu.xi || []), ...(lu.bench || [])].forEach((p) => { if (norm(p.name).split(' ').slice(-1)[0] === sn) c.push({ side, p }); }); });
+    if (c.length === 1) return { side: c[0].side, entry: c[0].p, team: teamById(c[0].side === 'home' ? match.homeId : match.awayId), fmId: c[0].p.fmId || fmId || null };
+  }
   return null;
 }
 

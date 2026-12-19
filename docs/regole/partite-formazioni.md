@@ -337,3 +337,7 @@ Per ogni partita FINITA che l'archivio (`partite/<lega>/<stagione>.json.gz`) con
 - Se la fonte non da' una panchina, questa e' il resto della rosa (non titolari, non infortunati/squalificati, con minuti in stagione), ordinata per minuti (`restOf` in `MatchLineupsPanel.jsx`). Se la fonte ha la panchina vera, resta quella.
 - Voti di affidabilita' con `valOf` (stesso di titolari): cambiano con la tendina statistica e la linea; anche il caricamento dei falli include la panchina. Prova: `formazioni: panchina dopo gli infortunati` in `preview.mjs`.
 - **Senza formazione (18/12/2026)**: nelle partite non iniziate dove nessuna fonte ha ancora la formazione, sotto "Formazioni non ancora disponibili" ci sono le tendine statistica/linea, la scelta squadra, gli Infortunati e il riquadro **Giocatori** (rosa con minuti in stagione, con voto di affidabilita'). Appena arriva la formazione la scheda torna quella normale con Panchina.
+
+## Mappa tiri: completa come le statistiche, foto sempre (19/12/2026, regola fissa)
+- Se la mappa scelta (ESPN, 365Scores, LiveScore) ha meno tiri della riga "Tiri totali" delle statistiche, il worker prova le altre fonti e tiene la mappa piu' completa (`shNeed`/`shTake` in `worker/index.js`); mai mappe mescolate, mai tiri inventati (Milan-Como: 1 tiro in mappa, 3 nelle statistiche).
+- Nome del tiratore diverso tra fonti ("Tasos"/"Anastasios" Douvikas): stesso cognome unico nella squadra = stesso giocatore, nel worker (`espnShots`) e nel client (`findInMatch`), cosi' la foto c'e' sempre.
