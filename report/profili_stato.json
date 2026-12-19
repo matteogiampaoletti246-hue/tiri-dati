@@ -1,7 +1,7 @@
 {
  "giocatori": 6672,
- "con_id_fotmob": 6526,
- "senza_id_fotmob": 146,
+ "con_id_fotmob": 6512,
+ "senza_id_fotmob": 160,
  "squadre_pitchapi": 300,
  "squadre_abbinate": 298,
  "squadre_non_abbinate": [
@@ -20,7 +20,7 @@
   ]
  ],
  "doppi_uniti": 2,
- "giocatori_con_partite_aggiunte": 31,
+ "giocatori_con_partite_aggiunte": 0,
  "competizioni_partite_aggiunte": [
   [
    "EFL Cup",
@@ -291,12 +291,12 @@
    278
   ],
   [
-   "Ligat ha'Al",
-   274
-  ],
-  [
    "Swiss Cup",
    261
+  ],
+  [
+   "Ligat ha'Al",
+   260
   ],
   [
    "HNL",
@@ -1142,12 +1142,20 @@
    "Kalamata"
   ],
   [
+   "Aviv Salem",
+   "Maccabi Petah Tikva"
+  ],
+  [
    "Babatunde Akinsola",
    "Cercle Brugge"
   ],
   [
    "Bartłomiej Smolarczyk",
    "Korona Kielce"
+  ],
+  [
+   "Bashar Abdach",
+   "Maccabi Petah Tikva"
   ],
   [
    "Beau Reus",
@@ -1222,12 +1230,24 @@
    "Santa Clara"
   ],
   [
+   "Dor Hevron",
+   "Maccabi Petah Tikva"
+  ],
+  [
    "Dor Hugi",
    "Maccabi Netanya"
   ],
   [
    "Dušan Vuković",
    "Lokomotiva Zagreb"
+  ],
+  [
+   "Eitan Tibi",
+   "Maccabi Petah Tikva"
+  ],
+  [
+   "Eloge Koffi Yao Guy",
+   "Maccabi Petah Tikva"
   ],
   [
    "Erbol Atabaev",
@@ -1250,6 +1270,14 @@
    "Beitar Jerusalem"
   ],
   [
+   "Guy Amos Deznet",
+   "Maccabi Petah Tikva"
+  ],
+  [
+   "Guy Hadida",
+   "Maccabi Petah Tikva"
+  ],
+  [
    "Hamza Mohammed",
    "Hapoel Jerusalem"
   ],
@@ -1264,6 +1292,10 @@
   [
    "Idan Barnes",
    "Hapoel Ramat Gan"
+  ],
+  [
+   "Ido Cohen",
+   "Maccabi Petah Tikva"
   ],
   [
    "Idris Hopi",
@@ -1346,6 +1378,10 @@
    "Zemplín Michalovce"
   ],
   [
+   "José Ricardo Cortés",
+   "Maccabi Petah Tikva"
+  ],
+  [
    "Juan Miguel Carrión Gallardo",
    "Spartak Trnava"
   ],
@@ -1362,6 +1398,10 @@
    "Motor Lublin"
   ],
   [
+   "Kyle Cameron Walter Spence",
+   "Maccabi Petah Tikva"
+  ],
+  [
    "Laurent Mendy",
    "Heart of Midlothian"
   ],
@@ -1372,46 +1412,6 @@
   [
    "Leart Kabashi",
    "Heart of Midlothian"
-  ],
-  [
-   "Leeroy Owusu",
-   "Bnei Sakhnin"
-  ],
-  [
-   "Liel Deri",
-   "Beitar Jerusalem"
-  ],
-  [
-   "Lion Shimon Mizrachi",
-   "Hapoel Jerusalem"
-  ],
-  [
-   "Loei Helf",
-   "Bnei Sakhnin"
-  ],
-  [
-   "Lovre Kulušić",
-   "Lokomotiva Zagreb"
-  ],
-  [
-   "Luca Høyland",
-   "Sarpsborg 08"
-  ],
-  [
-   "Lukas Willen",
-   "Pogoń Szczecin"
-  ],
-  [
-   "Maksym Khiminets",
-   "Podbrezová"
-  ],
-  [
-   "Malachi Fagan-Walcott",
-   "Heart of Midlothian"
-  ],
-  [
-   "Mamoudou Cissokho",
-   "Auxerre"
   ]
  ],
  "partite_hit_rate": {
@@ -15720,24 +15720,8 @@
   ],
   "p_18P3Vn": [
    [
-    "2026-12-12",
-    127
-   ],
-   [
-    "2026-12-01",
-    127
-   ],
-   [
     "2026-11-01",
-    127
-   ],
-   [
-    "2026-10-24",
-    127
-   ],
-   [
-    "2026-10-17",
-    127
+    null
    ]
   ],
   "p_0XjJRb": [
@@ -17080,24 +17064,8 @@
   ],
   "p_04nefW": [
    [
-    "2026-12-12",
-    127
-   ],
-   [
-    "2026-12-07",
-    127
-   ],
-   [
-    "2026-12-01",
-    127
-   ],
-   [
-    "2026-11-27",
-    127
-   ],
-   [
-    "2026-11-06",
-    127
+    "2026-11-01",
+    null
    ]
   ],
   "p_3XKHvo": [
@@ -33542,24 +33510,8 @@
   ],
   "p_1UrRYR": [
    [
-    "2026-12-12",
-    127
-   ],
-   [
-    "2026-12-07",
-    127
-   ],
-   [
-    "2026-12-01",
-    127
-   ],
-   [
-    "2026-11-27",
-    127
-   ],
-   [
-    "2026-11-06",
-    127
+    "2026-11-01",
+    null
    ]
   ],
   "p_0BnNb6": [],
@@ -35424,24 +35376,8 @@
   ],
   "p_1EwCxn": [
    [
-    "2026-12-12",
-    127
-   ],
-   [
-    "2026-12-07",
-    127
-   ],
-   [
-    "2026-12-01",
-    127
-   ],
-   [
-    "2026-11-27",
-    127
-   ],
-   [
-    "2026-11-06",
-    127
+    "2026-11-01",
+    null
    ]
   ],
   "p_3RFqWM": [
@@ -36202,24 +36138,8 @@
   ],
   "p_0sFgiJ": [
    [
-    "2026-12-07",
-    127
-   ],
-   [
-    "2026-12-01",
-    127
-   ],
-   [
-    "2026-11-27",
-    127
-   ],
-   [
-    "2026-11-06",
-    127
-   ],
-   [
     "2026-11-01",
-    127
+    null
    ]
   ],
   "p_0YAYLi": [
@@ -49292,48 +49212,11 @@
   ],
   "p_4ExXDt": [
    [
-    "2026-12-12",
-    127
-   ],
-   [
-    "2026-12-07",
-    127
-   ],
-   [
-    "2026-12-01",
-    127
-   ],
-   [
-    "2026-11-27",
-    127
-   ],
-   [
-    "2026-11-06",
-    127
+    "2026-11-01",
+    null
    ]
   ],
-  "p_2TsPf9": [
-   [
-    "2026-12-12",
-    127
-   ],
-   [
-    "2026-12-07",
-    127
-   ],
-   [
-    "2026-12-01",
-    127
-   ],
-   [
-    "2026-11-27",
-    127
-   ],
-   [
-    "2026-05-13",
-    127
-   ]
-  ],
+  "p_2TsPf9": [],
   "p_4A8eW6": [
    [
     "2026-12-14",
@@ -52884,24 +52767,8 @@
   ],
   "p_0xGHwg": [
    [
-    "2026-12-12",
-    127
-   ],
-   [
-    "2026-12-07",
-    127
-   ],
-   [
-    "2026-12-01",
-    127
-   ],
-   [
-    "2026-11-27",
-    127
-   ],
-   [
-    "2026-11-06",
-    127
+    "2026-11-01",
+    null
    ]
   ],
   "p_0b1vhI": [
@@ -65986,24 +65853,8 @@
   ],
   "p_4PTcxH": [
    [
-    "2026-12-07",
-    127
-   ],
-   [
-    "2026-12-01",
-    127
-   ],
-   [
-    "2026-11-27",
-    127
-   ],
-   [
-    "2026-11-06",
-    127
-   ],
-   [
     "2026-11-01",
-    127
+    null
    ]
   ],
   "p_2AFg7W": [
@@ -74019,16 +73870,7 @@
     40
    ]
   ],
-  "p_05ZTqC": [
-   [
-    "2026-08-29",
-    127
-   ],
-   [
-    "2026-08-22",
-    127
-   ]
-  ],
+  "p_05ZTqC": [],
   "p_3txi3z": [
    [
     "2026-09-12",
@@ -77152,24 +76994,8 @@
   "p_2UqvfU": [],
   "p_4Ugowy": [
    [
-    "2026-12-12",
-    127
-   ],
-   [
-    "2026-12-01",
-    127
-   ],
-   [
-    "2026-11-27",
-    127
-   ],
-   [
-    "2026-11-06",
-    127
-   ],
-   [
     "2026-11-01",
-    127
+    null
    ]
   ],
   "p_2ABs6i": [
@@ -120261,23 +120087,7 @@
   "p_0vtiKa": [
    [
     "2026-11-01",
-    127
-   ],
-   [
-    "2026-10-24",
-    127
-   ],
-   [
-    "2026-10-17",
-    127
-   ],
-   [
-    "2026-10-10",
-    127
-   ],
-   [
-    "2026-09-19",
-    127
+    null
    ]
   ],
   "p_2F3vx2": [
@@ -140054,16 +139864,7 @@
     127
    ]
   ],
-  "p_3m4HCQ": [
-   [
-    "2026-09-19",
-    127
-   ],
-   [
-    "2026-09-05",
-    127
-   ]
-  ],
+  "p_3m4HCQ": [],
   "p_1o8OET": [
    [
     "2026-11-02",
