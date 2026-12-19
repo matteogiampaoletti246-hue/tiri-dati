@@ -311,11 +311,11 @@
    257
   ],
   [
-   "Challenge League",
+   "A-League",
    242
   ],
   [
-   "A-League",
+   "Challenge League",
    242
   ],
   [
@@ -427,9 +427,9 @@
    2
   ]
  ],
- "hit_rate_con_stagione_passata": 7128,
- "hit_rate_sotto_5": 8985,
- "hit_rate_0_partite": 3522,
+ "hit_rate_con_stagione_passata": 7129,
+ "hit_rate_sotto_5": 8986,
+ "hit_rate_0_partite": 3525,
  "stagione_passata_non_scaricata": [],
  "kv_terze_parti": true,
  "trasferiti": 71,
@@ -319821,6 +319821,10 @@
   ],
   "fm~113~2026-2027~1013276": [
    [
+    "2026-12-19",
+    113
+   ],
+   [
     "2026-11-07",
     113
    ],
@@ -322341,6 +322345,10 @@
    ]
   ],
   "fm~113~2026-2027~1580225": [
+   [
+    "2026-12-19",
+    113
+   ],
    [
     "2026-10-30",
     113
@@ -448416,12 +448424,6 @@
    ],
    [
     "2026-11-08",
-    223
-   ]
-  ],
-  "fm~223~2026-2027~1611329": [
-   [
-    "2026-12-19",
     223
    ]
   ],
