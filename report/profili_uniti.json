@@ -1,38 +1,8 @@
 {
 "nota": "unioni di profili doppi (stesso giocatore con piu' id) e collegamenti PitchAPI -> FotMob",
-"doppi_uniti": 5,
+"doppi_uniti": 2,
 "collegati": 6513,
 "unioni": [
-{
-"nome": "Argyris Argyriou",
-"squadra": "AEK Athens",
-"id_uniti": [
-"p_0iXdKj",
-"fm~135~2026-2027~2183546"
-],
-"tenuto": "p_0iXdKj",
-"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
-},
-{
-"nome": "Petros Tsagdis",
-"squadra": "Atromitos",
-"id_uniti": [
-"p_11wbC6",
-"fm~135~2026-2027~2209586"
-],
-"tenuto": "p_11wbC6",
-"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
-},
-{
-"nome": "Ömer Bayram",
-"squadra": "Kasımpaşa",
-"id_uniti": [
-"p_4OAXrQ",
-"fm~71~2026-2027~178749"
-],
-"tenuto": "p_4OAXrQ",
-"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
-},
 {
 "nome": "Leonardo Bovio",
 "squadra": "Inter U23",
