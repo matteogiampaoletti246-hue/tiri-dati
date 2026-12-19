@@ -224,11 +224,11 @@ function CoachPill({ C, lineup, team }) {
   );
 }
 
-function Bench({ C, lineup, team, valOf, match, pre, openRoute }) {
+function Bench({ C, lineup, team, valOf, match, pre, openRoute, title = 'Panchina' }) {
   if (!lineup || !lineup.bench || !lineup.bench.length) return null;
   return (
     <Panel C={C} style={{ paddingHorizontal: 16, paddingVertical: 12 }}>
-      <Text style={{ color: C.ink, fontSize: 12.5, fontWeight: '800', letterSpacing: 1, textTransform: 'uppercase', marginBottom: 4 }}>Panchina</Text>
+      <Text style={{ color: C.ink, fontSize: 12.5, fontWeight: '800', letterSpacing: 1, textTransform: 'uppercase', marginBottom: 4 }}>{title}</Text>
       {lineup.bench.map((p, i) => (
         <PlayerTap key={String(p.playerId) + i} match={match} p={p} openRoute={openRoute} style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 8, borderTopWidth: i ? 1 : 0, borderTopColor: C.hair }}>
           <Face C={C} p={p} team={team} size={36} />
@@ -269,6 +269,19 @@ function injuredOf(team, lineup, match) {
   return out.sort((a, b) => (a.ext ? 1 : 0) - (b.ext ? 1 : 0) || (b.pl.minutes || 0) - (a.pl.minutes || 0));
 }
 
+// Panchina delle formazioni probabili (19/12/2026, come il sito): tutti gli altri giocatori della rosa (non titolari, non infortunati/squalificati) con minuti in stagione,
+// stessa riga della panchina vera e voto di affidabilita' che cambia con statistica e linea come per i titolari.
+function restOf(team, lineup, match) {
+  if (!team) return [];
+  const xi = new Set(((lineup && lineup.xi) || []).map((p) => { const pl = plOf(p, match); return pl ? pl.id : p.playerId; }));
+  const out = new Set(injuredOf(team, lineup, match).map((o) => o.pl.id));
+  return playersByTeam(team.id)
+    .filter((pl) => !xi.has(pl.id) && !out.has(pl.id) && (pl.minutes || 0) > 0)
+    .sort((a, b) => (b.minutes || 0) - (a.minutes || 0))
+    .map((pl) => ({ playerId: pl.id, name: pl.name, fmId: pl.fmId || pl.fm, photo: pl.photo, number: pl.number || '' }));
+}
+const withRest = (lineup, team, match, pre) => (pre && lineup && !(lineup.bench && lineup.bench.length) ? { ...lineup, bench: restOf(team, lineup, match) } : lineup);
+
 function Injured({ C, list, team }) {
   if (!list.length) return null;
   return (
@@ -291,7 +304,7 @@ function Injured({ C, list, team }) {
 }
 
 const hasSide = (l) => !!(l && (l.coach || (l.bench && l.bench.length)));
-function SidePicker({ C, lh, la, home, away, valOf, match, pre, openRoute }) {
+function SidePicker({ C, lh, la, home, away, valOf, match, pre, openRoute, benchTitle }) {
   const sides = [[lh, home], [la, away]].map(([l, t], i) => ({ l, t, i, inj: pre ? injuredOf(t, l, match) : [] })).filter((x) => hasSide(x.l) || x.inj.length);
   const [sel, setSel] = useState(0);
   const cur = sides.length > 1 ? Math.min(sel, sides.length - 1) : 0;
@@ -311,8 +324,9 @@ function SidePicker({ C, lh, la, home, away, valOf, match, pre, openRoute }) {
       ) : null}
       <View style={{ gap: 12 }}>
         <CoachPill C={C} lineup={x.l} team={x.t} />
-        <Bench C={C} lineup={x.l} team={x.t} valOf={valOf} match={match} pre={pre} openRoute={openRoute} />
-        <Injured C={C} list={x.inj} team={x.t} />
+        {pre ? <Injured C={C} list={x.inj} team={x.t} /> : null}
+        <Bench C={C} lineup={x.l} team={x.t} valOf={valOf} match={match} pre={pre} openRoute={openRoute} title={benchTitle} />
+        {pre ? null : <Injured C={C} list={x.inj} team={x.t} />}
       </View>
     </View>
   );
@@ -379,7 +393,10 @@ export default function Formazioni({ C, match, view, home, away, pre, openRoute 
   const isF = stat === 'fc' || stat === 'fs';
   const lastV = useRef({});
   const foulsDone = useRef({}); // statistiche dei falli gia' calcolate per tutti i giocatori (non si rifanno cambiando statistica e tornando)
-  const players = [lh, la].flatMap((l) => (l ? [...(l.xi || []), ...(l.bench || [])] : []));
+  const noLine = pre && !hasLineups(view);
+  const lhB = withRest(lh || (noLine ? {} : null), home, match, pre);
+  const laB = withRest(la || (noLine ? {} : null), away, match, pre);
+  const players = [lhB, laB].flatMap((l) => (l ? [...(l.xi || []), ...(l.bench || [])] : []));
   const pk = players.map((p) => p.playerId).join(',');
   // file dei falli e dei ruoli caricati in anticipo (a pagina ferma, senza calcolare nulla) appena si apre una partita non iniziata: scegliendo Falli commessi/subiti
   // restano solo i calcoli e i voti compaiono in 1-2 s tutti insieme
@@ -391,8 +408,8 @@ export default function Formazioni({ C, match, view, home, away, pre, openRoute 
       tm = setTimeout(() => {
         if (!on) return;
         const all = players.map((p) => plOf(p, match)).filter((x) => x);
-        [lh, la].forEach((l, i) => {
-          const first = l ? (l.xi || []).map((p) => plOf(p, match)).find((x) => x) : null;
+        [lhB, laB].forEach((l, i) => {
+          const first = l ? [...(l.xi || []), ...(l.bench || [])].map((p) => plOf(p, match)).find((x) => x) : null;
           if (first) warmFouls(first, match.date, i === 0 ? all : []);
         });
       }, 350);
@@ -485,6 +502,24 @@ export default function Formazioni({ C, match, view, home, away, pre, openRoute 
       </View>
     );
   }
+  if (noLine && ((lhB && lhB.bench && lhB.bench.length) || (laB && laB.bench && laB.bench.length))) {
+    return (
+      <View style={{ gap: 20, paddingTop: 12, paddingBottom: 24 }}>
+        <View style={{ paddingHorizontal: 16 }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+            <View style={{ flex: 1, minWidth: 0, alignItems: 'flex-start' }}>
+              <Dropdown C={C} options={TOP_STATS} value={stat} onChange={onStat} side="left" width={222} compact pillKey="short" style={{ maxWidth: '100%' }} icon={(o, col) => <StatIconN k={o.icon} size={16} color={col} />} />
+            </View>
+            <View style={{ flex: 1, minWidth: 0, alignItems: 'flex-end' }}>
+              <Dropdown C={C} options={LINES[stat].map((l) => ({ value: l, label: `Over ${String(l).replace('.', ',')}`, short: String(l).replace('.', ',') }))} value={line} onChange={setLine} side="right" width={140} compact pillKey="short" style={{ maxWidth: '100%' }} />
+            </View>
+          </View>
+          <Text style={{ color: C.ink3, fontSize: 14, fontWeight: '700', textAlign: 'center', marginTop: 12 }}>Formazioni non ancora disponibili</Text>
+        </View>
+        <SidePicker C={C} lh={lhB} la={laB} home={home} away={away} valOf={valOf} match={match} pre={pre} openRoute={openRoute} benchTitle="Giocatori" />
+      </View>
+    );
+  }
   if (!hasLineups(view)) return <View style={{ paddingVertical: 56, paddingHorizontal: 24, alignItems: 'center' }}><Text style={{ color: C.ink3, fontSize: 15, fontWeight: '700', textAlign: 'center' }}>Formazioni non ancora disponibili</Text></View>;
   return (
     <View style={{ gap: 20, paddingTop: 12, paddingBottom: 24 }}>
@@ -521,7 +556,7 @@ export default function Formazioni({ C, match, view, home, away, pre, openRoute 
           </Panel>
         </View>
       ) : null}
-      <SidePicker C={C} lh={lh} la={la} home={home} away={away} valOf={valOf} match={official ? { ...match, officialXI: true } : match} pre={pre} openRoute={openRoute} />
+      <SidePicker C={C} lh={lhB} la={laB} home={home} away={away} valOf={valOf} match={official ? { ...match, officialXI: true } : match} pre={pre} openRoute={openRoute} />
     </View>
   );
 }

@@ -341,3 +341,8 @@ Per ogni partita FINITA che l'archivio (`partite/<lega>/<stagione>.json.gz`) con
 ## Mappa tiri: completa come le statistiche, foto sempre (19/12/2026, regola fissa)
 - Se la mappa scelta (ESPN, 365Scores, LiveScore) ha meno tiri della riga "Tiri totali" delle statistiche, il worker prova le altre fonti e tiene la mappa piu' completa (`shNeed`/`shTake` in `worker/index.js`); mai mappe mescolate, mai tiri inventati (Milan-Como: 1 tiro in mappa, 3 nelle statistiche).
 - Nome del tiratore diverso tra fonti ("Tasos"/"Anastasios" Douvikas): stesso cognome unico nella squadra = stesso giocatore, nel worker (`espnShots`) e nel client (`findInMatch`), cosi' la foto c'e' sempre.
+
+## Panchina nelle formazioni probabili: anche nell'app nativa (19/12/2026, regola fissa)
+- La scheda Formazioni della partita e' NATIVA (`native/pages/PartitaLineups.js`), separata dal sito: ogni regola sulle formazioni va applicata in tutti e due (il sito da solo non basta).
+- Partita non iniziata: sotto l'allenatore, prima gli Infortunati e poi la Panchina (`restOf`/`withRest`: resto della rosa, non titolari ne' infortunati, con minuti in stagione), ogni riga con l'affidabilita' che cambia con statistica e linea come per i titolari (anche Falli commessi/subiti).
+- Senza nessuna formazione: scelta statistica/linea, "Formazioni non ancora disponibili" e la sezione "Giocatori" con tutta la rosa e le affidabilita'.
