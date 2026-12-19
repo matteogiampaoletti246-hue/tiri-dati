@@ -1262,16 +1262,19 @@ async function fxAlt(id, q, env) {
   // Mappa tiri (19/12/2026, regola fissa): ESPN, 365Scores e LiveScore danno ognuna una mappa; se la scelta ha MENO tiri della riga "Tiri totali" delle statistiche
   // (Milan-Como: 1 tiro in mappa, 3 nelle statistiche) si prova anche con le altre fonti e si tiene la mappa piu' completa. Mai mappe mescolate, mai tiri inventati.
   const shWant = (() => { let w = 0; try { ((out.stats && out.stats.All) || []).some((g) => (g[2] || []).some((r) => { if (r[0] === "total_shots") { w = (Number(r[2]) || 0) + (Number(r[3]) || 0); return true; } return false; })); } catch (e) { w = 0; } return w; })();
+  const upg = (out.sh || []).length === 0 ? false : true; // mappa gia' presente ma incompleta: tentativo economico (solo LiveScore, al massimo uno ogni 2 minuti per partita: 1102 = limite CPU del worker)
+  const upKey = "shup" + String(out.hi) + "-" + String(out.ai);
+  const upOk = () => { const n = Date.now(); const t = (globalThis.__shUp = globalThis.__shUp || new Map()); if (t.size > 200) t.clear(); if (t.has(upKey) && n - t.get(upKey) < 120000) return false; t.set(upKey, n); return true; };
   const shNeed = () => (out.st || out.fin) && (!(out.sh || []).length || (["espn", "365scores", "livescore"].includes(out.shSrc) && (out.sh || []).length < shWant));
   const shTake = (sh, src) => { if (sh && sh.length && sh.length > (out.sh || []).length) { out.sh = sh; out.shSrc = src; } };
   try { if (shNeed() && !(out.sh || []).length) { const sm = await getSm(); const sh = sm ? espnShots(sm, out) : null; shTake(sh, "espn"); } } catch (e) { /* mappa tiri facoltativa */ }
-  try { if (shNeed()) { const sh = await s365Shots(out, iso, hn, an);
+  try { if (shNeed() && !upg) { const sh = await s365Shots(out, iso, hn, an);
     if (sh) {
       // tiri che 365Scores non ha (LiveScore li ha): si aggiungono, mai doppioni (stessa squadra e stesso punto)
       try { const ls = await lsShots(out, iso, getSm, hn, an); (ls || []).forEach((r) => { if (!sh.some((q) => q[2] === r[2] && Math.abs(q[4] - r[4]) <= 0.4 && Math.abs(q[5] - r[5]) <= 0.4)) sh.push(r); }); } catch (e) { /* LiveScore facoltativo */ }
       shTake(sh, "365scores");
     } } } catch (e) { out.shDbg = "365E " + String(e && e.message || e).slice(0, 80); /* mappa tiri 365Scores facoltativa */ }
-  try { if (shNeed()) { const sh = await lsShots(out, iso, getSm, hn, an); if (sh) shTake(sh, "livescore"); else if (!out.shDbg) out.shDbg = "ls0"; } } catch (e) { out.shDbg = "lsE " + String(e && e.message || e).slice(0, 80); /* mappa tiri LiveScore facoltativa */ }
+  try { if (shNeed() && (!upg || upOk())) { const sh = await lsShots(out, iso, getSm, hn, an); if (sh) shTake(sh, "livescore"); else if (!out.shDbg) out.shDbg = "ls0"; } } catch (e) { out.shDbg = "lsE " + String(e && e.message || e).slice(0, 80); /* mappa tiri LiveScore facoltativa */ }
   { const rr = [0, 0]; (out.ev || []).forEach((e) => { if (e.ty === "Card" && (e.cd === "Red" || e.cd === "YellowRed")) rr[e.h ? 0 : 1] += 1; }); if (rr[0] || rr[1]) out.rc = rr; }
   if (out.st && !out.fin) {
     const dk = await dlClock(g2, stt).catch(() => null);
