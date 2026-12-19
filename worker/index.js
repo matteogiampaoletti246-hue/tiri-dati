@@ -750,10 +750,13 @@ const fbLeague = (lg) => {
 // "finita 0-0" nel giorno sbagliato. Regola fissa: una partita di una lega senior non si abbina MAI a una di serie minore, femminile o giovanile, ne' a un'altra lega.
 const FB_LOWER = /tercera|federaci|segunda rfef|femmin|youth|giovanil|primavera|riserve|reserves|\bu ?\d{2}\b|amateur|regionalliga|lega pro|serie d\b/i;
 const FB_SENIOR = new Set([...Object.values(FM_LG), 140, 86, 48, 108, 109, 61, 57, 38, 40, 135, 63, 64, 65]);
-const fbLgOk = (lgn, fm) => {
-  const l = fbLeague(lgn);
-  if (l && fm && Number(l) !== Number(fm)) return false;
-  if (FB_SENIOR.has(Number(fm)) && FB_LOWER.test(String(lgn || ""))) return false;
+// Il controllo costa poco solo se la lega del feed si ricava UNA volta per partita (xl, xlow) e dentro i cicli resta un confronto di numeri:
+// 19/12/2026 calcolarla per ogni coppia (partite x righe) ha dato errore 1102 (limite di calcolo) su tutto /fx.
+const fbLgInfo = (lgn) => ({ xl: Number(fbLeague(lgn)) || 0, xlow: FB_LOWER.test(String(lgn || "")) });
+const fbLgOk = (info, fm) => {
+  fm = Number(fm);
+  if (info.xl && fm && info.xl !== fm) return false;
+  if (info.xlow && FB_SENIOR.has(fm)) return false;
   return true;
 };
 async function fbDayList(dt) {
@@ -767,11 +770,12 @@ async function fbDayList(dt) {
   const pick = new Map();
   L.forEach((x, i) => {
     let g = null, bs = 0;
+    const li = fbLgInfo(x.lg);
     G.forEach((r) => {
       if (used.has(r[0])) return;
       const t1 = Date.parse(r[2]);
       if (!Number.isFinite(t1) || Math.abs(t1 - x.ts * 1000) > 14400000) return; // fino a 4 ore: partite iniziate in ritardo (Man United-Coventry 05/12/2026: 95 minuti) si abbinano alla loro riga, non a un'altra partita allo stesso minuto
-      if (!fbLgOk(x.lg, r[1])) return;
+      if (!fbLgOk(li, r[1])) return;
       const a = dlSim(x.h, r[5]), b = dlSim(x.a, r[6]);
       if (a >= 0.6 && b >= 0.6 && a + b > bs) { bs = a + b; g = r; }
     });
@@ -779,7 +783,8 @@ async function fbDayList(dt) {
   });
   L.forEach((x, i) => {
     if (pick.has(i)) return;
-    const c = G.filter((r) => !used.has(r[0]) && fbLgOk(x.lg, r[1]) && Math.abs(Date.parse(r[2]) - x.ts * 1000) <= 300000).map((r) => ({ r, a: dlSim(x.h, r[5]), b: dlSim(x.a, r[6]) })).filter((q) => Math.max(q.a, q.b) >= 0.45 && q.a + q.b >= 0.55).sort((p, q) => q.a + q.b - (p.a + p.b));
+    const li = fbLgInfo(x.lg);
+    const c = G.filter((r) => !used.has(r[0]) && Math.abs(Date.parse(r[2]) - x.ts * 1000) <= 300000 && fbLgOk(li, r[1])).map((r) => ({ r, a: dlSim(x.h, r[5]), b: dlSim(x.a, r[6]) })).filter((q) => Math.max(q.a, q.b) >= 0.45 && q.a + q.b >= 0.55).sort((p, q) => q.a + q.b - (p.a + p.b));
     if (c[0] && !(c[1] && c[0].a + c[0].b - (c[1].a + c[1].b) < 0.15)) { used.add(c[0].r[0]); pick.set(i, c[0].r); }
   });
   const rowsL = L.map((x, i) => {
