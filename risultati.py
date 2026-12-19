@@ -75,8 +75,33 @@ def _norm(t):
     return "".join(c for c in t if c.isalnum())
 
 
+FM_TOP = {47, 87, 54, 55, 53, 42, 73, 10216, 140, 86, 48, 108, 109, 61, 57, 38, 40, 135, 63, 64, 65}
+LOWER_RE = None
+
+
+def lg_ok(x, fm):
+    """19/12/2026: Celta Vigo-Atletico Madrid (LaLiga) era stata abbinata a Celtiga-Atletico Arteixo (Tercera RFEF) per somiglianza dei nomi:
+    data sbagliata e 'finita 0-0'. Mai abbinare una lega senior a serie minori/femminili/giovanili ne' a un'altra lega."""
+    import re
+    global LOWER_RE
+    if LOWER_RE is None:
+        LOWER_RE = re.compile(r"tercera|federaci|segunda rfef|femmin|youth|giovanil|primavera|riserve|reserves|\bu ?\d{2}\b|amateur|regionalliga|lega pro|serie d\b", re.I)
+    try:
+        fm = int(fm)
+    except Exception:
+        return True
+    l = x.get("l")
+    if l and fm and int(l) != fm and int(l) in FM_TOP:
+        return False
+    if fm in FM_TOP and LOWER_RE.search(str(x.get("lgn") or "")):
+        return False
+    return True
+
+
 def _sim(a, b):
     import difflib
+    import re
+    a, b = re.sub(r"\batl\b\.?", "atletico", str(a or ""), flags=re.I), re.sub(r"\batl\b\.?", "atletico", str(b or ""), flags=re.I)
     a, b = _norm(a), _norm(b)
     if not a or not b:
         return 0.0
@@ -101,12 +126,12 @@ def fallback_day(d, old):
         t0 = iso_ts(r[2])
         # il worker ha gia' abbinato la partita (stesso id FotMob, anche con nomi italiani di diretta: Stoccarda/VfB Stuttgart)
         for x in fb:
-            if str(x.get("id")) == str(r[0]):
+            if str(x.get("id")) == str(r[0]) and lg_ok(x, r[1]):
                 best = (9.0, x)
                 break
         for x in ([] if best else fb):
             t1 = iso_ts(x.get("t"))
-            if t0 is None or t1 is None or abs(t0 - t1) > 5400:
+            if t0 is None or t1 is None or abs(t0 - t1) > 5400 or not lg_ok(x, r[1]):
                 continue
             a, b = _sim(r[5], x.get("h")), _sim(r[6], x.get("a"))
             if a >= 0.6 and b >= 0.6 and (best is None or a + b > best[0]):
@@ -158,7 +183,7 @@ def fix_times(first=-2, last=10):
             if r[8] in ("n", "f") and t0 is not None:
                 for x in fb:
                     t1 = iso_ts(x["t"])
-                    if t1 is None or abs(t1 - t0) > 40 * 3600:
+                    if t1 is None or abs(t1 - t0) > 40 * 3600 or not lg_ok(x, r[1]):
                         continue
                     a, b = _sim(r[5], x.get("h")), _sim(r[6], x.get("a"))
                     if r[8] == "f" and not x.get("f"):
@@ -410,6 +435,99 @@ def main():
             if f.endswith(".json") and f[:10] < lim:
                 os.remove(os.path.join("giorni", f))
     print("giorni ok", ok, "competizioni", len(seen), "righe corrette", fixed, "file", files, "partite aggiunte al calendario", added, "calendari riscaricati", asked)
+    try:
+        controllo_completezza()
+    except Exception as e:
+        print("controllo_completezza:", e)
+
+
+def controllo_completezza():
+    """19/12/2026, regola fissa: ogni partita dei top campionati e delle coppe europee che diretta.it elenca deve stare in giorni/<data>.json nel giorno giusto.
+    Se manca: prima si cerca la stessa partita nel calendario con data/ora sbagliata (stessa lega, squadre simili) e la si corregge (anche in arch/);
+    cio' che resta mancante finisce in controllo_completezza.json e il giro fallisce (passaggio 'Controllo' del workflow): mai piu' una partita sparita in silenzio."""
+    today = datetime.datetime.now(ROME).date()
+    ds = [d for d in days() if d >= today - datetime.timedelta(days=1)]
+    ds = [d for d in ds if d <= today + datetime.timedelta(days=14)]
+    files = {}
+    for d in ds:
+        p = "giorni/%s.json" % d.isoformat()
+        if os.path.exists(p):
+            try:
+                files[d.isoformat()] = json.load(open(p, encoding="utf-8")).get("m") or []
+            except Exception:
+                files[d.isoformat()] = []
+    missing, fixed, changed = [], [], set()
+    for d in ds:
+        j = get("%s/f?date=%s&all=1" % (WORKER, d.strftime("%Y%m%d")))
+        for x in (j or {}).get("m") or []:
+            fm = x.get("l")
+            if not fm or int(fm) not in FM_TOP or not lg_ok(x, fm) or not x.get("t"):
+                continue
+            t1 = iso_ts(x["t"])
+            if t1 is None:
+                continue
+            day = datetime.datetime.fromtimestamp(t1, ROME).date().isoformat()
+            if day not in files:
+                continue
+            def same(r):
+                return str(r[0]) == str(x.get("id")) or (int(r[1] or 0) == int(fm) and _sim(r[5], x.get("h")) >= 0.6 and _sim(r[6], x.get("a")) >= 0.6)
+            if any(same(r) for r in files[day]):
+                continue
+            # stessa partita con data o ora sbagliata in un altro giorno del calendario
+            cand = None
+            for dd, rows in files.items():
+                for r in rows:
+                    if r[8] == "c" or int(r[1] or 0) != int(fm):
+                        continue
+                    a, b = _sim(r[5], x.get("h")), _sim(r[6], x.get("a"))
+                    if a >= 0.6 and b >= 0.6 and (cand is None or a + b > cand[0]):
+                        cand = (a + b, dd, r)
+            if cand:
+                _, dd, r = cand
+                files[dd].remove(r)
+                r = list(r)
+                r[2] = x["t"]
+                r[8] = "f" if x.get("f") else "l" if x.get("s") else "n"
+                r[7] = x.get("sc") if r[8] == "f" else None
+                files[day].append(r)
+                files[day].sort(key=lambda q: (q[2] or "", q[1], q[0]))
+                changed.update((dd, day))
+                fixed.append([r[0], r[5], r[6], dd, day, x["t"]])
+            else:
+                missing.append({"day": day, "fm": int(fm), "casa": x.get("h"), "ospite": x.get("a"), "t": x["t"], "lega": x.get("lgn")})
+    for day in changed:
+        dump("giorni/%s.json" % day, {"t": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), "m": files[day]})
+    # stesso orario nel calendario archiviato (schede squadra, Partite) e risultato azzerato se la partita non e' finita davvero
+    if fixed:
+        try:
+            idx = json.load(open("arch/index.json", encoding="utf-8"))
+        except Exception:
+            idx = {}
+        for fid, h, a, dd, day, t in fixed:
+            fm = None
+            for r in files[day]:
+                if str(r[0]) == str(fid):
+                    fm = str(r[1]), r[8], r[7]
+            e = idx.get(fm[0]) if fm else None
+            if not isinstance(e, dict) or not e.get("s"):
+                continue
+            p = "arch/%s/%s.json" % (fm[0], sorted(e["s"])[-1])
+            if not os.path.exists(p):
+                continue
+            dat = json.load(open(p, encoding="utf-8"))
+            for row in dat.get("fix") or []:
+                if str(row[0]) == str(fid):
+                    row[4] = t
+                    row[5] = fm[2] if fm[1] == "f" else None
+                    row[6] = int(fm[1] == "f")
+                    row[7] = int(fm[1] in ("f", "l"))
+            with open(p, "w", encoding="utf-8") as f:
+                json.dump(dat, f, ensure_ascii=False, separators=(",", ":"))
+    with open("controllo_completezza.json", "w", encoding="utf-8") as f:
+        json.dump({"t": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), "corrette": fixed, "mancanti": missing}, f, ensure_ascii=False, indent=1)
+    print("completezza: corrette", len(fixed), "mancanti", len(missing))
+    for m in missing:
+        print("MANCA", m)
 
 
 if __name__ == "__main__":

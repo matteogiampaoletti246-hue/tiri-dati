@@ -746,6 +746,16 @@ const fbLeague = (lg) => {
   if (m.length > 1 && /^(italia|inghilterra|spagna|germania|francia)$/i.test(m[0].trim()) && FM_LG[name] && !/champions|europa|conference/.test(name)) return FM_LG[name];
   return 0;
 };
+// 19/12/2026: Celta Vigo-Atletico Madrid (LaLiga) veniva abbinata a "Celtiga-Atletico Arteixo" (Tercera RFEF, 19/12 16:00) per somiglianza dei nomi e finiva
+// "finita 0-0" nel giorno sbagliato. Regola fissa: una partita di una lega senior non si abbina MAI a una di serie minore, femminile o giovanile, ne' a un'altra lega.
+const FB_LOWER = /tercera|federaci|segunda rfef|femmin|youth|giovanil|primavera|riserve|reserves|\bu ?\d{2}\b|amateur|regionalliga|lega pro|serie d\b/i;
+const FB_SENIOR = new Set([...Object.values(FM_LG), 140, 86, 48, 108, 109, 61, 57, 38, 40, 135, 63, 64, 65]);
+const fbLgOk = (lgn, fm) => {
+  const l = fbLeague(lgn);
+  if (l && fm && Number(l) !== Number(fm)) return false;
+  if (FB_SENIOR.has(Number(fm)) && FB_LOWER.test(String(lgn || ""))) return false;
+  return true;
+};
 async function fbDayList(dt) {
   const L = await dlDay(dt);
   const day = dt.slice(0, 4) + "-" + dt.slice(4, 6) + "-" + dt.slice(6, 8);
@@ -761,6 +771,7 @@ async function fbDayList(dt) {
       if (used.has(r[0])) return;
       const t1 = Date.parse(r[2]);
       if (!Number.isFinite(t1) || Math.abs(t1 - x.ts * 1000) > 14400000) return; // fino a 4 ore: partite iniziate in ritardo (Man United-Coventry 05/12/2026: 95 minuti) si abbinano alla loro riga, non a un'altra partita allo stesso minuto
+      if (!fbLgOk(x.lg, r[1])) return;
       const a = dlSim(x.h, r[5]), b = dlSim(x.a, r[6]);
       if (a >= 0.6 && b >= 0.6 && a + b > bs) { bs = a + b; g = r; }
     });
@@ -768,7 +779,7 @@ async function fbDayList(dt) {
   });
   L.forEach((x, i) => {
     if (pick.has(i)) return;
-    const c = G.filter((r) => !used.has(r[0]) && Math.abs(Date.parse(r[2]) - x.ts * 1000) <= 300000).map((r) => ({ r, a: dlSim(x.h, r[5]), b: dlSim(x.a, r[6]) })).filter((q) => Math.max(q.a, q.b) >= 0.45 && q.a + q.b >= 0.55).sort((p, q) => q.a + q.b - (p.a + p.b));
+    const c = G.filter((r) => !used.has(r[0]) && fbLgOk(x.lg, r[1]) && Math.abs(Date.parse(r[2]) - x.ts * 1000) <= 300000).map((r) => ({ r, a: dlSim(x.h, r[5]), b: dlSim(x.a, r[6]) })).filter((q) => Math.max(q.a, q.b) >= 0.45 && q.a + q.b >= 0.55).sort((p, q) => q.a + q.b - (p.a + p.b));
     if (c[0] && !(c[1] && c[0].a + c[0].b - (c[1].a + c[1].b) < 0.15)) { used.add(c[0].r[0]); pick.set(i, c[0].r); }
   });
   const rowsL = L.map((x, i) => {
