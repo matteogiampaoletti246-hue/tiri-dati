@@ -353,3 +353,4 @@ Per ogni partita FINITA che l'archivio (`partite/<lega>/<stagione>.json.gz`) con
 
 ## Icone gol, assist e cartellini sui giocatori: abbinamento per nome (19/12/2026, regola fissa)
 - Quando la fonte non da' gli id (diretta/LiveScore), gli eventi hanno il nome corto ("R. Kolo Muani") e la formazione quello intero ("Randal Kolo Muani"): pallone, scarpino e cartellino si abbinano per nome esatto e, se manca, per iniziale + cognome (`evCount` in `data/fotmob.js`, `byName` in `data/matches.js`). Vale per sito e app nativa (stessi file in `data/`).
+- 19/12/2026: `s365Shots` non definiva `gid` e andava sempre in errore (`shDbg "365E gid is not defined"`): corretto, ora 365Scores completa davvero la mappa. Controllo: `/fx?id=<id>` deve avere `shDbg` senza "365E".

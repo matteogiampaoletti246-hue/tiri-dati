@@ -1410,6 +1410,8 @@ async function s365Ratings(out, startIso, hn, an) {
   if (n) out.rSrc = "365scores";
 }
 async function s365Shots(out, startIso, hn, an) {
+  const gid = await s365Game(out, startIso, hn, an);
+  if (!gid) return null;
   const j = await s365Get(S365B + "game/?appTypeId=5&langId=1&timezoneName=Europe/Rome&userCountryId=1&gameId=" + gid + "&topBookmaker=0", 8);
   const gm = j && j.game;
   const evs = gm && gm.chartEvents && gm.chartEvents.events;
