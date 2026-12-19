@@ -526,7 +526,7 @@ export function buildLineup(side, raw, detail, team, playerLookup) {
       position,
       rating: rating === null || rating === undefined ? null : rating,
       captain: false,
-      card: cardOf[p.name] || null,
+      card: cardOf[p.name] || byName(cardOf, p.name) || null,
       goals: goalsOf[p.name] || 0,
       assists: assistsOf[p.name] || 0,
       subOut: byName(subOut, p.name) || null,

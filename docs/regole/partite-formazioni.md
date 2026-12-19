@@ -350,3 +350,6 @@ Per ogni partita FINITA che l'archivio (`partite/<lega>/<stagione>.json.gz`) con
 ## Mappa tiri e statistiche coincidono (regola fissa, 19/12/2026)
 - "Tiri totali" e "Tiri in porta" delle statistiche e i punti della mappa tiri devono essere gli stessi numeri. Se la mappa ha MENO tiri delle statistiche (ESPN omette tiri senza coordinate) il worker prova 365Scores/LiveScore e tiene la mappa piu' completa (`shNeed`).
 - Le partite d'archivio con mappa incompleta (`mappa_incompleta` in `partite_alt.py`) si rileggono (fino a 8 volte) finche' la mappa non e' completa; mai tiri inventati.
+
+## Icone gol, assist e cartellini sui giocatori: abbinamento per nome (19/12/2026, regola fissa)
+- Quando la fonte non da' gli id (diretta/LiveScore), gli eventi hanno il nome corto ("R. Kolo Muani") e la formazione quello intero ("Randal Kolo Muani"): pallone, scarpino e cartellino si abbinano per nome esatto e, se manca, per iniziale + cognome (`evCount` in `data/fotmob.js`, `byName` in `data/matches.js`). Vale per sito e app nativa (stessi file in `data/`).

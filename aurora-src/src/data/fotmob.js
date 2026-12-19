@@ -370,6 +370,22 @@ export function applyFm(m, d, playerLookup) {
     });
     const goalsBy = {};
     const assistsBy = {};
+    // Nome dell'evento ("R. Kolo Muani", fonti senza id) e nome della formazione ("Randal Kolo Muani") differiscono: abbinamento esatto, poi iniziale + cognome (19/12/2026:
+    // senza questo mancavano pallone, scarpino e cartellino sui giocatori quando la fonte e' diretta/LiveScore invece di FotMob)
+    const nk2 = (x) => String(x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+    const evCount = (map, sd, name) => {
+      const ex = map[`${sd}|${name}`];
+      if (ex != null) return ex;
+      const full = ' ' + nk2(name); const fi = full.trim()[0];
+      let tot = 0;
+      Object.keys(map).forEach((k) => {
+        if (!k.startsWith(sd + '|')) return;
+        const kk = nk2(k.slice(2)); const m = kk.match(/^([a-z])( |$)(.*)$/);
+        const rest = m && kk.length > 1 && /^[a-z] /.test(kk) ? m[3] : kk;
+        if (rest && full.endsWith(' ' + rest) && (rest === kk || kk[0] === fi)) tot += map[k];
+      });
+      return tot;
+    };
     (d.ev || []).forEach((e) => {
       if (e.ty !== 'Goal') return;
       const sd = e.h ? 'h' : 'a';
@@ -380,7 +396,7 @@ export function applyFm(m, d, playerLookup) {
     const make = (side, raw, team) => {
       if (!raw || !raw.s || !raw.s.length) return null;
       const pl = [];
-      [...raw.s, ...(raw.b || [])].forEach((p) => pl.push([p[0], side, p[6] == null ? null : Math.round(p[6] * 10) / 10, null, goalsBy[`${side}|${p[0]}`] || 0, assistsBy[`${side}|${p[0]}`] || 0]));
+      [...raw.s, ...(raw.b || [])].forEach((p) => pl.push([p[0], side, p[6] == null ? null : Math.round(p[6] * 10) / 10, null, evCount(goalsBy, side, p[0]) || 0, evCount(assistsBy, side, p[0]) || 0]));
       const pseudo = { ev: evRows, pl };
       const lu = buildLineup(side, { f: raw.f, s: withRoleXY(raw.s).map((p) => [p[0], p[1], p[2], p[3], p[4], null]), b: (raw.b || []).map((p) => [p[0], p[1], 0, 0, false, null]), co: raw.co && raw.co.n, c: /^(standard|official|confirm)/i.test(String(d.ty || '')) || !!d.started || !!d.fin }, pseudo, team, playerLookup);
       const byName = {};
