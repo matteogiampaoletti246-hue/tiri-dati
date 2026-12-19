@@ -266,20 +266,6 @@
    "senza_abbinamento": 0,
    "da_fare": 41
   },
-  "1. liga (SVK) 2024-2025": {
-   "lega_pitch": "1. liga",
-   "partite_completate": 77,
-   "giocatori": 2370,
-   "senza_abbinamento": 0,
-   "da_fare": 77
-  },
-  "Super Liga (SRB) 2024-2025": {
-   "lega_pitch": "Super Liga",
-   "partite_completate": 296,
-   "giocatori": 2619,
-   "senza_abbinamento": 0,
-   "da_fare": 296
-  },
   "Liga I (ROU) 2024-2025": {
    "lega_pitch": "Liga I",
    "partite_completate": 0,
@@ -289,17 +275,10 @@
   },
   "Virsliga (LVA) 2024": {
    "lega_pitch": "Virsliga",
-   "partite_completate": 180,
-   "giocatori": 3928,
+   "partite_completate": 0,
+   "giocatori": 0,
    "senza_abbinamento": 0,
-   "da_fare": 182
-  },
-  "Serie A (ECU) 2024": {
-   "lega_pitch": "Serie A",
-   "partite_completate": 241,
-   "giocatori": 2916,
-   "senza_abbinamento": 0,
-   "da_fare": 241
+   "da_fare": 2
   },
   "Primera Division (VEN) 2024": {
    "lega_pitch": "Primera Division",
@@ -429,5 +408,5 @@
   }
  },
  "senza_lega_pitch": [],
- "partite_completate_in_questo_giro": 794
+ "partite_completate_in_questo_giro": 0
 }
