@@ -1,49 +1,24 @@
 {
  "competizioni": {
-  "J. League 2026-2027": {
-   "con_statistiche": 6,
+  "2. Bundesliga 2026-2027": {
+   "con_statistiche": 3,
    "senza": 0,
-   "da_fare": 6
-  },
-  "2. Bundesliga 2012-2013": {
-   "con_statistiche": 0,
-   "senza": 21,
-   "da_fare": 21
-  },
-  "2. Bundesliga 2011-2012": {
-   "con_statistiche": 0,
-   "senza": 293,
-   "da_fare": 293
-  },
-  "2. Bundesliga 2010-2011": {
-   "con_statistiche": 0,
-   "senza": 66,
-   "da_fare": 66
-  },
-  "Championship 2018-2019": {
-   "con_statistiche": 0,
-   "senza": 1,
-   "da_fare": 1
-  },
-  "Championship 2015-2016": {
-   "con_statistiche": 0,
-   "senza": 2,
-   "da_fare": 2
-  },
-  "Championship 2014-2015": {
-   "con_statistiche": 0,
-   "senza": 552,
-   "da_fare": 552
-  },
-  "Championship 2013-2014": {
-   "con_statistiche": 0,
-   "senza": 556,
-   "da_fare": 556
+   "da_fare": 3
   },
   "Championship 2012-2013": {
    "con_statistiche": 0,
-   "senza": 253,
-   "da_fare": 557
+   "senza": 304,
+   "da_fare": 304
+  },
+  "Championship 2011-2012": {
+   "con_statistiche": 0,
+   "senza": 540,
+   "da_fare": 540
+  },
+  "Championship 2010-2011": {
+   "con_statistiche": 0,
+   "senza": 409,
+   "da_fare": 555
   }
  }
 }
