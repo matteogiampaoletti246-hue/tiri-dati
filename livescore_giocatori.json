@@ -1,19 +1,5 @@
 {
- "competizioni": {
-  "J. League 2026-2027": {
-   "partite_completate": 2,
-   "giocatori": 60,
-   "da_fare": 2
-  }
- },
- "codici_it_visti": {
-  "4": 20,
-  "5": 20,
-  "36": 5,
-  "39": 1,
-  "43": 6,
-  "62": 1,
-  "63": 4
- },
- "partite_completate_in_questo_giro": 2
+ "competizioni": {},
+ "codici_it_visti": {},
+ "partite_completate_in_questo_giro": 0
 }
