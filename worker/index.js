@@ -1268,13 +1268,13 @@ async function fxAlt(id, q, env) {
   const shNeed = () => (out.st || out.fin) && (!(out.sh || []).length || (["espn", "365scores", "livescore"].includes(out.shSrc) && (out.sh || []).length < shWant));
   const shTake = (sh, src) => { if (sh && sh.length && sh.length > (out.sh || []).length) { out.sh = sh; out.shSrc = src; } };
   try { if (shNeed() && !(out.sh || []).length) { const sm = await getSm(); const sh = sm ? espnShots(sm, out) : null; shTake(sh, "espn"); } } catch (e) { /* mappa tiri facoltativa */ }
-  try { if (shNeed() && !upg) { const sh = await s365Shots(out, iso, hn, an);
+  try { if (shNeed() && !(out.sh || []).length) { const sh = await s365Shots(out, iso, hn, an);
     if (sh) {
       // tiri che 365Scores non ha (LiveScore li ha): si aggiungono, mai doppioni (stessa squadra e stesso punto)
       try { const ls = await lsShots(out, iso, getSm, hn, an); (ls || []).forEach((r) => { if (!sh.some((q) => q[2] === r[2] && Math.abs(q[4] - r[4]) <= 0.4 && Math.abs(q[5] - r[5]) <= 0.4)) sh.push(r); }); } catch (e) { /* LiveScore facoltativo */ }
       shTake(sh, "365scores");
     } } } catch (e) { out.shDbg = "365E " + String(e && e.message || e).slice(0, 80); /* mappa tiri 365Scores facoltativa */ }
-  try { if (shNeed() && (!upg || upOk())) { const sh = await lsShots(out, iso, getSm, hn, an); if (sh) shTake(sh, "livescore"); else if (!out.shDbg) out.shDbg = "ls0"; } } catch (e) { out.shDbg = "lsE " + String(e && e.message || e).slice(0, 80); /* mappa tiri LiveScore facoltativa */ }
+  try { if (shNeed() && (!(out.sh || []).length || upOk())) { const sh = await lsShots(out, iso, getSm, hn, an); if (sh) shTake(sh, "livescore"); else if (!out.shDbg) out.shDbg = "ls0"; } } catch (e) { out.shDbg = "lsE " + String(e && e.message || e).slice(0, 80); /* mappa tiri LiveScore facoltativa */ }
   { const rr = [0, 0]; (out.ev || []).forEach((e) => { if (e.ty === "Card" && (e.cd === "Red" || e.cd === "YellowRed")) rr[e.h ? 0 : 1] += 1; }); if (rr[0] || rr[1]) out.rc = rr; }
   if (out.st && !out.fin) {
     const dk = await dlClock(g2, stt).catch(() => null);
