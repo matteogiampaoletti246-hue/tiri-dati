@@ -148,3 +148,8 @@ Testo completo delle regole fisse di quest'area (indice in CLAUDE.md). Valgono p
 
 ## Stat. squadre: interruttore VS in ogni classifica (02/12/2026, concept C scelto)
 - Nelle Stat. squadre delle competizioni (`ArchTeamStatPanel` sito, `ArchTeamsN` nativo) ogni classifica con il dato dell'avversaria ha l'interruttore VS accanto al titolo (`vs: { title, rows }` nella sezione, gestito da `StatLists`/`StatListsN`): acceso = la stessa statistica subita (cio' che le avversarie fanno contro ogni squadra), ordinata da chi ne concede meno. Segue Totale/Casa/Trasferta. Senza dato dell'avversaria niente interruttore. Come nella scheda squadra.
+
+## Partite doppie: segnaposto del calendario squadre (19/12/2026, regola fissa)
+- `teams.json` (calendario squadre, segnaposto `f-`, fermo al 26/10/2026) ha le date VECCHIE delle partite spostate: la stessa partita compariva due volte (es. Betis-Racing il 12 e il 13, Athletic-Betis il 20 e il 21), nella scheda squadra e in Home.
+- Regola: un segnaposto non e' mai una partita in piu'. (1) `buildMatches` (`data/matches.js`) toglie un segnaposto con la stessa coppia (casa/ospite) di una partita vera entro 3 giorni; (2) `reconcilePlaceholders` (chiamata da `addFeedRows` con il file del giorno) sposta/toglie i segnaposto in base al file del giorno, che e' la fonte vera, e toglie quelli in un giorno/competizione che il file elenca senza quella coppia; se la partita vera dei top campionati non e' in memoria la riga del file la aggiunge (`x-<fm>-<id>`); (3) `CurrentSeason` (`TeamMatchesPanel.jsx`) non mostra un segnaposto se l'archivio ha la stessa coppia entro 3 giorni.
+- Non confrontare mai le partite per data identica: le fonti sono sfasate di un giorno (fuso orario, rinvii).

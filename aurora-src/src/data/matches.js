@@ -221,6 +221,19 @@ export function buildMatches() {
     if (!(o.fm || o.detail || o.lineup || o.archReady || ahead)) return;
     for (const k of Object.keys(o)) if (o[k] !== undefined && (n[k] === undefined || n[k] === null || (ahead && (k === 'status' || k === 'score' || k === 'minute' || /^live|^lineup|^stats|^events/.test(k))))) n[k] = o[k];
   });
+  // 19/12/2026 (regola fissa): il calendario delle squadre (`teams.json`, segnaposto `f-`) tiene le date vecchie delle partite spostate (es. Betis-Racing 13/12 invece
+  // del 12, Athletic-Betis 20/12 invece del 21): il controllo per data identica non le riconosceva e comparivano due partite. Un segnaposto con la stessa coppia
+  // (stessa casa e ospite) di una partita vera entro 3 giorni non e' una partita in piu': si toglie.
+  {
+    const real = new Map();
+    MATCHES.forEach((m) => { if (!m.placeholder) { const k = `${m.homeId}|${m.awayId}`; (real.get(k) || real.set(k, []).get(k)).push(m.ts); } });
+    for (let i = MATCHES.length - 1; i >= 0; i -= 1) {
+      const m = MATCHES[i];
+      if (!m.placeholder) continue;
+      const ts = real.get(`${m.homeId}|${m.awayId}`);
+      if (ts && ts.some((t) => Math.abs(t - m.ts) <= 3 * DAY_MS)) { delete MATCH_BY_ID[m.id]; MATCHES.splice(i, 1); }
+    }
+  }
   MATCHES.sort((a, b) => a.ts - b.ts);
   MATCHES.forEach((m) => {
     m.offset = Math.round((midday(m.date).getTime() - TODAY.getTime()) / DAY_MS);
@@ -258,9 +271,44 @@ function fixTime(ts, hid, aid, hn, an) {
   if (hit) DAY_IDX = null;
   return hit;
 }
+// Segnaposto del calendario squadre (`teams.json`, fermo al 26/10/2026, id `f-`) per i 7 campionati/coppe che copre.
+const PH_FM = { 'serie-a': 55, 'premier-league': 47, 'la-liga': 87, bundesliga: 54, 'ligue-1': 53, 'champions-league': 42, 'europa-league': 73 };
+// 19/12/2026 (regola fissa): il calendario delle squadre e' una fotografia vecchia, le partite spostate avevano due date (partita vera + segnaposto), anche in Home.
+// Il file del giorno e' la fonte vera: (1) un segnaposto della stessa coppia entro 3 giorni da una riga del file si sposta li' (o si toglie se la partita vera c'e' gia');
+// (2) un segnaposto in un giorno e competizione che il file elenca, ma senza quella coppia, e' vecchio: si toglie.
+const PH_LG = Object.fromEntries(Object.entries(PH_FM).map(([k, v]) => [v, k]));
+function reconcilePlaceholders(rows) {
+  const ph = MATCHES.filter((m) => m.placeholder);
+  if (!ph.length) return 0;
+  let n = 0;
+  const drop = (m) => { delete MATCH_BY_ID[m.id]; const i = MATCHES.indexOf(m); if (i >= 0) MATCHES.splice(i, 1); n += 1; };
+  const cover = new Set();
+  rows.forEach(([mid, fm, utc]) => { const ts = Date.parse(utc); if (Number.isFinite(ts)) cover.add(`${fm}|${romeDay(ts)}`); });
+  const pairOf = (m, hid, aid, hn, an) => sameTeam(teamById(m.homeId), hid, hn) && sameTeam(teamById(m.awayId), aid, an);
+  const found = new Set();
+  rows.forEach(([mid, fm, utc, hid, aid, hn, an, sc, st]) => {
+    const ts = Date.parse(utc);
+    if (!Number.isFinite(ts) || !hn || !an) return;
+    const d = romeDay(ts);
+    ph.filter((m) => MATCH_BY_ID[m.id] === m && pairOf(m, hid, aid, hn, an) && Math.abs(m.ts - ts) <= 3.5 * DAY_MS).forEach((m) => {
+      if (m.date === d) { found.add(m.id); return; }
+      const real = MATCHES.some((x) => !x.placeholder && x !== m && pairOf(x, hid, aid, hn, an) && Math.abs(x.ts - ts) <= 3.5 * DAY_MS);
+      if (real || st === 'c') { drop(m); return; }
+      m.date = d; m.ts = ts; m.timeKnown = true; m.kickoff = romeTime(ts); m.fmId = String(mid); found.add(m.id); n += 1; // la partita vera e' li'
+    });
+  });
+  ph.forEach((m) => {
+    if (found.has(m.id) || MATCH_BY_ID[m.id] !== m) return;
+    const fm = PH_FM[m.leagueId];
+    if (fm && cover.has(`${fm}|${m.date}`)) drop(m);
+  });
+  if (n) DAY_IDX = null;
+  return n;
+}
 export function addFeedRows(rows, lgOf, skOf) {
   if (!extraTeam) return 0;
   let n = 0;
+  n += reconcilePlaceholders(rows);
   rows.forEach((row) => {
     const [mid, fm, utc, hid, aid, hn, an, sc, st] = row;
     rememberFeedRow(row);
@@ -268,8 +316,17 @@ export function addFeedRows(rows, lgOf, skOf) {
     // ORARIO VERO (26/11/2026): le partite dei top campionati oltre i prossimi giorni arrivano dal calendario delle squadre SENZA orario
     // (segnaposto alle 14:00 in Home e in Migliori Matchup). Il file del giorno ha l'orario vero: si mette sulla partita gia' presente.
     if (fixTime(Date.parse(utc), hid, aid, hn, an)) n += 1;
-    const lg = lgOf(fm);
-    if (!lg) return;
+    let lg = lgOf(fm);
+    if (!lg) {
+      // top campionato/coppa europea (coperti da altre fonti): se in memoria non c'e' ne' la partita vera ne' il segnaposto (partita spostata, segnaposto tolto),
+      // la riga del file del giorno la aggiunge, cosi' non sparisce dalla Home (19/12/2026)
+      const lgPh = PH_LG[fm];
+      const tsr = Date.parse(utc);
+      if (!lgPh || !Number.isFinite(tsr)) return;
+      const has = MATCHES.some((x) => Math.abs(x.ts - tsr) <= 3.5 * DAY_MS && sameTeam(teamById(x.homeId), hid, hn) && sameTeam(teamById(x.awayId), aid, an));
+      if (has) return;
+      lg = lgPh;
+    }
     const id = `x-${fm}-${mid}`;
     const g = /(\d+)\s*-\s*(\d+)/.exec(sc || '');
     const old = MATCH_BY_ID[id];

@@ -140,7 +140,16 @@ function CurrentSeason({ teamId, comp, filter, pasts = [] }) {
   const box = useRef(null);
   const anchor = useRef(null);
   const { list, hidden } = useMemo(() => {
-    const mem = allTeamMatches(teamId).filter((m) => comp === 'all' || m.leagueId === comp);
+    // segnaposto del calendario squadre con la data vecchia di una partita spostata (19/12/2026): se l'archivio ha la partita vera (stessa coppia, entro 3 giorni) non si mostra due volte
+    const nn = (x) => String((x && x.name) || x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
+    const dup = (m, it) => {
+      if (Math.abs(it.ts - m.ts) > 3 * 86400000) return false;
+      const h = teamById(m.homeId); const a = teamById(m.awayId);
+      const [ah, aa] = [String(it.a.m[2]), String(it.a.m[3])];
+      const tm = it.a.s.teams || {};
+      return (String(teamFmId(h)) === ah || nn(h) === nn(tm[ah])) && (String(teamFmId(a)) === aa || nn(a) === nn(tm[aa]));
+    };
+    const mem = allTeamMatches(teamId).filter((m) => (comp === 'all' || m.leagueId === comp) && !(m.placeholder && (arch || []).some((it) => dup(m, it))));
     const days = new Set(mem.map((m) => m.date));
     // righe d'archivio aggiornate (risultati arrivati dopo: data/archive.js)
     const rows = new Map();
