@@ -1,7 +1,13 @@
 {
- "competizioni": {},
- "partite_completate": 0,
- "giocatori": 0,
+ "competizioni": {
+  "J. League 2026-2027": {
+   "partite_completate": 2,
+   "giocatori": 62,
+   "da_fare": 2
+  }
+ },
+ "partite_completate": 2,
+ "giocatori": 62,
  "senza_abbinamento": 0,
  "senza_formazioni_diretta": 0
 }
