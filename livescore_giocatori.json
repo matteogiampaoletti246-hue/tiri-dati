@@ -1,5 +1,150 @@
 {
- "competizioni": {},
- "codici_it_visti": {},
- "partite_completate_in_questo_giro": 0
+ "competizioni": {
+  "Champions League 2026-2027": {
+   "partite_completate": 1,
+   "giocatori": 39,
+   "da_fare": 1
+  },
+  "Premier League 2026-2027": {
+   "partite_completate": 4,
+   "giocatori": 123,
+   "da_fare": 4
+  },
+  "Championship 2026-2027": {
+   "partite_completate": 0,
+   "giocatori": 0,
+   "da_fare": 1
+  },
+  "Ligue 1 2026-2027": {
+   "partite_completate": 2,
+   "giocatori": 61,
+   "da_fare": 2
+  },
+  "Bundesliga 2026-2027": {
+   "partite_completate": 2,
+   "giocatori": 68,
+   "da_fare": 2
+  },
+  "Serie A 2026-2027": {
+   "partite_completate": 2,
+   "giocatori": 70,
+   "da_fare": 2
+  },
+  "Eliteserien 2026": {
+   "partite_completate": 2,
+   "giocatori": 57,
+   "da_fare": 2
+  },
+  "Premiership 2026-2027": {
+   "partite_completate": 3,
+   "giocatori": 91,
+   "da_fare": 3
+  },
+  "League One 2026-2027": {
+   "partite_completate": 2,
+   "giocatori": 72,
+   "da_fare": 2
+  },
+  "MLS 2026": {
+   "partite_completate": 1,
+   "giocatori": 33,
+   "da_fare": 1
+  },
+  "Conference League 2026-2027": {
+   "partite_completate": 2,
+   "giocatori": 61,
+   "da_fare": 2
+  },
+  "Eerste Divisie 2026-2027": {
+   "partite_completate": 7,
+   "giocatori": 230,
+   "da_fare": 8
+  },
+  "Friendlies 2026": {
+   "partite_completate": 73,
+   "giocatori": 2207,
+   "da_fare": 73
+  },
+  "Cymru Premier 2026-2027": {
+   "partite_completate": 5,
+   "giocatori": 89,
+   "da_fare": 7
+  },
+  "Ligat ha'Al 2026-2027": {
+   "partite_completate": 2,
+   "giocatori": 54,
+   "da_fare": 2
+  },
+  "Primera Division 2026": {
+   "partite_completate": 2,
+   "giocatori": 62,
+   "da_fare": 2
+  },
+  "Serie C 2026-2027": {
+   "partite_completate": 52,
+   "giocatori": 1559,
+   "da_fare": 53
+  },
+  "1. Lig 2026-2027": {
+   "partite_completate": 1,
+   "giocatori": 30,
+   "da_fare": 1
+  },
+  "Liga I 2026-2027": {
+   "partite_completate": 2,
+   "giocatori": 61,
+   "da_fare": 2
+  },
+  "3. Liga 2026-2027": {
+   "partite_completate": 4,
+   "giocatori": 121,
+   "da_fare": 4
+  },
+  "J. League 2026-2027": {
+   "partite_completate": 6,
+   "giocatori": 182,
+   "da_fare": 6
+  },
+  "HNL 2026-2027": {
+   "partite_completate": 1,
+   "giocatori": 36,
+   "da_fare": 1
+  },
+  "First Division B 2026-2027": {
+   "partite_completate": 1,
+   "giocatori": 34,
+   "da_fare": 2
+  },
+  "Liga de Primera 2026": {
+   "partite_completate": 2,
+   "giocatori": 64,
+   "da_fare": 2
+  },
+  "Saudi Pro League 2026-2027": {
+   "partite_completate": 1,
+   "giocatori": 30,
+   "da_fare": 1
+  },
+  "Primera Federación 2026-2027": {
+   "partite_completate": 287,
+   "giocatori": 5812,
+   "da_fare": 287
+  }
+ },
+ "codici_it_visti": {
+  "4": 4644,
+  "5": 4644,
+  "36": 1089,
+  "37": 122,
+  "38": 32,
+  "39": 35,
+  "40": 8,
+  "41": 35,
+  "43": 2202,
+  "44": 57,
+  "45": 75,
+  "62": 73,
+  "63": 769
+ },
+ "partite_completate_in_questo_giro": 477
 }
