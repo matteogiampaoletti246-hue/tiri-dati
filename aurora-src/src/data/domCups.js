@@ -36,3 +36,8 @@ export const domCupInfo = (key) => {
 // prima divisione -> coppa nazionale: le squadre del massimo campionato la giocano sempre, anche quando entrano nei turni successivi
 // (Roma, Barcellona, Monaco... a novembre non l'hanno ancora giocata)
 export const TOP_CUP = { 'serie-a': 141, 'la-liga': 138, bundesliga: 209, 'ligue-1': 134, 'premier-league': 133, eredivisie: 235, 'liga-portugal': 186, 'pro-league': 149, 'super-lig': 151, 'gre-super-league-1': 145, 'scottish-premiership': 137, 'aut-bundesliga': 278 };
+
+// Supercoppe nazionali (20/12/2026, regola fissa): partita secca tra squadre di campionato, trattata come una partita di CAMPIONATO (Affidabilita', Migliori
+// Giocatori, formazioni): i calendari arrivano in `fix` con la chiave del campionato (calc_extra.py `supercoppe_fix`).
+const SUPER_FM = new Set([222, 139, 8924, 207, 188, 237, 166, 266]);
+export const isSuperCupFm = (fm) => SUPER_FM.has(Number(fm));

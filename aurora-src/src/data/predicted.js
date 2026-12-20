@@ -30,10 +30,11 @@ const sameTeam = (name, team) => { if (!name || !team) return false; const t = t
 // riga di Migliori Matchup della partita (stesso giorno, stesse squadre, stessa sede)
 export function matchupFor(match, home, away) {
   const days = RAW.angoli && RAW.angoli.days;
-  if (!days || !match || !home || !away) return null;
+  const cupDays = RAW.matchCup && RAW.matchCup.days; // coppe nazionali e Supercoppe (matchup_coppe.py)
+  if ((!days && !cupDays) || !match || !home || !away) return null;
   const ds = [match.date].filter(Boolean);
   for (const d of ds) {
-    const r = ((days[d] && days[d].tutte) || []).find((x) => sameTeam(x.home, home) && sameTeam(x.away, away));
+    const r = [...((days && days[d] && days[d].tutte) || []), ...((cupDays && cupDays[d]) || [])].find((x) => sameTeam(x.home, home) && sameTeam(x.away, away));
     if (r) return r;
   }
   return null;

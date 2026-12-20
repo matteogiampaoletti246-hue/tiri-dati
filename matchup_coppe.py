@@ -18,6 +18,9 @@ from handicap_campionati import handicap_campionato, posizioni
 
 ROME = ZoneInfo("Europe/Rome")
 CUPS = {141: "Coppa Italia", 209: "DFB Pokal", 133: "EFL Cup", 132: "FA Cup"}
+# Supercoppe (20/12/2026, regola fissa): partita secca tra squadre di campionato = partita di CAMPIONATO: medie solo dal campionato di ogni squadra
+# (stagione in corso, sede casa/trasferta, +15% / -15%), nessuna coppa e nessun handicap (come le partite di campionato di update_angoli.py).
+SUPERS = {222: "Supercoppa", 139: "Supercopa de España", 8924: "Super Cup", 207: "Trophée des champions", 188: "Super Cup", 237: "Super Cup", 166: "Super Cup", 266: "Super Cup"}
 DAYS = 8
 HOME_F, AWAY_F = 1.15, 0.85
 MIN_LG = 3      # partite di campionato con statistiche per avere le medie di una squadra
@@ -93,27 +96,31 @@ def main():
                 if h_league is not None:
                     hcap[tid] = h_league
 
-    for fm, label in CUPS.items():
+    for fm, label in list(CUPS.items()) + list(SUPERS.items()):
+        sup = fm in SUPERS
         e = idx.get(str(fm))
         if not e or not e.get("s"):
             continue
-        sk = e["s"][0]
-        cal_p, par_p = f"arch/{fm}/{sk}.json", f"partite/{fm}/{sk}.json.gz"
-        if not (os.path.exists(cal_p) and os.path.exists(par_p)):
-            continue
-        cal = load(cal_p)
-        par = load(par_p).get("m", {})
-        teams = cal.get("teams") or {}
-        for t, n in teams.items():
-            names[str(t)] = n
-        add_rows(cal, par, "cup", None)
-        for r in cal.get("fix") or []:
-            utc = r[4]
-            if not utc or r[5]:
+        for sk in (e["s"][:2] if sup else e["s"][:1]):
+            cal_p, par_p = f"arch/{fm}/{sk}.json", f"partite/{fm}/{sk}.json.gz"
+            if not os.path.exists(cal_p) or not (sup or os.path.exists(par_p)):
                 continue
-            d = rome_day(utc)
-            if str(today) <= d <= str(limit) and str(r[2]) in teams and str(r[3]) in teams:
-                upcoming.append({"id": str(r[0]), "h": str(r[2]), "a": str(r[3]), "date": d, "time": utc, "league": label, "fm": fm, "sk": sk})
+            cal = load(cal_p)
+            teams = cal.get("teams") or {}
+            for t, n in teams.items():
+                names[str(t)] = n
+            if not sup:
+                add_rows(cal, load(par_p).get("m", {}), "cup", None)
+            for r in cal.get("fix") or []:
+                utc = r[4]
+                if not utc or r[5] or r[6] or r[8] or "/" in str(teams.get(str(r[2]), "")) + str(teams.get(str(r[3]), "")):
+                    continue
+                d = rome_day(utc)
+                if str(today) <= d <= str(limit) and str(r[2]) in teams and str(r[3]) in teams:
+                    upcoming.append({"id": str(r[0]), "h": str(r[2]), "a": str(r[3]), "date": d, "time": utc, "league": label, "fm": fm, "sk": sk, "sup": sup})
+        sk = e["s"][0]
+        cal = load(f"arch/{fm}/{sk}.json") if os.path.exists(f"arch/{fm}/{sk}.json") else {}
+        teams = cal.get("teams") or {}
         # campionati dello stesso paese (nella classifica dei campionati): partite della stagione in corso, con l'handicap del campionato
         done = set()
         for lfm in sorted(posizioni()):
@@ -143,6 +150,8 @@ def main():
         """(coppa + campionato)/2 per fatti e subiti, sede per sede; campionato con l'handicap (fatti x h, subiti / h)."""
         def side(tid, sd):
             rs = rows(tid, sd)
+            if u.get("sup"):
+                rs = [x for x in rs if x["kind"] == "lg"]
             h = hcap.get(tid, 1.0) if with_h else 1.0
             cup = [x for x in rs if x["kind"] == "cup"]
             lg = [x for x in rs if x["kind"] == "lg"]
@@ -174,7 +183,7 @@ def main():
         e = {"id": u["id"], "date": u["date"], "time": u["time"], "league": u["league"], "home": names[u["h"]], "away": names[u["a"]],
              "hid": u["h"], "aid": u["a"], "fm": u["fm"], "sk": u["sk"]}
         for tag, key, gk in (("corners", "c", "games"), ("tiri", "s", "tiri_games"), ("sot", "t", "sot_games")):
-            r = expect_cup(u, key, True)
+            r = expect_cup(u, key, not u.get("sup"))
             if r:
                 e.update({tag + "_home": round(r[0] * HOME_F, 1), tag + "_away": round(r[1] * AWAY_F, 1), gk: [r[2], r[3]]})
         for tag, key, gk in (("falli", "f", "falli_games"), ("off", "o", "off_games")):

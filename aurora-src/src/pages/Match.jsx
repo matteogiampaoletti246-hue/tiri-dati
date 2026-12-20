@@ -25,7 +25,7 @@ import { teamById } from '@/data/teams';
 import { leagueById } from '@/data/leagues';
 import { matchTint } from '@/data/matchTint';
 import { ALL_KEYS } from '@/data/calcData';
-import { isDomCupKey } from '@/data/domCups';
+import { isDomCupKey, isSuperCupFm } from '@/data/domCups';
 
 const PRE_TABS = [
   { key: 'overview', label: 'Panoramica' },
@@ -147,7 +147,7 @@ export default function Match() {
   const has = {
     stats: hasMatchStats(raw, view, home, away, pre),
     lineups: true, // la scheda c'e' sempre (regola fissa 03/12/2026): senza dati mostra "Formazioni non ancora disponibili"
-    rel: (!raw.archive || ALL_KEYS.includes(raw.leagueId) || isDomCupKey(raw.leagueId)) && hasReliability(raw),
+    rel: (!raw.archive || ALL_KEYS.includes(raw.leagueId) || isDomCupKey(raw.leagueId) || isSuperCupFm(raw.archive.fm)) && hasReliability(raw),
     standings: cup ? !!((peekBracket(raw.archive.fm, raw.archive.sk) || {}).rounds || []).length : !raw.archive || !!(raw.season && (raw.season.table || (raw.season.groups && raw.season.groups.length))),
   };
   const PANEL = {

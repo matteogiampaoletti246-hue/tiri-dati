@@ -12,7 +12,7 @@ L'app unisce questo file a data.json e giocatori.json (data/load.js). Nomi squad
 API-Football si usa quel nome, cosi' non nascono squadre doppie. Mai dati inventati: solo partite finite con statistiche,
 tiri dei giocatori letti dalla stessa partita."""
 import gzip, json, os, re, sys, unicodedata
-from datetime import datetime
+from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 from femminili import NOT_TEAM, is_women_comp, women_name
 
@@ -199,6 +199,39 @@ def app_names_by_id(idx):
 
 def prio(c):
     return (PRIO.index(c) if c in PRIO else len(PRIO), c or "")
+
+
+# Supercoppe nazionali (20/12/2026, richiesta dell'utente, regola fissa): partita secca tra squadre che giocano il loro campionato, quindi per Affidabilita',
+# Migliori Giocatori e formazioni vale come una partita di CAMPIONATO: calendario della squadra con la chiave del suo campionato (nessuna coppa, nessun
+# blend), statistiche di squadra e giocatori quelle del campionato. fm della supercoppa -> chiave del campionato delle sue squadre.
+SUPERCOPPE = {222: "serie-a", 139: "la-liga", 8924: "bundesliga", 207: "ligue-1", 188: "liga-portugal", 237: "eredivisie", 166: "super-lig", 266: "pro-league"}
+
+
+def supercoppe_fix(nxt_all, today):
+    try:
+        idx = json.load(open("arch/index.json", encoding="utf-8"))
+    except Exception:
+        return
+    lim = (datetime.now(ROME) + timedelta(days=30)).strftime("%Y-%m-%d")
+    seen = set()
+    for fm, key in SUPERCOPPE.items():
+        for sk in ((idx.get(str(fm)) or {}).get("s") or [])[:2]:
+            try:
+                cal = json.load(open(f"arch/{fm}/{sk}.json", encoding="utf-8"))
+            except Exception:
+                continue
+            tn = cal.get("teams") or {}
+            for r in cal.get("fix") or []:
+                hid, aid, utc, started, canc = str(r[2]), str(r[3]), r[4], r[6], r[8]
+                if not utc or started or canc or hid not in tn or aid not in tn or str(r[0]) in seen or "/" in tn[hid] + tn[aid]:
+                    continue
+                dd = rome_day(utc)
+                if dd < today or dd > lim:
+                    continue
+                seen.add(str(r[0]))
+                nxt_all.setdefault(tn[hid], []).append((utc, [dd, tn[aid], 1, key]))
+                nxt_all.setdefault(tn[aid], []).append((utc, [dd, tn[hid], 0, key]))
+                print("supercoppa:", fm, tn[hid], "-", tn[aid], dd, "->", key)
 
 
 def main_tutte():
@@ -413,6 +446,7 @@ def main_tutte():
         else:
             out["players"].append({"i": f"fm~{fm}~{sk}~{pid}", "n": p["n"], "t": tn, "fm": int(pid), "lg": key, "l": tot, "r": last, "h": hit})
             n_new += 1
+    supercoppe_fix(nxt_all, today)
     for tn, lst in nxt_all.items():
         lst.sort(key=lambda x: x[0])
         out["fix"][tn] = [x[1] for x in lst][:NEXT_FIX]
