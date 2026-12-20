@@ -19,8 +19,8 @@
    ]
   ]
  ],
- "doppi_uniti": 0,
- "giocatori_con_partite_aggiunte": 333,
+ "doppi_uniti": 1,
+ "giocatori_con_partite_aggiunte": 44,
  "competizioni_partite_aggiunte": [
   [
    "EFL Cup",
@@ -215,15 +215,15 @@
    396
   ],
   [
+   "Eredivisie",
+   389
+  ],
+  [
    "UEFA Nations League B",
    387
   ],
   [
    "First Division A",
-   386
-  ],
-  [
-   "Eredivisie",
    386
   ],
   [
@@ -289,6 +289,10 @@
   [
    "Virsliga",
    278
+  ],
+  [
+   "Bundesliga",
+   263
   ],
   [
    "Bundesliga",
@@ -427,9 +431,9 @@
    2
   ]
  ],
- "hit_rate_con_stagione_passata": 7029,
- "hit_rate_sotto_5": 8962,
- "hit_rate_0_partite": 3525,
+ "hit_rate_con_stagione_passata": 7031,
+ "hit_rate_sotto_5": 8953,
+ "hit_rate_0_partite": 3524,
  "stagione_passata_non_scaricata": [],
  "kv_terze_parti": true,
  "trasferiti": 71,
@@ -144790,6 +144794,31 @@
   ],
   "fm~57~2026-2027~-2000384516": [],
   "fm~57~2026-2027~-2005337614": [],
+  "fm~57~2026-2027~831035": [
+   [
+    "2026-12-20",
+    57
+   ],
+   [
+    "2025-10-24",
+    146
+   ],
+   [
+    "2025-10-19",
+    146
+   ],
+   [
+    "2025-10-05",
+    146
+   ],
+   [
+    "2025-09-26",
+    146
+   ]
+  ],
+  "fm~57~2026-2027~1815956": [],
+  "fm~57~2026-2027~1853308": [],
+  "fm~57~2026-2027~1900482": [],
   "fm~40~2026-2027~352898": [
    [
     "2026-12-20",
@@ -611225,7 +611254,6 @@
     10216
    ]
   ],
-  "fm~10216~2026-2027~1853308": [],
   "fm~10216~2026-2027~1661583": [],
   "fm~10216~2026-2027~2509793": [],
   "fm~10216~2026-2027~762375": [],

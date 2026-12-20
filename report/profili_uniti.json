@@ -1,8 +1,19 @@
 {
 "nota": "unioni di profili doppi (stesso giocatore con piu' id) e collegamenti PitchAPI -> FotMob",
-"doppi_uniti": 0,
-"collegati": 6553,
-"unioni": [],
+"doppi_uniti": 1,
+"collegati": 6567,
+"unioni": [
+{
+"nome": "Bjorn Titulaer",
+"squadra": "FC Twente",
+"id_uniti": [
+"fm~57~2026-2027~1853308",
+"fm~10216~2026-2027~1853308"
+],
+"tenuto": "fm~57~2026-2027~1853308",
+"motivo": "stesso id FotMob in due campionati aggiunti (trasferimento): resta la squadra della partita piu' recente"
+}
+],
 "collegamenti": [
 {
 "nome": "Aaron Bibout",
