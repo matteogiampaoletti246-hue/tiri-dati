@@ -65,8 +65,8 @@
    "da_fare": 0
   },
   "Super League 2026-2027": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
+   "partite_con_eventi": 1,
+   "da_fare": 1
   },
   "Süper Lig 2026-2027": {
    "partite_con_eventi": 0,
@@ -341,8 +341,8 @@
    "da_fare": 0
   },
   "J. League 2026-2027": {
-   "partite_con_eventi": 2,
-   "da_fare": 2
+   "partite_con_eventi": 0,
+   "da_fare": 0
   },
   "Premier League 2026": {
    "partite_con_eventi": 0,
@@ -381,8 +381,8 @@
    "da_fare": 0
   },
   "HNL 2026-2027": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
+   "partite_con_eventi": 1,
+   "da_fare": 1
   },
   "FNL 2026-2027": {
    "partite_con_eventi": 0,
