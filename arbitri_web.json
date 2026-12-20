@@ -53,7 +53,7 @@
 "pri": "stampa",
 "u": "https://sport.sky.it/calcio/serie-a/2026/12/16/arbitri-serie-a-designazioni-giornata-16",
 "d": "2026-12-20",
-"at": "2026-12-20T11:52+00:00"
+"at": "2026-12-20T16:14+00:00"
 },
 "5749792": {
 "n": "Maurizio Mariani",
@@ -61,7 +61,7 @@
 "pri": "stampa",
 "u": "https://sport.sky.it/calcio/serie-a/2026/12/16/arbitri-serie-a-designazioni-giornata-16",
 "d": "2026-12-20",
-"at": "2026-12-20T11:52+00:00"
+"at": "2026-12-20T16:14+00:00"
 },
 "5881260": {
 "n": "Harm Osmers",
@@ -168,12 +168,12 @@
 "at": "2026-12-19T15:32+00:00"
 },
 "5868176": {
-"n": "Miguel Sanz",
-"src": "Stampa",
-"pri": "stampa",
-"u": "https://www.marca.com/futbol/primera-division.html",
+"n": "Rubén Eiriz",
+"src": "Sito ufficiale",
+"pri": "ufficiale",
+"u": "https://rfef.es/sites/default/files/designaciones_1a_division_masculina_-_temp_2026-27_-_jornada_17_domingo.pdf?cb=fc0d0cf8",
 "d": "2026-12-20",
-"at": "2026-12-20T11:02+00:00"
+"at": "2026-12-20T16:14+00:00"
 },
 "5868172": {
 "n": "Alberto Undiano",
@@ -183,5 +183,5 @@
 "d": "2026-12-21",
 "at": "2026-12-20T11:52+00:00"
 },
-"_at": "2026-12-20T11:52+00:00"
+"_at": "2026-12-20T16:14+00:00"
 }
