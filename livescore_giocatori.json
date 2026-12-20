@@ -1,5 +1,38 @@
 {
- "competizioni": {},
- "codici_it_visti": {},
- "partite_completate_in_questo_giro": 0
+ "competizioni": {
+  "Premiership 2026-2027": {
+   "partite_completate": 6,
+   "giocatori": 138,
+   "da_fare": 6
+  },
+  "1. Division 2026-2027": {
+   "partite_completate": 2,
+   "giocatori": 68,
+   "da_fare": 2
+  },
+  "Nemzeti Bajnokság I 2026-2027": {
+   "partite_completate": 3,
+   "giocatori": 107,
+   "da_fare": 3
+  },
+  "Kategoria Superiore 2026-2027": {
+   "partite_completate": 2,
+   "giocatori": 30,
+   "da_fare": 4
+  }
+ },
+ "codici_it_visti": {
+  "4": 61,
+  "5": 61,
+  "36": 29,
+  "37": 2,
+  "38": 1,
+  "39": 2,
+  "43": 40,
+  "44": 4,
+  "45": 2,
+  "62": 1,
+  "63": 6
+ },
+ "partite_completate_in_questo_giro": 13
 }
