@@ -6454,7 +6454,7 @@
  "squadre_controllate": 1533,
  "rose": {
   "squadre": 3174,
-  "senza_rosa_prima": 2271,
+  "senza_rosa_prima": 2266,
   "senza_rosa_dopo": 343,
   "senza_rosa": [
    {
@@ -9214,7 +9214,7 @@
  },
  "rose_per_ruolo": {
   "squadre": 3174,
-  "prima": 2363,
+  "prima": 2358,
   "dopo": 639,
   "giocate_dopo": 563,
   "elenco": [
