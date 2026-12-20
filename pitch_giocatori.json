@@ -1,12 +1,5 @@
 {
  "competizioni": {
-  "First Division A (BEL) 2026-2027": {
-   "lega_pitch": "First Division A",
-   "partite_completate": 4,
-   "giocatori": 118,
-   "senza_abbinamento": 0,
-   "da_fare": 4
-  },
   "Champions League (INT) 2026-2027": {
    "lega_pitch": "Champions League",
    "partite_completate": 0,
@@ -16,17 +9,17 @@
   },
   "Premier League (ENG) 2026-2027": {
    "lega_pitch": "Premier League",
-   "partite_completate": 4,
-   "giocatori": 126,
-   "senza_abbinamento": 1,
-   "da_fare": 11
+   "partite_completate": 0,
+   "giocatori": 0,
+   "senza_abbinamento": 0,
+   "da_fare": 7
   },
   "Championship (ENG) 2026-2027": {
    "lega_pitch": "Championship",
-   "partite_completate": 8,
-   "giocatori": 240,
-   "senza_abbinamento": 2,
-   "da_fare": 20
+   "partite_completate": 0,
+   "giocatori": 0,
+   "senza_abbinamento": 0,
+   "da_fare": 12
   },
   "Ligue 1 (FRA) 2026-2027": {
    "lega_pitch": "Ligue 1",
@@ -37,24 +30,17 @@
   },
   "Bundesliga (GER) 2026-2027": {
    "lega_pitch": "Bundesliga",
-   "partite_completate": 5,
-   "giocatori": 155,
+   "partite_completate": 0,
+   "giocatori": 0,
    "senza_abbinamento": 0,
-   "da_fare": 7
+   "da_fare": 2
   },
   "Serie A (ITA) 2026-2027": {
    "lega_pitch": "Serie A",
-   "partite_completate": 3,
-   "giocatori": 96,
+   "partite_completate": 0,
+   "giocatori": 0,
    "senza_abbinamento": 0,
-   "da_fare": 5
-  },
-  "Eredivisie (NED) 2026-2027": {
-   "lega_pitch": "Eredivisie",
-   "partite_completate": 3,
-   "giocatori": 96,
-   "senza_abbinamento": 0,
-   "da_fare": 3
+   "da_fare": 2
   },
   "Eliteserien (NOR) 2026": {
    "lega_pitch": "Eliteserien",
@@ -63,47 +49,19 @@
    "senza_abbinamento": 0,
    "da_fare": 2
   },
-  "Liga Portugal (POR) 2026-2027": {
-   "lega_pitch": "Liga Portugal",
-   "partite_completate": 2,
-   "giocatori": 64,
-   "senza_abbinamento": 0,
-   "da_fare": 2
-  },
   "Premiership (SCO) 2026-2027": {
    "lega_pitch": "Premiership",
-   "partite_completate": 4,
-   "giocatori": 123,
-   "senza_abbinamento": 0,
-   "da_fare": 7
-  },
-  "Süper Lig (TUR) 2026-2027": {
-   "lega_pitch": "Super Lig",
-   "partite_completate": 3,
-   "giocatori": 92,
+   "partite_completate": 0,
+   "giocatori": 0,
    "senza_abbinamento": 0,
    "da_fare": 3
   },
-  "Serie B (ITA) 2026-2027": {
-   "lega_pitch": "Serie B",
-   "partite_completate": 7,
-   "giocatori": 218,
-   "senza_abbinamento": 0,
-   "da_fare": 7
-  },
-  "LaLiga (ESP) 2026-2027": {
-   "lega_pitch": "LaLiga",
-   "partite_completate": 4,
-   "giocatori": 130,
-   "senza_abbinamento": 0,
-   "da_fare": 4
-  },
   "League One (ENG) 2026-2027": {
    "lega_pitch": "League One",
-   "partite_completate": 9,
-   "giocatori": 264,
-   "senza_abbinamento": 2,
-   "da_fare": 16
+   "partite_completate": 0,
+   "giocatori": 0,
+   "senza_abbinamento": 0,
+   "da_fare": 7
   },
   "MLS (USA) 2026": {
    "lega_pitch": "MLS",
@@ -111,20 +69,6 @@
    "giocatori": 0,
    "senza_abbinamento": 0,
    "da_fare": 1
-  },
-  "Super League 1 (GRE) 2026-2027": {
-   "lega_pitch": "Super League 1",
-   "partite_completate": 3,
-   "giocatori": 92,
-   "senza_abbinamento": 0,
-   "da_fare": 3
-  },
-  "2. Bundesliga (GER) 2026-2027": {
-   "lega_pitch": "2. Bundesliga",
-   "partite_completate": 4,
-   "giocatori": 120,
-   "senza_abbinamento": 0,
-   "da_fare": 4
   },
   "Conference League (INT) 2026-2027": {
    "lega_pitch": "Conference League",
@@ -142,45 +86,24 @@
   },
   "Super League (SUI) 2026-2027": {
    "lega_pitch": "Super League",
-   "partite_completate": 2,
-   "giocatori": 58,
-   "senza_abbinamento": 1,
-   "da_fare": 3
-  },
-  "League Two (ENG) 2026-2027": {
-   "lega_pitch": "League Two",
-   "partite_completate": 10,
-   "giocatori": 288,
-   "senza_abbinamento": 0,
-   "da_fare": 10
-  },
-  "Eerste Divisie (NED) 2026-2027": {
-   "lega_pitch": "Eerste Divisie",
-   "partite_completate": 1,
-   "giocatori": 32,
-   "senza_abbinamento": 1,
-   "da_fare": 13
-  },
-  "A-League (AUS) 2026-2027": {
-   "lega_pitch": "A-League",
-   "partite_completate": 1,
-   "giocatori": 30,
+   "partite_completate": 0,
+   "giocatori": 0,
    "senza_abbinamento": 0,
    "da_fare": 1
   },
+  "Eerste Divisie (NED) 2026-2027": {
+   "lega_pitch": "Eerste Divisie",
+   "partite_completate": 0,
+   "giocatori": 0,
+   "senza_abbinamento": 0,
+   "da_fare": 12
+  },
   "Ligat ha'Al (ISR) 2026-2027": {
    "lega_pitch": "Ligat ha'Al",
-   "partite_completate": 4,
-   "giocatori": 118,
+   "partite_completate": 0,
+   "giocatori": 0,
    "senza_abbinamento": 0,
-   "da_fare": 6
-  },
-  "LaLiga2 (ESP) 2026-2027": {
-   "lega_pitch": "LaLiga2",
-   "partite_completate": 5,
-   "giocatori": 159,
-   "senza_abbinamento": 0,
-   "da_fare": 5
+   "da_fare": 2
   },
   "Primera Division (BOL) 2026": {
    "lega_pitch": "Primera Division",
@@ -188,13 +111,6 @@
    "giocatori": 0,
    "senza_abbinamento": 0,
    "da_fare": 2
-  },
-  "Challenge League (SUI) 2026-2027": {
-   "lega_pitch": "Challenge League",
-   "partite_completate": 1,
-   "giocatori": 29,
-   "senza_abbinamento": 0,
-   "da_fare": 1
   },
   "Super Liga (SRB) 2026-2027": {
    "lega_pitch": "Super Liga",
@@ -205,17 +121,17 @@
   },
   "Liga I (ROU) 2026-2027": {
    "lega_pitch": "Liga I",
-   "partite_completate": 1,
-   "giocatori": 28,
-   "senza_abbinamento": 1,
-   "da_fare": 4
+   "partite_completate": 0,
+   "giocatori": 0,
+   "senza_abbinamento": 0,
+   "da_fare": 3
   },
   "3. Liga (GER) 2026-2027": {
    "lega_pitch": "3. Liga",
-   "partite_completate": 6,
-   "giocatori": 182,
+   "partite_completate": 0,
+   "giocatori": 0,
    "senza_abbinamento": 0,
-   "da_fare": 10
+   "da_fare": 4
   },
   "Virsliga (LVA) 2026": {
    "lega_pitch": "Virsliga",
@@ -226,10 +142,10 @@
   },
   "HNL (CRO) 2026-2027": {
    "lega_pitch": "HNL",
-   "partite_completate": 2,
-   "giocatori": 62,
-   "senza_abbinamento": 1,
-   "da_fare": 4
+   "partite_completate": 0,
+   "giocatori": 0,
+   "senza_abbinamento": 0,
+   "da_fare": 2
   },
   "Liga de Primera (CHI) 2026": {
    "lega_pitch": "Liga de Primera",
@@ -498,55 +414,6 @@
    "da_fare": 3
   }
  },
- "senza_lega_pitch": [
-  [
-   "142",
-   "EFL Trophy (ENG) 2026-2027",
-   11,
-   0
-  ],
-  [
-   "147",
-   "Serie C (ITA) 2026-2027",
-   77,
-   0
-  ],
-  [
-   "165",
-   "1. Lig (TUR) 2026-2027",
-   24,
-   0
-  ],
-  [
-   "209",
-   "DFB Pokal (GER) 2026-2027",
-   8,
-   0
-  ],
-  [
-   "223",
-   "J. League (JPN) 2026-2027",
-   32,
-   0
-  ],
-  [
-   "235",
-   "KNVB Cup (NED) 2026-2027",
-   16,
-   0
-  ],
-  [
-   "264",
-   "First Division B (BEL) 2026-2027",
-   19,
-   0
-  ],
-  [
-   "10703",
-   "FIFA Intercontinental Cup (INT) 2026",
-   2,
-   0
-  ]
- ],
- "partite_completate_in_questo_giro": 96
+ "senza_lega_pitch": [],
+ "partite_completate_in_questo_giro": 0
 }
