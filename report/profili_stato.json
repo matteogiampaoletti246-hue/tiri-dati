@@ -1,7 +1,7 @@
 {
  "giocatori": 6710,
- "con_id_fotmob": 6565,
- "senza_id_fotmob": 145,
+ "con_id_fotmob": 6566,
+ "senza_id_fotmob": 144,
  "squadre_pitchapi": 300,
  "squadre_abbinate": 298,
  "squadre_non_abbinate": [
@@ -20,7 +20,7 @@
   ]
  ],
  "doppi_uniti": 0,
- "giocatori_con_partite_aggiunte": 14,
+ "giocatori_con_partite_aggiunte": 0,
  "competizioni_partite_aggiunte": [
   [
    "EFL Cup",
@@ -427,9 +427,9 @@
    2
   ]
  ],
- "hit_rate_con_stagione_passata": 7044,
- "hit_rate_sotto_5": 8959,
- "hit_rate_0_partite": 3524,
+ "hit_rate_con_stagione_passata": 7043,
+ "hit_rate_sotto_5": 8970,
+ "hit_rate_0_partite": 3527,
  "stagione_passata_non_scaricata": [],
  "kv_terze_parti": true,
  "trasferiti": 71,
@@ -1214,10 +1214,6 @@
    "Teplice"
   ],
   [
-   "Djibril Diallo",
-   "Parma"
-  ],
-  [
    "Djé Tavares",
    "Santa Clara"
   ],
@@ -1412,6 +1408,10 @@
   [
    "Marijan Čabraja",
    "Lokomotiva Zagreb"
+  ],
+  [
+   "Mark Kovacs",
+   "Ferencváros"
   ]
  ],
  "partite_hit_rate": {
