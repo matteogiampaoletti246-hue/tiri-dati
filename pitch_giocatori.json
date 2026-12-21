@@ -49,12 +49,26 @@
    "senza_abbinamento": 0,
    "da_fare": 2
   },
+  "Liga Portugal (POR) 2026-2027": {
+   "lega_pitch": "Liga Portugal",
+   "partite_completate": 1,
+   "giocatori": 32,
+   "senza_abbinamento": 0,
+   "da_fare": 1
+  },
   "Premiership (SCO) 2026-2027": {
    "lega_pitch": "Premiership",
    "partite_completate": 0,
    "giocatori": 0,
    "senza_abbinamento": 0,
    "da_fare": 4
+  },
+  "Süper Lig (TUR) 2026-2027": {
+   "lega_pitch": "Super Lig",
+   "partite_completate": 1,
+   "giocatori": 31,
+   "senza_abbinamento": 0,
+   "da_fare": 1
   },
   "League One (ENG) 2026-2027": {
    "lega_pitch": "League One",
@@ -100,10 +114,10 @@
   },
   "Ligat ha'Al (ISR) 2026-2027": {
    "lega_pitch": "Ligat ha'Al",
-   "partite_completate": 0,
-   "giocatori": 0,
+   "partite_completate": 1,
+   "giocatori": 30,
    "senza_abbinamento": 0,
-   "da_fare": 2
+   "da_fare": 3
   },
   "Primera Division (BOL) 2026": {
    "lega_pitch": "Primera Division",
@@ -170,10 +184,10 @@
   },
   "Saudi Pro League (KSA) 2026-2027": {
    "lega_pitch": "Saudi Pro League",
-   "partite_completate": 0,
-   "giocatori": 0,
+   "partite_completate": 2,
+   "giocatori": 64,
    "senza_abbinamento": 0,
-   "da_fare": 1
+   "da_fare": 3
   },
   "Série B (BRA) 2026": {
    "lega_pitch": "Serie B",
@@ -415,5 +429,5 @@
   }
  },
  "senza_lega_pitch": [],
- "partite_completate_in_questo_giro": 0
+ "partite_completate_in_questo_giro": 5
 }
