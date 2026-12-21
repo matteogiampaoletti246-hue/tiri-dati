@@ -1,8 +1,19 @@
 {
 "nota": "unioni di profili doppi (stesso giocatore con piu' id) e collegamenti PitchAPI -> FotMob",
-"doppi_uniti": 0,
+"doppi_uniti": 1,
 "collegati": 6553,
-"unioni": [],
+"unioni": [
+{
+"nome": "Mamadou Diallo",
+"squadra": "Gent",
+"id_uniti": [
+"fm~40~2026-2027~1838167",
+"fm~264~2026-2027~1838167"
+],
+"tenuto": "fm~40~2026-2027~1838167",
+"motivo": "stesso id FotMob in due campionati aggiunti (trasferimento): resta la squadra della partita piu' recente"
+}
+],
 "collegamenti": [
 {
 "nome": "Aaron Bibout",
