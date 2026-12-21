@@ -1,8 +1,168 @@
 {
 "nota": "unioni di profili doppi (stesso giocatore con piu' id) e collegamenti PitchAPI -> FotMob",
-"doppi_uniti": 1,
-"collegati": 6553,
+"doppi_uniti": 32,
+"collegati": 6584,
 "unioni": [
+{
+"nome": "Krzysztof Kurowski",
+"squadra": "FC Twente",
+"id_uniti": [
+"p_4UdyeC",
+"fm~57~2026-2027~1526656"
+],
+"tenuto": "p_4UdyeC",
+"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
+},
+{
+"nome": "Cameron Peupion",
+"squadra": "ADO Den Haag",
+"id_uniti": [
+"p_097dMJ",
+"fm~57~2026-2027~1197512"
+],
+"tenuto": "p_097dMJ",
+"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
+},
+{
+"nome": "Bashan Leeon Enoh",
+"squadra": "NEC Nijmegen",
+"id_uniti": [
+"p_1pZffs",
+"fm~57~2026-2027~-2005337614"
+],
+"tenuto": "p_1pZffs",
+"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
+},
+{
+"nome": "Benjamin Nagel",
+"squadra": "FC Twente",
+"id_uniti": [
+"p_2H8EF9",
+"fm~57~2026-2027~1815956"
+],
+"tenuto": "p_2H8EF9",
+"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
+},
+{
+"nome": "Bjorn Titulaer",
+"squadra": "FC Twente",
+"id_uniti": [
+"p_4IrLQ4",
+"fm~57~2026-2027~1853308"
+],
+"tenuto": "p_4IrLQ4",
+"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
+},
+{
+"nome": "Nigel Groenewald",
+"squadra": "FC Twente",
+"id_uniti": [
+"p_3DZiWt",
+"fm~57~2026-2027~1900482"
+],
+"tenuto": "p_3DZiWt",
+"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
+},
+{
+"nome": "Axel Guessand",
+"squadra": "Kalamata",
+"id_uniti": [
+"p_2wX7WB",
+"fm~135~2026-2027~1292195"
+],
+"tenuto": "p_2wX7WB",
+"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
+},
+{
+"nome": "Apostolos Apostolopoulos",
+"squadra": "Panetolikos",
+"id_uniti": [
+"p_0TCsz4",
+"fm~135~2026-2027~1173343"
+],
+"tenuto": "p_0TCsz4",
+"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
+},
+{
+"nome": "Adriano Bregu",
+"squadra": "Panetolikos",
+"id_uniti": [
+"p_2UmHDo",
+"fm~135~2026-2027~1661173"
+],
+"tenuto": "p_2UmHDo",
+"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
+},
+{
+"nome": "Josete Miranda",
+"squadra": "Kalamata",
+"id_uniti": [
+"p_0PyTOv",
+"fm~135~2026-2027~627510"
+],
+"tenuto": "p_0PyTOv",
+"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
+},
+{
+"nome": "Diallo Sanoussi",
+"squadra": "Aris Thessaloniki",
+"id_uniti": [
+"p_1fVX8A",
+"fm~135~2026-2027~1676366"
+],
+"tenuto": "p_1fVX8A",
+"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
+},
+{
+"nome": "Dal Varešanović",
+"squadra": "Rizespor",
+"id_uniti": [
+"p_4SeZUD",
+"fm~71~2026-2027~1078853"
+],
+"tenuto": "p_4SeZUD",
+"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
+},
+{
+"nome": "Tayyip Talha Sanuç",
+"squadra": "Rizespor",
+"id_uniti": [
+"p_0EC8xP",
+"fm~71~2026-2027~820537"
+],
+"tenuto": "p_0EC8xP",
+"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
+},
+{
+"nome": "Moussa Diakité",
+"squadra": "Rizespor",
+"id_uniti": [
+"p_0g4B7A",
+"fm~71~2026-2027~1415502"
+],
+"tenuto": "p_0g4B7A",
+"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
+},
+{
+"nome": "Umut Erdem",
+"squadra": "Rizespor",
+"id_uniti": [
+"p_3G2A5C",
+"fm~71~2026-2027~1417111"
+],
+"tenuto": "p_3G2A5C",
+"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
+},
+{
+"nome": "Khusniddin Alikulov",
+"squadra": "Rizespor",
+"id_uniti": [
+"p_0ffLCb",
+"fm~71~2026-2027~1135987"
+],
+"tenuto": "p_0ffLCb",
+"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
+},
 {
 "nome": "Tony Yogane",
 "squadra": "Aberdeen",
@@ -837,6 +997,17 @@
 "tipo": "collegato"
 },
 {
+"nome": "Adam Abdelilah Huram",
+"squadra": "Hajduk Split",
+"id_uniti": [
+"p_3RH3x1",
+"fm:1950758"
+],
+"tenuto": "p_3RH3x1",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 100%)",
+"tipo": "collegato"
+},
+{
 "nome": "Adam Aznou",
 "squadra": "Málaga",
 "id_uniti": [
@@ -1574,6 +1745,17 @@
 "tipo": "collegato"
 },
 {
+"nome": "Adriano Bregu",
+"squadra": "Panetolikos",
+"id_uniti": [
+"p_2UmHDo",
+"fm:1661173"
+],
+"tenuto": "p_2UmHDo",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
 "nome": "Adriano Jagušić",
 "squadra": "Panathinaikos",
 "id_uniti": [
@@ -1636,6 +1818,17 @@
 "fm:1177358"
 ],
 "tenuto": "p_0RcuGx",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
+"nome": "Adrion Pajaziti",
+"squadra": "Hajduk Split",
+"id_uniti": [
+"p_4B1rNd",
+"fm:1130562"
+],
+"tenuto": "p_4B1rNd",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
@@ -1713,6 +1906,17 @@
 "fm:1403695"
 ],
 "tenuto": "p_1H3xuS",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
+"nome": "Adrián Rodríguez",
+"squadra": "Deportivo Alavés",
+"id_uniti": [
+"p_34HKjs",
+"fm:1136937"
+],
+"tenuto": "p_34HKjs",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
@@ -2440,6 +2644,17 @@
 ],
 "tenuto": "p_1fhj71",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 67%)",
+"tipo": "collegato"
+},
+{
+"nome": "Alec Van Hoorenbeeck",
+"squadra": "Hajduk Split",
+"id_uniti": [
+"p_0JvIMY",
+"fm:1020776"
+],
+"tenuto": "p_0JvIMY",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -5028,6 +5243,17 @@
 "tipo": "collegato"
 },
 {
+"nome": "Andrew Fasanya",
+"squadra": "Aberdeen",
+"id_uniti": [
+"p_4gH5Fw",
+"fm:2119485"
+],
+"tenuto": "p_4gH5Fw",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
 "nome": "Andrew Michael Idoko",
 "squadra": "Hapoel Jerusalem",
 "id_uniti": [
@@ -5567,6 +5793,17 @@
 "tipo": "collegato"
 },
 {
+"nome": "Anis Mehmeti",
+"squadra": "Ipswich Town",
+"id_uniti": [
+"p_2mpPsG",
+"fm:1198007"
+],
+"tenuto": "p_2mpPsG",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
 "nome": "Anis Ouzenadji",
 "squadra": "Troyes",
 "id_uniti": [
@@ -5728,6 +5965,17 @@
 "fm:1178132"
 ],
 "tenuto": "p_1dXkSI",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
+"nome": "Ante Palaversa",
+"squadra": "Aberdeen",
+"id_uniti": [
+"p_3zNKgV",
+"fm:951805"
+],
+"tenuto": "p_3zNKgV",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
@@ -6344,6 +6592,17 @@
 "fm:1512798"
 ],
 "tenuto": "p_3Lj3B6",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
+"nome": "Apostolos Apostolopoulos",
+"squadra": "Panetolikos",
+"id_uniti": [
+"p_0TCsz4",
+"fm:1173343"
+],
+"tenuto": "p_0TCsz4",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
@@ -7514,6 +7773,17 @@
 "tipo": "collegato"
 },
 {
+"nome": "Axel Guessand",
+"squadra": "Kalamata",
+"id_uniti": [
+"p_2wX7WB",
+"fm:1292195"
+],
+"tenuto": "p_2wX7WB",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
 "nome": "Axel Kayombo",
 "squadra": "Sturm Graz",
 "id_uniti": [
@@ -8471,6 +8741,17 @@
 "tipo": "collegato"
 },
 {
+"nome": "Benjamin Nagel",
+"squadra": "FC Twente",
+"id_uniti": [
+"p_2H8EF9",
+"fm:1815956"
+],
+"tenuto": "p_2H8EF9",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
 "nome": "Benjamin Nygren",
 "squadra": "Celtic",
 "id_uniti": [
@@ -9006,6 +9287,17 @@
 "fm:1256178"
 ],
 "tenuto": "p_2rNvGM",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
+"nome": "Bjorn Titulaer",
+"squadra": "FC Twente",
+"id_uniti": [
+"p_4IrLQ4",
+"fm:1853308"
+],
+"tenuto": "p_4IrLQ4",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
@@ -10056,7 +10348,7 @@
 },
 {
 "nome": "Calegari",
-"squadra": "LA Galaxy",
+"squadra": "Eyüpspor",
 "id_uniti": [
 "p_01Elb2",
 "fm:1070331"
@@ -10227,6 +10519,17 @@
 "fm:970544"
 ],
 "tenuto": "p_0kXzjI",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
+"nome": "Cameron Peupion",
+"squadra": "ADO Den Haag",
+"id_uniti": [
+"p_097dMJ",
+"fm:1197512"
+],
+"tenuto": "p_097dMJ",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
@@ -11353,6 +11656,17 @@
 "tipo": "collegato"
 },
 {
+"nome": "Christian Günter",
+"squadra": "Freiburg",
+"id_uniti": [
+"p_4XPYkE",
+"fm:355358"
+],
+"tenuto": "p_4XPYkE",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
 "nome": "Christian Imga",
 "squadra": "Athletic Club",
 "id_uniti": [
@@ -12416,6 +12730,17 @@
 "fm:728765"
 ],
 "tenuto": "p_4TQwM7",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
+"nome": "Dal Varešanović",
+"squadra": "Rizespor",
+"id_uniti": [
+"p_4SeZUD",
+"fm:1078853"
+],
+"tenuto": "p_4SeZUD",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
@@ -15210,6 +15535,17 @@
 "fm:289473"
 ],
 "tenuto": "p_1Bcc7o",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
+"nome": "Diallo Sanoussi",
+"squadra": "Aris Thessaloniki",
+"id_uniti": [
+"p_1fVX8A",
+"fm:1676366"
+],
+"tenuto": "p_1fVX8A",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
@@ -20945,6 +21281,17 @@
 "tipo": "collegato"
 },
 {
+"nome": "Findlay Marshall",
+"squadra": "Aberdeen",
+"id_uniti": [
+"p_38Jh8p",
+"fm:1426979"
+],
+"tenuto": "p_38Jh8p",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
 "nome": "Finley Barbrook",
 "squadra": "Falkirk",
 "id_uniti": [
@@ -25341,6 +25688,17 @@
 "fm:1033099"
 ],
 "tenuto": "p_2Kj3mM",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
+"nome": "Hicham Mahou",
+"squadra": "Aberdeen",
+"id_uniti": [
+"p_0QOrWA",
+"fm:815468"
+],
+"tenuto": "p_0QOrWA",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
@@ -32583,6 +32941,17 @@
 "tipo": "collegato"
 },
 {
+"nome": "Josete Miranda",
+"squadra": "Kalamata",
+"id_uniti": [
+"p_0PyTOv",
+"fm:627510"
+],
+"tenuto": "p_0PyTOv",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
 "nome": "Josh Acheampong",
 "squadra": "Chelsea",
 "id_uniti": [
@@ -35707,6 +36076,17 @@
 "tipo": "collegato"
 },
 {
+"nome": "Kevin Lomónaco",
+"squadra": "Elche",
+"id_uniti": [
+"p_3zzhTk",
+"fm:1206583"
+],
+"tenuto": "p_3zzhTk",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
 "nome": "Kevin Mac Allister",
 "squadra": "Union St.Gilloise",
 "id_uniti": [
@@ -35945,6 +36325,17 @@
 "fm:1683704"
 ],
 "tenuto": "p_1Jjp0B",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
+"nome": "Khusniddin Alikulov",
+"squadra": "Rizespor",
+"id_uniti": [
+"p_0ffLCb",
+"fm:1135987"
+],
+"tenuto": "p_0ffLCb",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
@@ -36935,6 +37326,17 @@
 "fm:1784481"
 ],
 "tenuto": "p_2MiHaQ",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
+"nome": "Krzysztof Kurowski",
+"squadra": "FC Twente",
+"id_uniti": [
+"p_4UdyeC",
+"fm:1526656"
+],
+"tenuto": "p_4UdyeC",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
@@ -42105,6 +42507,17 @@
 "fm:1613999"
 ],
 "tenuto": "p_1QJvPI",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
+"nome": "Marash Kumbulla",
+"squadra": "Rayo Vallecano",
+"id_uniti": [
+"p_3wEa8G",
+"fm:872362"
+],
+"tenuto": "p_3wEa8G",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
@@ -49105,6 +49518,17 @@
 "tipo": "collegato"
 },
 {
+"nome": "Moussa Diakité",
+"squadra": "Rizespor",
+"id_uniti": [
+"p_0g4B7A",
+"fm:1415502"
+],
+"tenuto": "p_0g4B7A",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
 "nome": "Moussa Djenepo",
 "squadra": "Panetolikos",
 "id_uniti": [
@@ -50315,6 +50739,17 @@
 "tipo": "collegato"
 },
 {
+"nome": "Nicky Devlin",
+"squadra": "Aberdeen",
+"id_uniti": [
+"p_3Y5Ts5",
+"fm:201689"
+],
+"tenuto": "p_3Y5Ts5",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
 "nome": "Nicky Souren",
 "squadra": "Cambuur",
 "id_uniti": [
@@ -50784,6 +51219,17 @@
 "fm:1104441"
 ],
 "tenuto": "p_1hY6KX",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
+"nome": "Nigel Groenewald",
+"squadra": "FC Twente",
+"id_uniti": [
+"p_3DZiWt",
+"fm:1900482"
+],
+"tenuto": "p_3DZiWt",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
@@ -55701,6 +56147,17 @@
 "fm:488194"
 ],
 "tenuto": "p_1Rb9yo",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
+"nome": "Peter Nnaemeka Ugwuodo",
+"squadra": "Hajduk Split",
+"id_uniti": [
+"p_2eFJSj",
+"fm:1897524"
+],
+"tenuto": "p_2eFJSj",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
@@ -64516,6 +64973,17 @@
 "tipo": "collegato"
 },
 {
+"nome": "Tayyip Talha Sanuç",
+"squadra": "Rizespor",
+"id_uniti": [
+"p_0EC8xP",
+"fm:820537"
+],
+"tenuto": "p_0EC8xP",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
 "nome": "Taşkın İlter",
 "squadra": "Eyüpspor",
 "id_uniti": [
@@ -66661,6 +67129,17 @@
 "tipo": "collegato"
 },
 {
+"nome": "Tony Yogane",
+"squadra": "Aberdeen",
+"id_uniti": [
+"p_0xck4Y",
+"fm:1680560"
+],
+"tenuto": "p_0xck4Y",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
 "nome": "Toon Raemaekers",
 "squadra": "Ferencváros",
 "id_uniti": [
@@ -67273,6 +67752,17 @@
 "fm:791915"
 ],
 "tenuto": "p_0JW6dF",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
+"nome": "Umut Erdem",
+"squadra": "Rizespor",
+"id_uniti": [
+"p_3G2A5C",
+"fm:1417111"
+],
+"tenuto": "p_3G2A5C",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
