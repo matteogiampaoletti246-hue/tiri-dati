@@ -19,7 +19,7 @@
    ]
   ]
  ],
- "doppi_uniti": 16,
+ "doppi_uniti": 1,
  "giocatori_con_partite_aggiunte": 0,
  "competizioni_partite_aggiunte": [
   [
@@ -427,9 +427,9 @@
    2
   ]
  ],
- "hit_rate_con_stagione_passata": 7000,
- "hit_rate_sotto_5": 8953,
- "hit_rate_0_partite": 3525,
+ "hit_rate_con_stagione_passata": 7001,
+ "hit_rate_sotto_5": 8947,
+ "hit_rate_0_partite": 3521,
  "stagione_passata_non_scaricata": [],
  "kv_terze_parti": true,
  "trasferiti": 112,
