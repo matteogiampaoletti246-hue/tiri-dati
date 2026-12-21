@@ -1,5 +1,5 @@
 {
- "_at": "2026-12-21T16:41",
+ "_at": "2026-12-21T16:46",
  "diretta": {
   "giorni": {
    "0": {
@@ -13,79 +13,91 @@
   },
   "partite": [
    {
-    "lega": "ANTIGUA & BARBUDA: ABFA Premier League",
-    "m": "Potters-Garden Stars",
-    "id": "Q32N98Lj",
+    "lega": "EUROPA: Premier League International Cup",
+    "m": "Nottingham U21-Dortmund II",
+    "id": "S2TbqALq",
     "feed": {
      "df_mi_1_": {
       "kb": 0.0,
       "ref": [],
-      "err": null
+      "err": null,
+      "s": "0"
      },
      "dc_1_": {
       "kb": 0.2,
       "ref": [],
-      "err": null
+      "err": null,
+      "s": "DA÷1¬DZ÷1¬DB÷1¬DD÷1797879600¬AW÷1¬DC÷1797879600¬DS÷0¬DI÷-1¬DL÷1¬DM÷¬DX÷OD,HH,LT,TA,DTF¬DEI÷https://static.flashscore.com/res/image/data/hpZtDnxS-dYzrPDRQ-vNb3ty"
      },
      "df_dos_1_": {
       "kb": 0.0,
       "ref": [],
-      "err": null
+      "err": null,
+      "s": "0"
      },
      "df_sui_1_": {
-      "kb": 0.0,
+      "kb": 0.1,
       "ref": [],
-      "err": null
+      "err": null,
+      "s": "MIT÷VEN¬MIV÷Loughborough University Stadium¬MIT÷TWN¬MIV÷Leicestershire¬MIT÷CAP¬MIV÷3 500¬TVT÷¬TVB÷¬~~A1÷c8cd44e0c7a3d626c974f0a619d10248¬~"
      },
      "df_hh_1_": {
-      "kb": 43.5,
+      "kb": 43.6,
       "ref": [],
-      "err": null
+      "err": null,
+      "s": "SA÷1¬~KA÷Totale¬IS÷¬~KB÷Ultimi Incontri: Nottingham U21¬~KC÷1797447600¬KP÷4CKLjhT9¬KF÷Premier League International Cup¬AC÷3¬KG÷6¬KH÷Europa¬KI÷PLIC¬UQ÷bmFCwchM¬U"
      },
      "df_li_1_": {
       "kb": 0.0,
       "ref": [],
-      "err": null
+      "err": null,
+      "s": "0"
      },
      "df_st_1_": {
       "kb": 0.0,
       "ref": [],
-      "err": null
+      "err": null,
+      "s": ""
      },
      "df_os_1_": {
       "kb": 0.0,
       "ref": [],
-      "err": null
+      "err": null,
+      "s": "0"
      },
      "df_ci_1_": {
       "kb": 0.0,
       "ref": [],
-      "err": null
+      "err": null,
+      "s": "0"
      },
      "df_lc_1_": {
       "kb": 0.0,
       "ref": [],
-      "err": null
+      "err": null,
+      "s": "A1÷¬~"
      },
      "df_pi_1_": {
       "kb": 0.0,
       "ref": [],
-      "err": null
+      "err": null,
+      "s": ""
      },
      "df_inf_1_": {
       "kb": 0.0,
       "ref": [],
-      "err": null
+      "err": null,
+      "s": "0"
      },
-     "html w.diretta.it/partita/Q32N98Lj/": {
-      "kb": 311.2,
+     "html w.diretta.it/partita/S2TbqALq/": {
+      "kb": 311.1,
       "ref": [
        "per\"> <a href=\"https://twitter.com/Direttaofficial\" target=\"_blank\" class=\"selfPromo__boxItem\"> "
       ],
       "err": null
      },
-     "html 32N98Lj/#/informazioni-partita": {
-      "kb": 311.2,
+     "html 2TbqALq/#/informazioni-partita": {
+      "kb": 311.1,
       "ref": [
        "per\"> <a href=\"https://twitter.com/Direttaofficial\" target=\"_blank\" class=\"selfPromo__boxItem\"> "
       ],
@@ -94,159 +106,282 @@
     }
    },
    {
-    "lega": "ANTIGUA & BARBUDA: ABFA Premier League",
-    "m": "Aston Villa-Freemansville",
-    "id": "hAf9XBDc",
+    "lega": "GERMANIA: Bundesliga - Femminile",
+    "m": "Wolfsburg D-Union Berlino D",
+    "id": "f9aw7Q5t",
     "feed": {
      "df_mi_1_": {
       "kb": 0.0,
       "ref": [],
-      "err": null
+      "err": null,
+      "s": "0"
      },
      "dc_1_": {
       "kb": 0.2,
       "ref": [],
-      "err": null
+      "err": null,
+      "s": "DA÷1¬DZ÷1¬DB÷1¬DD÷1797872400¬AW÷1¬DC÷1797872400¬DS÷0¬DI÷-1¬DL÷1¬DM÷¬DX÷PS,LI,OD,HH,LT,TA,TV,DTF¬DEI÷https://static.flashscore.com/res/image/data/AVffZPil-QH4Axa"
      },
      "df_dos_1_": {
       "kb": 0.0,
       "ref": [],
-      "err": null
+      "err": null,
+      "s": "0"
      },
      "df_sui_1_": {
+      "kb": 0.2,
+      "ref": [
+       "MIT÷REF¬MIV÷Soder A.¬MIT÷RCO¬MIV÷81¬MIT÷RTY¬MIV÷23¬MIT÷RCC¬MIV÷Ger¬MIT÷VEN¬MI"
+      ],
+      "err": null,
+      "s": "MIT÷REF¬MIV÷Soder A.¬MIT÷RCO¬MIV÷81¬MIT÷RTY¬MIV÷23¬MIT÷RCC¬MIV÷Ger¬MIT÷VEN¬MIV÷AOK Stadion¬MIT÷TWN¬MIV÷Wolfsburg¬MIT÷CAP¬MIV÷5 200¬TVT÷¬TVB÷¬~~A1÷2027f4de80d019"
+     },
+     "df_hh_1_": {
+      "kb": 44.6,
+      "ref": [],
+      "err": null,
+      "s": "SA÷1¬~KA÷Totale¬IS÷¬~KB÷Ultimi Incontri: Wolfsburg D¬~KC÷1797174000¬KP÷rZ77zgV1¬KF÷Bundesliga - Femminile¬AC÷3¬KG÷81¬KH÷Germania¬KI÷BUN¬UQ÷UNGe0paS¬UO÷Yaedf2i2¬"
+     },
+     "df_li_1_": {
       "kb": 0.0,
       "ref": [],
+      "err": null,
+      "s": "0"
+     },
+     "df_st_1_": {
+      "kb": 1.4,
+      "ref": [],
+      "err": null,
+      "s": "SE÷Partita¬~SF÷Statistiche Top¬~SD÷432¬SG÷Goal previsti (xG)¬SH÷0.00¬SI÷0.00¬~SD÷12¬SG÷Possesso palla¬SH÷0%¬SI÷0%¬~SD÷34¬SG÷Tiri totali¬SH÷0¬SI÷0¬~SD÷13¬SG÷Tiri"
+     },
+     "df_os_1_": {
+      "kb": 0.0,
+      "ref": [],
+      "err": null,
+      "s": "0"
+     },
+     "df_ci_1_": {
+      "kb": 0.0,
+      "ref": [],
+      "err": null,
+      "s": "0"
+     },
+     "df_lc_1_": {
+      "kb": 0.0,
+      "ref": [],
+      "err": null,
+      "s": "A1÷¬~"
+     },
+     "df_pi_1_": {
+      "kb": 0.0,
+      "ref": [],
+      "err": null,
+      "s": ""
+     },
+     "df_inf_1_": {
+      "kb": 0.0,
+      "ref": [],
+      "err": null,
+      "s": "0"
+     },
+     "html w.diretta.it/partita/f9aw7Q5t/": {
+      "kb": 311.1,
+      "ref": [
+       "per\"> <a href=\"https://twitter.com/Direttaofficial\" target=\"_blank\" class=\"selfPromo__boxItem\"> "
+      ],
       "err": null
+     },
+     "html 9aw7Q5t/#/informazioni-partita": {
+      "kb": 311.1,
+      "ref": [
+       "per\"> <a href=\"https://twitter.com/Direttaofficial\" target=\"_blank\" class=\"selfPromo__boxItem\"> "
+      ],
+      "err": null
+     }
+    }
+   },
+   {
+    "lega": "INGHILTERRA: Premier League",
+    "m": "Chelsea-Aston Villa",
+    "id": "nuQVhdGN",
+    "feed": {
+     "df_mi_1_": {
+      "kb": 0.0,
+      "ref": [],
+      "err": null,
+      "s": "0"
+     },
+     "dc_1_": {
+      "kb": 0.4,
+      "ref": [],
+      "err": null,
+      "s": "DA÷1¬DZ÷1¬DB÷1¬DD÷1797883200¬AW÷1¬DC÷1797883200¬DS÷0¬DI÷-1¬DL÷1¬DM÷¬DX÷PS,PLI,MC,OD,HH,SCR,LT,TA,TV,NF,DTF,SP,HITO¬DEI÷https://static.flashscore.com/res/image/d"
+     },
+     "df_dos_1_": {
+      "kb": 0.0,
+      "ref": [],
+      "err": null,
+      "s": "0"
+     },
+     "df_sui_1_": {
+      "kb": 0.3,
+      "ref": [
+       "MIT÷REF¬MIV÷Brooks J.¬MIT÷RCO¬MIV÷198¬MIT÷RTY¬MIV÷23¬MIT÷RCC¬MIV÷Eng¬MIT÷VEN¬"
+      ],
+      "err": null,
+      "s": "MIT÷REF¬MIV÷Brooks J.¬MIT÷RCO¬MIV÷198¬MIT÷RTY¬MIV÷23¬MIT÷RCC¬MIV÷Eng¬MIT÷VEN¬MIV÷Stamford Bridge¬MIT÷TWN¬MIV÷Londra¬MIT÷CAP¬MIV÷40 341¬TA÷SKY Go Italia, Sky Spo"
+     },
+     "df_hh_1_": {
+      "kb": 79.0,
+      "ref": [],
+      "err": null,
+      "s": "SA÷1¬~KA÷Totale¬IS÷¬~KB÷Ultimi Incontri: Chelsea¬~KC÷1797096600¬KP÷riPrru25¬KF÷Premier League¬AC÷3¬KG÷198¬KH÷Inghilterra¬KI÷PL¬UQ÷Wtn9Stg0¬UO÷4fGZN2oK¬KJ÷Manche"
+     },
+     "df_li_1_": {
+      "kb": 0.0,
+      "ref": [],
+      "err": null,
+      "s": "0"
+     },
+     "df_st_1_": {
+      "kb": 1.4,
+      "ref": [],
+      "err": null,
+      "s": "SE÷Partita¬~SF÷Statistiche Top¬~SD÷432¬SG÷Goal previsti (xG)¬SH÷0.00¬SI÷0.00¬~SD÷12¬SG÷Possesso palla¬SH÷0%¬SI÷0%¬~SD÷34¬SG÷Tiri totali¬SH÷0¬SI÷0¬~SD÷13¬SG÷Tiri"
+     },
+     "df_os_1_": {
+      "kb": 0.0,
+      "ref": [],
+      "err": null,
+      "s": "0"
+     },
+     "df_ci_1_": {
+      "kb": 0.0,
+      "ref": [],
+      "err": null,
+      "s": "0"
+     },
+     "df_lc_1_": {
+      "kb": 0.0,
+      "ref": [],
+      "err": null,
+      "s": "A1÷9e506b9efa0c2dd57a845130c1932a1d¬~"
+     },
+     "df_pi_1_": {
+      "kb": 0.0,
+      "ref": [],
+      "err": null,
+      "s": ""
+     },
+     "df_inf_1_": {
+      "kb": 0.0,
+      "ref": [],
+      "err": null,
+      "s": "0"
+     },
+     "html w.diretta.it/partita/nuQVhdGN/": {
+      "kb": 324.2,
+      "ref": [
+       "per\"> <a href=\"https://twitter.com/Direttaofficial\" target=\"_blank\" class=\"selfPromo__boxItem\"> "
+      ],
+      "err": null
+     },
+     "html uQVhdGN/#/informazioni-partita": {
+      "kb": 324.2,
+      "ref": [
+       "per\"> <a href=\"https://twitter.com/Direttaofficial\" target=\"_blank\" class=\"selfPromo__boxItem\"> "
+      ],
+      "err": null
+     }
+    }
+   },
+   {
+    "lega": "INGHILTERRA: Premier League 2",
+    "m": "Birmingham U21-Reading U21",
+    "id": "SnRvOAHq",
+    "feed": {
+     "df_mi_1_": {
+      "kb": 0.0,
+      "ref": [],
+      "err": null,
+      "s": "0"
+     },
+     "dc_1_": {
+      "kb": 0.2,
+      "ref": [],
+      "err": null,
+      "s": "DA÷1¬DZ÷1¬DB÷1¬DD÷1797879600¬AW÷1¬DC÷1797879600¬DS÷0¬DI÷-1¬DL÷1¬DM÷¬DX÷OD,HH,LT,TA,TV,DTF¬DEI÷https://static.flashscore.com/res/image/data/CMl8PuyB-Usm3zbpL-OE8"
+     },
+     "df_dos_1_": {
+      "kb": 0.0,
+      "ref": [],
+      "err": null,
+      "s": "0"
+     },
+     "df_sui_1_": {
+      "kb": 0.2,
+      "ref": [
+       "MIT÷REF¬MIV÷Copeland S.¬MIT÷RCO¬MIV÷198¬MIT÷RTY¬MIV÷23¬MIT÷RCC¬MIV÷Eng¬MIT÷VE"
+      ],
+      "err": null,
+      "s": "MIT÷REF¬MIV÷Copeland S.¬MIT÷RCO¬MIV÷198¬MIT÷RTY¬MIV÷23¬MIT÷RCC¬MIV÷Eng¬MIT÷VEN¬MIV÷The Gold Exchange Stadium¬MIT÷TWN¬MIV÷Solihull¬MIT÷CAP¬MIV÷5 500¬TVT÷¬TVB÷¬~~"
      },
      "df_hh_1_": {
       "kb": 42.9,
       "ref": [],
-      "err": null
+      "err": null,
+      "s": "SA÷1¬~KA÷Totale¬IS÷¬~KB÷Ultimi Incontri: Birmingham U21¬~KC÷1797274800¬KP÷IZdHIfO6¬KF÷Premier League 2¬AC÷3¬KG÷198¬KH÷Inghilterra¬KI÷PL2¬UQ÷pUCANkjo¬UO÷CneqrLwi"
      },
      "df_li_1_": {
       "kb": 0.0,
       "ref": [],
-      "err": null
+      "err": null,
+      "s": "0"
      },
      "df_st_1_": {
       "kb": 0.0,
       "ref": [],
-      "err": null
+      "err": null,
+      "s": ""
      },
      "df_os_1_": {
       "kb": 0.0,
       "ref": [],
-      "err": null
+      "err": null,
+      "s": "0"
      },
      "df_ci_1_": {
       "kb": 0.0,
       "ref": [],
-      "err": null
+      "err": null,
+      "s": "0"
      },
      "df_lc_1_": {
       "kb": 0.0,
       "ref": [],
-      "err": null
+      "err": null,
+      "s": "A1÷¬~"
      },
      "df_pi_1_": {
       "kb": 0.0,
       "ref": [],
-      "err": null
+      "err": null,
+      "s": ""
      },
      "df_inf_1_": {
       "kb": 0.0,
       "ref": [],
-      "err": null
+      "err": null,
+      "s": "0"
      },
-     "html w.diretta.it/partita/hAf9XBDc/": {
-      "kb": 311.2,
-      "ref": [
-       "per\"> <a href=\"https://twitter.com/Direttaofficial\" target=\"_blank\" class=\"selfPromo__boxItem\"> "
-      ],
-      "err": null
-     },
-     "html Af9XBDc/#/informazioni-partita": {
-      "kb": 311.2,
-      "ref": [
-       "per\"> <a href=\"https://twitter.com/Direttaofficial\" target=\"_blank\" class=\"selfPromo__boxItem\"> "
-      ],
-      "err": null
-     }
-    }
-   },
-   {
-    "lega": "AZERBAIJAN: Premier League",
-    "m": "Imisli FK-Sabah FC",
-    "id": "tE7CtKkF",
-    "feed": {
-     "df_mi_1_": {
-      "kb": 0.0,
-      "ref": [],
-      "err": null
-     },
-     "dc_1_": {
-      "kb": 0.3,
-      "ref": [],
-      "err": null
-     },
-     "df_dos_1_": {
-      "kb": 0.0,
-      "ref": [],
-      "err": null
-     },
-     "df_sui_1_": {
-      "kb": 3.5,
-      "ref": [],
-      "err": null
-     },
-     "df_hh_1_": {
-      "kb": 44.4,
-      "ref": [],
-      "err": null
-     },
-     "df_li_1_": {
-      "kb": 0.0,
-      "ref": [],
-      "err": null
-     },
-     "df_st_1_": {
-      "kb": 1.1,
-      "ref": [],
-      "err": null
-     },
-     "df_os_1_": {
-      "kb": 0.0,
-      "ref": [],
-      "err": null
-     },
-     "df_ci_1_": {
-      "kb": 0.0,
-      "ref": [],
-      "err": null
-     },
-     "df_lc_1_": {
-      "kb": 0.0,
-      "ref": [],
-      "err": null
-     },
-     "df_pi_1_": {
-      "kb": 0.0,
-      "ref": [],
-      "err": null
-     },
-     "df_inf_1_": {
-      "kb": 0.0,
-      "ref": [],
-      "err": null
-     },
-     "html w.diretta.it/partita/tE7CtKkF/": {
+     "html w.diretta.it/partita/SnRvOAHq/": {
       "kb": 311.1,
       "ref": [
        "per\"> <a href=\"https://twitter.com/Direttaofficial\" target=\"_blank\" class=\"selfPromo__boxItem\"> "
       ],
       "err": null
      },
-     "html E7CtKkF/#/informazioni-partita": {
+     "html nRvOAHq/#/informazioni-partita": {
       "kb": 311.1,
       "ref": [
        "per\"> <a href=\"https://twitter.com/Direttaofficial\" target=\"_blank\" class=\"selfPromo__boxItem\"> "
@@ -256,402 +391,92 @@
     }
    },
    {
-    "lega": "AZERBAIJAN: Premier League",
-    "m": "Safa Baku-Qarabag",
-    "id": "C0UqOBZm",
+    "lega": "INGHILTERRA: Premier League 2",
+    "m": "Everton U21-West Brom U21",
+    "id": "zDUnMlnd",
     "feed": {
      "df_mi_1_": {
       "kb": 0.0,
       "ref": [],
-      "err": null
-     },
-     "dc_1_": {
-      "kb": 0.3,
-      "ref": [],
-      "err": null
-     },
-     "df_dos_1_": {
-      "kb": 0.0,
-      "ref": [],
-      "err": null
-     },
-     "df_sui_1_": {
-      "kb": 3.0,
-      "ref": [],
-      "err": null
-     },
-     "df_hh_1_": {
-      "kb": 43.0,
-      "ref": [],
-      "err": null
-     },
-     "df_li_1_": {
-      "kb": 0.0,
-      "ref": [],
-      "err": null
-     },
-     "df_st_1_": {
-      "kb": 1.1,
-      "ref": [],
-      "err": null
-     },
-     "df_os_1_": {
-      "kb": 0.0,
-      "ref": [],
-      "err": null
-     },
-     "df_ci_1_": {
-      "kb": 0.0,
-      "ref": [],
-      "err": null
-     },
-     "df_lc_1_": {
-      "kb": 0.0,
-      "ref": [],
-      "err": null
-     },
-     "df_pi_1_": {
-      "kb": 0.0,
-      "ref": [],
-      "err": null
-     },
-     "df_inf_1_": {
-      "kb": 0.0,
-      "ref": [],
-      "err": null
-     },
-     "html w.diretta.it/partita/C0UqOBZm/": {
-      "kb": 311.1,
-      "ref": [
-       "per\"> <a href=\"https://twitter.com/Direttaofficial\" target=\"_blank\" class=\"selfPromo__boxItem\"> "
-      ],
-      "err": null
-     },
-     "html 0UqOBZm/#/informazioni-partita": {
-      "kb": 311.1,
-      "ref": [
-       "per\"> <a href=\"https://twitter.com/Direttaofficial\" target=\"_blank\" class=\"selfPromo__boxItem\"> "
-      ],
-      "err": null
-     }
-    }
-   },
-   {
-    "lega": "BAHRAIN: King's Cup",
-    "m": "Al Ittifaq-Al Khalidiyah",
-    "id": "pS1FLS1B",
-    "feed": {
-     "df_mi_1_": {
-      "kb": 0.0,
-      "ref": [],
-      "err": null
+      "err": null,
+      "s": "0"
      },
      "dc_1_": {
       "kb": 0.2,
       "ref": [],
-      "err": null
+      "err": null,
+      "s": "DA÷1¬DZ÷1¬DB÷1¬DD÷1797879600¬AW÷1¬DC÷1797879600¬DS÷0¬DI÷-1¬DL÷1¬DM÷¬DX÷OD,HH,LT,TA,TV,DTF¬DEI÷https://static.flashscore.com/res/image/data/lQtCDvEa-2BgDLScs-06I"
      },
      "df_dos_1_": {
       "kb": 0.0,
       "ref": [],
-      "err": null
+      "err": null,
+      "s": "0"
      },
      "df_sui_1_": {
-      "kb": 0.1,
-      "ref": [],
-      "err": null
-     },
-     "df_hh_1_": {
-      "kb": 41.1,
-      "ref": [],
-      "err": null
-     },
-     "df_li_1_": {
-      "kb": 0.0,
-      "ref": [],
-      "err": null
-     },
-     "df_st_1_": {
-      "kb": 1.0,
-      "ref": [],
-      "err": null
-     },
-     "df_os_1_": {
-      "kb": 0.0,
-      "ref": [],
-      "err": null
-     },
-     "df_ci_1_": {
-      "kb": 0.0,
-      "ref": [],
-      "err": null
-     },
-     "df_lc_1_": {
-      "kb": 0.0,
-      "ref": [],
-      "err": null
-     },
-     "df_pi_1_": {
-      "kb": 0.0,
-      "ref": [],
-      "err": null
-     },
-     "df_inf_1_": {
-      "kb": 0.0,
-      "ref": [],
-      "err": null
-     },
-     "html w.diretta.it/partita/pS1FLS1B/": {
-      "kb": 311.1,
-      "ref": [
-       "per\"> <a href=\"https://twitter.com/Direttaofficial\" target=\"_blank\" class=\"selfPromo__boxItem\"> "
-      ],
-      "err": null
-     },
-     "html S1FLS1B/#/informazioni-partita": {
-      "kb": 311.1,
-      "ref": [
-       "per\"> <a href=\"https://twitter.com/Direttaofficial\" target=\"_blank\" class=\"selfPromo__boxItem\"> "
-      ],
-      "err": null
-     }
-    }
-   },
-   {
-    "lega": "BAHRAIN: King's Cup",
-    "m": "Al Muharraq-Al Ahli Manama",
-    "id": "UZq0GhsT",
-    "feed": {
-     "df_mi_1_": {
-      "kb": 0.0,
-      "ref": [],
-      "err": null
-     },
-     "dc_1_": {
-      "kb": 0.3,
-      "ref": [],
-      "err": null
-     },
-     "df_dos_1_": {
-      "kb": 0.0,
-      "ref": [],
-      "err": null
-     },
-     "df_sui_1_": {
-      "kb": 0.1,
-      "ref": [],
-      "err": null
-     },
-     "df_hh_1_": {
-      "kb": 69.2,
-      "ref": [],
-      "err": null
-     },
-     "df_li_1_": {
-      "kb": 0.0,
-      "ref": [],
-      "err": null
-     },
-     "df_st_1_": {
-      "kb": 1.0,
-      "ref": [],
-      "err": null
-     },
-     "df_os_1_": {
-      "kb": 0.0,
-      "ref": [],
-      "err": null
-     },
-     "df_ci_1_": {
-      "kb": 0.0,
-      "ref": [],
-      "err": null
-     },
-     "df_lc_1_": {
-      "kb": 0.0,
-      "ref": [],
-      "err": null
-     },
-     "df_pi_1_": {
-      "kb": 0.0,
-      "ref": [],
-      "err": null
-     },
-     "df_inf_1_": {
-      "kb": 0.0,
-      "ref": [],
-      "err": null
-     },
-     "html w.diretta.it/partita/UZq0GhsT/": {
-      "kb": 311.2,
-      "ref": [
-       "per\"> <a href=\"https://twitter.com/Direttaofficial\" target=\"_blank\" class=\"selfPromo__boxItem\"> "
-      ],
-      "err": null
-     },
-     "html Zq0GhsT/#/informazioni-partita": {
-      "kb": 311.2,
-      "ref": [
-       "per\"> <a href=\"https://twitter.com/Direttaofficial\" target=\"_blank\" class=\"selfPromo__boxItem\"> "
-      ],
-      "err": null
-     }
-    }
-   },
-   {
-    "lega": "CONGO DR: Ligue 1",
-    "m": "Saint-Luc-Don Bosco",
-    "id": "xbhT3SwS",
-    "feed": {
-     "df_mi_1_": {
-      "kb": 0.0,
-      "ref": [],
-      "err": null
-     },
-     "dc_1_": {
       "kb": 0.2,
-      "ref": [],
-      "err": null
-     },
-     "df_dos_1_": {
-      "kb": 0.0,
-      "ref": [],
-      "err": null
-     },
-     "df_sui_1_": {
-      "kb": 0.1,
-      "ref": [],
-      "err": null
+      "ref": [
+       "MIT÷REF¬MIV÷Thomas G.¬MIT÷RCO¬MIV÷198¬MIT÷RTY¬MIV÷23¬MIT÷RCC¬MIV÷Eng¬MIT÷VEN¬"
+      ],
+      "err": null,
+      "s": "MIT÷REF¬MIV÷Thomas G.¬MIT÷RCO¬MIV÷198¬MIT÷RTY¬MIV÷23¬MIT÷RCC¬MIV÷Eng¬MIT÷VEN¬MIV÷Goodison Park¬MIT÷TWN¬MIV÷Liverpool¬MIT÷CAP¬MIV÷39 572¬TVT÷¬TVB÷¬~~A1÷ba37d1e56"
      },
      "df_hh_1_": {
-      "kb": 39.6,
+      "kb": 45.3,
       "ref": [],
-      "err": null
+      "err": null,
+      "s": "SA÷1¬~KA÷Totale¬IS÷¬~KB÷Ultimi Incontri: Everton U21¬~KC÷1796756400¬KP÷6FwYuyFi¬KF÷Premier League International Cup¬AC÷3¬KG÷6¬KH÷Europa¬KI÷PLIC¬UQ÷67gs3wiJ¬UO÷W"
      },
      "df_li_1_": {
       "kb": 0.0,
       "ref": [],
-      "err": null
+      "err": null,
+      "s": "0"
      },
      "df_st_1_": {
       "kb": 0.0,
       "ref": [],
-      "err": null
+      "err": null,
+      "s": ""
      },
      "df_os_1_": {
       "kb": 0.0,
       "ref": [],
-      "err": null
+      "err": null,
+      "s": "0"
      },
      "df_ci_1_": {
       "kb": 0.0,
       "ref": [],
-      "err": null
+      "err": null,
+      "s": "0"
      },
      "df_lc_1_": {
       "kb": 0.0,
       "ref": [],
-      "err": null
+      "err": null,
+      "s": "A1÷¬~"
      },
      "df_pi_1_": {
       "kb": 0.0,
       "ref": [],
-      "err": null
+      "err": null,
+      "s": ""
      },
      "df_inf_1_": {
       "kb": 0.0,
       "ref": [],
-      "err": null
+      "err": null,
+      "s": "0"
      },
-     "html w.diretta.it/partita/xbhT3SwS/": {
-      "kb": 311.1,
-      "ref": [
-       "per\"> <a href=\"https://twitter.com/Direttaofficial\" target=\"_blank\" class=\"selfPromo__boxItem\"> "
-      ],
-      "err": null
-     },
-     "html bhT3SwS/#/informazioni-partita": {
-      "kb": 311.1,
-      "ref": [
-       "per\"> <a href=\"https://twitter.com/Direttaofficial\" target=\"_blank\" class=\"selfPromo__boxItem\"> "
-      ],
-      "err": null
-     }
-    }
-   },
-   {
-    "lega": "CONGO DR: Ligue 1",
-    "m": "Sanga Balende-Simba",
-    "id": "4pfL5l9F",
-    "feed": {
-     "df_mi_1_": {
-      "kb": 0.0,
-      "ref": [],
-      "err": null
-     },
-     "dc_1_": {
-      "kb": 0.2,
-      "ref": [],
-      "err": null
-     },
-     "df_dos_1_": {
-      "kb": 0.0,
-      "ref": [],
-      "err": null
-     },
-     "df_sui_1_": {
-      "kb": 0.0,
-      "ref": [],
-      "err": null
-     },
-     "df_hh_1_": {
-      "kb": 43.9,
-      "ref": [],
-      "err": null
-     },
-     "df_li_1_": {
-      "kb": 0.0,
-      "ref": [],
-      "err": null
-     },
-     "df_st_1_": {
-      "kb": 0.0,
-      "ref": [],
-      "err": null
-     },
-     "df_os_1_": {
-      "kb": 0.0,
-      "ref": [],
-      "err": null
-     },
-     "df_ci_1_": {
-      "kb": 0.0,
-      "ref": [],
-      "err": null
-     },
-     "df_lc_1_": {
-      "kb": 0.0,
-      "ref": [],
-      "err": null
-     },
-     "df_pi_1_": {
-      "kb": 0.0,
-      "ref": [],
-      "err": null
-     },
-     "df_inf_1_": {
-      "kb": 0.0,
-      "ref": [],
-      "err": null
-     },
-     "html w.diretta.it/partita/4pfL5l9F/": {
+     "html w.diretta.it/partita/zDUnMlnd/": {
       "kb": 311.0,
       "ref": [
        "per\"> <a href=\"https://twitter.com/Direttaofficial\" target=\"_blank\" class=\"selfPromo__boxItem\"> "
       ],
       "err": null
      },
-     "html pfL5l9F/#/informazioni-partita": {
+     "html DUnMlnd/#/informazioni-partita": {
       "kb": 311.0,
       "ref": [
        "per\"> <a href=\"https://twitter.com/Direttaofficial\" target=\"_blank\" class=\"selfPromo__boxItem\"> "
@@ -661,79 +486,93 @@
     }
    },
    {
-    "lega": "ETIOPIA: Premier League",
-    "m": "Ethiopia Nigd Bank-Hadiya Hossana",
-    "id": "bFBnVnxh",
+    "lega": "INGHILTERRA: Premier League 2",
+    "m": "Leicester U21-Chelsea U21",
+    "id": "S6HYqhv3",
     "feed": {
      "df_mi_1_": {
       "kb": 0.0,
       "ref": [],
-      "err": null
+      "err": null,
+      "s": "0"
      },
      "dc_1_": {
       "kb": 0.2,
       "ref": [],
-      "err": null
+      "err": null,
+      "s": "DA÷1¬DZ÷1¬DB÷1¬DD÷1797879600¬AW÷1¬DC÷1797879600¬DS÷0¬DI÷-1¬DL÷1¬DM÷¬DX÷OD,HH,LT,TA,TV,DTF¬DEI÷https://static.flashscore.com/res/image/data/CzzUNecM-fHdsxrO9-p0N"
      },
      "df_dos_1_": {
       "kb": 0.0,
       "ref": [],
-      "err": null
+      "err": null,
+      "s": "0"
      },
      "df_sui_1_": {
-      "kb": 0.1,
-      "ref": [],
-      "err": null
+      "kb": 0.2,
+      "ref": [
+       "MIT÷REF¬MIV÷Sangowawa T.¬MIT÷RCO¬MIV÷198¬MIT÷RTY¬MIV÷23¬MIT÷RCC¬MIV÷Eng¬MIT÷V"
+      ],
+      "err": null,
+      "s": "MIT÷REF¬MIV÷Sangowawa T.¬MIT÷RCO¬MIV÷198¬MIT÷RTY¬MIV÷23¬MIT÷RCC¬MIV÷Eng¬MIT÷VEN¬MIV÷LCFC Training Ground¬MIT÷TWN¬MIV÷Seagrave¬MIT÷CAP¬MIV÷500¬TVT÷¬TVB÷¬~~A1÷3d4"
      },
      "df_hh_1_": {
-      "kb": 48.6,
+      "kb": 47.4,
       "ref": [],
-      "err": null
+      "err": null,
+      "s": "SA÷1¬~KA÷Totale¬IS÷¬~KB÷Ultimi Incontri: Leicester U21¬~KC÷1797620400¬KP÷CxOTlWcM¬KF÷Premier League International Cup¬AC÷3¬KG÷6¬KH÷Europa¬KI÷PLIC¬UQ÷4d6fZSZj¬UO"
      },
      "df_li_1_": {
       "kb": 0.0,
       "ref": [],
-      "err": null
+      "err": null,
+      "s": "0"
      },
      "df_st_1_": {
-      "kb": 1.3,
+      "kb": 0.0,
       "ref": [],
-      "err": null
+      "err": null,
+      "s": ""
      },
      "df_os_1_": {
       "kb": 0.0,
       "ref": [],
-      "err": null
+      "err": null,
+      "s": "0"
      },
      "df_ci_1_": {
       "kb": 0.0,
       "ref": [],
-      "err": null
+      "err": null,
+      "s": "0"
      },
      "df_lc_1_": {
       "kb": 0.0,
       "ref": [],
-      "err": null
+      "err": null,
+      "s": "A1÷¬~"
      },
      "df_pi_1_": {
       "kb": 0.0,
       "ref": [],
-      "err": null
+      "err": null,
+      "s": ""
      },
      "df_inf_1_": {
       "kb": 0.0,
       "ref": [],
-      "err": null
+      "err": null,
+      "s": "0"
      },
-     "html w.diretta.it/partita/bFBnVnxh/": {
-      "kb": 311.3,
+     "html w.diretta.it/partita/S6HYqhv3/": {
+      "kb": 311.0,
       "ref": [
        "per\"> <a href=\"https://twitter.com/Direttaofficial\" target=\"_blank\" class=\"selfPromo__boxItem\"> "
       ],
       "err": null
      },
-     "html FBnVnxh/#/informazioni-partita": {
-      "kb": 311.3,
+     "html 6HYqhv3/#/informazioni-partita": {
+      "kb": 311.0,
       "ref": [
        "per\"> <a href=\"https://twitter.com/Direttaofficial\" target=\"_blank\" class=\"selfPromo__boxItem\"> "
       ],
@@ -742,79 +581,378 @@
     }
    },
    {
-    "lega": "ETIOPIA: Premier League",
-    "m": "Negele Arsi Ketema-Welwalo Adigrat",
-    "id": "GvrUPi0C",
+    "lega": "INGHILTERRA: Premier League 2",
+    "m": "Newcastle U21-Bournemouth U21",
+    "id": "zXKtrW8F",
     "feed": {
      "df_mi_1_": {
       "kb": 0.0,
       "ref": [],
-      "err": null
+      "err": null,
+      "s": "0"
      },
      "dc_1_": {
-      "kb": 0.3,
+      "kb": 0.2,
       "ref": [],
-      "err": null
+      "err": null,
+      "s": "DA÷1¬DZ÷1¬DB÷1¬DD÷1797879600¬AW÷1¬DC÷1797879600¬DS÷0¬DI÷-1¬DL÷1¬DM÷¬DX÷OD,HH,LT,TA,TV,DTF¬DEI÷https://static.flashscore.com/res/image/data/zsfQgRf5-nwv4R6r4-vok"
      },
      "df_dos_1_": {
       "kb": 0.0,
       "ref": [],
-      "err": null
+      "err": null,
+      "s": "0"
      },
      "df_sui_1_": {
-      "kb": 0.3,
-      "ref": [],
-      "err": null
+      "kb": 0.2,
+      "ref": [
+       "MIT÷REF¬MIV÷Morland S.¬MIT÷RCO¬MIV÷198¬MIT÷RTY¬MIV÷23¬MIT÷RCC¬MIV÷Eng¬MIT÷VEN"
+      ],
+      "err": null,
+      "s": "MIT÷REF¬MIV÷Morland S.¬MIT÷RCO¬MIV÷198¬MIT÷RTY¬MIV÷23¬MIT÷RCC¬MIV÷Eng¬MIT÷VEN¬MIV÷Whitley Park¬MIT÷TWN¬MIV÷Newcastle¬MIT÷CAP¬MIV÷1 000¬TVT÷¬TVB÷¬~~A1÷3d4f4531b2"
      },
      "df_hh_1_": {
-      "kb": 47.5,
+      "kb": 41.9,
       "ref": [],
-      "err": null
+      "err": null,
+      "s": "SA÷1¬~KA÷Totale¬IS÷¬~KB÷Ultimi Incontri: Newcastle U21¬~KC÷1797163200¬KP÷A9g9KGgf¬KF÷Premier League 2¬AC÷3¬KG÷198¬KH÷Inghilterra¬KI÷PL2¬UQ÷ngXZTiDH¬UO÷KCbita83¬"
      },
      "df_li_1_": {
       "kb": 0.0,
       "ref": [],
-      "err": null
+      "err": null,
+      "s": "0"
      },
      "df_st_1_": {
-      "kb": 1.1,
+      "kb": 0.0,
       "ref": [],
-      "err": null
+      "err": null,
+      "s": ""
      },
      "df_os_1_": {
       "kb": 0.0,
       "ref": [],
-      "err": null
+      "err": null,
+      "s": "0"
      },
      "df_ci_1_": {
       "kb": 0.0,
       "ref": [],
-      "err": null
+      "err": null,
+      "s": "0"
      },
      "df_lc_1_": {
       "kb": 0.0,
       "ref": [],
-      "err": null
+      "err": null,
+      "s": "A1÷¬~"
      },
      "df_pi_1_": {
       "kb": 0.0,
       "ref": [],
-      "err": null
+      "err": null,
+      "s": ""
      },
      "df_inf_1_": {
       "kb": 0.0,
       "ref": [],
-      "err": null
+      "err": null,
+      "s": "0"
      },
-     "html w.diretta.it/partita/GvrUPi0C/": {
-      "kb": 311.3,
+     "html w.diretta.it/partita/zXKtrW8F/": {
+      "kb": 311.1,
       "ref": [
        "per\"> <a href=\"https://twitter.com/Direttaofficial\" target=\"_blank\" class=\"selfPromo__boxItem\"> "
       ],
       "err": null
      },
-     "html vrUPi0C/#/informazioni-partita": {
-      "kb": 311.3,
+     "html XKtrW8F/#/informazioni-partita": {
+      "kb": 311.1,
+      "ref": [
+       "per\"> <a href=\"https://twitter.com/Direttaofficial\" target=\"_blank\" class=\"selfPromo__boxItem\"> "
+      ],
+      "err": null
+     }
+    }
+   },
+   {
+    "lega": "INGHILTERRA: Premier League 2",
+    "m": "Sunderland U21-Fulham U21",
+    "id": "SvwltAwS",
+    "feed": {
+     "df_mi_1_": {
+      "kb": 0.0,
+      "ref": [],
+      "err": null,
+      "s": "0"
+     },
+     "dc_1_": {
+      "kb": 0.2,
+      "ref": [],
+      "err": null,
+      "s": "DA÷1¬DZ÷1¬DB÷1¬DD÷1797879600¬AW÷1¬DC÷1797879600¬DS÷0¬DI÷-1¬DL÷1¬DM÷¬DX÷OD,HH,LT,TA,TV,DTF¬DEI÷https://static.flashscore.com/res/image/data/jw9DIBCr-vZg8ixtm-lYN"
+     },
+     "df_dos_1_": {
+      "kb": 0.0,
+      "ref": [],
+      "err": null,
+      "s": "0"
+     },
+     "df_sui_1_": {
+      "kb": 0.2,
+      "ref": [
+       "MIT÷REF¬MIV÷Jones C.¬MIT÷RCO¬MIV÷198¬MIT÷RTY¬MIV÷23¬MIT÷RCC¬MIV÷Eng¬MIT÷VEN¬M"
+      ],
+      "err": null,
+      "s": "MIT÷REF¬MIV÷Jones C.¬MIT÷RCO¬MIV÷198¬MIT÷RTY¬MIV÷23¬MIT÷RCC¬MIV÷Eng¬MIT÷VEN¬MIV÷Eppleton Colliery Welfare Ground¬MIT÷TWN¬MIV÷Sunderland¬MIT÷CAP¬MIV÷2 500¬TVT÷¬T"
+     },
+     "df_hh_1_": {
+      "kb": 46.1,
+      "ref": [],
+      "err": null,
+      "s": "SA÷1¬~KA÷Totale¬IS÷¬~KB÷Ultimi Incontri: Sunderland U21¬~KC÷1797274800¬KP÷GQnBvxoQ¬KF÷Premier League 2¬AC÷3¬KG÷198¬KH÷Inghilterra¬KI÷PL2¬UQ÷QyvOesJA¬UO÷ELGqWEpd"
+     },
+     "df_li_1_": {
+      "kb": 0.0,
+      "ref": [],
+      "err": null,
+      "s": "0"
+     },
+     "df_st_1_": {
+      "kb": 0.0,
+      "ref": [],
+      "err": null,
+      "s": ""
+     },
+     "df_os_1_": {
+      "kb": 0.0,
+      "ref": [],
+      "err": null,
+      "s": "0"
+     },
+     "df_ci_1_": {
+      "kb": 0.0,
+      "ref": [],
+      "err": null,
+      "s": "0"
+     },
+     "df_lc_1_": {
+      "kb": 0.0,
+      "ref": [],
+      "err": null,
+      "s": "A1÷¬~"
+     },
+     "df_pi_1_": {
+      "kb": 0.0,
+      "ref": [],
+      "err": null,
+      "s": ""
+     },
+     "df_inf_1_": {
+      "kb": 0.0,
+      "ref": [],
+      "err": null,
+      "s": "0"
+     },
+     "html w.diretta.it/partita/SvwltAwS/": {
+      "kb": 311.0,
+      "ref": [
+       "per\"> <a href=\"https://twitter.com/Direttaofficial\" target=\"_blank\" class=\"selfPromo__boxItem\"> "
+      ],
+      "err": null
+     },
+     "html vwltAwS/#/informazioni-partita": {
+      "kb": 311.0,
+      "ref": [
+       "per\"> <a href=\"https://twitter.com/Direttaofficial\" target=\"_blank\" class=\"selfPromo__boxItem\"> "
+      ],
+      "err": null
+     }
+    }
+   },
+   {
+    "lega": "INGHILTERRA: Premier League 2",
+    "m": "Tottenham U21-Brighton U21",
+    "id": "OAOJzl1k",
+    "feed": {
+     "df_mi_1_": {
+      "kb": 0.0,
+      "ref": [],
+      "err": null,
+      "s": "0"
+     },
+     "dc_1_": {
+      "kb": 0.2,
+      "ref": [],
+      "err": null,
+      "s": "DA÷1¬DZ÷1¬DB÷1¬DD÷1797879600¬AW÷1¬DC÷1797879600¬DS÷0¬DI÷-1¬DL÷1¬DM÷¬DX÷OD,HH,LT,TA,TV,DTF¬DEI÷https://static.flashscore.com/res/image/data/4MoKD1dM-ncjdiQum-p09"
+     },
+     "df_dos_1_": {
+      "kb": 0.0,
+      "ref": [],
+      "err": null,
+      "s": "0"
+     },
+     "df_sui_1_": {
+      "kb": 0.2,
+      "ref": [
+       "MIT÷REF¬MIV÷Blades D.¬MIT÷RCO¬MIV÷198¬MIT÷RTY¬MIV÷23¬MIT÷RCC¬MIV÷Eng¬MIT÷VEN¬"
+      ],
+      "err": null,
+      "s": "MIT÷REF¬MIV÷Blades D.¬MIT÷RCO¬MIV÷198¬MIT÷RTY¬MIV÷23¬MIT÷RCC¬MIV÷Eng¬MIT÷VEN¬MIV÷SPORTA Arena¬MIT÷TWN¬MIV÷Stevenage¬MIT÷CAP¬MIV÷7 318¬TVT÷¬TVB÷¬~~A1÷474916e3ef7"
+     },
+     "df_hh_1_": {
+      "kb": 43.1,
+      "ref": [],
+      "err": null,
+      "s": "SA÷1¬~KA÷Totale¬IS÷¬~KB÷Ultimi Incontri: Tottenham U21¬~KC÷1795806000¬KP÷b9WBpACN¬KF÷Premier League 2¬AC÷3¬KG÷198¬KH÷Inghilterra¬KI÷PL2¬UQ÷WtTZfbNd¬UO÷C8S3BnTK¬"
+     },
+     "df_li_1_": {
+      "kb": 0.0,
+      "ref": [],
+      "err": null,
+      "s": "0"
+     },
+     "df_st_1_": {
+      "kb": 0.0,
+      "ref": [],
+      "err": null,
+      "s": ""
+     },
+     "df_os_1_": {
+      "kb": 0.0,
+      "ref": [],
+      "err": null,
+      "s": "0"
+     },
+     "df_ci_1_": {
+      "kb": 0.0,
+      "ref": [],
+      "err": null,
+      "s": "0"
+     },
+     "df_lc_1_": {
+      "kb": 0.0,
+      "ref": [],
+      "err": null,
+      "s": "A1÷¬~"
+     },
+     "df_pi_1_": {
+      "kb": 0.0,
+      "ref": [],
+      "err": null,
+      "s": ""
+     },
+     "df_inf_1_": {
+      "kb": 0.0,
+      "ref": [],
+      "err": null,
+      "s": "0"
+     },
+     "html w.diretta.it/partita/OAOJzl1k/": {
+      "kb": 311.1,
+      "ref": [
+       "per\"> <a href=\"https://twitter.com/Direttaofficial\" target=\"_blank\" class=\"selfPromo__boxItem\"> "
+      ],
+      "err": null
+     },
+     "html AOJzl1k/#/informazioni-partita": {
+      "kb": 311.1,
+      "ref": [
+       "per\"> <a href=\"https://twitter.com/Direttaofficial\" target=\"_blank\" class=\"selfPromo__boxItem\"> "
+      ],
+      "err": null
+     }
+    }
+   },
+   {
+    "lega": "INGHILTERRA: Premier League 2",
+    "m": "Wolves U21-Derby U21",
+    "id": "WzSRYRV1",
+    "feed": {
+     "df_mi_1_": {
+      "kb": 0.0,
+      "ref": [],
+      "err": null,
+      "s": "0"
+     },
+     "dc_1_": {
+      "kb": 0.2,
+      "ref": [],
+      "err": null,
+      "s": "DA÷1¬DZ÷1¬DB÷1¬DD÷1797879600¬AW÷1¬DC÷1797879600¬DS÷0¬DI÷-1¬DL÷1¬DM÷¬DX÷OD,HH,LT,TA,TV,DTF¬DEI÷https://static.flashscore.com/res/image/data/E7TgUZkl-Y3JY6lvm-KSj"
+     },
+     "df_dos_1_": {
+      "kb": 0.0,
+      "ref": [],
+      "err": null,
+      "s": "0"
+     },
+     "df_sui_1_": {
+      "kb": 0.2,
+      "ref": [
+       "MIT÷REF¬MIV÷Scholes M.¬MIT÷RCO¬MIV÷198¬MIT÷RTY¬MIV÷23¬MIT÷RCC¬MIV÷Eng¬MIT÷VEN"
+      ],
+      "err": null,
+      "s": "MIT÷REF¬MIV÷Scholes M.¬MIT÷RCO¬MIV÷198¬MIT÷RTY¬MIV÷23¬MIT÷RCC¬MIV÷Eng¬MIT÷VEN¬MIV÷Aggborough Stadium¬MIT÷TWN¬MIV÷Kidderminster¬MIT÷CAP¬MIV÷6 444¬TVT÷¬TVB÷¬~~A1÷"
+     },
+     "df_hh_1_": {
+      "kb": 42.9,
+      "ref": [],
+      "err": null,
+      "s": "SA÷1¬~KA÷Totale¬IS÷¬~KB÷Ultimi Incontri: Wolves U21¬~KC÷1797274800¬KP÷GtRkFLHE¬KF÷Premier League 2¬AC÷3¬KG÷198¬KH÷Inghilterra¬KI÷PL2¬UQ÷djHKuVdN¬UO÷6aLnhd7F¬KJ÷"
+     },
+     "df_li_1_": {
+      "kb": 0.0,
+      "ref": [],
+      "err": null,
+      "s": "0"
+     },
+     "df_st_1_": {
+      "kb": 0.0,
+      "ref": [],
+      "err": null,
+      "s": ""
+     },
+     "df_os_1_": {
+      "kb": 0.0,
+      "ref": [],
+      "err": null,
+      "s": "0"
+     },
+     "df_ci_1_": {
+      "kb": 0.0,
+      "ref": [],
+      "err": null,
+      "s": "0"
+     },
+     "df_lc_1_": {
+      "kb": 0.0,
+      "ref": [],
+      "err": null,
+      "s": "A1÷¬~"
+     },
+     "df_pi_1_": {
+      "kb": 0.0,
+      "ref": [],
+      "err": null,
+      "s": ""
+     },
+     "df_inf_1_": {
+      "kb": 0.0,
+      "ref": [],
+      "err": null,
+      "s": "0"
+     },
+     "html w.diretta.it/partita/WzSRYRV1/": {
+      "kb": 311.0,
+      "ref": [
+       "per\"> <a href=\"https://twitter.com/Direttaofficial\" target=\"_blank\" class=\"selfPromo__boxItem\"> "
+      ],
+      "err": null
+     },
+     "html zSRYRV1/#/informazioni-partita": {
+      "kb": 311.0,
       "ref": [
        "per\"> <a href=\"https://twitter.com/Direttaofficial\" target=\"_blank\" class=\"selfPromo__boxItem\"> "
       ],
@@ -822,6 +960,48 @@
      }
     }
    }
+  ],
+  "leghe_viste": [
+   "ALGERIA: Ligue 1",
+   "ANTIGUA & BARBUDA: ABFA Premier League",
+   "ARABIA SAUDITA: Division 1",
+   "ARABIA SAUDITA: Saudi Professional League",
+   "ARUBA: Division di Honor",
+   "AUSTRALIA: A-League",
+   "AZERBAIJAN: Premier League",
+   "BAHRAIN: King's Cup",
+   "BANGLADESH: Federation Cup",
+   "CAMERUN: Elite One",
+   "CAMERUN: Elite Two",
+   "CIPRO: Cyprus League",
+   "CONGO DR: Ligue 1",
+   "EGITTO: Premier League",
+   "ETIOPIA: Premier League",
+   "EUROPA: Premier League International Cup",
+   "GABON: Championnat D1",
+   "GALLES: Cymru Premier",
+   "GAMBIA: GFA League",
+   "GERMANIA: Bundesliga - Femminile",
+   "GHANA: Division One League",
+   "GIAMAICA: Premier League",
+   "GRECIA: Super League 2",
+   "GUATEMALA: Liga Nacional - Apertura - Play Offs",
+   "INDIA: IFL",
+   "INDIA: ISL",
+   "INDIA: IWL Femminile",
+   "INDONESIA: Liga Nusantara - Prima fase",
+   "INDONESIA: Super League",
+   "INGHILTERRA: Baller League - UK",
+   "INGHILTERRA: EFL Trophy - Play Off",
+   "INGHILTERRA: League One",
+   "INGHILTERRA: Premier League",
+   "INGHILTERRA: Premier League 2",
+   "INGHILTERRA: Premier League Cup",
+   "INGHILTERRA: Professional Development League",
+   "INGHILTERRA: Southern League Premier Central",
+   "INGHILTERRA: Southern League Premier South",
+   "INGHILTERRA: WSL 2",
+   "IRAN: Azadegan League"
   ]
  },
  "espn": [
@@ -830,42 +1010,60 @@
    "m": "AVL @ CHE",
    "d": "2026-12-21T20:00Z",
    "officials": null,
-   "ref": []
+   "ref": [
+    "3.75,\"handicap\":0.0},\"bettingOdds\":{\"homeTeam\":{\"$ref\":\"http://sports.core.api.espn.pvt/v2/sports/socce",
+    "/2026/teams/363?lang=en&region=us\"},\"awayTeam\":{\"$ref\":\"http://sports.core.api.espn.pvt/v2/sports/socce"
+   ]
   },
   {
    "lg": "esp.1",
    "m": "BET @ ATH",
    "d": "2026-12-21T20:00Z",
    "officials": null,
-   "ref": []
+   "ref": [
+    ",\"fraction\":\"27/10\",\"american\":\"+270\"}},\"team\":{\"$ref\":\"http://sports.core.api.espn.pvt/v2/sports/socce",
+    ",\"fraction\":\"10/11\",\"american\":\"-110\"}},\"team\":{\"$ref\":\"http://sports.core.api.espn.pvt/v2/sports/socce"
+   ]
   },
   {
    "lg": "por.1",
    "m": "SLB @ RAFC",
    "d": "2026-12-21T18:45Z",
    "officials": null,
-   "ref": []
+   "ref": [
+    "11.0,\"handicap\":0.0},\"bettingOdds\":{\"homeTeam\":{\"$ref\":\"http://sports.core.api.espn.pvt/v2/sports/socce",
+    "2026/teams/3822?lang=en&region=us\"},\"awayTeam\":{\"$ref\":\"http://sports.core.api.espn.pvt/v2/sports/socce"
+   ]
   },
   {
    "lg": "por.1",
    "m": "FCP @ FCF",
    "d": "2026-12-21T20:45Z",
    "officials": null,
-   "ref": []
+   "ref": [
+    "4.75,\"handicap\":0.0},\"bettingOdds\":{\"homeTeam\":{\"$ref\":\"http://sports.core.api.espn.pvt/v2/sports/socce",
+    "026/teams/12698?lang=en&region=us\"},\"awayTeam\":{\"$ref\":\"http://sports.core.api.espn.pvt/v2/sports/socce"
+   ]
   },
   {
    "lg": "por.1",
    "m": "ACV @ SCB",
    "d": "2026-12-22T18:45Z",
    "officials": null,
-   "ref": []
+   "ref": [
+    ":4.5,\"handicap\":0.0},\"bettingOdds\":{\"homeTeam\":{\"$ref\":\"http://sports.core.api.espn.pvt/v2/sports/socce",
+    "2026/teams/2994?lang=en&region=us\"},\"awayTeam\":{\"$ref\":\"http://sports.core.api.espn.pvt/v2/sports/socce"
+   ]
   },
   {
    "lg": "por.1",
    "m": "EPF @ SCP",
    "d": "2026-12-22T20:45Z",
    "officials": null,
-   "ref": []
+   "ref": [
+    ":7.0,\"handicap\":0.0},\"bettingOdds\":{\"homeTeam\":{\"$ref\":\"http://sports.core.api.espn.pvt/v2/sports/socce",
+    "2026/teams/2250?lang=en&region=us\"},\"awayTeam\":{\"$ref\":\"http://sports.core.api.espn.pvt/v2/sports/socce"
+   ]
   }
  ],
  "livescore": [
@@ -876,23 +1074,30 @@
     "lista": [],
     "scoreboard": {
      "kb": 3.5,
-     "ref": []
+     "ref": [],
+     "s": "{\"Eid\":\"1793722\",\"Pids\":{\"1\":\"5795569\",\"112\":\"SBTE_2_1029562260\",\"28\":\"1220716596\",\"29\":\"1793722\",\"30\":\"ea2a4941-b4c9-4654-9e82-835bb470c693\",\"33\":\"5d9p7pp3ad4zdmz8jxoj8azh0\",\"36\":\"5d9p7pp3ad4zdmz8jxo"
     },
     "info": {
      "kb": 0.2,
-     "ref": []
+     "ref": [
+      "00,\"Vnm\":\"Stamford Bridge\",\"VCnm\":\"England\",\"Vneut\":0,\"Vcy\":\"London\",\"Refs\":[{\"Nm\":\"John Brooks\",\"Cid\":\"1fk5l4hkqk12i7zske6mcqju6\",\"Cn\":\"England"
+     ],
+     "s": "{\"Eid\":\"1793722\",\"Esd\":20261221200000,\"Vnm\":\"Stamford Bridge\",\"VCnm\":\"England\",\"Vneut\":0,\"Vcy\":\"London\",\"Refs\":[{\"Nm\":\"John Brooks\",\"Cid\":\"1fk5l4hkqk12i7zske6mcqju6\",\"Cn\":\"England\",\"Kn\":0,\"imageUrl\":\""
     },
     "details": {
      "kb": 0.0,
-     "ref": []
+     "ref": [],
+     "s": "ERR HTTP Error 404: Not Found"
     },
     "lineups": {
      "kb": 1.7,
-     "ref": []
+     "ref": [],
+     "s": "{\"Eid\":\"1793722\",\"Lu\":[{\"Tnb\":1,\"Ps\":[{\"Aid\":\"12276\",\"Pid\":\"12276\",\"Fn\":\"Xabi\",\"Ln\":\"Alonso\",\"Pnt\":\"xabi-alonso\",\"Pos\":10,\"Pon\":\"COACH\",\"PosA\":10,\"Cn\":\"Spain\"}],\"IS\":[{\"Aid\":\"68959\",\"Pid\":\"68959\",\"Fn\""
     },
     "incidents": {
      "kb": 0.0,
-     "ref": []
+     "ref": [],
+     "s": "{}"
     }
    }
   },
@@ -903,23 +1108,30 @@
     "lista": [],
     "scoreboard": {
      "kb": 3.2,
-     "ref": []
+     "ref": [],
+     "s": "{\"Eid\":\"1810805\",\"Pids\":{\"1\":\"5868172\",\"112\":\"SBTE_2_1028209156\",\"28\":\"1220758276\",\"30\":\"f894691f-6ed5-44db-a555-bb0c3b4f9ab2\",\"33\":\"8f2ndo7yyakubtya5q1a0yuc4\",\"36\":\"8f2ndo7yyakubtya5q1a0yuc4\",\"8\":\"18"
     },
     "info": {
      "kb": 0.2,
-     "ref": []
+     "ref": [
+      "1221200000,\"Vnm\":\"San Mames\",\"VCnm\":\"Spain\",\"Vneut\":0,\"Vcy\":\"Bilbao\",\"Refs\":[{\"Nm\":\"Gil Manzano\",\"Cid\":\"49ih1pwv3ahshdf8uzrimi54c\",\"Cn\":\"Spain\","
+     ],
+     "s": "{\"Eid\":\"1810805\",\"Esd\":20261221200000,\"Vnm\":\"San Mames\",\"VCnm\":\"Spain\",\"Vneut\":0,\"Vcy\":\"Bilbao\",\"Refs\":[{\"Nm\":\"Gil Manzano\",\"Cid\":\"49ih1pwv3ahshdf8uzrimi54c\",\"Cn\":\"Spain\",\"Kn\":0,\"imageUrl\":\"6703798.pn"
     },
     "details": {
      "kb": 0.0,
-     "ref": []
+     "ref": [],
+     "s": "ERR HTTP Error 404: Not Found"
     },
     "lineups": {
      "kb": 1.8,
-     "ref": []
+     "ref": [],
+     "s": "{\"Eid\":\"1810805\",\"Lu\":[{\"Tnb\":1,\"Ps\":[{\"Aid\":\"45470\",\"Pid\":\"45470\",\"Fn\":\"Edin\",\"Ln\":\"Terzić\",\"Pnt\":\"edin-terzic\",\"Pos\":10,\"Pon\":\"COACH\",\"PosA\":10,\"Cn\":\"Germany\"}],\"IS\":[{\"Aid\":\"36892\",\"Pid\":\"36892\",\"F"
     },
     "incidents": {
      "kb": 0.0,
-     "ref": []
+     "ref": [],
+     "s": "{}"
     }
    }
   },
@@ -930,23 +1142,30 @@
     "lista": [],
     "scoreboard": {
      "kb": 2.0,
-     "ref": []
+     "ref": [],
+     "s": "{\"Eid\":\"1811220\",\"Pids\":{\"1\":\"5868596\",\"112\":\"SBTE_2_1028209449\",\"33\":\"4vaqahhphlz3ffq8wzyimg74k\",\"8\":\"1811220\"},\"Sids\":{\"1\":\"938653\",\"112\":\"SBTC3_44411\",\"33\":\"gitoq6kxnmm8a8hqmp43eexg\",\"8\":\"25696\"},\""
     },
     "info": {
      "kb": 0.2,
-     "ref": []
+     "ref": [
+      "193000,\"Vnm\":\"Abanca Balaidos\",\"VCnm\":\"Spain\",\"Vneut\":0,\"Vcy\":\"Vigo\",\"Refs\":[{\"Nm\":\"E. Herrera\",\"Cid\":\"49ih1pwv3ahshdf8uzrimi54c\",\"Cn\":\"Spain\",\""
+     ],
+     "s": "{\"Eid\":\"1811220\",\"Esd\":20261221193000,\"Vnm\":\"Abanca Balaidos\",\"VCnm\":\"Spain\",\"Vneut\":0,\"Vcy\":\"Vigo\",\"Refs\":[{\"Nm\":\"E. Herrera\",\"Cid\":\"49ih1pwv3ahshdf8uzrimi54c\",\"Cn\":\"Spain\",\"Kn\":0}]}"
     },
     "details": {
      "kb": 0.0,
-     "ref": []
+     "ref": [],
+     "s": "ERR HTTP Error 404: Not Found"
     },
     "lineups": {
      "kb": 0.3,
-     "ref": []
+     "ref": [],
+     "s": "{\"Eid\":\"1811220\",\"Lu\":[{\"Tnb\":1,\"Ps\":[{\"Pid\":\"2093427\",\"Fn\":\"Fredi\",\"Ln\":\"Alvarez\",\"Snm\":\"Fredi Alvarez\",\"Pos\":10,\"Pon\":\"COACH\",\"PosA\":10}]},{\"Tnb\":2,\"Ps\":[{\"Pid\":\"38479\",\"Fn\":\"Javier\",\"Ln\":\"Calleja\","
     },
     "incidents": {
      "kb": 0.0,
-     "ref": []
+     "ref": [],
+     "s": "{}"
     }
    }
   },
@@ -957,23 +1176,30 @@
     "lista": [],
     "scoreboard": {
      "kb": 1.7,
-     "ref": []
+     "ref": [],
+     "s": "{\"Eid\":\"1834813\",\"Pids\":{\"1\":\"5934590\",\"112\":\"SBTE_2_1028430579\",\"33\":\"8wzdu28ujcq4qiqftb0w0akgk\",\"36\":\"8wzdu28ujcq4qiqftb0w0akgk\",\"8\":\"1834813\"},\"Sids\":{\"1\":\"940510\",\"112\":\"SBTC3_25379\",\"33\":\"bryg7nt"
     },
     "info": {
      "kb": 0.1,
-     "ref": []
+     "ref": [
+      "{\"Eid\":\"1834813\",\"Esd\":20261221170000,\"Refs\":[{\"Nm\":\"Angelika Söder\",\"Kn\":0}]}"
+     ],
+     "s": "{\"Eid\":\"1834813\",\"Esd\":20261221170000,\"Refs\":[{\"Nm\":\"Angelika Söder\",\"Kn\":0}]}"
     },
     "details": {
      "kb": 0.0,
-     "ref": []
+     "ref": [],
+     "s": "ERR HTTP Error 404: Not Found"
     },
     "lineups": {
      "kb": 6.1,
-     "ref": []
+     "ref": [],
+     "s": "{\"Eid\":\"1834813\",\"Lu\":[{\"Tnb\":1,\"Ps\":[{\"Aid\":\"56682\",\"Pid\":\"56682\",\"Fn\":\"Stina\",\"Ln\":\"Johannes\",\"Pnt\":\"stina-johannes\",\"imageUrl\":\"2000209369.png\",\"Pos\":1,\"Pon\":\"Goalkeeper\",\"Snu\":1,\"PosA\":1,\"Fp\":\"1:1"
     },
     "incidents": {
      "kb": 0.0,
-     "ref": []
+     "ref": [],
+     "s": "{}"
     }
    }
   },
@@ -984,23 +1210,30 @@
     "lista": [],
     "scoreboard": {
      "kb": 3.2,
-     "ref": []
+     "ref": [],
+     "s": "{\"Eid\":\"1852946\",\"Pids\":{\"1\":\"5987582\",\"104\":\"1852946\",\"112\":\"SBTE_2_1030084436\",\"33\":\"acqzsbh49dfzss41l659e1yc4\",\"8\":\"1852946\"},\"Sids\":{\"1\":\"941332\",\"112\":\"SBTC3_55862\",\"33\":\"cjx0xmfk94a6ly647p976f19"
     },
     "info": {
      "kb": 0.1,
-     "ref": []
+     "ref": [
+      "{\"Eid\":\"1852946\",\"Esd\":20261221103000,\"Refs\":[{\"Nm\":\"N. Ismayilli\",\"Cid\":\"52sufqqq7vid3xa6iljx6obcz\",\"Cn\":\"Azerba"
+     ],
+     "s": "{\"Eid\":\"1852946\",\"Esd\":20261221103000,\"Refs\":[{\"Nm\":\"N. Ismayilli\",\"Cid\":\"52sufqqq7vid3xa6iljx6obcz\",\"Cn\":\"Azerbaijan\",\"Kn\":0}]}"
     },
     "details": {
      "kb": 0.0,
-     "ref": []
+     "ref": [],
+     "s": "ERR HTTP Error 404: Not Found"
     },
     "lineups": {
      "kb": 9.7,
-     "ref": []
+     "ref": [],
+     "s": "{\"Eid\":\"1852946\",\"Lu\":[{\"Tnb\":1,\"Ps\":[{\"Pid\":\"4w2mbaugvv48zb41nupbvqxas\",\"Fn\":\"Yusif\",\"Ln\":\"Imanov\",\"Snm\":\"Yusif Imanov\",\"Pos\":1,\"Pon\":\"Goalkeeper\",\"Snu\":1,\"Mo\":46,\"PosA\":1,\"Fp\":\"1:1\"},{\"Pid\":\"2o7na3f"
     },
     "incidents": {
      "kb": 1.9,
-     "ref": []
+     "ref": [],
+     "s": "{\"Eid\":\"1852946\",\"Tr1\":\"0\",\"Tr2\":\"5\",\"Trh1\":\"0\",\"Trh2\":\"4\",\"Tr1OR\":\"0\",\"Tr2OR\":\"5\",\"Incs\":{\"1\":[{\"Min\":21,\"Nm\":2,\"Sc\":[0,1],\"Sor\":0,\"Incs\":[{\"Min\":21,\"Nm\":2,\"PosA\":3,\"Aid\":\"85586\",\"ID\":\"85586\",\"Fn\":\"C"
     }
    }
   },
@@ -1011,23 +1244,30 @@
     "lista": [],
     "scoreboard": {
      "kb": 2.8,
-     "ref": []
+     "ref": [],
+     "s": "{\"Eid\":\"1852948\",\"Pids\":{\"1\":\"5987584\",\"104\":\"1852948\",\"112\":\"SBTE_2_1030084434\",\"33\":\"ad2t5kd103gmhm6e3zagnugic\",\"8\":\"1852948\"},\"Sids\":{\"1\":\"941332\",\"112\":\"SBTC3_55862\",\"33\":\"cjx0xmfk94a6ly647p976f19"
     },
     "info": {
      "kb": 0.1,
-     "ref": []
+     "ref": [
+      "{\"Eid\":\"1852948\",\"Esd\":20261221140000,\"Refs\":[{\"Nm\":\"E. Masiyev\",\"Cid\":\"52sufqqq7vid3xa6iljx6obcz\",\"Cn\":\"Azerbaij"
+     ],
+     "s": "{\"Eid\":\"1852948\",\"Esd\":20261221140000,\"Refs\":[{\"Nm\":\"E. Masiyev\",\"Cid\":\"52sufqqq7vid3xa6iljx6obcz\",\"Cn\":\"Azerbaijan\",\"Kn\":0}]}"
     },
     "details": {
      "kb": 0.0,
-     "ref": []
+     "ref": [],
+     "s": "ERR HTTP Error 404: Not Found"
     },
     "lineups": {
      "kb": 10.1,
-     "ref": []
+     "ref": [],
+     "s": "{\"Eid\":\"1852948\",\"Lu\":[{\"Tnb\":1,\"Ps\":[{\"Pid\":\"13icgqmte1fd2k9izty14pca2\",\"Fn\":\"Tiago Fernando\",\"Ln\":\"Penela Silva\",\"Snm\":\"Tiago Fernando Penela Silva\",\"Pos\":1,\"Pon\":\"Goalkeeper\",\"Snu\":97,\"PosA\":1,\"Fp\""
     },
     "incidents": {
      "kb": 1.4,
-     "ref": []
+     "ref": [],
+     "s": "{\"Eid\":\"1852948\",\"Tr1\":\"2\",\"Tr2\":\"2\",\"Trh1\":\"1\",\"Trh2\":\"1\",\"Tr1OR\":\"2\",\"Tr2OR\":\"2\",\"Incs\":{\"1\":[{\"Min\":20,\"Nm\":2,\"Sc\":[0,1],\"Sor\":0,\"Incs\":[{\"Min\":20,\"Nm\":2,\"PosA\":4,\"Aid\":\"37609\",\"ID\":\"37609\",\"Fn\":\"M"
     }
    }
   },
@@ -1038,23 +1278,30 @@
     "lista": [],
     "scoreboard": {
      "kb": 1.3,
-     "ref": []
+     "ref": [],
+     "s": "{\"Eid\":\"1870895\",\"Pids\":{\"1\":\"6021635\",\"112\":\"SBTE_2_1028710118\",\"33\":\"by9gann0ujk5u1njk4l4p1nh0\",\"8\":\"1870895\"},\"Sids\":{\"1\":\"943497\",\"112\":\"SBTC3_56625\",\"33\":\"84cl02dqxn4a2klr6mo8u9ixg\",\"8\":\"26144\"},"
     },
     "info": {
      "kb": 0.2,
-     "ref": []
+     "ref": [
+      " Stadium\",\"VCnm\":\"England\",\"Vneut\":0,\"Vcy\":\"Solihull, West Midlands\",\"Refs\":[{\"Nm\":\"S. Copeland\",\"Cid\":\"1fk5l4hkqk12i7zske6mcqju6\",\"Cn\":\"England"
+     ],
+     "s": "{\"Eid\":\"1870895\",\"Esd\":20261221190000,\"Vnm\":\"SportNation.bet Stadium\",\"VCnm\":\"England\",\"Vneut\":0,\"Vcy\":\"Solihull, West Midlands\",\"Refs\":[{\"Nm\":\"S. Copeland\",\"Cid\":\"1fk5l4hkqk12i7zske6mcqju6\",\"Cn\":\"Eng"
     },
     "details": {
      "kb": 0.0,
-     "ref": []
+     "ref": [],
+     "s": "ERR HTTP Error 404: Not Found"
     },
     "lineups": {
      "kb": 0.0,
-     "ref": []
+     "ref": [],
+     "s": "{}"
     },
     "incidents": {
      "kb": 0.0,
-     "ref": []
+     "ref": [],
+     "s": "{}"
     }
    }
   },
@@ -1065,23 +1312,30 @@
     "lista": [],
     "scoreboard": {
      "kb": 1.4,
-     "ref": []
+     "ref": [],
+     "s": "{\"Eid\":\"1870908\",\"Pids\":{\"33\":\"bylzcgv7lxhwlj8wpq2k2ml1w\",\"1\":\"6021636\",\"112\":\"SBTE_2_1028710120\",\"8\":\"1870908\"},\"Sids\":{\"33\":\"84cl02dqxn4a2klr6mo8u9ixg\",\"1\":\"943497\",\"112\":\"SBTC3_56625\",\"8\":\"26144\"},"
     },
     "info": {
      "kb": 0.2,
-     "ref": []
+     "ref": [
+      "0,\"Vnm\":\"Goodison Park\",\"VCnm\":\"England\",\"Vneut\":0,\"Vcy\":\"Liverpool\",\"Refs\":[{\"Nm\":\"G. Thomas\",\"Cid\":\"1fk5l4hkqk12i7zske6mcqju6\",\"Cn\":\"England\","
+     ],
+     "s": "{\"Eid\":\"1870908\",\"Esd\":20261221190000,\"Vnm\":\"Goodison Park\",\"VCnm\":\"England\",\"Vneut\":0,\"Vcy\":\"Liverpool\",\"Refs\":[{\"Nm\":\"G. Thomas\",\"Cid\":\"1fk5l4hkqk12i7zske6mcqju6\",\"Cn\":\"England\",\"Kn\":0}]}"
     },
     "details": {
      "kb": 0.0,
-     "ref": []
+     "ref": [],
+     "s": "ERR HTTP Error 404: Not Found"
     },
     "lineups": {
      "kb": 0.0,
-     "ref": []
+     "ref": [],
+     "s": "{}"
     },
     "incidents": {
      "kb": 0.0,
-     "ref": []
+     "ref": [],
+     "s": "{}"
     }
    }
   },
@@ -1092,23 +1346,28 @@
     "lista": [],
     "scoreboard": {
      "kb": 1.7,
-     "ref": []
+     "ref": [],
+     "s": "{\"Eid\":\"1857575\",\"Pids\":{\"1\":\"5996792\",\"112\":\"SBTE_2_1028652543\",\"33\":\"agd320vfg25i99xegmpfxej9w\",\"36\":\"agd320vfg25i99xegmpfxej9w\",\"8\":\"1857575\"},\"Sids\":{\"1\":\"943009\",\"112\":\"SBTC3_24646\",\"33\":\"5r3rdot"
     },
     "info": {
      "kb": 0.1,
-     "ref": []
+     "ref": [],
+     "s": "{\"Eid\":\"1857575\",\"Esd\":20261222150000,\"Vnm\":\"Alexandria Stadium\",\"VCnm\":\"Egypt\",\"Vneut\":0,\"Vcy\":\"Al-Iskandarîah (Alexandria)\"}"
     },
     "details": {
      "kb": 0.0,
-     "ref": []
+     "ref": [],
+     "s": "ERR HTTP Error 404: Not Found"
     },
     "lineups": {
      "kb": 0.0,
-     "ref": []
+     "ref": [],
+     "s": "{}"
     },
     "incidents": {
      "kb": 0.0,
-     "ref": []
+     "ref": [],
+     "s": "{}"
     }
    }
   },
@@ -1119,23 +1378,28 @@
     "lista": [],
     "scoreboard": {
      "kb": 1.7,
-     "ref": []
+     "ref": [],
+     "s": "{\"Eid\":\"1857574\",\"Pids\":{\"1\":\"5996793\",\"112\":\"SBTE_2_1028652547\",\"33\":\"afzx1m34hlnoe8knt9rovxnv8\",\"36\":\"afzx1m34hlnoe8knt9rovxnv8\",\"8\":\"1857574\"},\"Sids\":{\"1\":\"943009\",\"112\":\"SBTC3_24646\",\"33\":\"5r3rdot"
     },
     "info": {
      "kb": 0.1,
-     "ref": []
+     "ref": [],
+     "s": "{\"Eid\":\"1857574\",\"Esd\":20261222150000,\"Vnm\":\"Asiut University Stadium\",\"VCnm\":\"Egypt\",\"Vneut\":0,\"Vcy\":\"Asyūt (Assyut)\"}"
     },
     "details": {
      "kb": 0.0,
-     "ref": []
+     "ref": [],
+     "s": "ERR HTTP Error 404: Not Found"
     },
     "lineups": {
      "kb": 0.0,
-     "ref": []
+     "ref": [],
+     "s": "{}"
     },
     "incidents": {
      "kb": 0.0,
-     "ref": []
+     "ref": [],
+     "s": "{}"
     }
    }
   },
@@ -1146,23 +1410,28 @@
     "lista": [],
     "scoreboard": {
      "kb": 1.7,
-     "ref": []
+     "ref": [],
+     "s": "{\"Eid\":\"1857592\",\"Pids\":{\"1\":\"5996794\",\"112\":\"SBTE_2_1028652556\",\"33\":\"agq8ks8tw2uhbqf6exzf8dmac\",\"36\":\"agq8ks8tw2uhbqf6exzf8dmac\",\"8\":\"1857592\"},\"Sids\":{\"1\":\"943009\",\"112\":\"SBTC3_24646\",\"33\":\"5r3rdot"
     },
     "info": {
      "kb": 0.1,
-     "ref": []
+     "ref": [],
+     "s": "{\"Eid\":\"1857592\",\"Esd\":20261222180000,\"Vnm\":\"Ghazl El Mahalla Stadium\",\"VCnm\":\"Egypt\",\"Vneut\":0,\"Vcy\":\"El-Mahalla El-Kubra\"}"
     },
     "details": {
      "kb": 0.0,
-     "ref": []
+     "ref": [],
+     "s": "ERR HTTP Error 404: Not Found"
     },
     "lineups": {
      "kb": 0.0,
-     "ref": []
+     "ref": [],
+     "s": "{}"
     },
     "incidents": {
      "kb": 0.0,
-     "ref": []
+     "ref": [],
+     "s": "{}"
     }
    }
   },
@@ -1173,23 +1442,28 @@
     "lista": [],
     "scoreboard": {
      "kb": 1.5,
-     "ref": []
+     "ref": [],
+     "s": "{\"Eid\":\"1854286\",\"Pids\":{\"33\":\"a5bbbago9kqpwsu0mkeflpedw\",\"1\":\"5989908\",\"36\":\"a5bbbago9kqpwsu0mkeflpedw\",\"8\":\"1854286\"},\"Sids\":{\"33\":\"cczabkv6rnh882swnhklzf6l0\",\"1\":\"942806\",\"112\":\"SBTC3_56854\",\"36\":\""
     },
     "info": {
      "kb": 0.0,
-     "ref": []
+     "ref": [],
+     "s": "{\"Eid\":\"1854286\",\"Esd\":20261222190000}"
     },
     "details": {
      "kb": 0.0,
-     "ref": []
+     "ref": [],
+     "s": "ERR HTTP Error 404: Not Found"
     },
     "lineups": {
      "kb": 0.0,
-     "ref": []
+     "ref": [],
+     "s": "{}"
     },
     "incidents": {
      "kb": 0.0,
-     "ref": []
+     "ref": [],
+     "s": "{}"
     }
    }
   },
@@ -1200,23 +1474,30 @@
     "lista": [],
     "scoreboard": {
      "kb": 1.4,
-     "ref": []
+     "ref": [],
+     "s": "{\"Eid\":\"1852943\",\"Pids\":{\"1\":\"5987585\",\"112\":\"SBTE_2_1030222903\",\"33\":\"ae2ipaqou9b28r6tnd4fva2hg\",\"8\":\"1852943\"},\"Sids\":{\"1\":\"941332\",\"112\":\"SBTC3_55862\",\"33\":\"cjx0xmfk94a6ly647p976f190\",\"8\":\"25888\"},"
     },
     "info": {
      "kb": 0.1,
-     "ref": []
+     "ref": [
+      "{\"Eid\":\"1852943\",\"Esd\":20261222150000,\"Refs\":[{\"Nm\":\"Ravan Hamzazada\",\"Kn\":0}]}"
+     ],
+     "s": "{\"Eid\":\"1852943\",\"Esd\":20261222150000,\"Refs\":[{\"Nm\":\"Ravan Hamzazada\",\"Kn\":0}]}"
     },
     "details": {
      "kb": 0.0,
-     "ref": []
+     "ref": [],
+     "s": "ERR HTTP Error 404: Not Found"
     },
     "lineups": {
      "kb": 0.0,
-     "ref": []
+     "ref": [],
+     "s": "{}"
     },
     "incidents": {
      "kb": 0.0,
-     "ref": []
+     "ref": [],
+     "s": "{}"
     }
    }
   },
@@ -1227,23 +1508,28 @@
     "lista": [],
     "scoreboard": {
      "kb": 1.4,
-     "ref": []
+     "ref": [],
+     "s": "{\"Eid\":\"1930583\",\"Pids\":{\"33\":\"7fox00qqi68xu614k0b0uwm50\",\"1\":\"6907287\",\"112\":\"SBTE_2_1030236490\",\"36\":\"7fox00qqi68xu614k0b0uwm50\",\"8\":\"1930583\"},\"Sids\":{\"33\":\"34ngw0q1ip95vczcenajlnwno\",\"1\":\"948127\","
     },
     "info": {
      "kb": 0.0,
-     "ref": []
+     "ref": [],
+     "s": "{\"Eid\":\"1930583\",\"Esd\":20261222010000}"
     },
     "details": {
      "kb": 0.0,
-     "ref": []
+     "ref": [],
+     "s": "ERR HTTP Error 404: Not Found"
     },
     "lineups": {
      "kb": 0.0,
-     "ref": []
+     "ref": [],
+     "s": "{}"
     },
     "incidents": {
      "kb": 0.0,
-     "ref": []
+     "ref": [],
+     "s": "{}"
     }
    }
   }
