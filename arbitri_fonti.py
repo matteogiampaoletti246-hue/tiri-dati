@@ -3,7 +3,7 @@
 direttamente dalla scheda della partita su LiveScore (info/soccer/<Eid> -> Refs, nome intero) e, se manca, da diretta.it (df_sui_1_<id> -> MIT÷REF, "Brooks J.").
 Prova del 21/12 (diag_arbitri4.json): Chelsea-Aston Villa, Athletic-Betis e Celta B-Eldense avevano gia' l'arbitro su entrambe qualche ora prima del fischio.
 Se la fonte non lo ha ancora, nessun nome (mai inventati): si riprova a ogni giro. Se la fonte cambia l'arbitro (sostituzione) vince il nome nuovo.
-Partite: righe di giorni/<data>.json (id partita FotMob) da 2 giorni fa a 8 giorni avanti; LiveScore le abbina per Pids["1"] (= id FotMob) o per orario + nomi squadre.
+Partite: righe di giorni/<data>.json (id partita FotMob) da 2 giorni fa a 8 giorni avanti; LiveScore le abbina per Pids["1"] (se presente) o per orario + nomi squadre.
 Scrive arbitri_fonti.json {idFotMob: {n, src, at, k}}; l'app lo legge in data/arbitriDesignati.js. Uso: python arbitri_fonti.py [numero_giro]"""
 import datetime, gzip, json, os, re, sys, time, unicodedata, urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -126,7 +126,7 @@ def livescore_events(days):
                 try:
                     t1 = (x.get("T1") or [{}])[0].get("Nm"); t2 = (x.get("T2") or [{}])[0].get("Nm")
                     esd = str(x.get("Esd") or "")
-                    dt = datetime.datetime.strptime(esd[:14], "%Y%m%d%H%M%S").replace(tzinfo=datetime.timezone.utc)
+                    dt = datetime.datetime.strptime(esd[:14], "%Y%m%d%H%M%S").replace(tzinfo=datetime.timezone.utc) - datetime.timedelta(hours=1)   # l'elenco del giorno con ".../1" da gli orari UTC+1 (sonda 21/12)
                     res.append({"eid": x["Eid"], "fmid": str((x.get("Pids") or {}).get("1") or ""), "h": t1, "a": t2, "dt": dt})
                 except Exception:
                     pass
