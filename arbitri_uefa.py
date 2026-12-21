@@ -192,7 +192,7 @@ def main():
                 nomatch.append(f"{day} {hn}-{an} ({len(hits)} abbinamenti)")
     if not seen:
         print("la UEFA non ha dato partite: file invariato")
-        sys.exit(1)
+        sys.exit(0)   # nessuna partita UEFA in questi giorni (pausa invernale) non e' un errore
     # completa con la pagina ufficiale: arbitri che l'API non mostra ancora (mai sovrascrive quelli gia' letti dall'API)
     try:
         added = 0

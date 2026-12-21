@@ -1,0 +1,39 @@
+name: Arbitri dalle fonti
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "5,35 * * * *"   # rete di sicurezza: il cron di GitHub salta molti giri, il vero ritmo e' il ciclo continuo qui sotto
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: arbitri-fonti
+  cancel-in-progress: false
+jobs:
+  arbitri:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pypdf
+      # Ciclo continuo (21/12/2026): LiveScore (poi diretta.it) hanno l'arbitro sulla scheda partita; ogni lancio resta vivo ~35 minuti e rilegge tutte
+      # le partite dei prossimi giorni ogni ~4 minuti, poi rilancia se stesso. Se la fonte non ha ancora l'arbitro si riprova al giro dopo.
+      - name: Ciclo di lettura
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          for n in 1 2 3 4 5 6 7 8; do
+            timeout 240 python arbitri_fonti.py $((n-1)) || true
+            git add arbitri_fonti.json
+            git diff --staged --quiet || git commit -m "Arbitri dalle fonti"
+            for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep $((i*4)); done
+            sleep 150
+          done
+      - name: Prossimo giro
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST repos/${{ github.repository }}/actions/workflows/arbitri_fonti.yml/dispatches -f ref=main || true
