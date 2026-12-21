@@ -65,8 +65,8 @@
    "da_fare": 0
   },
   "Super League 2026-2027": {
-   "partite_con_eventi": 1,
-   "da_fare": 1
+   "partite_con_eventi": 0,
+   "da_fare": 0
   },
   "Süper Lig 2026-2027": {
    "partite_con_eventi": 0,
@@ -214,7 +214,7 @@
   },
   "Serie C 2026-2027": {
    "partite_con_eventi": 0,
-   "da_fare": 0
+   "da_fare": 1
   },
   "Belgian Cup 2026-2027": {
    "partite_con_eventi": 0,
@@ -453,8 +453,8 @@
    "da_fare": 0
   },
   "Primera Federación 2026-2027": {
-   "partite_con_eventi": 0,
-   "da_fare": 0
+   "partite_con_eventi": 2,
+   "da_fare": 5
   },
   "Liga de Expansión MX 2026-2027": {
    "partite_con_eventi": 0,
@@ -1173,5 +1173,5 @@
    "da_fare": 0
   }
  },
- "partite_in_questo_giro": 2
+ "partite_in_questo_giro": 7
 }
