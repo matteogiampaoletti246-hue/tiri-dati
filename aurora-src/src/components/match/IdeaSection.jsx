@@ -6,7 +6,7 @@ import { teamFinished, upcomingMatches } from '@/data/extras';
 import { teamRow, standings } from '@/data/standings';
 import { conceptOf } from '@/components/match/FormCard';
 import { bandColor } from '@/components/player/playerCalc';
-import { archiveMetrics, listMetrics } from '@/data/archiveMetrics';
+import { archiveMetrics, listMetrics, archiveOf } from '@/data/archiveMetrics';
 
 const AXES6 = [['xg', 'xG'], ['tiri', 'Tiri'], ['tiriInPorta', 'In porta'], ['possesso', 'Possesso'], ['corner', 'Corner'], ['precisione', 'Passaggi']];
 // con le sole classifiche di squadra della stagione: gli assi che la fonte da' davvero (niente numeri inventati)
@@ -100,8 +100,8 @@ function Path({ teamId }) {
 }
 
 export default function IdeaSection({ match, home, away, concept = 'a' }) {
-  const a1 = match.archive ? archiveMetrics(match) : null;
-  const am0 = match.archive ? (a1 && a1.tids().length ? a1 : listMetrics(match)) : null;
+  const a1 = archiveOf(match) ? archiveMetrics(match) : null;
+  const am0 = archiveOf(match) ? (a1 && a1.tids().length ? a1 : listMetrics(match)) : null;
   const am = am0 ? { am: am0, tid: (t) => (t.id === match.homeId ? match.archive.hid : match.archive.aid) } : null;
   const baseAxes = am0 && am0.fromLists ? AXES_LIST : AXES6;
   // solo gli assi per cui entrambe le squadre hanno il dato

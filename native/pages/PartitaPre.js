@@ -4,7 +4,7 @@ import { View, Text, Pressable } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { teamsOf } from '@/data/teams';
 import { hasMetrics, metricOf, compOf, teamsInComp } from '@/data/standings';
-import { archiveMetrics } from '@/data/archiveMetrics';
+import { archiveMetrics, archiveOf } from '@/data/archiveMetrics';
 import { bandColor } from '@/components/player/playerCalc';
 import { comma } from '@/lib/format';
 import { Panel, TeamCrest, Segmented } from '../shared/ui';
@@ -84,13 +84,13 @@ function build(me, op, ctx) {
   return { rows, best: rows.filter((r) => r.hl && frac(r.m) >= 0.6 && frac(r.o) >= 0.6).sort((x, y) => y.s - x.s).slice(0, 3) };
 }
 const ctxOf = (match, home) => {
-  if (!(match && match.archive)) return null;
+  if (!archiveOf(match)) return null;
   const am = archiveMetrics(match);
   return am ? { am, tid: (t) => (t.id === home.id ? match.archive.hid : match.archive.aid) } : null;
 };
 export function preStatsOk(match, home, away) {
   if (!home || !away) return false;
-  if (match && match.archive) { const am = archiveMetrics(match); return !!am && am.has(match.archive.hid) && am.has(match.archive.aid); }
+  if (archiveOf(match)) { const am = archiveMetrics(match); return !!am && am.has(match.archive.hid) && am.has(match.archive.aid); }
   return hasMetrics(home.id) && hasMetrics(away.id);
 }
 export function preTableOk(match, home, away, side) {

@@ -6,7 +6,7 @@ import { teamsOf } from '@/data/teams';
 import { hasMetrics, metricOf, compOf, teamsInComp } from '@/data/standings';
 import { bandColor } from '@/components/player/playerCalc';
 import { comma } from '@/lib/format';
-import { archiveMetrics } from '@/data/archiveMetrics';
+import { archiveMetrics, archiveOf } from '@/data/archiveMetrics';
 
 const cptOf = () => { try { return 'a'; } catch { return 'a'; } };
 // [statistica fatta, stessa statistica subita dall'avversaria, etichetta]
@@ -165,7 +165,7 @@ function TeamTable({ me, op, concept, side, ctx }) {
 // ci sono statistiche pre-partita per entrambe le squadre? (senza, la scheda Statistiche non si mostra)
 export function preStatsOk(match, home, away) {
   if (!home || !away) return false;
-  if (match && match.archive) {
+  if (archiveOf(match)) {
     const am = archiveMetrics(match);
     return !!am && am.has(match.archive.hid) && am.has(match.archive.aid);
   }
@@ -173,7 +173,7 @@ export function preStatsOk(match, home, away) {
 }
 
 const ctxOf = (match, home) => {
-  if (!(match && match.archive)) return null;
+  if (!archiveOf(match)) return null;
   const am = archiveMetrics(match);
   return am ? { am, tid: (t) => (t.id === home.id ? match.archive.hid : match.archive.aid) } : null;
 };

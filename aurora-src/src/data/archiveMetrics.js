@@ -1,6 +1,10 @@
 // Statistiche di squadra per le partite dei campionati aggiunti (stesso formato di metricOf dei top campionati):
 // medie a partita della stagione, ricavate dalle partite archiviate. Regola: i minori usano la stessa scheda Statistiche.
 import { SRC } from './standings';
+import { isSuperCupFm } from './domCups';
+
+// partita d'archivio che usa le medie dell'archivio: le Supercoppe nazionali NO (regola fissa 20/12/2026: valgono come partita del CAMPIONATO, medie del campionato)
+export const archiveOf = (m) => !!(m && m.archive && !isSuperCupFm(m.archive.fm));
 
 const num = (v) => {
   if (v === null || v === undefined) return null;

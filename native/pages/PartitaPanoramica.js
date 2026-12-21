@@ -12,7 +12,7 @@ import { matchKeyPlayers } from '@/data/keyPlayers';
 import { playersByTeam } from '@/data/players';
 import { playerReliability, okVoto } from '@/data/topPlayers';
 import { rankOf, hasMetrics } from '@/data/standings';
-import { archiveMetrics, listMetrics } from '@/data/archiveMetrics';
+import { archiveMetrics, listMetrics, archiveOf } from '@/data/archiveMetrics';
 import { scoreColor } from '@/lib/calc';
 import { comma } from '@/lib/format';
 import { Panel, Face, TeamCrest } from '../shared/ui';
@@ -259,8 +259,8 @@ function Radar2({ C, home, away, am, AXES }) {
   );
 }
 function Duello({ C, match, home, away }) {
-  const a1 = match.archive ? archiveMetrics(match) : null;
-  const am0 = match.archive ? (a1 && a1.tids().length ? a1 : listMetrics(match)) : null;
+  const a1 = archiveOf(match) ? archiveMetrics(match) : null;
+  const am0 = archiveOf(match) ? (a1 && a1.tids().length ? a1 : listMetrics(match)) : null;
   const am = am0 ? { am: am0, tid: (t) => (t.id === match.homeId ? match.archive.hid : match.archive.aid) } : null;
   const baseAxes = am0 && am0.fromLists ? AXES_LIST : AXES6;
   const axes = home && away && am ? baseAxes.filter(([k]) => fracOf(home, k, am) !== null && fracOf(away, k, am) !== null) : baseAxes;

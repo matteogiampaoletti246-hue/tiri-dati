@@ -6,7 +6,7 @@
 // 08/12/2026: tiri e tiri in porta usano le medie TOTALI (casa + trasferta) con il fattore casa +15% / -15% (le medie solo casa / solo trasferta hanno gia' il
 // vantaggio di casa dentro). Handicap dei campionati minori nelle COPPE (europee e nazionali: ci giocano squadre di B e C), mai nelle partite di campionato.
 import { metricOf } from './standings';
-import { archiveMetrics } from './archiveMetrics';
+import { archiveMetrics, archiveOf } from './archiveMetrics';
 import { RAW } from './load';
 import { teamByName } from './teams';
 import { CUPS, leagueHcap } from './calcData';
@@ -43,7 +43,7 @@ export function matchupFor(match, home, away) {
 export function predictedRows(home, away, match) {
   if (!home || !away) return [];
   const mu = match && match.status !== 'finished' ? matchupFor(match, home, away) : null;
-  const am = match && match.archive ? archiveMetrics(match) : null;
+  const am = archiveOf(match) ? archiveMetrics(match) : null;
   const val = (team, key) => (am ? am.value(team.id === home.id ? match.archive.hid : match.archive.aid, key) : metricOf(team.id, key));
   const ok = (v) => typeof v === 'number' && Number.isFinite(v);
   const lid = match && match.leagueId;

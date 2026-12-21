@@ -2,7 +2,7 @@
 import { loadDetail } from './load';
 import { MATCHES, MATCH_BY_ID } from './matches';
 import { metricOf, hasMetrics, CATEGORY_DEFS, teamsInComp } from './standings';
-import { archiveMetrics, listMetrics } from './archiveMetrics';
+import { archiveMetrics, listMetrics, archiveOf } from './archiveMetrics';
 import { leagueById } from './leagues';
 import { findRefereeByName, refereeById } from './referees';
 import { teamById } from './teams';
@@ -144,7 +144,7 @@ const KM_METRICS = CATEGORY_DEFS.flatMap((c) => c.metrics);
 // Fonte delle medie a partita: top campionati = classifiche dell'app; campionati e coppe aggiunti = partite archiviate
 // (archiveMetrics) o, senza partite, classifiche squadra della stagione (listMetrics). Stesso calcolo per tutti.
 function kmSource(match) {
-  if (match.archive) {
+  if (archiveOf(match)) {
     const a1 = archiveMetrics(match);
     const am = a1 && a1.tids().length ? a1 : listMetrics(match);
     if (!am) return null;
