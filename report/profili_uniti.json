@@ -1,7 +1,7 @@
 {
 "nota": "unioni di profili doppi (stesso giocatore con piu' id) e collegamenti PitchAPI -> FotMob",
-"doppi_uniti": 50,
-"collegati": 6584,
+"doppi_uniti": 1,
+"collegati": 6553,
 "unioni": [
 {
 "nome": "Adrián Martín Ugarriza Tello",
@@ -8639,17 +8639,6 @@
 ],
 "tenuto": "p_1B9Ht8",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
-"tipo": "collegato"
-},
-{
-"nome": "Bashan Enoh",
-"squadra": "NEC Nijmegen",
-"id_uniti": [
-"p_1pZffs",
-"fm:-2005337614"
-],
-"tenuto": "p_1pZffs",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 100%)",
 "tipo": "collegato"
 },
 {
