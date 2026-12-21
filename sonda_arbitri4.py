@@ -4,7 +4,7 @@ Scrive diag_arbitri4.json (solo diagnosi, nessun dato di terzi salvato oltre all
 import json, re, sys, datetime, gzip, urllib.request
 UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Mobile Safari/604.1"
 FH = {"x-fsign": "SW9D1eZo", "User-Agent": UA, "Accept": "*/*", "Referer": "https://www.diretta.it/", "Origin": "https://www.diretta.it"}
-RX = re.compile(r"arbitr|referee|schiedsrichter|árbitro|arbitre|official", re.I)
+RX = re.compile(r"arbitr|referee|schiedsrichter|árbitro|arbitre|official|\bRefs?\b|\bRf\b", re.I)
 OUT = {"_at": datetime.datetime.utcnow().isoformat(timespec="minutes")}
 
 
@@ -42,14 +42,15 @@ for off in (0, 1):
         if "ZA" in f: league = f["ZA"]
         if "AA" in f and f.get("AE"):
             picks.append((league, f))
-want = [p for p in picks if re.search(r"Premier|Serie A|LaLiga|Liga|Bundesliga|Ligue 1|Coppa|Cup|Eredivisie|Championship|Champions|Europa", p[0], re.I)]
+want = [p for p in picks if re.search(r"^(INGHILTERRA: Premier League|SPAGNA: LaLiga|ITALIA: (Serie A|Supercoppa)|GERMANIA: Bundesliga|FRANCIA: Ligue 1|EUROPA|OLANDA: Eredivisie|PORTOGALLO: Liga)", p[0])]
+OUT["diretta"]["leghe_viste"] = sorted(set(p[0] for p in picks))[:40]
 want = (want or picks)[:10]
 FEEDS = ["df_mi_1_", "dc_1_", "df_dos_1_", "df_sui_1_", "df_hh_1_", "df_li_1_", "df_st_1_", "df_os_1_", "df_ci_1_", "df_lc_1_", "df_pi_1_", "df_inf_1_"]
 for lg, f in want:
     mid = f["AA"]; rec = {"lega": lg, "m": f"{f.get('AE')}-{f.get('AF')}", "id": mid, "feed": {}}
     for fe in FEEDS:
         t = get("https://www.diretta.it/x/feed/" + fe + mid, FH)
-        rec["feed"][fe] = {"kb": round(len(t) / 1024, 1), "ref": hits(t, 2), "err": t[:50] if t.startswith("ERR") else None}
+        rec["feed"][fe] = {"kb": round(len(t) / 1024, 1), "ref": hits(t, 2), "err": t[:50] if t.startswith("ERR") else None, "s": t[:160]}
     for pg in (f"https://www.diretta.it/partita/{mid}/", f"https://www.diretta.it/partita/{mid}/#/informazioni-partita"):
         t = get(pg)
         rec["feed"]["html " + pg[-30:]] = {"kb": round(len(t) / 1024, 1), "ref": hits(t, 3), "err": t[:50] if t.startswith("ERR") else None}
@@ -85,7 +86,7 @@ for d in (0, 1):
             rec["campi"]["lista"] = hits(json.dumps(x), 2)
             for nm, u in (("scoreboard", f"scoreboard/soccer/{eid}?locale=en"), ("info", f"info/soccer/{eid}?locale=en"), ("details", f"details/soccer/{eid}?locale=en"), ("lineups", f"lineups/soccer/{eid}?locale=en"), ("incidents", f"incidents/soccer/{eid}?locale=en")):
                 tt = get("https://prod-cdn-public-api.livescore.com/v1/api/app/" + u)
-                rec["campi"][nm] = {"kb": round(len(tt) / 1024, 1), "ref": hits(tt, 2)}
+                rec["campi"][nm] = {"kb": round(len(tt) / 1024, 1), "ref": hits(tt, 2), "s": tt[:200]}
             ls.append(rec)
 json.dump(OUT, open("diag_arbitri4.json", "w"), ensure_ascii=False, indent=1)
 print("ok")
