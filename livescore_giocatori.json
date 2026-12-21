@@ -1,17 +1,5 @@
 {
- "competizioni": {
-  "Liga Portugal 2 2026-2027": {
-   "partite_completate": 1,
-   "giocatori": 28,
-   "da_fare": 1
-  }
- },
- "codici_it_visti": {
-  "4": 9,
-  "5": 9,
-  "36": 2,
-  "43": 8,
-  "45": 1
- },
- "partite_completate_in_questo_giro": 1
+ "competizioni": {},
+ "codici_it_visti": {},
+ "partite_completate_in_questo_giro": 0
 }
