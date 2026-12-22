@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-22T03:46:33+00:00",
+ "updated_at": "2026-12-22T12:30:45+00:00",
  "window": {
   "nlast": 0,
   "min_games": 1,
@@ -349,62 +349,6 @@
      "away_logo": "https://cdn.pitchapi.dev/images/teams/753bf898ff7c656b5f49ca6c9d45b53049fd68f26f683117dec22f6428b92620.webp"
     },
     {
-     "id": "m_2Pe5Oq",
-     "date": "2026-12-26",
-     "time": "2026-12-26",
-     "league": "Premier League",
-     "home": "Everton",
-     "away": "Sunderland",
-     "non_coperto": [],
-     "corners_home": 6.1,
-     "corners_away": 3.5,
-     "gap": 2.6,
-     "games": [
-      7,
-      11
-     ],
-     "tiri_home": 15.4,
-     "tiri_away": 12.3,
-     "tiri_gap": 3.1,
-     "tiri_games": [
-      16,
-      22
-     ],
-     "sot_home": 5.0,
-     "sot_away": 3.6,
-     "sot_gap": 1.4,
-     "sot_games": [
-      16,
-      22
-     ],
-     "falli_home": 10.9,
-     "falli_away": 12.1,
-     "falli_gap": 1.3,
-     "falli_games": [
-      16,
-      22
-     ],
-     "off_home": 1.3,
-     "off_away": 1.3,
-     "off_gap": 0.1,
-     "off_games": [
-      16,
-      22
-     ],
-     "cards": 4.1,
-     "cards_1t": 1.7,
-     "cards_home": 2.0,
-     "cards_away": 2.1,
-     "cards_1t_home": 0.8,
-     "cards_1t_away": 0.9,
-     "games_k": [
-      16,
-      22
-     ],
-     "home_logo": "https://cdn.pitchapi.dev/images/teams/a755328b0286a79ef4e19406b2c63417922769a93ca17365b7333d4173cb9a2b.webp",
-     "away_logo": "https://cdn.pitchapi.dev/images/teams/c7480c6686f3054f22a90d172989397e9e1716ac05bd71149b2853a7fb86c28c.webp"
-    },
-    {
      "id": "m_24ElGY",
      "date": "2026-12-26",
      "time": "2026-12-26",
@@ -459,6 +403,62 @@
      ],
      "home_logo": "https://cdn.pitchapi.dev/images/teams/00b0e0e6c36a26b40a6526b0a180ff5b136c5a6b6510bd3d73e2e17d38c9aa9d.webp",
      "away_logo": "https://cdn.pitchapi.dev/images/teams/40e4779117edc3d821c9ca142e60fe85ed9bae6e44750df5173a4f39c0cf9fe8.webp"
+    },
+    {
+     "id": "m_2Pe5Oq",
+     "date": "2026-12-26",
+     "time": "2026-12-26",
+     "league": "Premier League",
+     "home": "Everton",
+     "away": "Sunderland",
+     "non_coperto": [],
+     "corners_home": 6.1,
+     "corners_away": 3.5,
+     "gap": 2.6,
+     "games": [
+      7,
+      11
+     ],
+     "tiri_home": 15.4,
+     "tiri_away": 12.3,
+     "tiri_gap": 3.1,
+     "tiri_games": [
+      16,
+      22
+     ],
+     "sot_home": 5.0,
+     "sot_away": 3.6,
+     "sot_gap": 1.4,
+     "sot_games": [
+      16,
+      22
+     ],
+     "falli_home": 10.9,
+     "falli_away": 12.1,
+     "falli_gap": 1.3,
+     "falli_games": [
+      16,
+      22
+     ],
+     "off_home": 1.3,
+     "off_away": 1.3,
+     "off_gap": 0.1,
+     "off_games": [
+      16,
+      22
+     ],
+     "cards": 4.1,
+     "cards_1t": 1.7,
+     "cards_home": 2.0,
+     "cards_away": 2.1,
+     "cards_1t_home": 0.8,
+     "cards_1t_away": 0.9,
+     "games_k": [
+      16,
+      22
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/a755328b0286a79ef4e19406b2c63417922769a93ca17365b7333d4173cb9a2b.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/c7480c6686f3054f22a90d172989397e9e1716ac05bd71149b2853a7fb86c28c.webp"
     },
     {
      "id": "m_1R9McR",
@@ -1251,62 +1251,6 @@
      "away_logo": "https://cdn.pitchapi.dev/images/teams/a9cf2c0ab02055725d2a2a279706c44e1d375a2d3ec3cd0f67625ba883f0257d.webp"
     },
     {
-     "id": "m_2Pe5Oq",
-     "date": "2026-12-26",
-     "time": "2026-12-26",
-     "league": "Premier League",
-     "home": "Everton",
-     "away": "Sunderland",
-     "non_coperto": [],
-     "corners_home": 6.1,
-     "corners_away": 3.5,
-     "gap": 2.6,
-     "games": [
-      7,
-      11
-     ],
-     "tiri_home": 15.4,
-     "tiri_away": 12.3,
-     "tiri_gap": 3.1,
-     "tiri_games": [
-      16,
-      22
-     ],
-     "sot_home": 5.0,
-     "sot_away": 3.6,
-     "sot_gap": 1.4,
-     "sot_games": [
-      16,
-      22
-     ],
-     "falli_home": 10.9,
-     "falli_away": 12.1,
-     "falli_gap": 1.3,
-     "falli_games": [
-      16,
-      22
-     ],
-     "off_home": 1.3,
-     "off_away": 1.3,
-     "off_gap": 0.1,
-     "off_games": [
-      16,
-      22
-     ],
-     "cards": 4.1,
-     "cards_1t": 1.7,
-     "cards_home": 2.0,
-     "cards_away": 2.1,
-     "cards_1t_home": 0.8,
-     "cards_1t_away": 0.9,
-     "games_k": [
-      16,
-      22
-     ],
-     "home_logo": "https://cdn.pitchapi.dev/images/teams/a755328b0286a79ef4e19406b2c63417922769a93ca17365b7333d4173cb9a2b.webp",
-     "away_logo": "https://cdn.pitchapi.dev/images/teams/c7480c6686f3054f22a90d172989397e9e1716ac05bd71149b2853a7fb86c28c.webp"
-    },
-    {
      "id": "m_24ElGY",
      "date": "2026-12-26",
      "time": "2026-12-26",
@@ -1361,6 +1305,62 @@
      ],
      "home_logo": "https://cdn.pitchapi.dev/images/teams/00b0e0e6c36a26b40a6526b0a180ff5b136c5a6b6510bd3d73e2e17d38c9aa9d.webp",
      "away_logo": "https://cdn.pitchapi.dev/images/teams/40e4779117edc3d821c9ca142e60fe85ed9bae6e44750df5173a4f39c0cf9fe8.webp"
+    },
+    {
+     "id": "m_2Pe5Oq",
+     "date": "2026-12-26",
+     "time": "2026-12-26",
+     "league": "Premier League",
+     "home": "Everton",
+     "away": "Sunderland",
+     "non_coperto": [],
+     "corners_home": 6.1,
+     "corners_away": 3.5,
+     "gap": 2.6,
+     "games": [
+      7,
+      11
+     ],
+     "tiri_home": 15.4,
+     "tiri_away": 12.3,
+     "tiri_gap": 3.1,
+     "tiri_games": [
+      16,
+      22
+     ],
+     "sot_home": 5.0,
+     "sot_away": 3.6,
+     "sot_gap": 1.4,
+     "sot_games": [
+      16,
+      22
+     ],
+     "falli_home": 10.9,
+     "falli_away": 12.1,
+     "falli_gap": 1.3,
+     "falli_games": [
+      16,
+      22
+     ],
+     "off_home": 1.3,
+     "off_away": 1.3,
+     "off_gap": 0.1,
+     "off_games": [
+      16,
+      22
+     ],
+     "cards": 4.1,
+     "cards_1t": 1.7,
+     "cards_home": 2.0,
+     "cards_away": 2.1,
+     "cards_1t_home": 0.8,
+     "cards_1t_away": 0.9,
+     "games_k": [
+      16,
+      22
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/a755328b0286a79ef4e19406b2c63417922769a93ca17365b7333d4173cb9a2b.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/c7480c6686f3054f22a90d172989397e9e1716ac05bd71149b2853a7fb86c28c.webp"
     },
     {
      "id": "m_0or3DK",
@@ -2038,6 +2038,59 @@
      ]
     },
     {
+     "id": "m_24ElGY",
+     "date": "2026-12-26",
+     "time": "2026-12-26",
+     "league": "Premier League",
+     "home": "Tottenham Hotspur",
+     "away": "AFC Bournemouth",
+     "corners_home": 7.3,
+     "corners_away": 3.6,
+     "gap": 3.7,
+     "games": [
+      8,
+      10
+     ],
+     "tiri_home": 15.1,
+     "tiri_away": 12.0,
+     "tiri_gap": 3.1,
+     "tiri_games": [
+      16,
+      22
+     ],
+     "sot_home": 4.6,
+     "sot_away": 4.0,
+     "sot_gap": 0.7,
+     "sot_games": [
+      16,
+      22
+     ],
+     "falli_home": 13.1,
+     "falli_away": 13.0,
+     "falli_gap": 0.1,
+     "falli_games": [
+      16,
+      22
+     ],
+     "off_home": 1.9,
+     "off_away": 1.8,
+     "off_gap": 0.1,
+     "off_games": [
+      16,
+      22
+     ],
+     "cards": 4.3,
+     "cards_1t": 1.8,
+     "cards_home": 2.0,
+     "cards_away": 2.3,
+     "cards_1t_home": 0.8,
+     "cards_1t_away": 1.0,
+     "games_k": [
+      16,
+      22
+     ]
+    },
+    {
      "id": "m_2Pe5Oq",
      "date": "2026-12-26",
      "time": "2026-12-26",
@@ -2141,59 +2194,6 @@
      "games_k": [
       16,
       16
-     ]
-    },
-    {
-     "id": "m_24ElGY",
-     "date": "2026-12-26",
-     "time": "2026-12-26",
-     "league": "Premier League",
-     "home": "Tottenham Hotspur",
-     "away": "AFC Bournemouth",
-     "corners_home": 7.3,
-     "corners_away": 3.6,
-     "gap": 3.7,
-     "games": [
-      8,
-      10
-     ],
-     "tiri_home": 15.1,
-     "tiri_away": 12.0,
-     "tiri_gap": 3.1,
-     "tiri_games": [
-      16,
-      22
-     ],
-     "sot_home": 4.6,
-     "sot_away": 4.0,
-     "sot_gap": 0.7,
-     "sot_games": [
-      16,
-      22
-     ],
-     "falli_home": 13.1,
-     "falli_away": 13.0,
-     "falli_gap": 0.1,
-     "falli_games": [
-      16,
-      22
-     ],
-     "off_home": 1.9,
-     "off_away": 1.8,
-     "off_gap": 0.1,
-     "off_games": [
-      16,
-      22
-     ],
-     "cards": 4.3,
-     "cards_1t": 1.8,
-     "cards_home": 2.0,
-     "cards_away": 2.3,
-     "cards_1t_home": 0.8,
-     "cards_1t_away": 1.0,
-     "games_k": [
-      16,
-      22
      ]
     },
     {
@@ -6018,62 +6018,6 @@
      "away_logo": "https://cdn.pitchapi.dev/images/teams/c7480c6686f3054f22a90d172989397e9e1716ac05bd71149b2853a7fb86c28c.webp"
     },
     {
-     "id": "m_2o0l3S",
-     "date": "2026-12-30",
-     "time": "2026-12-30",
-     "league": "Premier League",
-     "home": "Newcastle United",
-     "away": "Nottingham Forest",
-     "non_coperto": [],
-     "corners_home": 5.6,
-     "corners_away": 3.3,
-     "gap": 2.3,
-     "games": [
-      8,
-      8
-     ],
-     "tiri_home": 13.8,
-     "tiri_away": 13.3,
-     "tiri_gap": 0.6,
-     "tiri_games": [
-      16,
-      16
-     ],
-     "sot_home": 4.1,
-     "sot_away": 3.6,
-     "sot_gap": 0.6,
-     "sot_games": [
-      16,
-      16
-     ],
-     "falli_home": 11.6,
-     "falli_away": 12.7,
-     "falli_gap": 1.1,
-     "falli_games": [
-      16,
-      16
-     ],
-     "off_home": 1.9,
-     "off_away": 1.4,
-     "off_gap": 0.5,
-     "off_games": [
-      16,
-      16
-     ],
-     "cards": 5.1,
-     "cards_1t": 1.5,
-     "cards_home": 2.8,
-     "cards_away": 2.2,
-     "cards_1t_home": 1.0,
-     "cards_1t_away": 0.5,
-     "games_k": [
-      16,
-      16
-     ],
-     "home_logo": "https://cdn.pitchapi.dev/images/teams/82b69b660b3a0448aa8ba25919df9f33e19c4116716f2f707b02fb9f6c333dc1.webp",
-     "away_logo": "https://cdn.pitchapi.dev/images/teams/9a75c18cb269334abe4d7ac16a6f454eb48cf25bb2c0ec2679fdd0dd33070d0d.webp"
-    },
-    {
      "id": "m_0nUyN8",
      "date": "2026-12-30",
      "time": "2026-12-30",
@@ -6128,6 +6072,62 @@
      ],
      "home_logo": "https://cdn.pitchapi.dev/images/teams/8cbb72b70c5474cfb23bc99dc7e571266268c44c844f32f03f8a0f78eb19f3cc.webp",
      "away_logo": "https://cdn.pitchapi.dev/images/teams/cc89aa6a111b43694223ca0506940e05f825369c259a6c8bf4ab8cf8b080a05b.webp"
+    },
+    {
+     "id": "m_2o0l3S",
+     "date": "2026-12-30",
+     "time": "2026-12-30",
+     "league": "Premier League",
+     "home": "Newcastle United",
+     "away": "Nottingham Forest",
+     "non_coperto": [],
+     "corners_home": 5.6,
+     "corners_away": 3.3,
+     "gap": 2.3,
+     "games": [
+      8,
+      8
+     ],
+     "tiri_home": 13.8,
+     "tiri_away": 13.3,
+     "tiri_gap": 0.6,
+     "tiri_games": [
+      16,
+      16
+     ],
+     "sot_home": 4.1,
+     "sot_away": 3.6,
+     "sot_gap": 0.6,
+     "sot_games": [
+      16,
+      16
+     ],
+     "falli_home": 11.6,
+     "falli_away": 12.7,
+     "falli_gap": 1.1,
+     "falli_games": [
+      16,
+      16
+     ],
+     "off_home": 1.9,
+     "off_away": 1.4,
+     "off_gap": 0.5,
+     "off_games": [
+      16,
+      16
+     ],
+     "cards": 5.1,
+     "cards_1t": 1.5,
+     "cards_home": 2.8,
+     "cards_away": 2.2,
+     "cards_1t_home": 1.0,
+     "cards_1t_away": 0.5,
+     "games_k": [
+      16,
+      16
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/82b69b660b3a0448aa8ba25919df9f33e19c4116716f2f707b02fb9f6c333dc1.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/9a75c18cb269334abe4d7ac16a6f454eb48cf25bb2c0ec2679fdd0dd33070d0d.webp"
     },
     {
      "id": "m_3ZYVIN",
@@ -6750,60 +6750,60 @@
      "away_logo": "https://cdn.pitchapi.dev/images/teams/40e4779117edc3d821c9ca142e60fe85ed9bae6e44750df5173a4f39c0cf9fe8.webp"
     },
     {
-     "id": "m_2o0l3S",
+     "id": "m_0nUyN8",
      "date": "2026-12-30",
      "time": "2026-12-30",
      "league": "Premier League",
-     "home": "Newcastle United",
-     "away": "Nottingham Forest",
+     "home": "Fulham",
+     "away": "Arsenal",
      "non_coperto": [],
      "corners_home": 5.6,
      "corners_away": 3.3,
      "gap": 2.3,
      "games": [
-      8,
-      8
+      7,
+      11
      ],
-     "tiri_home": 13.8,
-     "tiri_away": 13.3,
-     "tiri_gap": 0.6,
+     "tiri_home": 14.2,
+     "tiri_away": 12.3,
+     "tiri_gap": 1.9,
      "tiri_games": [
       16,
-      16
+      22
      ],
-     "sot_home": 4.1,
-     "sot_away": 3.6,
+     "sot_home": 4.5,
+     "sot_away": 4.0,
      "sot_gap": 0.6,
      "sot_games": [
       16,
-      16
+      22
      ],
-     "falli_home": 11.6,
-     "falli_away": 12.7,
-     "falli_gap": 1.1,
+     "falli_home": 12.4,
+     "falli_away": 9.7,
+     "falli_gap": 2.7,
      "falli_games": [
       16,
-      16
+      22
      ],
-     "off_home": 1.9,
-     "off_away": 1.4,
+     "off_home": 1.8,
+     "off_away": 2.3,
      "off_gap": 0.5,
      "off_games": [
       16,
-      16
+      22
      ],
-     "cards": 5.1,
-     "cards_1t": 1.5,
-     "cards_home": 2.8,
-     "cards_away": 2.2,
-     "cards_1t_home": 1.0,
-     "cards_1t_away": 0.5,
+     "cards": 3.8,
+     "cards_1t": 1.7,
+     "cards_home": 2.1,
+     "cards_away": 1.6,
+     "cards_1t_home": 1.1,
+     "cards_1t_away": 0.6,
      "games_k": [
       16,
-      16
+      22
      ],
-     "home_logo": "https://cdn.pitchapi.dev/images/teams/82b69b660b3a0448aa8ba25919df9f33e19c4116716f2f707b02fb9f6c333dc1.webp",
-     "away_logo": "https://cdn.pitchapi.dev/images/teams/9a75c18cb269334abe4d7ac16a6f454eb48cf25bb2c0ec2679fdd0dd33070d0d.webp"
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/8cbb72b70c5474cfb23bc99dc7e571266268c44c844f32f03f8a0f78eb19f3cc.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/cc89aa6a111b43694223ca0506940e05f825369c259a6c8bf4ab8cf8b080a05b.webp"
     }
    ],
    "falli": [
@@ -7146,62 +7146,6 @@
      "away_logo": "https://cdn.pitchapi.dev/images/teams/5538ce3ddde32fc5d72918ee128c4b04a49443a3586aec8e7e99d911d3d36c99.webp"
     },
     {
-     "id": "m_2o0l3S",
-     "date": "2026-12-30",
-     "time": "2026-12-30",
-     "league": "Premier League",
-     "home": "Newcastle United",
-     "away": "Nottingham Forest",
-     "non_coperto": [],
-     "corners_home": 5.6,
-     "corners_away": 3.3,
-     "gap": 2.3,
-     "games": [
-      8,
-      8
-     ],
-     "tiri_home": 13.8,
-     "tiri_away": 13.3,
-     "tiri_gap": 0.6,
-     "tiri_games": [
-      16,
-      16
-     ],
-     "sot_home": 4.1,
-     "sot_away": 3.6,
-     "sot_gap": 0.6,
-     "sot_games": [
-      16,
-      16
-     ],
-     "falli_home": 11.6,
-     "falli_away": 12.7,
-     "falli_gap": 1.1,
-     "falli_games": [
-      16,
-      16
-     ],
-     "off_home": 1.9,
-     "off_away": 1.4,
-     "off_gap": 0.5,
-     "off_games": [
-      16,
-      16
-     ],
-     "cards": 5.1,
-     "cards_1t": 1.5,
-     "cards_home": 2.8,
-     "cards_away": 2.2,
-     "cards_1t_home": 1.0,
-     "cards_1t_away": 0.5,
-     "games_k": [
-      16,
-      16
-     ],
-     "home_logo": "https://cdn.pitchapi.dev/images/teams/82b69b660b3a0448aa8ba25919df9f33e19c4116716f2f707b02fb9f6c333dc1.webp",
-     "away_logo": "https://cdn.pitchapi.dev/images/teams/9a75c18cb269334abe4d7ac16a6f454eb48cf25bb2c0ec2679fdd0dd33070d0d.webp"
-    },
-    {
      "id": "m_1nVzv6",
      "date": "2026-12-30",
      "time": "2026-12-30",
@@ -7314,60 +7258,116 @@
      "away_logo": "https://cdn.pitchapi.dev/images/teams/cc89aa6a111b43694223ca0506940e05f825369c259a6c8bf4ab8cf8b080a05b.webp"
     },
     {
-     "id": "m_0FhfPd",
+     "id": "m_2o0l3S",
      "date": "2026-12-30",
      "time": "2026-12-30",
      "league": "Premier League",
-     "home": "Coventry City",
-     "away": "Brentford",
+     "home": "Newcastle United",
+     "away": "Nottingham Forest",
      "non_coperto": [],
-     "corners_home": 5.2,
-     "corners_away": 3.6,
-     "gap": 1.5,
+     "corners_home": 5.6,
+     "corners_away": 3.3,
+     "gap": 2.3,
      "games": [
       8,
-      7
+      8
      ],
-     "tiri_home": 15.9,
+     "tiri_home": 13.8,
      "tiri_away": 13.3,
-     "tiri_gap": 2.7,
+     "tiri_gap": 0.6,
      "tiri_games": [
       16,
       16
      ],
-     "sot_home": 5.2,
-     "sot_away": 3.9,
-     "sot_gap": 1.3,
+     "sot_home": 4.1,
+     "sot_away": 3.6,
+     "sot_gap": 0.6,
      "sot_games": [
       16,
       16
      ],
-     "falli_home": 10.4,
-     "falli_away": 11.6,
-     "falli_gap": 1.2,
+     "falli_home": 11.6,
+     "falli_away": 12.7,
+     "falli_gap": 1.1,
      "falli_games": [
       16,
       16
      ],
-     "off_home": 1.7,
-     "off_away": 2.0,
-     "off_gap": 0.3,
+     "off_home": 1.9,
+     "off_away": 1.4,
+     "off_gap": 0.5,
      "off_games": [
       16,
       16
      ],
-     "cards": 3.1,
-     "cards_1t": 1.0,
-     "cards_home": 1.2,
-     "cards_away": 1.9,
-     "cards_1t_home": 0.4,
-     "cards_1t_away": 0.6,
+     "cards": 5.1,
+     "cards_1t": 1.5,
+     "cards_home": 2.8,
+     "cards_away": 2.2,
+     "cards_1t_home": 1.0,
+     "cards_1t_away": 0.5,
      "games_k": [
       16,
       16
      ],
-     "home_logo": "https://cdn.pitchapi.dev/images/teams/6bfdc5bca0f54e9ecb03c27941a777e0fd63d96a57f3a0c6f6e1aaca96d533b6.webp",
-     "away_logo": "https://cdn.pitchapi.dev/images/teams/b914ebfd30484229c1ef50cb5af2d029a2d17cab7a76b3761c02125657b2a40a.webp"
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/82b69b660b3a0448aa8ba25919df9f33e19c4116716f2f707b02fb9f6c333dc1.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/9a75c18cb269334abe4d7ac16a6f454eb48cf25bb2c0ec2679fdd0dd33070d0d.webp"
+    },
+    {
+     "id": "m_1TzP00",
+     "date": "2026-12-30",
+     "time": "2026-12-30",
+     "league": "Premier League",
+     "home": "Manchester United",
+     "away": "Sunderland",
+     "non_coperto": [],
+     "corners_home": 6.2,
+     "corners_away": 3.3,
+     "gap": 3.0,
+     "games": [
+      10,
+      11
+     ],
+     "tiri_home": 17.6,
+     "tiri_away": 11.0,
+     "tiri_gap": 6.7,
+     "tiri_games": [
+      22,
+      22
+     ],
+     "sot_home": 5.7,
+     "sot_away": 4.0,
+     "sot_gap": 1.7,
+     "sot_games": [
+      22,
+      22
+     ],
+     "falli_home": 12.4,
+     "falli_away": 12.5,
+     "falli_gap": 0.1,
+     "falli_games": [
+      22,
+      22
+     ],
+     "off_home": 1.4,
+     "off_away": 1.7,
+     "off_gap": 0.3,
+     "off_games": [
+      22,
+      22
+     ],
+     "cards": 4.3,
+     "cards_1t": 1.5,
+     "cards_home": 2.2,
+     "cards_away": 2.1,
+     "cards_1t_home": 0.6,
+     "cards_1t_away": 0.9,
+     "games_k": [
+      22,
+      22
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/d64e82187ecc985ae095feba4db1dd6607f7009424f39a745102713bb0e1e6bb.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/c7480c6686f3054f22a90d172989397e9e1716ac05bd71149b2853a7fb86c28c.webp"
     }
    ],
    "cartellini": [
@@ -7596,60 +7596,60 @@
      "away_logo": "https://cdn.pitchapi.dev/images/teams/40e4779117edc3d821c9ca142e60fe85ed9bae6e44750df5173a4f39c0cf9fe8.webp"
     },
     {
-     "id": "m_3ZYVIN",
+     "id": "m_4WWFml",
      "date": "2026-12-30",
      "time": "2026-12-30",
      "league": "Premier League",
-     "home": "Aston Villa",
-     "away": "Liverpool",
+     "home": "Ipswich Town",
+     "away": "Chelsea",
      "non_coperto": [],
-     "corners_home": 6.2,
-     "corners_away": 4.7,
-     "gap": 1.6,
+     "corners_home": 4.6,
+     "corners_away": 4.3,
+     "gap": 0.3,
      "games": [
-      11,
-      10
+      7,
+      7
      ],
-     "tiri_home": 16.0,
-     "tiri_away": 13.9,
-     "tiri_gap": 2.2,
+     "tiri_home": 13.2,
+     "tiri_away": 13.3,
+     "tiri_gap": 0.1,
      "tiri_games": [
-      22,
-      22
+      16,
+      16
      ],
-     "sot_home": 5.1,
-     "sot_away": 4.2,
-     "sot_gap": 1.0,
+     "sot_home": 4.9,
+     "sot_away": 4.8,
+     "sot_gap": 0.1,
      "sot_games": [
-      22,
-      22
+      16,
+      16
      ],
-     "falli_home": 10.8,
-     "falli_away": 13.1,
-     "falli_gap": 2.4,
+     "falli_home": 12.9,
+     "falli_away": 10.1,
+     "falli_gap": 2.8,
      "falli_games": [
-      22,
-      22
+      16,
+      16
      ],
-     "off_home": 2.0,
-     "off_away": 2.7,
-     "off_gap": 0.6,
+     "off_home": 1.8,
+     "off_away": 1.6,
+     "off_gap": 0.1,
      "off_games": [
-      22,
-      22
+      16,
+      16
      ],
      "cards": 4.3,
-     "cards_1t": 1.5,
-     "cards_home": 2.3,
-     "cards_away": 2.0,
-     "cards_1t_home": 0.9,
-     "cards_1t_away": 0.6,
+     "cards_1t": 1.6,
+     "cards_home": 2.1,
+     "cards_away": 2.2,
+     "cards_1t_home": 0.8,
+     "cards_1t_away": 0.8,
      "games_k": [
-      22,
-      22
+      16,
+      16
      ],
-     "home_logo": "https://cdn.pitchapi.dev/images/teams/fba3bf0754a20dffd4acc44c3d5f6b12f7d8ab9c79ae6000a745d30385cd631c.webp",
-     "away_logo": "https://cdn.pitchapi.dev/images/teams/5538ce3ddde32fc5d72918ee128c4b04a49443a3586aec8e7e99d911d3d36c99.webp"
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/e07902d88b9a52a19170e00b0fadc79829ee9e3bff2d3dc3f71f63f997816209.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/a007eabb180fc489edfd1ca2d5cd11da574050ff0abe5cbe2ca4e2bfec082c07.webp"
     }
    ],
    "cartellini_1t": [
@@ -7936,59 +7936,6 @@
    ],
    "tutte": [
     {
-     "id": "m_0FhfPd",
-     "date": "2026-12-30",
-     "time": "2026-12-30",
-     "league": "Premier League",
-     "home": "Coventry City",
-     "away": "Brentford",
-     "corners_home": 5.2,
-     "corners_away": 3.6,
-     "gap": 1.5,
-     "games": [
-      8,
-      7
-     ],
-     "tiri_home": 15.9,
-     "tiri_away": 13.3,
-     "tiri_gap": 2.7,
-     "tiri_games": [
-      16,
-      16
-     ],
-     "sot_home": 5.2,
-     "sot_away": 3.9,
-     "sot_gap": 1.3,
-     "sot_games": [
-      16,
-      16
-     ],
-     "falli_home": 10.4,
-     "falli_away": 11.6,
-     "falli_gap": 1.2,
-     "falli_games": [
-      16,
-      16
-     ],
-     "off_home": 1.7,
-     "off_away": 2.0,
-     "off_gap": 0.3,
-     "off_games": [
-      16,
-      16
-     ],
-     "cards": 3.1,
-     "cards_1t": 1.0,
-     "cards_home": 1.2,
-     "cards_away": 1.9,
-     "cards_1t_home": 0.4,
-     "cards_1t_away": 0.6,
-     "games_k": [
-      16,
-      16
-     ]
-    },
-    {
      "id": "m_1TzP00",
      "date": "2026-12-30",
      "time": "2026-12-30",
@@ -8042,53 +7989,53 @@
      ]
     },
     {
-     "id": "m_2o0l3S",
+     "id": "m_0FhfPd",
      "date": "2026-12-30",
      "time": "2026-12-30",
      "league": "Premier League",
-     "home": "Newcastle United",
-     "away": "Nottingham Forest",
-     "corners_home": 5.6,
-     "corners_away": 3.3,
-     "gap": 2.3,
+     "home": "Coventry City",
+     "away": "Brentford",
+     "corners_home": 5.2,
+     "corners_away": 3.6,
+     "gap": 1.5,
      "games": [
       8,
-      8
+      7
      ],
-     "tiri_home": 13.8,
+     "tiri_home": 15.9,
      "tiri_away": 13.3,
-     "tiri_gap": 0.6,
+     "tiri_gap": 2.7,
      "tiri_games": [
       16,
       16
      ],
-     "sot_home": 4.1,
-     "sot_away": 3.6,
-     "sot_gap": 0.6,
+     "sot_home": 5.2,
+     "sot_away": 3.9,
+     "sot_gap": 1.3,
      "sot_games": [
       16,
       16
      ],
-     "falli_home": 11.6,
-     "falli_away": 12.7,
-     "falli_gap": 1.1,
+     "falli_home": 10.4,
+     "falli_away": 11.6,
+     "falli_gap": 1.2,
      "falli_games": [
       16,
       16
      ],
-     "off_home": 1.9,
-     "off_away": 1.4,
-     "off_gap": 0.5,
+     "off_home": 1.7,
+     "off_away": 2.0,
+     "off_gap": 0.3,
      "off_games": [
       16,
       16
      ],
-     "cards": 5.1,
-     "cards_1t": 1.5,
-     "cards_home": 2.8,
-     "cards_away": 2.2,
-     "cards_1t_home": 1.0,
-     "cards_1t_away": 0.5,
+     "cards": 3.1,
+     "cards_1t": 1.0,
+     "cards_home": 1.2,
+     "cards_away": 1.9,
+     "cards_1t_home": 0.4,
+     "cards_1t_away": 0.6,
      "games_k": [
       16,
       16
@@ -8201,56 +8148,56 @@
      ]
     },
     {
-     "id": "m_3ZYVIN",
+     "id": "m_2o0l3S",
      "date": "2026-12-30",
      "time": "2026-12-30",
      "league": "Premier League",
-     "home": "Aston Villa",
-     "away": "Liverpool",
-     "corners_home": 6.2,
-     "corners_away": 4.7,
-     "gap": 1.6,
+     "home": "Newcastle United",
+     "away": "Nottingham Forest",
+     "corners_home": 5.6,
+     "corners_away": 3.3,
+     "gap": 2.3,
      "games": [
-      11,
-      10
+      8,
+      8
      ],
-     "tiri_home": 16.0,
-     "tiri_away": 13.9,
-     "tiri_gap": 2.2,
+     "tiri_home": 13.8,
+     "tiri_away": 13.3,
+     "tiri_gap": 0.6,
      "tiri_games": [
-      22,
-      22
+      16,
+      16
      ],
-     "sot_home": 5.1,
-     "sot_away": 4.2,
-     "sot_gap": 1.0,
+     "sot_home": 4.1,
+     "sot_away": 3.6,
+     "sot_gap": 0.6,
      "sot_games": [
-      22,
-      22
+      16,
+      16
      ],
-     "falli_home": 10.8,
-     "falli_away": 13.1,
-     "falli_gap": 2.4,
+     "falli_home": 11.6,
+     "falli_away": 12.7,
+     "falli_gap": 1.1,
      "falli_games": [
-      22,
-      22
+      16,
+      16
      ],
-     "off_home": 2.0,
-     "off_away": 2.7,
-     "off_gap": 0.6,
+     "off_home": 1.9,
+     "off_away": 1.4,
+     "off_gap": 0.5,
      "off_games": [
-      22,
-      22
+      16,
+      16
      ],
-     "cards": 4.3,
+     "cards": 5.1,
      "cards_1t": 1.5,
-     "cards_home": 2.3,
-     "cards_away": 2.0,
-     "cards_1t_home": 0.9,
-     "cards_1t_away": 0.6,
+     "cards_home": 2.8,
+     "cards_away": 2.2,
+     "cards_1t_home": 1.0,
+     "cards_1t_away": 0.5,
      "games_k": [
-      22,
-      22
+      16,
+      16
      ]
     },
     {
@@ -8304,6 +8251,59 @@
      "games_k": [
       16,
       16
+     ]
+    },
+    {
+     "id": "m_3ZYVIN",
+     "date": "2026-12-30",
+     "time": "2026-12-30",
+     "league": "Premier League",
+     "home": "Aston Villa",
+     "away": "Liverpool",
+     "corners_home": 6.2,
+     "corners_away": 4.7,
+     "gap": 1.6,
+     "games": [
+      11,
+      10
+     ],
+     "tiri_home": 16.0,
+     "tiri_away": 13.9,
+     "tiri_gap": 2.2,
+     "tiri_games": [
+      22,
+      22
+     ],
+     "sot_home": 5.1,
+     "sot_away": 4.2,
+     "sot_gap": 1.0,
+     "sot_games": [
+      22,
+      22
+     ],
+     "falli_home": 10.8,
+     "falli_away": 13.1,
+     "falli_gap": 2.4,
+     "falli_games": [
+      22,
+      22
+     ],
+     "off_home": 2.0,
+     "off_away": 2.7,
+     "off_gap": 0.6,
+     "off_games": [
+      22,
+      22
+     ],
+     "cards": 4.3,
+     "cards_1t": 1.5,
+     "cards_home": 2.3,
+     "cards_away": 2.0,
+     "cards_1t_home": 0.9,
+     "cards_1t_away": 0.6,
+     "games_k": [
+      22,
+      22
      ]
     }
    ]
