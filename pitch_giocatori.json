@@ -163,10 +163,10 @@
   },
   "Premier League (EGY) 2026-2027": {
    "lega_pitch": "Premier League",
-   "partite_completate": 2,
-   "giocatori": 64,
+   "partite_completate": 0,
+   "giocatori": 0,
    "senza_abbinamento": 0,
-   "da_fare": 4
+   "da_fare": 2
   },
   "Saudi Pro League (KSA) 2026-2027": {
    "lega_pitch": "Saudi Pro League",
@@ -415,5 +415,5 @@
   }
  },
  "senza_lega_pitch": [],
- "partite_completate_in_questo_giro": 2
+ "partite_completate_in_questo_giro": 0
 }
