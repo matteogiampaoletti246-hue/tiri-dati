@@ -9215,8 +9215,8 @@
  "rose_per_ruolo": {
   "squadre": 3174,
   "prima": 2359,
-  "dopo": 640,
-  "giocate_dopo": 564,
+  "dopo": 639,
+  "giocate_dopo": 563,
   "elenco": [
    {
     "squadra": "1. BFK Frýdlant nad Ostravici",
@@ -16256,17 +16256,6 @@
    {
     "squadra": "Sloga Doboj",
     "id": "187928",
-    "giocatori": 10,
-    "competizioni": [
-     "Premier League 2026-2027"
-    ],
-    "motivo": [
-     "10 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 10"
-    ]
-   },
-   {
-    "squadra": "Turan Tovuz",
-    "id": "4674",
     "giocatori": 10,
     "competizioni": [
      "Premier League 2026-2027"
