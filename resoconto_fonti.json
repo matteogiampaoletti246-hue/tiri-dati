@@ -1,59 +1,59 @@
 {
- "aggiornato": "2026-12-22 08:50 UTC",
+ "aggiornato": "2026-12-22 20:27 UTC",
  "partite_finite": {
   "tutte": {
    "fotmob": 131368,
-   "pitchapi": 2312,
+   "pitchapi": 2314,
    "livescore": 641,
-   "diretta": 15,
+   "diretta": 16,
    "formazioni_fotmob": 70297,
    "nessuna": 297113,
-   "totale": 501746
+   "totale": 501749
   },
   "ultime_due_stagioni": {
    "fotmob": 33907,
-   "pitchapi": 272,
+   "pitchapi": 274,
    "livescore": 641,
-   "diretta": 15,
+   "diretta": 16,
    "formazioni_fotmob": 8003,
    "nessuna": 10133,
-   "totale": 52971
+   "totale": 52974
   }
  },
  "partite_arricchite_da_pitchapi": {},
  "giocatori": {
   "tutte": {
-   "schede_con_partite": 117179,
+   "schede_con_partite": 117180,
    "coperte_da_fotmob": 85498,
-   "non_coperte_da_fotmob": 31681,
+   "non_coperte_da_fotmob": 31682,
    "non_fotmob_coperte_da": {
-    "pitchapi": 338,
+    "pitchapi": 339,
     "livescore": 565,
     "diretta": 80,
     "formazioni_fotmob": 31176
    },
    "coperte_solo_da": {
-    "fotmob": 41149,
-    "pitchapi": 193,
+    "fotmob": 41095,
+    "pitchapi": 194,
     "livescore": 264,
     "diretta": 35,
     "formazioni_fotmob": 30739
    }
   },
   "ultime_due_stagioni": {
-   "schede_con_partite": 64165,
+   "schede_con_partite": 64166,
    "coperte_da_fotmob": 51188,
-   "non_coperte_da_fotmob": 12977,
+   "non_coperte_da_fotmob": 12978,
    "non_fotmob_coperte_da": {
-    "pitchapi": 53,
+    "pitchapi": 54,
     "livescore": 796,
-    "diretta": 135,
+    "diretta": 137,
     "formazioni_fotmob": 12462
    },
    "coperte_solo_da": {
-    "fotmob": 33830,
-    "pitchapi": 43,
-    "livescore": 401,
+    "fotmob": 33768,
+    "pitchapi": 44,
+    "livescore": 400,
     "diretta": 40,
     "formazioni_fotmob": 12080
    }
@@ -240,7 +240,7 @@
   "Premier League (AZE) 2026-2027": {
    "nessuna": 54,
    "livescore": 34,
-   "diretta": 7
+   "diretta": 8
   },
   "Premier League (AZE) 2025-2026": {
    "nessuna": 199
@@ -892,7 +892,7 @@
   },
   "Premier League (EGY) 2026-2027": {
    "fotmob": 108,
-   "pitchapi": 2
+   "pitchapi": 4
   },
   "Premier League (EGY) 2025-2026": {
    "fotmob": 322
