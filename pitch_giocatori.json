@@ -9,10 +9,10 @@
   },
   "Premier League (ENG) 2026-2027": {
    "lega_pitch": "Premier League",
-   "partite_completate": 1,
-   "giocatori": 30,
+   "partite_completate": 0,
+   "giocatori": 0,
    "senza_abbinamento": 0,
-   "da_fare": 9
+   "da_fare": 8
   },
   "Championship (ENG) 2026-2027": {
    "lega_pitch": "Championship",
@@ -49,26 +49,12 @@
    "senza_abbinamento": 0,
    "da_fare": 2
   },
-  "Liga Portugal (POR) 2026-2027": {
-   "lega_pitch": "Liga Portugal",
-   "partite_completate": 1,
-   "giocatori": 31,
-   "senza_abbinamento": 0,
-   "da_fare": 1
-  },
   "Premiership (SCO) 2026-2027": {
    "lega_pitch": "Premiership",
    "partite_completate": 0,
    "giocatori": 0,
    "senza_abbinamento": 0,
    "da_fare": 4
-  },
-  "LaLiga (ESP) 2026-2027": {
-   "lega_pitch": "LaLiga",
-   "partite_completate": 1,
-   "giocatori": 32,
-   "senza_abbinamento": 0,
-   "da_fare": 1
   },
   "League One (ENG) 2026-2027": {
    "lega_pitch": "League One",
@@ -429,5 +415,5 @@
   }
  },
  "senza_lega_pitch": [],
- "partite_completate_in_questo_giro": 3
+ "partite_completate_in_questo_giro": 0
 }
