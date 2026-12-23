@@ -1,6 +1,15 @@
 {
- "competizioni": {},
- "tipi_visti": {},
- "partite_in_questo_giro": 0,
- "orientamento_cambi": "non verificato"
+ "competizioni": {
+  "Premier League 2026-2027": {
+   "partite_con_eventi": 1,
+   "da_fare": 1
+  }
+ },
+ "tipi_visti": {
+  "yellowcard": 4,
+  "substitution": 9,
+  "goal": 2
+ },
+ "partite_in_questo_giro": 1,
+ "orientamento_cambi": "player esce"
 }
