@@ -49,6 +49,13 @@
    "senza_abbinamento": 0,
    "da_fare": 2
   },
+  "Liga Portugal (POR) 2026-2027": {
+   "lega_pitch": "Liga Portugal",
+   "partite_completate": 2,
+   "giocatori": 64,
+   "senza_abbinamento": 0,
+   "da_fare": 2
+  },
   "Premiership (SCO) 2026-2027": {
    "lega_pitch": "Premiership",
    "partite_completate": 0,
@@ -163,10 +170,10 @@
   },
   "Premier League (EGY) 2026-2027": {
    "lega_pitch": "Premier League",
-   "partite_completate": 0,
-   "giocatori": 0,
+   "partite_completate": 2,
+   "giocatori": 61,
    "senza_abbinamento": 0,
-   "da_fare": 2
+   "da_fare": 4
   },
   "Saudi Pro League (KSA) 2026-2027": {
    "lega_pitch": "Saudi Pro League",
@@ -414,6 +421,19 @@
    "da_fare": 3
   }
  },
- "senza_lega_pitch": [],
- "partite_completate_in_questo_giro": 0
+ "senza_lega_pitch": [
+  [
+   "133",
+   "EFL Cup (ENG) 2026-2027",
+   4,
+   0
+  ],
+  [
+   "222",
+   "Supercoppa (ITA) 2025-2026",
+   1,
+   0
+  ]
+ ],
+ "partite_completate_in_questo_giro": 4
 }
