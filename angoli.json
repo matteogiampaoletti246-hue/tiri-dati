@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-22T12:30:45+00:00",
+ "updated_at": "2026-12-23T03:14:39+00:00",
  "window": {
   "nlast": 0,
   "min_games": 1,
@@ -4177,42 +4177,42 @@
       9
      ],
      "tiri_home": 17.2,
-     "tiri_away": 10.0,
-     "tiri_gap": 7.3,
+     "tiri_away": 10.1,
+     "tiri_gap": 7.1,
      "tiri_games": [
       20,
-      19
+      20
      ],
      "sot_home": 5.9,
      "sot_away": 3.8,
      "sot_gap": 2.1,
      "sot_games": [
       20,
-      19
+      20
      ],
-     "falli_home": 12.3,
-     "falli_away": 13.1,
-     "falli_gap": 0.8,
+     "falli_home": 12.1,
+     "falli_away": 13.2,
+     "falli_gap": 1.1,
      "falli_games": [
       20,
-      19
+      20
      ],
      "off_home": 1.9,
      "off_away": 1.2,
      "off_gap": 0.6,
      "off_games": [
       20,
-      19
+      20
      ],
      "cards": 4.1,
      "cards_1t": 1.3,
      "cards_home": 2.0,
-     "cards_away": 2.1,
+     "cards_away": 2.0,
      "cards_1t_home": 0.6,
      "cards_1t_away": 0.7,
      "games_k": [
       20,
-      19
+      20
      ],
      "home_logo": "https://cdn.pitchapi.dev/images/teams/f400d9a5aa24f6f0c3094f0d1598c0f56ce2b003b8282a45481dd551d75a7a20.webp",
      "away_logo": "https://cdn.pitchapi.dev/images/teams/5817bbd34cd3f72b924b6fe60740c7176bc383aa030a4d10832bffab27318dd9.webp"
@@ -4403,42 +4403,42 @@
       9
      ],
      "tiri_home": 17.2,
-     "tiri_away": 10.0,
-     "tiri_gap": 7.3,
+     "tiri_away": 10.1,
+     "tiri_gap": 7.1,
      "tiri_games": [
       20,
-      19
+      20
      ],
      "sot_home": 5.9,
      "sot_away": 3.8,
      "sot_gap": 2.1,
      "sot_games": [
       20,
-      19
+      20
      ],
-     "falli_home": 12.3,
-     "falli_away": 13.1,
-     "falli_gap": 0.8,
+     "falli_home": 12.1,
+     "falli_away": 13.2,
+     "falli_gap": 1.1,
      "falli_games": [
       20,
-      19
+      20
      ],
      "off_home": 1.9,
      "off_away": 1.2,
      "off_gap": 0.6,
      "off_games": [
       20,
-      19
+      20
      ],
      "cards": 4.1,
      "cards_1t": 1.3,
      "cards_home": 2.0,
-     "cards_away": 2.1,
+     "cards_away": 2.0,
      "cards_1t_home": 0.6,
      "cards_1t_away": 0.7,
      "games_k": [
       20,
-      19
+      20
      ],
      "home_logo": "https://cdn.pitchapi.dev/images/teams/f400d9a5aa24f6f0c3094f0d1598c0f56ce2b003b8282a45481dd551d75a7a20.webp",
      "away_logo": "https://cdn.pitchapi.dev/images/teams/5817bbd34cd3f72b924b6fe60740c7176bc383aa030a4d10832bffab27318dd9.webp"
@@ -4629,42 +4629,42 @@
       9
      ],
      "tiri_home": 17.2,
-     "tiri_away": 10.0,
-     "tiri_gap": 7.3,
+     "tiri_away": 10.1,
+     "tiri_gap": 7.1,
      "tiri_games": [
       20,
-      19
+      20
      ],
      "sot_home": 5.9,
      "sot_away": 3.8,
      "sot_gap": 2.1,
      "sot_games": [
       20,
-      19
+      20
      ],
-     "falli_home": 12.3,
-     "falli_away": 13.1,
-     "falli_gap": 0.8,
+     "falli_home": 12.1,
+     "falli_away": 13.2,
+     "falli_gap": 1.1,
      "falli_games": [
       20,
-      19
+      20
      ],
      "off_home": 1.9,
      "off_away": 1.2,
      "off_gap": 0.6,
      "off_games": [
       20,
-      19
+      20
      ],
      "cards": 4.1,
      "cards_1t": 1.3,
      "cards_home": 2.0,
-     "cards_away": 2.1,
+     "cards_away": 2.0,
      "cards_1t_home": 0.6,
      "cards_1t_away": 0.7,
      "games_k": [
       20,
-      19
+      20
      ],
      "home_logo": "https://cdn.pitchapi.dev/images/teams/f400d9a5aa24f6f0c3094f0d1598c0f56ce2b003b8282a45481dd551d75a7a20.webp",
      "away_logo": "https://cdn.pitchapi.dev/images/teams/5817bbd34cd3f72b924b6fe60740c7176bc383aa030a4d10832bffab27318dd9.webp"
@@ -4911,42 +4911,42 @@
       9
      ],
      "tiri_home": 17.2,
-     "tiri_away": 10.0,
-     "tiri_gap": 7.3,
+     "tiri_away": 10.1,
+     "tiri_gap": 7.1,
      "tiri_games": [
       20,
-      19
+      20
      ],
      "sot_home": 5.9,
      "sot_away": 3.8,
      "sot_gap": 2.1,
      "sot_games": [
       20,
-      19
+      20
      ],
-     "falli_home": 12.3,
-     "falli_away": 13.1,
-     "falli_gap": 0.8,
+     "falli_home": 12.1,
+     "falli_away": 13.2,
+     "falli_gap": 1.1,
      "falli_games": [
       20,
-      19
+      20
      ],
      "off_home": 1.9,
      "off_away": 1.2,
      "off_gap": 0.6,
      "off_games": [
       20,
-      19
+      20
      ],
      "cards": 4.1,
      "cards_1t": 1.3,
      "cards_home": 2.0,
-     "cards_away": 2.1,
+     "cards_away": 2.0,
      "cards_1t_home": 0.6,
      "cards_1t_away": 0.7,
      "games_k": [
       20,
-      19
+      20
      ],
      "home_logo": "https://cdn.pitchapi.dev/images/teams/f400d9a5aa24f6f0c3094f0d1598c0f56ce2b003b8282a45481dd551d75a7a20.webp",
      "away_logo": "https://cdn.pitchapi.dev/images/teams/5817bbd34cd3f72b924b6fe60740c7176bc383aa030a4d10832bffab27318dd9.webp"
@@ -5137,42 +5137,42 @@
       9
      ],
      "tiri_home": 17.2,
-     "tiri_away": 10.0,
-     "tiri_gap": 7.3,
+     "tiri_away": 10.1,
+     "tiri_gap": 7.1,
      "tiri_games": [
       20,
-      19
+      20
      ],
      "sot_home": 5.9,
      "sot_away": 3.8,
      "sot_gap": 2.1,
      "sot_games": [
       20,
-      19
+      20
      ],
-     "falli_home": 12.3,
-     "falli_away": 13.1,
-     "falli_gap": 0.8,
+     "falli_home": 12.1,
+     "falli_away": 13.2,
+     "falli_gap": 1.1,
      "falli_games": [
       20,
-      19
+      20
      ],
      "off_home": 1.9,
      "off_away": 1.2,
      "off_gap": 0.6,
      "off_games": [
       20,
-      19
+      20
      ],
      "cards": 4.1,
      "cards_1t": 1.3,
      "cards_home": 2.0,
-     "cards_away": 2.1,
+     "cards_away": 2.0,
      "cards_1t_home": 0.6,
      "cards_1t_away": 0.7,
      "games_k": [
       20,
-      19
+      20
      ],
      "home_logo": "https://cdn.pitchapi.dev/images/teams/f400d9a5aa24f6f0c3094f0d1598c0f56ce2b003b8282a45481dd551d75a7a20.webp",
      "away_logo": "https://cdn.pitchapi.dev/images/teams/5817bbd34cd3f72b924b6fe60740c7176bc383aa030a4d10832bffab27318dd9.webp"
@@ -5363,42 +5363,42 @@
       9
      ],
      "tiri_home": 17.2,
-     "tiri_away": 10.0,
-     "tiri_gap": 7.3,
+     "tiri_away": 10.1,
+     "tiri_gap": 7.1,
      "tiri_games": [
       20,
-      19
+      20
      ],
      "sot_home": 5.9,
      "sot_away": 3.8,
      "sot_gap": 2.1,
      "sot_games": [
       20,
-      19
+      20
      ],
-     "falli_home": 12.3,
-     "falli_away": 13.1,
-     "falli_gap": 0.8,
+     "falli_home": 12.1,
+     "falli_away": 13.2,
+     "falli_gap": 1.1,
      "falli_games": [
       20,
-      19
+      20
      ],
      "off_home": 1.9,
      "off_away": 1.2,
      "off_gap": 0.6,
      "off_games": [
       20,
-      19
+      20
      ],
      "cards": 4.1,
      "cards_1t": 1.3,
      "cards_home": 2.0,
-     "cards_away": 2.1,
+     "cards_away": 2.0,
      "cards_1t_home": 0.6,
      "cards_1t_away": 0.7,
      "games_k": [
       20,
-      19
+      20
      ],
      "home_logo": "https://cdn.pitchapi.dev/images/teams/f400d9a5aa24f6f0c3094f0d1598c0f56ce2b003b8282a45481dd551d75a7a20.webp",
      "away_logo": "https://cdn.pitchapi.dev/images/teams/5817bbd34cd3f72b924b6fe60740c7176bc383aa030a4d10832bffab27318dd9.webp"
@@ -5589,42 +5589,42 @@
       9
      ],
      "tiri_home": 17.2,
-     "tiri_away": 10.0,
-     "tiri_gap": 7.3,
+     "tiri_away": 10.1,
+     "tiri_gap": 7.1,
      "tiri_games": [
       20,
-      19
+      20
      ],
      "sot_home": 5.9,
      "sot_away": 3.8,
      "sot_gap": 2.1,
      "sot_games": [
       20,
-      19
+      20
      ],
-     "falli_home": 12.3,
-     "falli_away": 13.1,
-     "falli_gap": 0.8,
+     "falli_home": 12.1,
+     "falli_away": 13.2,
+     "falli_gap": 1.1,
      "falli_games": [
       20,
-      19
+      20
      ],
      "off_home": 1.9,
      "off_away": 1.2,
      "off_gap": 0.6,
      "off_games": [
       20,
-      19
+      20
      ],
      "cards": 4.1,
      "cards_1t": 1.3,
      "cards_home": 2.0,
-     "cards_away": 2.1,
+     "cards_away": 2.0,
      "cards_1t_home": 0.6,
      "cards_1t_away": 0.7,
      "games_k": [
       20,
-      19
+      20
      ],
      "home_logo": "https://cdn.pitchapi.dev/images/teams/f400d9a5aa24f6f0c3094f0d1598c0f56ce2b003b8282a45481dd551d75a7a20.webp",
      "away_logo": "https://cdn.pitchapi.dev/images/teams/5817bbd34cd3f72b924b6fe60740c7176bc383aa030a4d10832bffab27318dd9.webp"
@@ -5917,42 +5917,42 @@
       9
      ],
      "tiri_home": 17.2,
-     "tiri_away": 10.0,
-     "tiri_gap": 7.3,
+     "tiri_away": 10.1,
+     "tiri_gap": 7.1,
      "tiri_games": [
       20,
-      19
+      20
      ],
      "sot_home": 5.9,
      "sot_away": 3.8,
      "sot_gap": 2.1,
      "sot_games": [
       20,
-      19
+      20
      ],
-     "falli_home": 12.3,
-     "falli_away": 13.1,
-     "falli_gap": 0.8,
+     "falli_home": 12.1,
+     "falli_away": 13.2,
+     "falli_gap": 1.1,
      "falli_games": [
       20,
-      19
+      20
      ],
      "off_home": 1.9,
      "off_away": 1.2,
      "off_gap": 0.6,
      "off_games": [
       20,
-      19
+      20
      ],
      "cards": 4.1,
      "cards_1t": 1.3,
      "cards_home": 2.0,
-     "cards_away": 2.1,
+     "cards_away": 2.0,
      "cards_1t_home": 0.6,
      "cards_1t_away": 0.7,
      "games_k": [
       20,
-      19
+      20
      ]
     }
    ]

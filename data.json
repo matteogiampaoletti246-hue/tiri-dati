@@ -1259,10 +1259,10 @@
    "handicap": 0.85,
    "label": "Liga Portugal",
    "league_avg": {
-    "sotAgainst": 2.734,
-    "sotFor": 6.403,
-    "totalAgainst": 9.409,
-    "totalFor": 16.947
+    "sotAgainst": 2.762,
+    "sotFor": 6.429,
+    "totalAgainst": 9.381,
+    "totalFor": 17.024
    },
    "logo": "https://cdn.pitchapi.dev/images/leagues/77c078948ff67bf4bf3b7f156f4dbbd4c46d6eb043a3563098a11b432aa39117.webp",
    "logos": {
@@ -1270,7 +1270,7 @@
     "FC Porto": "https://cdn.pitchapi.dev/images/teams/32b58b1949ae598ee4f05086017e0bf309cbc15846c63a60955beccf41726790.webp",
     "Sporting CP": "https://cdn.pitchapi.dev/images/teams/5817bbd34cd3f72b924b6fe60740c7176bc383aa030a4d10832bffab27318dd9.webp"
    },
-   "matches": 39,
+   "matches": 40,
    "matches_without_stats": 0,
    "name": "Liga Portugal",
    "restricted": true,
@@ -1292,11 +1292,11 @@
      "totalFor": 16.857
     },
     "Sporting CP": {
-     "games": 13,
-     "sotAgainst": 2.846,
-     "sotFor": 5.923,
-     "totalAgainst": 10.154,
-     "totalFor": 15.769
+     "games": 14,
+     "sotAgainst": 2.929,
+     "sotFor": 6.0,
+     "totalAgainst": 10.071,
+     "totalFor": 16.0
     }
    }
   },
@@ -2027,5 +2027,5 @@
   }
  },
  "season_start": "2026",
- "updated_at": "2026-12-22T12:29:18+00:00"
+ "updated_at": "2026-12-23T03:13:31+00:00"
 }
