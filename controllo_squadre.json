@@ -9214,9 +9214,9 @@
  },
  "rose_per_ruolo": {
   "squadre": 3174,
-  "prima": 2360,
-  "dopo": 639,
-  "giocate_dopo": 563,
+  "prima": 2359,
+  "dopo": 640,
+  "giocate_dopo": 564,
   "elenco": [
    {
     "squadra": "1. BFK Frýdlant nad Ostravici",
@@ -15984,6 +15984,17 @@
     "giocatori": 9,
     "competizioni": [
      "FA Trophy 2026-2027"
+    ],
+    "motivo": [
+     "9 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 9"
+    ]
+   },
+   {
+    "squadra": "SC Brühl",
+    "id": "213425",
+    "giocatori": 9,
+    "competizioni": [
+     "Swiss Cup 2026-2027"
     ],
     "motivo": [
      "9 giocatori: FotMob non ha la rosa e l'archivio ne conosce solo 9"
