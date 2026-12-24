@@ -1,7 +1,7 @@
 {
  "giocatori": 6754,
- "con_id_fotmob": 6589,
- "senza_id_fotmob": 165,
+ "con_id_fotmob": 6609,
+ "senza_id_fotmob": 145,
  "squadre_pitchapi": 300,
  "squadre_abbinate": 298,
  "squadre_non_abbinate": [
@@ -20,7 +20,7 @@
   ]
  ],
  "doppi_uniti": 0,
- "giocatori_con_partite_aggiunte": 0,
+ "giocatori_con_partite_aggiunte": 31,
  "competizioni_partite_aggiunte": [
   [
    "EFL Cup",
@@ -1126,20 +1126,8 @@
    "Kalamata"
   ],
   [
-   "Aviv Salem",
-   "Maccabi Petah Tikva"
-  ],
-  [
-   "Babatunde Akinsola",
-   "Cercle Brugge"
-  ],
-  [
    "Bartłomiej Smolarczyk",
    "Korona Kielce"
-  ],
-  [
-   "Bashar Abdach",
-   "Maccabi Petah Tikva"
   ],
   [
    "Beau Reus",
@@ -1190,10 +1178,6 @@
    "Heart of Midlothian"
   ],
   [
-   "Collins Sor",
-   "Amed Sportif"
-  ],
-  [
    "Daniel Paraschiv",
    "Bnei Sakhnin"
   ],
@@ -1222,28 +1206,12 @@
    "Teplice"
   ],
   [
-   "Djé Tavares",
-   "Santa Clara"
-  ],
-  [
-   "Dor Hevron",
-   "Maccabi Petah Tikva"
-  ],
-  [
    "Dor Hugi",
    "Maccabi Netanya"
   ],
   [
    "Dušan Vuković",
    "Lokomotiva Zagreb"
-  ],
-  [
-   "Eitan Tibi",
-   "Maccabi Petah Tikva"
-  ],
-  [
-   "Eloge Koffi Yao Guy",
-   "Maccabi Petah Tikva"
   ],
   [
    "Erbol Atabaev",
@@ -1266,14 +1234,6 @@
    "Beitar Jerusalem"
   ],
   [
-   "Guy Amos Deznet",
-   "Maccabi Petah Tikva"
-  ],
-  [
-   "Guy Hadida",
-   "Maccabi Petah Tikva"
-  ],
-  [
    "Hamza Mohammed",
    "Hapoel Jerusalem"
   ],
@@ -1284,10 +1244,6 @@
   [
    "Idan Barnes",
    "Hapoel Ramat Gan"
-  ],
-  [
-   "Ido Cohen",
-   "Maccabi Petah Tikva"
   ],
   [
    "Idris Hopi",
@@ -1370,10 +1326,6 @@
    "Zemplín Michalovce"
   ],
   [
-   "José Ricardo Cortés",
-   "Maccabi Petah Tikva"
-  ],
-  [
    "Juan Miguel Carrión Gallardo",
    "Spartak Trnava"
   ],
@@ -1390,8 +1342,56 @@
    "Motor Lublin"
   ],
   [
-   "Kyle Cameron Walter Spence",
-   "Maccabi Petah Tikva"
+   "Laurent Mendy",
+   "Heart of Midlothian"
+  ],
+  [
+   "Leart Kabashi",
+   "Heart of Midlothian"
+  ],
+  [
+   "Leeroy Owusu",
+   "Bnei Sakhnin"
+  ],
+  [
+   "Liel Deri",
+   "Beitar Jerusalem"
+  ],
+  [
+   "Lion Shimon Mizrachi",
+   "Hapoel Jerusalem"
+  ],
+  [
+   "Loei Helf",
+   "Bnei Sakhnin"
+  ],
+  [
+   "Lovre Kulušić",
+   "Lokomotiva Zagreb"
+  ],
+  [
+   "Luca Høyland",
+   "Sarpsborg 08"
+  ],
+  [
+   "Lukas Willen",
+   "Pogoń Szczecin"
+  ],
+  [
+   "Maksym Khiminets",
+   "Podbrezová"
+  ],
+  [
+   "Malachi Fagan-Walcott",
+   "Heart of Midlothian"
+  ],
+  [
+   "Mamoudou Cissokho",
+   "Auxerre"
+  ],
+  [
+   "Marco Wolff",
+   "Hapoel Beer Sheva"
   ]
  ],
  "partite_hit_rate": {
