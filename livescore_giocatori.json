@@ -1,5 +1,39 @@
 {
- "competizioni": {},
- "codici_it_visti": {},
- "partite_completate_in_questo_giro": 0
+ "competizioni": {
+  "Eerste Divisie 2026-2027": {
+   "partite_completate": 8,
+   "giocatori": 266,
+   "da_fare": 8
+  },
+  "Friendlies 2026": {
+   "partite_completate": 73,
+   "giocatori": 2207,
+   "da_fare": 73
+  },
+  "Championship 2026-2027": {
+   "partite_completate": 2,
+   "giocatori": 62,
+   "da_fare": 2
+  },
+  "Kategoria Superiore 2026-2027": {
+   "partite_completate": 0,
+   "giocatori": 0,
+   "da_fare": 3
+  }
+ },
+ "codici_it_visti": {
+  "4": 1063,
+  "5": 1063,
+  "36": 210,
+  "37": 18,
+  "38": 3,
+  "39": 8,
+  "40": 8,
+  "41": 35,
+  "43": 254,
+  "44": 2,
+  "45": 6,
+  "63": 108
+ },
+ "partite_completate_in_questo_giro": 85
 }
