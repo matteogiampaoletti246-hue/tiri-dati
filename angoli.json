@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-23T12:05:04+00:00",
+ "updated_at": "2026-12-24T03:07:10+00:00",
  "window": {
   "nlast": 0,
   "min_games": 1,
@@ -8304,6 +8304,471 @@
      "games_k": [
       22,
       22
+     ]
+    }
+   ]
+  },
+  "2027-01-01": {
+   "analizzate": 1,
+   "con_dati": 1,
+   "corner": [
+    {
+     "id": "m_14wGvq",
+     "date": "2027-01-01",
+     "time": "2027-01-01",
+     "league": "Premier League",
+     "home": "Leeds United",
+     "away": "Everton",
+     "non_coperto": [],
+     "corners_home": 6.5,
+     "corners_away": 3.6,
+     "gap": 2.9,
+     "games": [
+      8,
+      9
+     ],
+     "tiri_home": 16.7,
+     "tiri_away": 10.8,
+     "tiri_gap": 5.9,
+     "tiri_games": [
+      16,
+      16
+     ],
+     "sot_home": 4.8,
+     "sot_away": 3.5,
+     "sot_gap": 1.3,
+     "sot_games": [
+      16,
+      16
+     ],
+     "falli_home": 12.1,
+     "falli_away": 10.2,
+     "falli_gap": 1.9,
+     "falli_games": [
+      16,
+      16
+     ],
+     "off_home": 1.6,
+     "off_away": 1.9,
+     "off_gap": 0.3,
+     "off_games": [
+      16,
+      16
+     ],
+     "cards": 3.8,
+     "cards_1t": 1.6,
+     "cards_home": 1.8,
+     "cards_away": 2.0,
+     "cards_1t_home": 0.8,
+     "cards_1t_away": 0.8,
+     "games_k": [
+      16,
+      16
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/753bf898ff7c656b5f49ca6c9d45b53049fd68f26f683117dec22f6428b92620.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/a755328b0286a79ef4e19406b2c63417922769a93ca17365b7333d4173cb9a2b.webp"
+    }
+   ],
+   "tiri": [
+    {
+     "id": "m_14wGvq",
+     "date": "2027-01-01",
+     "time": "2027-01-01",
+     "league": "Premier League",
+     "home": "Leeds United",
+     "away": "Everton",
+     "non_coperto": [],
+     "corners_home": 6.5,
+     "corners_away": 3.6,
+     "gap": 2.9,
+     "games": [
+      8,
+      9
+     ],
+     "tiri_home": 16.7,
+     "tiri_away": 10.8,
+     "tiri_gap": 5.9,
+     "tiri_games": [
+      16,
+      16
+     ],
+     "sot_home": 4.8,
+     "sot_away": 3.5,
+     "sot_gap": 1.3,
+     "sot_games": [
+      16,
+      16
+     ],
+     "falli_home": 12.1,
+     "falli_away": 10.2,
+     "falli_gap": 1.9,
+     "falli_games": [
+      16,
+      16
+     ],
+     "off_home": 1.6,
+     "off_away": 1.9,
+     "off_gap": 0.3,
+     "off_games": [
+      16,
+      16
+     ],
+     "cards": 3.8,
+     "cards_1t": 1.6,
+     "cards_home": 1.8,
+     "cards_away": 2.0,
+     "cards_1t_home": 0.8,
+     "cards_1t_away": 0.8,
+     "games_k": [
+      16,
+      16
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/753bf898ff7c656b5f49ca6c9d45b53049fd68f26f683117dec22f6428b92620.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/a755328b0286a79ef4e19406b2c63417922769a93ca17365b7333d4173cb9a2b.webp"
+    }
+   ],
+   "tiri_sot": [
+    {
+     "id": "m_14wGvq",
+     "date": "2027-01-01",
+     "time": "2027-01-01",
+     "league": "Premier League",
+     "home": "Leeds United",
+     "away": "Everton",
+     "non_coperto": [],
+     "corners_home": 6.5,
+     "corners_away": 3.6,
+     "gap": 2.9,
+     "games": [
+      8,
+      9
+     ],
+     "tiri_home": 16.7,
+     "tiri_away": 10.8,
+     "tiri_gap": 5.9,
+     "tiri_games": [
+      16,
+      16
+     ],
+     "sot_home": 4.8,
+     "sot_away": 3.5,
+     "sot_gap": 1.3,
+     "sot_games": [
+      16,
+      16
+     ],
+     "falli_home": 12.1,
+     "falli_away": 10.2,
+     "falli_gap": 1.9,
+     "falli_games": [
+      16,
+      16
+     ],
+     "off_home": 1.6,
+     "off_away": 1.9,
+     "off_gap": 0.3,
+     "off_games": [
+      16,
+      16
+     ],
+     "cards": 3.8,
+     "cards_1t": 1.6,
+     "cards_home": 1.8,
+     "cards_away": 2.0,
+     "cards_1t_home": 0.8,
+     "cards_1t_away": 0.8,
+     "games_k": [
+      16,
+      16
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/753bf898ff7c656b5f49ca6c9d45b53049fd68f26f683117dec22f6428b92620.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/a755328b0286a79ef4e19406b2c63417922769a93ca17365b7333d4173cb9a2b.webp"
+    }
+   ],
+   "falli": [
+    {
+     "id": "m_14wGvq",
+     "date": "2027-01-01",
+     "time": "2027-01-01",
+     "league": "Premier League",
+     "home": "Leeds United",
+     "away": "Everton",
+     "non_coperto": [],
+     "corners_home": 6.5,
+     "corners_away": 3.6,
+     "gap": 2.9,
+     "games": [
+      8,
+      9
+     ],
+     "tiri_home": 16.7,
+     "tiri_away": 10.8,
+     "tiri_gap": 5.9,
+     "tiri_games": [
+      16,
+      16
+     ],
+     "sot_home": 4.8,
+     "sot_away": 3.5,
+     "sot_gap": 1.3,
+     "sot_games": [
+      16,
+      16
+     ],
+     "falli_home": 12.1,
+     "falli_away": 10.2,
+     "falli_gap": 1.9,
+     "falli_games": [
+      16,
+      16
+     ],
+     "off_home": 1.6,
+     "off_away": 1.9,
+     "off_gap": 0.3,
+     "off_games": [
+      16,
+      16
+     ],
+     "cards": 3.8,
+     "cards_1t": 1.6,
+     "cards_home": 1.8,
+     "cards_away": 2.0,
+     "cards_1t_home": 0.8,
+     "cards_1t_away": 0.8,
+     "games_k": [
+      16,
+      16
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/753bf898ff7c656b5f49ca6c9d45b53049fd68f26f683117dec22f6428b92620.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/a755328b0286a79ef4e19406b2c63417922769a93ca17365b7333d4173cb9a2b.webp"
+    }
+   ],
+   "fuorigiochi": [
+    {
+     "id": "m_14wGvq",
+     "date": "2027-01-01",
+     "time": "2027-01-01",
+     "league": "Premier League",
+     "home": "Leeds United",
+     "away": "Everton",
+     "non_coperto": [],
+     "corners_home": 6.5,
+     "corners_away": 3.6,
+     "gap": 2.9,
+     "games": [
+      8,
+      9
+     ],
+     "tiri_home": 16.7,
+     "tiri_away": 10.8,
+     "tiri_gap": 5.9,
+     "tiri_games": [
+      16,
+      16
+     ],
+     "sot_home": 4.8,
+     "sot_away": 3.5,
+     "sot_gap": 1.3,
+     "sot_games": [
+      16,
+      16
+     ],
+     "falli_home": 12.1,
+     "falli_away": 10.2,
+     "falli_gap": 1.9,
+     "falli_games": [
+      16,
+      16
+     ],
+     "off_home": 1.6,
+     "off_away": 1.9,
+     "off_gap": 0.3,
+     "off_games": [
+      16,
+      16
+     ],
+     "cards": 3.8,
+     "cards_1t": 1.6,
+     "cards_home": 1.8,
+     "cards_away": 2.0,
+     "cards_1t_home": 0.8,
+     "cards_1t_away": 0.8,
+     "games_k": [
+      16,
+      16
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/753bf898ff7c656b5f49ca6c9d45b53049fd68f26f683117dec22f6428b92620.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/a755328b0286a79ef4e19406b2c63417922769a93ca17365b7333d4173cb9a2b.webp"
+    }
+   ],
+   "cartellini": [
+    {
+     "id": "m_14wGvq",
+     "date": "2027-01-01",
+     "time": "2027-01-01",
+     "league": "Premier League",
+     "home": "Leeds United",
+     "away": "Everton",
+     "non_coperto": [],
+     "corners_home": 6.5,
+     "corners_away": 3.6,
+     "gap": 2.9,
+     "games": [
+      8,
+      9
+     ],
+     "tiri_home": 16.7,
+     "tiri_away": 10.8,
+     "tiri_gap": 5.9,
+     "tiri_games": [
+      16,
+      16
+     ],
+     "sot_home": 4.8,
+     "sot_away": 3.5,
+     "sot_gap": 1.3,
+     "sot_games": [
+      16,
+      16
+     ],
+     "falli_home": 12.1,
+     "falli_away": 10.2,
+     "falli_gap": 1.9,
+     "falli_games": [
+      16,
+      16
+     ],
+     "off_home": 1.6,
+     "off_away": 1.9,
+     "off_gap": 0.3,
+     "off_games": [
+      16,
+      16
+     ],
+     "cards": 3.8,
+     "cards_1t": 1.6,
+     "cards_home": 1.8,
+     "cards_away": 2.0,
+     "cards_1t_home": 0.8,
+     "cards_1t_away": 0.8,
+     "games_k": [
+      16,
+      16
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/753bf898ff7c656b5f49ca6c9d45b53049fd68f26f683117dec22f6428b92620.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/a755328b0286a79ef4e19406b2c63417922769a93ca17365b7333d4173cb9a2b.webp"
+    }
+   ],
+   "cartellini_1t": [
+    {
+     "id": "m_14wGvq",
+     "date": "2027-01-01",
+     "time": "2027-01-01",
+     "league": "Premier League",
+     "home": "Leeds United",
+     "away": "Everton",
+     "non_coperto": [],
+     "corners_home": 6.5,
+     "corners_away": 3.6,
+     "gap": 2.9,
+     "games": [
+      8,
+      9
+     ],
+     "tiri_home": 16.7,
+     "tiri_away": 10.8,
+     "tiri_gap": 5.9,
+     "tiri_games": [
+      16,
+      16
+     ],
+     "sot_home": 4.8,
+     "sot_away": 3.5,
+     "sot_gap": 1.3,
+     "sot_games": [
+      16,
+      16
+     ],
+     "falli_home": 12.1,
+     "falli_away": 10.2,
+     "falli_gap": 1.9,
+     "falli_games": [
+      16,
+      16
+     ],
+     "off_home": 1.6,
+     "off_away": 1.9,
+     "off_gap": 0.3,
+     "off_games": [
+      16,
+      16
+     ],
+     "cards": 3.8,
+     "cards_1t": 1.6,
+     "cards_home": 1.8,
+     "cards_away": 2.0,
+     "cards_1t_home": 0.8,
+     "cards_1t_away": 0.8,
+     "games_k": [
+      16,
+      16
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/753bf898ff7c656b5f49ca6c9d45b53049fd68f26f683117dec22f6428b92620.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/a755328b0286a79ef4e19406b2c63417922769a93ca17365b7333d4173cb9a2b.webp"
+    }
+   ],
+   "tutte": [
+    {
+     "id": "m_14wGvq",
+     "date": "2027-01-01",
+     "time": "2027-01-01",
+     "league": "Premier League",
+     "home": "Leeds United",
+     "away": "Everton",
+     "corners_home": 6.5,
+     "corners_away": 3.6,
+     "gap": 2.9,
+     "games": [
+      8,
+      9
+     ],
+     "tiri_home": 16.7,
+     "tiri_away": 10.8,
+     "tiri_gap": 5.9,
+     "tiri_games": [
+      16,
+      16
+     ],
+     "sot_home": 4.8,
+     "sot_away": 3.5,
+     "sot_gap": 1.3,
+     "sot_games": [
+      16,
+      16
+     ],
+     "falli_home": 12.1,
+     "falli_away": 10.2,
+     "falli_gap": 1.9,
+     "falli_games": [
+      16,
+      16
+     ],
+     "off_home": 1.6,
+     "off_away": 1.9,
+     "off_gap": 0.3,
+     "off_games": [
+      16,
+      16
+     ],
+     "cards": 3.8,
+     "cards_1t": 1.6,
+     "cards_home": 1.8,
+     "cards_away": 2.0,
+     "cards_1t_home": 0.8,
+     "cards_1t_away": 0.8,
+     "games_k": [
+      16,
+      16
      ]
     }
    ]

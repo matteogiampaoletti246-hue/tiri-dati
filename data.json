@@ -1002,10 +1002,10 @@
    "handicap": 0.8,
    "label": "Super League 1 (GRE)",
    "league_avg": {
-    "sotAgainst": 3.271,
-    "sotFor": 5.37,
-    "totalAgainst": 11.11,
-    "totalFor": 15.481
+    "sotAgainst": 3.333,
+    "sotFor": 5.267,
+    "totalAgainst": 11.267,
+    "totalFor": 15.245
    },
    "logo": "https://cdn.pitchapi.dev/images/leagues/aa6a914490792f6f8c2e59184934e3b1913f63d8becaa4a50c8a4e32c297eaf2.webp",
    "logos": {
@@ -1013,7 +1013,7 @@
     "OFI Crete": "https://cdn.pitchapi.dev/images/teams/aa9039a0708e4abc0ffb051bd797d785c097ca5cb2fab9218058f9eb34def5bf.webp",
     "Olympiacos": "https://cdn.pitchapi.dev/images/teams/ea1fefc2563aefd76618df1445958002c0e5a43626a3e4a9054d99ade2d224df.webp"
    },
-   "matches": 41,
+   "matches": 42,
    "matches_without_stats": 0,
    "name": "Super League 1",
    "restricted": true,
@@ -1021,11 +1021,11 @@
    "size": 3,
    "teams": {
     "AEK Athens": {
-     "games": 14,
-     "sotAgainst": 2.5,
-     "sotFor": 6.357,
-     "totalAgainst": 10.0,
-     "totalFor": 17.5
+     "games": 15,
+     "sotAgainst": 2.6,
+     "sotFor": 6.2,
+     "totalAgainst": 10.133,
+     "totalFor": 17.267
     },
     "OFI Crete": {
      "games": 15,
@@ -1035,11 +1035,11 @@
      "totalFor": 9.8
     },
     "Olympiacos": {
-     "games": 14,
-     "sotAgainst": 2.714,
-     "sotFor": 6.286,
-     "totalAgainst": 8.929,
-     "totalFor": 19.143
+     "games": 15,
+     "sotAgainst": 2.8,
+     "sotFor": 6.133,
+     "totalAgainst": 9.267,
+     "totalFor": 18.667
     }
    }
   },
@@ -2027,5 +2027,5 @@
   }
  },
  "season_start": "2026",
- "updated_at": "2026-12-23T12:03:41+00:00"
+ "updated_at": "2026-12-24T03:06:03+00:00"
 }
