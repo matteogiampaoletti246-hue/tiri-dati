@@ -1,61 +1,61 @@
 {
- "aggiornato": "2026-12-23 19:59 UTC",
+ "aggiornato": "2026-12-24 08:49 UTC",
  "partite_finite": {
   "tutte": {
-   "fotmob": 131384,
-   "pitchapi": 0,
-   "livescore": 0,
+   "fotmob": 131388,
+   "pitchapi": 4,
+   "livescore": 133,
    "diretta": 0,
-   "formazioni_fotmob": 71243,
-   "nessuna": 299132,
-   "totale": 501759
+   "formazioni_fotmob": 71115,
+   "nessuna": 299124,
+   "totale": 501764
   },
   "ultime_due_stagioni": {
-   "fotmob": 33923,
-   "pitchapi": 0,
-   "livescore": 0,
+   "fotmob": 33927,
+   "pitchapi": 4,
+   "livescore": 133,
    "diretta": 0,
-   "formazioni_fotmob": 8343,
-   "nessuna": 10718,
-   "totale": 52984
+   "formazioni_fotmob": 8215,
+   "nessuna": 10710,
+   "totale": 52989
   }
  },
  "partite_arricchite_da_pitchapi": {},
  "giocatori": {
   "tutte": {
-   "schede_con_partite": 116796,
-   "coperte_da_fotmob": 85509,
-   "non_coperte_da_fotmob": 31287,
+   "schede_con_partite": 116824,
+   "coperte_da_fotmob": 85510,
+   "non_coperte_da_fotmob": 31314,
    "non_fotmob_coperte_da": {
     "pitchapi": 0,
-    "livescore": 0,
+    "livescore": 227,
     "diretta": 0,
-    "formazioni_fotmob": 31287
+    "formazioni_fotmob": 31188
    },
    "coperte_solo_da": {
-    "fotmob": 42310,
+    "fotmob": 42223,
     "pitchapi": 0,
-    "livescore": 0,
+    "livescore": 126,
     "diretta": 0,
-    "formazioni_fotmob": 31287
+    "formazioni_fotmob": 31087
    }
   },
   "ultime_due_stagioni": {
-   "schede_con_partite": 63807,
-   "coperte_da_fotmob": 51199,
-   "non_coperte_da_fotmob": 12608,
+   "schede_con_partite": 63841,
+   "coperte_da_fotmob": 51201,
+   "non_coperte_da_fotmob": 12640,
    "non_fotmob_coperte_da": {
     "pitchapi": 0,
-    "livescore": 0,
+    "livescore": 260,
     "diretta": 0,
-    "formazioni_fotmob": 12608
+    "formazioni_fotmob": 12499
    },
    "coperte_solo_da": {
-    "fotmob": 34477,
+    "fotmob": 34361,
     "pitchapi": 0,
-    "livescore": 0,
+    "livescore": 141,
     "diretta": 0,
-    "formazioni_fotmob": 12608
+    "formazioni_fotmob": 12380
    }
   }
  },
@@ -172,7 +172,7 @@
    "fotmob": 64
   },
   "Kategoria Superiore (ALB) 2026-2027": {
-   "nessuna": 86,
+   "nessuna": 87,
    "formazioni_fotmob": 1
   },
   "Kategoria Superiore (ALB) 2025-2026": {
@@ -571,7 +571,7 @@
   },
   "Eerste Divisie (NED) 2026-2027": {
    "fotmob": 193,
-   "formazioni_fotmob": 1
+   "pitchapi": 1
   },
   "Eerste Divisie (NED) 2025-2026": {
    "fotmob": 380
@@ -619,8 +619,9 @@
    "fotmob": 228
   },
   "Championship (SCO) 2026-2027": {
-   "fotmob": 17,
-   "formazioni_fotmob": 77
+   "livescore": 61,
+   "fotmob": 19,
+   "formazioni_fotmob": 16
   },
   "Championship (SCO) 2025-2026": {
    "formazioni_fotmob": 180
@@ -884,9 +885,8 @@
    "nessuna": 1
   },
   "Premier League (EGY) 2026-2027": {
-   "fotmob": 112,
-   "nessuna": 1,
-   "formazioni_fotmob": 2
+   "fotmob": 114,
+   "pitchapi": 3
   },
   "Premier League (EGY) 2025-2026": {
    "fotmob": 322
@@ -1166,8 +1166,9 @@
   },
   "Friendlies (INT) 2026": {
    "fotmob": 187,
-   "nessuna": 116,
-   "formazioni_fotmob": 104
+   "nessuna": 108,
+   "livescore": 72,
+   "formazioni_fotmob": 40
   },
   "UEFA Nations League A Qualification (INT) 2024-2025": {
    "fotmob": 8
