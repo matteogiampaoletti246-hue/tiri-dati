@@ -1,7 +1,7 @@
 {
 "nota": "unioni di profili doppi (stesso giocatore con piu' id) e collegamenti PitchAPI -> FotMob",
 "doppi_uniti": 18,
-"collegati": 6604,
+"collegati": 6590,
 "unioni": [
 {
 "nome": "Adrián Martín Ugarriza Tello",
@@ -667,7 +667,7 @@
 },
 {
 "nome": "Abdul Rahman Baba",
-"squadra": "PAOK Thessaloniki FC",
+"squadra": "PAOK Thessaloniki",
 "id_uniti": [
 "p_0aRJMI",
 "fm:324910"
@@ -5254,7 +5254,7 @@
 },
 {
 "nome": "Andrija Živković",
-"squadra": "PAOK Thessaloniki FC",
+"squadra": "PAOK Thessaloniki",
 "id_uniti": [
 "p_2nfO1A",
 "fm:463268"
@@ -5540,7 +5540,7 @@
 },
 {
 "nome": "Anestis Mythou",
-"squadra": "PAOK Thessaloniki FC",
+"squadra": "PAOK Thessaloniki",
 "id_uniti": [
 "p_39VrHX",
 "fm:1792876"
@@ -6343,7 +6343,7 @@
 },
 {
 "nome": "Antonis Tsiftsis",
-"squadra": "PAOK Thessaloniki FC",
+"squadra": "PAOK Thessaloniki",
 "id_uniti": [
 "p_0tTWW1",
 "fm:873265"
@@ -6816,7 +6816,7 @@
 },
 {
 "nome": "Aritz Elustondo",
-"squadra": "PAOK Thessaloniki FC",
+"squadra": "PAOK Thessaloniki",
 "id_uniti": [
 "p_4Jfzxw",
 "fm:607148"
@@ -7618,17 +7618,6 @@
 "tipo": "collegato"
 },
 {
-"nome": "Aviv Salem",
-"squadra": "Maccabi Petah Tikva",
-"id_uniti": [
-"p_18P3Vn",
-"fm:1219390"
-],
-"tenuto": "p_18P3Vn",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
-"tipo": "collegato"
-},
-{
 "nome": "Axel Camblan",
 "squadra": "Estoril",
 "id_uniti": [
@@ -8103,7 +8092,7 @@
 },
 {
 "nome": "Baptiste Santamaría",
-"squadra": "PAOK Thessaloniki FC",
+"squadra": "PAOK Thessaloniki",
 "id_uniti": [
 "p_2o3NIL",
 "fm:478105"
@@ -8341,17 +8330,6 @@
 ],
 "tenuto": "p_1pZffs",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 100%)",
-"tipo": "collegato"
-},
-{
-"nome": "Bashar Abdach",
-"squadra": "Maccabi Petah Tikva",
-"id_uniti": [
-"p_04nefW",
-"fm:1893924"
-],
-"tenuto": "p_04nefW",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -11238,7 +11216,7 @@
 },
 {
 "nome": "Cherif Ndiaye",
-"squadra": "PAOK Thessaloniki FC",
+"squadra": "PAOK Thessaloniki",
 "id_uniti": [
 "p_0bqBkq",
 "fm:819972"
@@ -11942,7 +11920,7 @@
 },
 {
 "nome": "Christos Zafeiris",
-"squadra": "PAOK Thessaloniki FC",
+"squadra": "PAOK Thessaloniki",
 "id_uniti": [
 "p_1mVddI",
 "fm:1124529"
@@ -15506,7 +15484,7 @@
 },
 {
 "nome": "Diego Costa",
-"squadra": "PAOK Thessaloniki FC",
+"squadra": "PAOK Thessaloniki",
 "id_uniti": [
 "p_21YcL5",
 "fm:1090333"
@@ -15726,7 +15704,7 @@
 },
 {
 "nome": "Dimitrios Giannoulis",
-"squadra": "PAOK Thessaloniki FC",
+"squadra": "PAOK Thessaloniki",
 "id_uniti": [
 "p_4HNGBh",
 "fm:670009"
@@ -15792,7 +15770,7 @@
 },
 {
 "nome": "Dimitrios Monastirlis",
-"squadra": "PAOK Thessaloniki FC",
+"squadra": "PAOK Thessaloniki",
 "id_uniti": [
 "p_2MUZin",
 "fm:1619612"
@@ -16700,17 +16678,6 @@
 "fm:660301"
 ],
 "tenuto": "p_3lf3TC",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
-"tipo": "collegato"
-},
-{
-"nome": "Dor Hevron",
-"squadra": "Maccabi Petah Tikva",
-"id_uniti": [
-"p_1UrRYR",
-"fm:1661170"
-],
-"tenuto": "p_1UrRYR",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
@@ -17672,17 +17639,6 @@
 "tipo": "collegato"
 },
 {
-"nome": "Eitan Tibi",
-"squadra": "Maccabi Petah Tikva",
-"id_uniti": [
-"p_1EwCxn",
-"fm:174225"
-],
-"tenuto": "p_1EwCxn",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
-"tipo": "collegato"
-},
-{
 "nome": "Eivind Helland",
 "squadra": "Bologna",
 "id_uniti": [
@@ -18054,17 +18010,6 @@
 ],
 "tenuto": "p_1Zrhmr",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
-"tipo": "collegato"
-},
-{
-"nome": "Eloge Koffi Yao Guy",
-"squadra": "Maccabi Petah Tikva",
-"id_uniti": [
-"p_0sFgiJ",
-"fm:665326"
-],
-"tenuto": "p_0sFgiJ",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome contenuto + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -23525,7 +23470,7 @@
 },
 {
 "nome": "Giannis Michailidis",
-"squadra": "PAOK Thessaloniki FC",
+"squadra": "PAOK Thessaloniki",
 "id_uniti": [
 "p_1PjUhc",
 "fm:1076939"
@@ -24273,7 +24218,7 @@
 },
 {
 "nome": "Greg Taylor",
-"squadra": "PAOK Thessaloniki FC",
+"squadra": "PAOK Thessaloniki",
 "id_uniti": [
 "p_2zfQyl",
 "fm:744907"
@@ -24675,28 +24620,6 @@
 "fm:774947"
 ],
 "tenuto": "p_340Kui",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
-"tipo": "collegato"
-},
-{
-"nome": "Guy Amos Deznet",
-"squadra": "Maccabi Petah Tikva",
-"id_uniti": [
-"p_4ExXDt",
-"fm:1599483"
-],
-"tenuto": "p_4ExXDt",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 100%)",
-"tipo": "collegato"
-},
-{
-"nome": "Guy Hadida",
-"squadra": "Maccabi Petah Tikva",
-"id_uniti": [
-"p_2TsPf9",
-"fm:716877"
-],
-"tenuto": "p_2TsPf9",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
@@ -26622,17 +26545,6 @@
 "fm:1408177"
 ],
 "tenuto": "p_3a5RqY",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
-"tipo": "collegato"
-},
-{
-"nome": "Ido Cohen",
-"squadra": "Maccabi Petah Tikva",
-"id_uniti": [
-"p_0xGHwg",
-"fm:1664214"
-],
-"tenuto": "p_0xGHwg",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
@@ -32380,7 +32292,7 @@
 },
 {
 "nome": "Jonjoe Kenny",
-"squadra": "PAOK Thessaloniki FC",
+"squadra": "PAOK Thessaloniki",
 "id_uniti": [
 "p_2ZzwwS",
 "fm:605252"
@@ -33289,17 +33201,6 @@
 ],
 "tenuto": "p_2ATTzl",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
-"tipo": "collegato"
-},
-{
-"nome": "José Ricardo Cortés",
-"squadra": "Maccabi Petah Tikva",
-"id_uniti": [
-"p_4PTcxH",
-"fm:1031317"
-],
-"tenuto": "p_4PTcxH",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -36593,7 +36494,7 @@
 },
 {
 "nome": "Kiril Despodov",
-"squadra": "PAOK Thessaloniki FC",
+"squadra": "PAOK Thessaloniki",
 "id_uniti": [
 "p_2olWdg",
 "fm:364430"
@@ -37165,7 +37066,7 @@
 },
 {
 "nome": "Kristijan Jakić",
-"squadra": "PAOK Thessaloniki FC",
+"squadra": "PAOK Thessaloniki",
 "id_uniti": [
 "p_1UXX5i",
 "fm:643448"
@@ -37381,17 +37282,6 @@
 ],
 "tenuto": "p_1NrlRR",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
-"tipo": "collegato"
-},
-{
-"nome": "Kyle Cameron Walter Spence",
-"squadra": "Maccabi Petah Tikva",
-"id_uniti": [
-"p_05ZTqC",
-"fm:578427"
-],
-"tenuto": "p_05ZTqC",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 100%)",
 "tipo": "collegato"
 },
 {
@@ -39008,28 +38898,6 @@
 "fm:1477921"
 ],
 "tenuto": "p_3dZRfe",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
-"tipo": "collegato"
-},
-{
-"nome": "Lior Kasa",
-"squadra": "Maccabi Petah Tikva",
-"id_uniti": [
-"p_2UqvfU",
-"fm:1618922"
-],
-"tenuto": "p_2UqvfU",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
-"tipo": "collegato"
-},
-{
-"nome": "Liran Hazan",
-"squadra": "Maccabi Petah Tikva",
-"id_uniti": [
-"p_4Ugowy",
-"fm:1607439"
-],
-"tenuto": "p_4Ugowy",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
@@ -49001,7 +48869,7 @@
 },
 {
 "nome": "Mohamed Mady Camara",
-"squadra": "PAOK Thessaloniki FC",
+"squadra": "PAOK Thessaloniki",
 "id_uniti": [
 "p_0uTHIc",
 "fm:819696"
@@ -52906,7 +52774,7 @@
 },
 {
 "nome": "Ognjen Ugrešić",
-"squadra": "PAOK Thessaloniki FC",
+"squadra": "PAOK Thessaloniki",
 "id_uniti": [
 "p_357SBy",
 "fm:1574188"
@@ -54743,7 +54611,7 @@
 },
 {
 "nome": "Pantelis Hatzidiakos",
-"squadra": "PAOK Thessaloniki FC",
+"squadra": "PAOK Thessaloniki",
 "id_uniti": [
 "p_37YgUU",
 "fm:660132"
@@ -60858,17 +60726,6 @@
 "tipo": "collegato"
 },
 {
-"nome": "Samuel Kwame Owusu",
-"squadra": "Maccabi Petah Tikva",
-"id_uniti": [
-"p_0vtiKa",
-"fm:683748"
-],
-"tenuto": "p_0vtiKa",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (cognome e iniziale + date 100%)",
-"tipo": "collegato"
-},
-{
 "nome": "Samuel Lavrinčík",
 "squadra": "Ružomberok",
 "id_uniti": [
@@ -62630,7 +62487,7 @@
 },
 {
 "nome": "Shola Shoretire",
-"squadra": "PAOK Thessaloniki FC",
+"squadra": "PAOK Thessaloniki",
 "id_uniti": [
 "p_4HZPc8",
 "fm:1189627"
@@ -62927,7 +62784,7 @@
 },
 {
 "nome": "Simon Banza",
-"squadra": "PAOK Thessaloniki FC",
+"squadra": "PAOK Thessaloniki",
 "id_uniti": [
 "p_0Jv9cJ",
 "fm:696932"
@@ -64676,7 +64533,7 @@
 },
 {
 "nome": "Taison",
-"squadra": "PAOK Thessaloniki FC",
+"squadra": "PAOK Thessaloniki",
 "id_uniti": [
 "p_2KEXFM",
 "fm:130589"
@@ -66667,7 +66524,7 @@
 },
 {
 "nome": "Tom Louchet",
-"squadra": "PAOK Thessaloniki FC",
+"squadra": "PAOK Thessaloniki",
 "id_uniti": [
 "p_2VrO0f",
 "fm:1463448"
@@ -71008,17 +70865,6 @@
 ],
 "tenuto": "p_4O1Qvo",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 50%)",
-"tipo": "collegato"
-},
-{
-"nome": "Yoav Koren",
-"squadra": "Maccabi Petah Tikva",
-"id_uniti": [
-"p_3m4HCQ",
-"fm:1737605"
-],
-"tenuto": "p_3m4HCQ",
-"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
 {
