@@ -287,19 +287,12 @@
    "senza_abbinamento": 0,
    "da_fare": 2
   },
-  "Serie A (ECU) 2024": {
-   "lega_pitch": "Serie A",
-   "partite_completate": 179,
-   "giocatori": 2208,
-   "senza_abbinamento": 0,
-   "da_fare": 179
-  },
   "Primera Division (VEN) 2024": {
    "lega_pitch": "Primera Division",
-   "partite_completate": 202,
-   "giocatori": 4226,
+   "partite_completate": 0,
+   "giocatori": 0,
    "senza_abbinamento": 0,
-   "da_fare": 234
+   "da_fare": 32
   },
   "K League 1 (KOR) 2024": {
    "lega_pitch": "K League 1",
@@ -422,5 +415,5 @@
   }
  },
  "senza_lega_pitch": [],
- "partite_completate_in_questo_giro": 381
+ "partite_completate_in_questo_giro": 0
 }
