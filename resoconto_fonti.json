@@ -1,61 +1,61 @@
 {
- "aggiornato": "2026-12-24 19:58 UTC",
+ "aggiornato": "2026-12-25 09:00 UTC",
  "partite_finite": {
   "tutte": {
-   "fotmob": 131389,
-   "pitchapi": 0,
-   "livescore": 0,
+   "fotmob": 131391,
+   "pitchapi": 1823,
+   "livescore": 521,
    "diretta": 0,
-   "formazioni_fotmob": 71243,
-   "nessuna": 299133,
-   "totale": 501765
+   "formazioni_fotmob": 70459,
+   "nessuna": 297575,
+   "totale": 501769
   },
   "ultime_due_stagioni": {
-   "fotmob": 33928,
-   "pitchapi": 0,
-   "livescore": 0,
+   "fotmob": 33930,
+   "pitchapi": 200,
+   "livescore": 521,
    "diretta": 0,
-   "formazioni_fotmob": 8343,
-   "nessuna": 10719,
-   "totale": 52990
+   "formazioni_fotmob": 8165,
+   "nessuna": 10178,
+   "totale": 52994
   }
  },
  "partite_arricchite_da_pitchapi": {},
  "giocatori": {
   "tutte": {
-   "schede_con_partite": 116797,
+   "schede_con_partite": 117679,
    "coperte_da_fotmob": 85510,
-   "non_coperte_da_fotmob": 31287,
+   "non_coperte_da_fotmob": 32169,
    "non_fotmob_coperte_da": {
-    "pitchapi": 0,
-    "livescore": 0,
+    "pitchapi": 305,
+    "livescore": 1151,
     "diretta": 0,
-    "formazioni_fotmob": 31287
+    "formazioni_fotmob": 31113
    },
    "coperte_solo_da": {
-    "fotmob": 42311,
-    "pitchapi": 0,
-    "livescore": 0,
+    "fotmob": 41203,
+    "pitchapi": 162,
+    "livescore": 890,
     "diretta": 0,
-    "formazioni_fotmob": 31287
+    "formazioni_fotmob": 30720
    }
   },
   "ultime_due_stagioni": {
-   "schede_con_partite": 63808,
+   "schede_con_partite": 64907,
    "coperte_da_fotmob": 51201,
-   "non_coperte_da_fotmob": 12607,
+   "non_coperte_da_fotmob": 13706,
    "non_fotmob_coperte_da": {
-    "pitchapi": 0,
-    "livescore": 0,
+    "pitchapi": 32,
+    "livescore": 1517,
     "diretta": 0,
-    "formazioni_fotmob": 12607
+    "formazioni_fotmob": 12431
    },
    "coperte_solo_da": {
-    "fotmob": 34478,
-    "pitchapi": 0,
-    "livescore": 0,
+    "fotmob": 33690,
+    "pitchapi": 26,
+    "livescore": 1246,
     "diretta": 0,
-    "formazioni_fotmob": 12607
+    "formazioni_fotmob": 12160
    }
   }
  },
@@ -172,7 +172,8 @@
    "fotmob": 64
   },
   "Kategoria Superiore (ALB) 2026-2027": {
-   "nessuna": 87,
+   "livescore": 50,
+   "nessuna": 39,
    "formazioni_fotmob": 1
   },
   "Kategoria Superiore (ALB) 2025-2026": {
@@ -230,14 +231,16 @@
    "fotmob": 195
   },
   "Austrian Cup (AUT) 2026-2027": {
-   "nessuna": 56
+   "nessuna": 35,
+   "livescore": 21
   },
   "Austrian Cup (AUT) 2025-2026": {
    "nessuna": 56,
    "formazioni_fotmob": 7
   },
   "Premier League (AZE) 2026-2027": {
-   "nessuna": 96
+   "nessuna": 58,
+   "livescore": 38
   },
   "Premier League (AZE) 2025-2026": {
    "nessuna": 199
@@ -369,7 +372,7 @@
   },
   "Serie C (ITA) 2026-2027": {
    "fotmob": 580,
-   "nessuna": 2,
+   "livescore": 2,
    "formazioni_fotmob": 2
   },
   "Serie C (ITA) 2025-2026": {
@@ -431,7 +434,8 @@
    "fotmob": 127
   },
   "FA Trophy (ENG) 2026-2027": {
-   "nessuna": 88,
+   "nessuna": 56,
+   "livescore": 32,
    "fotmob": 15,
    "formazioni_fotmob": 1
   },
@@ -456,7 +460,8 @@
    "formazioni_fotmob": 1
   },
   "Primera Federación (ESP) 2025-2026": {
-   "nessuna": 772
+   "nessuna": 762,
+   "livescore": 10
   },
   "Copa del Rey (ESP) 2026-2027": {
    "nessuna": 21,
@@ -484,8 +489,8 @@
   },
   "3. Liga (GER) 2026-2027": {
    "fotmob": 130,
-   "nessuna": 30,
-   "formazioni_fotmob": 20
+   "pitchapi": 45,
+   "livescore": 5
   },
   "3. Liga (GER) 2025-2026": {
    "fotmob": 380
@@ -554,9 +559,10 @@
    "fotmob": 1
   },
   "Taça de Portugal (POR) 2026-2027": {
-   "nessuna": 54,
+   "livescore": 43,
+   "nessuna": 37,
    "fotmob": 2,
-   "formazioni_fotmob": 32
+   "formazioni_fotmob": 6
   },
   "Taça de Portugal (POR) 2025-2026": {
    "nessuna": 48,
@@ -571,7 +577,7 @@
   },
   "Eerste Divisie (NED) 2026-2027": {
    "fotmob": 193,
-   "formazioni_fotmob": 1
+   "pitchapi": 1
   },
   "Eerste Divisie (NED) 2025-2026": {
    "fotmob": 380
@@ -694,8 +700,8 @@
   },
   "Super League (SUI) 2026-2027": {
    "fotmob": 105,
-   "nessuna": 1,
-   "formazioni_fotmob": 2
+   "pitchapi": 2,
+   "livescore": 1
   },
   "Super League (SUI) 2025-2026": {
    "fotmob": 228,
@@ -884,9 +890,8 @@
    "nessuna": 1
   },
   "Premier League (EGY) 2026-2027": {
-   "fotmob": 115,
-   "nessuna": 1,
-   "formazioni_fotmob": 2
+   "fotmob": 117,
+   "pitchapi": 3
   },
   "Premier League (EGY) 2025-2026": {
    "fotmob": 322
@@ -949,8 +954,7 @@
   },
   "Ligat ha'Al (ISR) 2026-2027": {
    "fotmob": 102,
-   "nessuna": 2,
-   "formazioni_fotmob": 1
+   "pitchapi": 3
   },
   "Ligat ha'Al (ISR) 2025-2026": {
    "fotmob": 239,
@@ -1000,7 +1004,8 @@
    "nessuna": 114
   },
   "1. CFL (MNE) 2026-2027": {
-   "nessuna": 93
+   "nessuna": 37,
+   "livescore": 56
   },
   "1. CFL (MNE) 2025-2026": {
    "nessuna": 180
@@ -1010,7 +1015,8 @@
    "fotmob": 2
   },
   "Premiership (NIR) 2025-2026": {
-   "nessuna": 233
+   "nessuna": 200,
+   "livescore": 33
   },
   "LPF (PAN) 2026": {
    "nessuna": 206
@@ -1034,7 +1040,7 @@
   },
   "Saudi Pro League (KSA) 2026-2027": {
    "fotmob": 143,
-   "nessuna": 1
+   "pitchapi": 1
   },
   "Saudi Pro League (KSA) 2025-2026": {
    "fotmob": 306
@@ -1066,8 +1072,7 @@
   },
   "K League 1 (KOR) 2026": {
    "fotmob": 210,
-   "nessuna": 6,
-   "formazioni_fotmob": 12
+   "livescore": 18
   },
   "K League 1 (KOR) 2025": {
    "fotmob": 228
@@ -1077,13 +1082,14 @@
    "formazioni_fotmob": 1
   },
   "Primera Division (VEN) 2025": {
-   "nessuna": 116,
+   "pitchapi": 145,
+   "nessuna": 20,
    "fotmob": 62,
-   "formazioni_fotmob": 55
+   "formazioni_fotmob": 6
   },
   "Cymru Premier (WAL) 2026-2027": {
-   "nessuna": 158,
-   "formazioni_fotmob": 1
+   "livescore": 140,
+   "nessuna": 19
   },
   "Cymru Premier (WAL) 2025-2026": {
    "nessuna": 195
@@ -1166,8 +1172,9 @@
   },
   "Friendlies (INT) 2026": {
    "fotmob": 187,
-   "nessuna": 116,
-   "formazioni_fotmob": 104
+   "nessuna": 108,
+   "livescore": 72,
+   "formazioni_fotmob": 40
   },
   "UEFA Nations League A Qualification (INT) 2024-2025": {
    "fotmob": 8
