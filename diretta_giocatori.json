@@ -1,23 +1,7 @@
 {
- "competizioni": {
-  "Championship 2026-2027": {
-   "partite_completate": 1,
-   "giocatori": 30,
-   "da_fare": 1
-  },
-  "Premiership 2026-2027": {
-   "partite_completate": 0,
-   "giocatori": 0,
-   "da_fare": 6
-  },
-  "Cymru Premier 2026-2027": {
-   "partite_completate": 0,
-   "giocatori": 0,
-   "da_fare": 7
-  }
- },
- "partite_completate": 1,
- "giocatori": 30,
- "senza_abbinamento": 1,
- "senza_formazioni_diretta": 12
+ "competizioni": {},
+ "partite_completate": 0,
+ "giocatori": 0,
+ "senza_abbinamento": 0,
+ "senza_formazioni_diretta": 0
 }
