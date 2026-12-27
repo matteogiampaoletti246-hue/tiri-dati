@@ -1515,10 +1515,10 @@
    "country": "ENG",
    "label": "Premier League",
    "league_avg": {
-    "sotAgainst": 4.456,
-    "sotFor": 4.456,
-    "totalAgainst": 13.897,
-    "totalFor": 13.897
+    "sotAgainst": 4.449,
+    "sotFor": 4.447,
+    "totalAgainst": 13.878,
+    "totalFor": 13.877
    },
    "logo": "https://cdn.pitchapi.dev/images/leagues/91b2d9475023f0a6197af3d0d9295809f8a2ba871e9a8dc538da6a3d5604bb3e.webp",
    "logos": {
@@ -1543,7 +1543,7 @@
     "Sunderland": "https://cdn.pitchapi.dev/images/teams/c7480c6686f3054f22a90d172989397e9e1716ac05bd71149b2853a7fb86c28c.webp",
     "Tottenham Hotspur": "https://cdn.pitchapi.dev/images/teams/00b0e0e6c36a26b40a6526b0a180ff5b136c5a6b6510bd3d73e2e17d38c9aa9d.webp"
    },
-   "matches": 160,
+   "matches": 167,
    "matches_without_stats": 0,
    "name": "Premier League",
    "restricted": false,
@@ -1551,11 +1551,11 @@
    "size": 20,
    "teams": {
     "AFC Bournemouth": {
-     "games": 16,
-     "sotAgainst": 3.5,
-     "sotFor": 5.312,
-     "totalAgainst": 10.688,
-     "totalFor": 15.562
+     "games": 17,
+     "sotAgainst": 3.529,
+     "sotFor": 5.176,
+     "totalAgainst": 10.882,
+     "totalFor": 15.294
     },
     "Arsenal": {
      "games": 16,
@@ -1565,25 +1565,25 @@
      "totalFor": 13.438
     },
     "Aston Villa": {
-     "games": 16,
-     "sotAgainst": 4.375,
-     "sotFor": 4.375,
-     "totalAgainst": 14.938,
-     "totalFor": 13.75
+     "games": 17,
+     "sotAgainst": 4.353,
+     "sotFor": 4.471,
+     "totalAgainst": 14.588,
+     "totalFor": 14.059
     },
     "Brentford": {
-     "games": 16,
-     "sotAgainst": 5.25,
-     "sotFor": 3.875,
-     "totalAgainst": 16.25,
-     "totalFor": 13.75
+     "games": 17,
+     "sotAgainst": 5.0,
+     "sotFor": 3.706,
+     "totalAgainst": 15.941,
+     "totalFor": 13.706
     },
     "Brighton & Hove Albion": {
-     "games": 16,
-     "sotAgainst": 3.312,
-     "sotFor": 5.438,
-     "totalAgainst": 11.062,
-     "totalFor": 17.812
+     "games": 17,
+     "sotAgainst": 3.294,
+     "sotFor": 5.588,
+     "totalAgainst": 10.647,
+     "totalFor": 18.0
     },
     "Chelsea": {
      "games": 16,
@@ -1607,53 +1607,53 @@
      "totalFor": 10.125
     },
     "Everton": {
-     "games": 16,
-     "sotAgainst": 4.438,
-     "sotFor": 4.438,
-     "totalAgainst": 15.938,
-     "totalFor": 13.375
+     "games": 17,
+     "sotAgainst": 4.471,
+     "sotFor": 4.294,
+     "totalAgainst": 15.647,
+     "totalFor": 13.647
     },
     "Fulham": {
-     "games": 16,
-     "sotAgainst": 4.125,
-     "sotFor": 4.5,
-     "totalAgainst": 13.938,
-     "totalFor": 12.812
+     "games": 17,
+     "sotAgainst": 4.353,
+     "sotFor": 4.412,
+     "totalAgainst": 14.353,
+     "totalFor": 12.294
     },
     "Hull City": {
-     "games": 16,
-     "sotAgainst": 5.5,
-     "sotFor": 3.75,
-     "totalAgainst": 16.125,
-     "totalFor": 10.25
+     "games": 17,
+     "sotAgainst": 5.588,
+     "sotFor": 3.706,
+     "totalAgainst": 16.412,
+     "totalFor": 10.294
     },
     "Ipswich Town": {
-     "games": 16,
-     "sotAgainst": 5.688,
-     "sotFor": 3.5,
-     "totalAgainst": 16.688,
-     "totalFor": 10.75
+     "games": 17,
+     "sotAgainst": 5.412,
+     "sotFor": 3.353,
+     "totalAgainst": 16.471,
+     "totalFor": 10.765
     },
     "Leeds United": {
-     "games": 16,
-     "sotAgainst": 3.875,
-     "sotFor": 3.938,
-     "totalAgainst": 12.125,
-     "totalFor": 13.125
+     "games": 17,
+     "sotAgainst": 4.0,
+     "sotFor": 3.941,
+     "totalAgainst": 12.529,
+     "totalFor": 12.882
     },
     "Liverpool": {
-     "games": 16,
-     "sotAgainst": 3.875,
-     "sotFor": 5.25,
-     "totalAgainst": 13.5,
-     "totalFor": 17.75
+     "games": 17,
+     "sotAgainst": 3.824,
+     "sotFor": 5.353,
+     "totalAgainst": 13.353,
+     "totalFor": 17.941
     },
     "Manchester City": {
-     "games": 16,
-     "sotAgainst": 3.75,
-     "sotFor": 5.188,
-     "totalAgainst": 10.0,
-     "totalFor": 15.5
+     "games": 17,
+     "sotAgainst": 3.824,
+     "sotFor": 5.235,
+     "totalAgainst": 10.118,
+     "totalFor": 15.294
     },
     "Manchester United": {
      "games": 16,
@@ -1663,11 +1663,11 @@
      "totalFor": 19.125
     },
     "Newcastle United": {
-     "games": 16,
-     "sotAgainst": 4.625,
-     "sotFor": 3.812,
-     "totalAgainst": 15.75,
-     "totalFor": 12.688
+     "games": 17,
+     "sotAgainst": 4.706,
+     "sotFor": 3.882,
+     "totalAgainst": 15.529,
+     "totalFor": 12.647
     },
     "Nottingham Forest": {
      "games": 16,
@@ -1677,18 +1677,18 @@
      "totalFor": 15.5
     },
     "Sunderland": {
-     "games": 16,
-     "sotAgainst": 4.312,
-     "sotFor": 3.188,
-     "totalAgainst": 14.438,
-     "totalFor": 11.25
+     "games": 17,
+     "sotAgainst": 4.176,
+     "sotFor": 3.294,
+     "totalAgainst": 14.647,
+     "totalFor": 11.235
     },
     "Tottenham Hotspur": {
-     "games": 16,
-     "sotAgainst": 3.688,
-     "sotFor": 4.688,
-     "totalAgainst": 12.125,
-     "totalFor": 15.438
+     "games": 17,
+     "sotAgainst": 3.647,
+     "sotFor": 4.647,
+     "totalAgainst": 12.059,
+     "totalFor": 15.353
     }
    }
   },
@@ -1697,10 +1697,10 @@
    "handicap": 0.85,
    "label": "First Division A",
    "league_avg": {
-    "sotAgainst": 3.356,
-    "sotFor": 6.133,
-    "totalAgainst": 11.378,
-    "totalFor": 17.511
+    "sotAgainst": 3.33,
+    "sotFor": 6.15,
+    "totalAgainst": 11.375,
+    "totalFor": 17.627
    },
    "logo": "https://cdn.pitchapi.dev/images/leagues/4e1b52473f2533fc6ee7ab9cc8c4f75bea3a214ad590a0153937427ec835f554.webp",
    "logos": {
@@ -1708,7 +1708,7 @@
     "Club Brugge": "https://cdn.pitchapi.dev/images/teams/27ed7332a13ab1db112824396edb58f2636ca7955b5cf2fd46e64b37afadbee0.webp",
     "Union St.Gilloise": "https://cdn.pitchapi.dev/images/teams/cc9e82f36cf9b8918eec77a1ca09fa19a35f1907a32b1ea9c3abcf1526761123.webp"
    },
-   "matches": 42,
+   "matches": 44,
    "matches_without_stats": 0,
    "name": "First Division A",
    "restricted": true,
@@ -1723,18 +1723,18 @@
      "totalFor": 16.067
     },
     "Club Brugge": {
-     "games": 15,
-     "sotAgainst": 3.733,
-     "sotFor": 6.333,
-     "totalAgainst": 12.867,
-     "totalFor": 18.0
+     "games": 16,
+     "sotAgainst": 3.812,
+     "sotFor": 6.25,
+     "totalAgainst": 13.312,
+     "totalFor": 17.625
     },
     "Union St.Gilloise": {
-     "games": 15,
-     "sotAgainst": 2.467,
-     "sotFor": 6.867,
-     "totalAgainst": 10.267,
-     "totalFor": 18.467
+     "games": 16,
+     "sotAgainst": 2.312,
+     "sotFor": 7.0,
+     "totalAgainst": 9.812,
+     "totalFor": 19.188
     }
    }
   },
@@ -1743,16 +1743,16 @@
    "handicap": 0.65,
    "label": "Premiership",
    "league_avg": {
-    "sotAgainst": 3.706,
-    "sotFor": 8.176,
-    "totalAgainst": 10.353,
-    "totalFor": 21.0
+    "sotAgainst": 3.611,
+    "sotFor": 8.111,
+    "totalAgainst": 10.278,
+    "totalFor": 21.056
    },
    "logo": "https://cdn.pitchapi.dev/images/leagues/e9f616ee8f6d62d139ad75eb85cca5d279dd90bbece3157ba434a6db4e8307f7.webp",
    "logos": {
     "Celtic": "https://cdn.pitchapi.dev/images/teams/962c70903cb3c720b0baedc22bee5480b8d41fce1ba696b043ae311d3103de14.webp"
    },
-   "matches": 17,
+   "matches": 18,
    "matches_without_stats": 0,
    "name": "Premiership",
    "restricted": true,
@@ -1760,11 +1760,11 @@
    "size": 1,
    "teams": {
     "Celtic": {
-     "games": 17,
-     "sotAgainst": 3.706,
-     "sotFor": 8.176,
-     "totalAgainst": 10.353,
-     "totalFor": 21.0
+     "games": 18,
+     "sotAgainst": 3.611,
+     "sotFor": 8.111,
+     "totalAgainst": 10.278,
+     "totalFor": 21.056
     }
    }
   },
@@ -2027,5 +2027,5 @@
   }
  },
  "season_start": "2026",
- "updated_at": "2026-12-26T11:30:56+00:00"
+ "updated_at": "2026-12-27T02:23:24+00:00"
 }
