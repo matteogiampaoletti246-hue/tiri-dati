@@ -56,6 +56,13 @@
    "senza_abbinamento": 0,
    "da_fare": 4
   },
+  "Serie B (ITA) 2026-2027": {
+   "lega_pitch": "Serie B",
+   "partite_completate": 1,
+   "giocatori": 31,
+   "senza_abbinamento": 0,
+   "da_fare": 1
+  },
   "League One (ENG) 2026-2027": {
    "lega_pitch": "League One",
    "partite_completate": 0,
@@ -104,6 +111,13 @@
    "giocatori": 0,
    "senza_abbinamento": 0,
    "da_fare": 12
+  },
+  "A-League (AUS) 2026-2027": {
+   "lega_pitch": "A-League",
+   "partite_completate": 2,
+   "giocatori": 61,
+   "senza_abbinamento": 0,
+   "da_fare": 2
   },
   "Ligat ha'Al (ISR) 2026-2027": {
    "lega_pitch": "Ligat ha'Al",
@@ -422,5 +436,5 @@
   }
  },
  "senza_lega_pitch": [],
- "partite_completate_in_questo_giro": 0
+ "partite_completate_in_questo_giro": 3
 }
