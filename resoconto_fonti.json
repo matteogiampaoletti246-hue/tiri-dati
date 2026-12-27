@@ -1,61 +1,61 @@
 {
- "aggiornato": "2026-12-26 18:52 UTC",
+ "aggiornato": "2026-12-27 08:50 UTC",
  "partite_finite": {
   "tutte": {
-   "fotmob": 131441,
+   "fotmob": 131448,
    "pitchapi": 1823,
-   "livescore": 521,
+   "livescore": 653,
    "diretta": 1,
    "formazioni_fotmob": 70459,
-   "nessuna": 297588,
-   "totale": 501833
+   "nessuna": 297456,
+   "totale": 501840
   },
   "ultime_due_stagioni": {
-   "fotmob": 33980,
+   "fotmob": 33987,
    "pitchapi": 200,
-   "livescore": 521,
+   "livescore": 653,
    "diretta": 1,
    "formazioni_fotmob": 8165,
-   "nessuna": 10191,
-   "totale": 53058
+   "nessuna": 10059,
+   "totale": 53065
   }
  },
  "partite_arricchite_da_pitchapi": {},
  "giocatori": {
   "tutte": {
-   "schede_con_partite": 117685,
-   "coperte_da_fotmob": 85517,
-   "non_coperte_da_fotmob": 32168,
+   "schede_con_partite": 117717,
+   "coperte_da_fotmob": 85518,
+   "non_coperte_da_fotmob": 32199,
    "non_fotmob_coperte_da": {
     "pitchapi": 305,
-    "livescore": 1151,
+    "livescore": 1188,
     "diretta": 0,
     "formazioni_fotmob": 31112
    },
    "coperte_solo_da": {
-    "fotmob": 41203,
+    "fotmob": 41195,
     "pitchapi": 162,
-    "livescore": 890,
+    "livescore": 921,
     "diretta": 0,
-    "formazioni_fotmob": 30719
+    "formazioni_fotmob": 30713
    }
   },
   "ultime_due_stagioni": {
-   "schede_con_partite": 64913,
-   "coperte_da_fotmob": 51209,
-   "non_coperte_da_fotmob": 13704,
+   "schede_con_partite": 64958,
+   "coperte_da_fotmob": 51210,
+   "non_coperte_da_fotmob": 13748,
    "non_fotmob_coperte_da": {
     "pitchapi": 32,
-    "livescore": 1517,
+    "livescore": 1566,
     "diretta": 0,
     "formazioni_fotmob": 12429
    },
    "coperte_solo_da": {
-    "fotmob": 33671,
+    "fotmob": 33663,
     "pitchapi": 26,
-    "livescore": 1246,
+    "livescore": 1290,
     "diretta": 0,
-    "formazioni_fotmob": 12158
+    "formazioni_fotmob": 12153
    }
   }
  },
@@ -252,7 +252,7 @@
    "nessuna": 240
   },
   "First Division A (BEL) 2026-2027": {
-   "fotmob": 137
+   "fotmob": 140
   },
   "First Division A (BEL) 2025-2026": {
    "fotmob": 313
@@ -357,7 +357,7 @@
    "fotmob": 380
   },
   "Serie B (ITA) 2026-2027": {
-   "fotmob": 191
+   "fotmob": 192
   },
   "Serie B (ITA) 2025-2026": {
    "fotmob": 390
@@ -388,7 +388,7 @@
    "fotmob": 1
   },
   "Premier League (ENG) 2026-2027": {
-   "fotmob": 165
+   "fotmob": 167
   },
   "Premier League (ENG) 2025-2026": {
    "fotmob": 380
@@ -620,7 +620,7 @@
    "formazioni_fotmob": 95
   },
   "Premiership (SCO) 2026-2027": {
-   "fotmob": 115
+   "fotmob": 116
   },
   "Premiership (SCO) 2025-2026": {
    "fotmob": 228
@@ -1012,7 +1012,8 @@
    "nessuna": 180
   },
   "Premiership (NIR) 2026-2027": {
-   "nessuna": 128,
+   "livescore": 125,
+   "nessuna": 3,
    "fotmob": 2
   },
   "Premiership (NIR) 2025-2026": {
@@ -1089,8 +1090,8 @@
    "formazioni_fotmob": 6
   },
   "Cymru Premier (WAL) 2026-2027": {
-   "livescore": 140,
-   "nessuna": 26
+   "livescore": 147,
+   "nessuna": 19
   },
   "Cymru Premier (WAL) 2025-2026": {
    "nessuna": 195

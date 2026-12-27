@@ -1,5 +1,46 @@
 {
- "competizioni": {},
- "codici_it_visti": {},
- "partite_completate_in_questo_giro": 0
+ "competizioni": {
+  "Premier League 2026-2027": {
+   "partite_completate": 0,
+   "giocatori": 0,
+   "da_fare": 1
+  },
+  "Championship 2026-2027": {
+   "partite_completate": 2,
+   "giocatori": 59,
+   "da_fare": 3
+  },
+  "League One 2026-2027": {
+   "partite_completate": 1,
+   "giocatori": 34,
+   "da_fare": 2
+  },
+  "League Two 2026-2027": {
+   "partite_completate": 1,
+   "giocatori": 34,
+   "da_fare": 1
+  },
+  "Cymru Premier 2026-2027": {
+   "partite_completate": 7,
+   "giocatori": 113,
+   "da_fare": 7
+  },
+  "Premiership 2026-2027": {
+   "partite_completate": 6,
+   "giocatori": 137,
+   "da_fare": 6
+  }
+ },
+ "codici_it_visti": {
+  "4": 84,
+  "5": 84,
+  "36": 51,
+  "37": 2,
+  "39": 1,
+  "43": 48,
+  "44": 2,
+  "45": 1,
+  "63": 11
+ },
+ "partite_completate_in_questo_giro": 17
 }
