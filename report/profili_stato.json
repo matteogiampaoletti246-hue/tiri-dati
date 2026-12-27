@@ -20,7 +20,7 @@
   ]
  ],
  "doppi_uniti": 0,
- "giocatori_con_partite_aggiunte": 14,
+ "giocatori_con_partite_aggiunte": 0,
  "competizioni_partite_aggiunte": [
   [
    "EFL Cup",
@@ -187573,6 +187573,10 @@
    ]
   ],
   "fm~108~2026-2027~1199868": [
+   [
+    "2026-12-26",
+    108
+   ],
    [
     "2026-12-08",
     142
