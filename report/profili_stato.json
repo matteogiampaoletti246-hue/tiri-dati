@@ -1,7 +1,7 @@
 {
  "giocatori": 6765,
- "con_id_fotmob": 6603,
- "senza_id_fotmob": 162,
+ "con_id_fotmob": 6589,
+ "senza_id_fotmob": 176,
  "squadre_pitchapi": 300,
  "squadre_abbinate": 298,
  "squadre_non_abbinate": [
@@ -1139,12 +1139,20 @@
    "Kalamata"
   ],
   [
+   "Aviv Salem",
+   "Maccabi Petah Tikva"
+  ],
+  [
    "Babatunde Akinsola",
    "Cercle Brugge"
   ],
   [
    "Bartłomiej Smolarczyk",
    "Korona Kielce"
+  ],
+  [
+   "Bashar Abdach",
+   "Maccabi Petah Tikva"
   ],
   [
    "Beau Reus",
@@ -1239,12 +1247,24 @@
    "Santa Clara"
   ],
   [
+   "Dor Hevron",
+   "Maccabi Petah Tikva"
+  ],
+  [
    "Dor Hugi",
    "Maccabi Netanya"
   ],
   [
    "Dušan Vuković",
    "Lokomotiva Zagreb"
+  ],
+  [
+   "Eitan Tibi",
+   "Maccabi Petah Tikva"
+  ],
+  [
+   "Eloge Koffi Yao Guy",
+   "Maccabi Petah Tikva"
   ],
   [
    "Erbol Atabaev",
@@ -1271,6 +1291,14 @@
    "Standard Liège"
   ],
   [
+   "Guy Amos Deznet",
+   "Maccabi Petah Tikva"
+  ],
+  [
+   "Guy Hadida",
+   "Maccabi Petah Tikva"
+  ],
+  [
    "Hamza Mohammed",
    "Hapoel Jerusalem"
   ],
@@ -1289,6 +1317,10 @@
   [
    "Idan Barnes",
    "Hapoel Ramat Gan"
+  ],
+  [
+   "Ido Cohen",
+   "Maccabi Petah Tikva"
   ],
   [
    "Idris Hopi",
@@ -1365,38 +1397,6 @@
   [
    "Josip Posavec",
    "Lokomotiva Zagreb"
-  ],
-  [
-   "José López",
-   "Zemplín Michalovce"
-  ],
-  [
-   "Juan Miguel Carrión Gallardo",
-   "Spartak Trnava"
-  ],
-  [
-   "Juani",
-   "Málaga"
-  ],
-  [
-   "Kamil Grosicki",
-   "Pogoń Szczecin"
-  ],
-  [
-   "Kamil Lukoszek",
-   "Motor Lublin"
-  ],
-  [
-   "Laurent Mendy",
-   "Heart of Midlothian"
-  ],
-  [
-   "Leart Kabashi",
-   "Heart of Midlothian"
-  ],
-  [
-   "Leeroy Owusu",
-   "Bnei Sakhnin"
   ]
  ],
  "partite_hit_rate": {
