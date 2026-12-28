@@ -1515,10 +1515,10 @@
    "country": "ENG",
    "label": "Premier League",
    "league_avg": {
-    "sotAgainst": 4.449,
-    "sotFor": 4.447,
-    "totalAgainst": 13.878,
-    "totalFor": 13.877
+    "sotAgainst": 4.432,
+    "sotFor": 4.432,
+    "totalAgainst": 13.829,
+    "totalFor": 13.829
    },
    "logo": "https://cdn.pitchapi.dev/images/leagues/91b2d9475023f0a6197af3d0d9295809f8a2ba871e9a8dc538da6a3d5604bb3e.webp",
    "logos": {
@@ -1543,7 +1543,7 @@
     "Sunderland": "https://cdn.pitchapi.dev/images/teams/c7480c6686f3054f22a90d172989397e9e1716ac05bd71149b2853a7fb86c28c.webp",
     "Tottenham Hotspur": "https://cdn.pitchapi.dev/images/teams/00b0e0e6c36a26b40a6526b0a180ff5b136c5a6b6510bd3d73e2e17d38c9aa9d.webp"
    },
-   "matches": 167,
+   "matches": 170,
    "matches_without_stats": 0,
    "name": "Premier League",
    "restricted": false,
@@ -1558,11 +1558,11 @@
      "totalFor": 15.294
     },
     "Arsenal": {
-     "games": 16,
-     "sotAgainst": 3.188,
-     "sotFor": 5.062,
-     "totalAgainst": 12.312,
-     "totalFor": 13.438
+     "games": 17,
+     "sotAgainst": 3.059,
+     "sotFor": 5.176,
+     "totalAgainst": 11.941,
+     "totalFor": 13.176
     },
     "Aston Villa": {
      "games": 17,
@@ -1586,25 +1586,25 @@
      "totalFor": 18.0
     },
     "Chelsea": {
-     "games": 16,
-     "sotAgainst": 5.062,
-     "sotFor": 5.688,
-     "totalAgainst": 12.125,
-     "totalFor": 14.5
+     "games": 17,
+     "sotAgainst": 5.0,
+     "sotFor": 5.588,
+     "totalAgainst": 12.059,
+     "totalFor": 14.412
     },
     "Coventry City": {
-     "games": 16,
-     "sotAgainst": 5.25,
-     "sotFor": 3.75,
-     "totalAgainst": 17.438,
-     "totalFor": 11.438
+     "games": 17,
+     "sotAgainst": 5.176,
+     "sotFor": 3.765,
+     "totalAgainst": 17.176,
+     "totalFor": 11.412
     },
     "Crystal Palace": {
-     "games": 16,
-     "sotAgainst": 6.5,
-     "sotFor": 3.875,
-     "totalAgainst": 18.625,
-     "totalFor": 10.125
+     "games": 17,
+     "sotAgainst": 6.529,
+     "sotFor": 3.706,
+     "totalAgainst": 18.059,
+     "totalFor": 9.882
     },
     "Everton": {
      "games": 17,
@@ -1656,11 +1656,11 @@
      "totalFor": 15.294
     },
     "Manchester United": {
-     "games": 16,
-     "sotAgainst": 5.438,
-     "sotFor": 5.75,
-     "totalAgainst": 12.5,
-     "totalFor": 19.125
+     "games": 17,
+     "sotAgainst": 5.353,
+     "sotFor": 5.588,
+     "totalAgainst": 12.529,
+     "totalFor": 18.941
     },
     "Newcastle United": {
      "games": 17,
@@ -1670,11 +1670,11 @@
      "totalFor": 12.647
     },
     "Nottingham Forest": {
-     "games": 16,
-     "sotAgainst": 3.375,
-     "sotFor": 3.75,
-     "totalAgainst": 11.375,
-     "totalFor": 15.5
+     "games": 17,
+     "sotAgainst": 3.353,
+     "sotFor": 3.765,
+     "totalAgainst": 11.647,
+     "totalFor": 15.353
     },
     "Sunderland": {
      "games": 17,
@@ -1697,10 +1697,10 @@
    "handicap": 0.85,
    "label": "First Division A",
    "league_avg": {
-    "sotAgainst": 3.33,
-    "sotFor": 6.15,
-    "totalAgainst": 11.375,
-    "totalFor": 17.627
+    "sotAgainst": 3.395,
+    "sotFor": 6.187,
+    "totalAgainst": 11.562,
+    "totalFor": 17.625
    },
    "logo": "https://cdn.pitchapi.dev/images/leagues/4e1b52473f2533fc6ee7ab9cc8c4f75bea3a214ad590a0153937427ec835f554.webp",
    "logos": {
@@ -1708,7 +1708,7 @@
     "Club Brugge": "https://cdn.pitchapi.dev/images/teams/27ed7332a13ab1db112824396edb58f2636ca7955b5cf2fd46e64b37afadbee0.webp",
     "Union St.Gilloise": "https://cdn.pitchapi.dev/images/teams/cc9e82f36cf9b8918eec77a1ca09fa19a35f1907a32b1ea9c3abcf1526761123.webp"
    },
-   "matches": 44,
+   "matches": 45,
    "matches_without_stats": 0,
    "name": "First Division A",
    "restricted": true,
@@ -1716,11 +1716,11 @@
    "size": 3,
    "teams": {
     "Anderlecht": {
-     "games": 15,
-     "sotAgainst": 3.867,
-     "sotFor": 5.2,
-     "totalAgainst": 11.0,
-     "totalFor": 16.067
+     "games": 16,
+     "sotAgainst": 4.062,
+     "sotFor": 5.312,
+     "totalAgainst": 11.562,
+     "totalFor": 16.062
     },
     "Club Brugge": {
      "games": 16,
@@ -2027,5 +2027,5 @@
   }
  },
  "season_start": "2026",
- "updated_at": "2026-12-27T11:39:20+00:00"
+ "updated_at": "2026-12-28T13:59:17+00:00"
 }
