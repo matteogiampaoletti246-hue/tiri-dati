@@ -170,6 +170,9 @@ export function buildPlayers() {
     if (!p.lite) {
       BY_KEY[`${norm(name)}|${team.id}`] = p;
       if (p.nick) BY_KEY[`${norm(p.name)}|${team.id}`] = p;
+      // nome vero (nomi.json) delle formazioni di altre fonti: FotMob lo mostra col soprannome ("Pote"), la formazione dice "Pedro Goncalves" (28/12/2026)
+      const full = p.fmId && RAW.nomi && RAW.nomi[String(p.fmId)];
+      if (full && full[0] && !BY_KEY[`${norm(full[0])}|${team.id}`]) BY_KEY[`${norm(full[0])}|${team.id}`] = p;
       (BY_TEAM[team.id] = BY_TEAM[team.id] || []).push(p);
     }
     seen.add(p.id);
