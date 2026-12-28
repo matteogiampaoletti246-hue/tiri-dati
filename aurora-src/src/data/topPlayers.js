@@ -57,6 +57,12 @@ const lastRows = (p, col = 0) => hitRows(p, col);
 
 // media di tiri attesa del giocatore in quella partita; idx 0 = tiri totali, 1 = tiri in porta
 const MIN_SEASON_MIN = 180;
+// campione minimo per dare un voto (28/12/2026, Pedro Goncalves: 1 partita da 76' = voto 10,0): almeno 3 partite, 180 minuti in stagione e 3 partite valide per l'Hit Rate
+const enoughSample = (p, idx) => {
+  const g = p.l[0] + p.c[0];
+  const mi = p.l[3] + p.c[3];
+  return g >= 3 && mi >= MIN_SEASON_MIN && lastRows(p, idx).slice(0, 5).length >= 3;
+};
 function lambdaOf(p, f, idx) {
   const g = p.l[0] + p.c[0];
   const mi = p.l[3] + p.c[3];
@@ -284,6 +290,7 @@ export { domesticKey };
 export function playerReliability(p, dateIso, line = 0.5, keepInjured = false, family = 'totali') {
   if (!p) return null;
   if (!keepInjured && isOutOn(p.id, dateIso)) return null;
+  if (!enoughSample(p, family === 'inPorta' ? 1 : 0)) return null; // pochi dati: nessun voto, mai un 10 da una sola partita
   const list = ((RAW.giocatori && RAW.giocatori.fix) || {})[p.teamName] || [];
   const f = list.find((x) => romeDay(new Date(x[0]).getTime()) === dateIso);
   if (!f) return null;
@@ -360,7 +367,7 @@ export function loadPlayerFouls(p, dateIso, lines, stat) {
     const fmPid = await resolvePid(p).catch(() => null);
     if (!fmPid) return lines.map(() => null);
     const pf = playerFoulsOf(fd, fmPid, p, stat, hitRows);
-    if (!pf || !pf.last5.length) return lines.map(() => null);
+    if (!pf || pf.last5.length < 3) return lines.map(() => null); // sotto 3 partite nessun voto (come l'Hit Rate)
     let ownStats = teamFoulStats(fd, fmTeamIn(fd, team), base.team.leagueId, team && team.name, stat);
     let oppStats = teamFoulStats(fd, fmTeamIn(fd, opp), base.opp.leagueId, opp && opp.name, stat === 'fc' ? 'fs' : 'fc');
     // una squadra senza dati sui falli (26/11/2026: Ararat-Armenia in Europa League -> nessun voto per tutto il Salzburg): quella squadra conta

@@ -4,7 +4,7 @@ import { teamById, } from './teams';
 import { playersByTeam, playerByFm } from './players';
 import { norm } from './util';
 import { FM_ID, curSeasonSync } from './archive';
-import { archiveId } from './archivePlayer';
+import { archiveId, espnIdOfRow, espnPlayerId } from './archivePlayer';
 import { roseOf } from './rose';
 import { sameNameRow } from './playerPid';
 import { RAW } from './load';
@@ -54,7 +54,7 @@ export function ourPlayerId(match, name, fmId) {
   }
   // campionati e coppe aggiunti (e chiunque non sia nell'elenco principale): scheda costruita dall'archivio, id fm~<lega>~<stagione>~<id FotMob>
   const e = f && f.entry;
-  let pid = (f && f.fmId) || fmId || (e && !e.linkable && /^\d+$/.test(String(e.playerId)) ? String(e.playerId) : null);
+  let pid = (f && f.fmId) || fmId || (e && !e.linkable && /^-?\d+$/.test(String(e.playerId)) ? String(e.playerId) : null);
   if (!pid) {
     for (const t of teams) {
       const ro = roseOf(t);
@@ -67,6 +67,8 @@ export function ourPlayerId(match, name, fmId) {
   // stesso giocatore gia' nell'elenco principale (id FotMob collegato da profili.py): un solo profilo, niente scheda d'archivio doppia
   const main = playerByFm(pid);
   if (main && !main.lite) return main.id;
+  // riga di rosa solo ESPN (id negativo = -(2 miliardi + id ESPN), 28/12/2026: Pedro Goncalves, Fiorentina): scheda dai dati ESPN, come in Squadra > Rosa
+  if (espnIdOfRow(pid)) return espnPlayerId(espnIdOfRow(pid));
   // giocatore di una nazionale (Nations League, qualificazioni) che ha un profilo di club: si apre la scheda del club (club + nazionale, tiri e ultime partite),
   // non una scheda d'archivio della sola nazionale senza dati (13/11/2026)
   if (main && main.lite && (isNatLg(match && match.leagueId) || isNatLg(((f && f.team) || teams[0] || {}).leagueId))) return main.id;
