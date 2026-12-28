@@ -45,6 +45,9 @@ export function findInMatch(match, name, fmId) {
 // id nel nostro archivio giocatori (per la scheda completa)
 export function ourPlayerId(match, name, fmId) {
   const f = findInMatch(match, name, fmId);
+  // giocatore solo ESPN (id negativo): scheda ESPN anche se il profilo "leggero" della Coppa lo ha gia' (28/12/2026, Pedro Goncalves)
+  const ep = [f && f.fmId, fmId, f && f.entry && f.entry.fmId].find((x) => x && espnIdOfRow(x));
+  if (ep) return espnPlayerId(espnIdOfRow(ep));
   if (f && f.entry.linkable) return f.entry.playerId;
   const teams = f ? [f.team] : [teamById(match && match.homeId), teamById(match && match.awayId)].filter(Boolean);
   const n = norm(name);
