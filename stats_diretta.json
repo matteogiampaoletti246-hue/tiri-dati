@@ -1,4 +1,9 @@
 {
- "competizioni": {},
- "partite_in_questo_giro": 29
+ "competizioni": {
+  "Cymru Premier 2026-2027": {
+   "con_statistiche": 1,
+   "da_fare": 7
+  }
+ },
+ "partite_in_questo_giro": 34
 }
