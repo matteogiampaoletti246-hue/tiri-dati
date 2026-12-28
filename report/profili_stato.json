@@ -19,8 +19,8 @@
    ]
   ]
  ],
- "doppi_uniti": 1,
- "giocatori_con_partite_aggiunte": 717,
+ "doppi_uniti": 0,
+ "giocatori_con_partite_aggiunte": 0,
  "competizioni_partite_aggiunte": [
   [
    "EFL Cup",
@@ -44,7 +44,7 @@
   ],
   [
    "Premier League",
-   1170
+   1172
   ],
   [
    "DFB Pokal",
@@ -435,12 +435,12 @@
    2
   ]
  ],
- "hit_rate_con_stagione_passata": 6761,
- "hit_rate_sotto_5": 8930,
- "hit_rate_0_partite": 3614,
+ "hit_rate_con_stagione_passata": 6762,
+ "hit_rate_sotto_5": 8932,
+ "hit_rate_0_partite": 3615,
  "stagione_passata_non_scaricata": [],
  "kv_terze_parti": true,
- "trasferiti": 72,
+ "trasferiti": 67,
  "esempi_trasferiti": [
   [
    "Ademola Ola-Adebomi",
@@ -776,31 +776,6 @@
    "Ángel Baena",
    "Sabadell",
    "Sabadell"
-  ],
-  [
-   "Hiago Santos",
-   "Santa Clara",
-   "AVS Futebol SAD"
-  ],
-  [
-   "Bright Siaw",
-   "Barnet",
-   "Grosseto"
-  ],
-  [
-   "Léo Alaba",
-   "América-MG",
-   "Chaves"
-  ],
-  [
-   "Rasmus Nåfors Dahlin",
-   "IFK Göteborg",
-   "Ljungskile"
-  ],
-  [
-   "Agustin Ortiz",
-   "FC America CFL Spurs",
-   "Racing de Córdoba"
   ]
  ],
  "esempi_sotto_5": [
@@ -419479,6 +419454,25 @@
   "fm~519~2026-2027~1689364": [
    [
     "2026-12-09",
+    519
+   ]
+  ],
+  "fm~519~2026-2027~1589640": [],
+  "fm~519~2026-2027~1797198": [
+   [
+    "2026-12-28",
+    519
+   ],
+   [
+    "2026-12-16",
+    519
+   ],
+   [
+    "2026-05-29",
+    519
+   ],
+   [
+    "2026-05-07",
     519
    ]
   ],
