@@ -50,7 +50,8 @@ except Exception:
     COUNTRY = {}
 CLUB = [(r"\bmunich\b", "monaco"), (r"\b(cologne|koln)\b", "colonia"), (r"\bmarseille\b", "marsiglia"), (r"\bseville\b", "siviglia"), (r"\blisbon\b", "lisbona"),
         (r"\bturin\b", "torino"), (r"\bnuremberg\b", "norimberga"), (r"\bstuttgart\b", "stoccarda"), (r"\bunited\b", "utd"), (r"\batletico\b", "atl"),
-        (r"\bathletic club\b", "athletic bilbao"), (r"\bparis saint germain\b", "psg"), (r"\bparis sg\b", "psg")]
+        (r"\bathletic club\b", "athletic bilbao"), (r"\bparis saint germain\b", "psg"), (r"\bparis sg\b", "psg"),
+        (r"\bman(?= (?:utd|city)\b)", "manchester"), (r"\bnottm\b", "nottingham"), (r"\bsheff\b", "sheffield"), (r"\bwolves\b", "wolverhampton"), (r"\bspurs\b", "tottenham")]
 NOISE = {"fc", "cf", "afc", "sc", "ac", "sv", "fk", "sk", "bk", "if", "ik", "ssc", "us", "ss", "cd", "ud", "rc", "vfl", "vfb", "tsg", "bsc", "1", "de", "the", "cp"}
 
 
@@ -94,6 +95,20 @@ def rome_off(ts):
         x = datetime.datetime(y, m + 1, 1, tzinfo=datetime.timezone.utc) - datetime.timedelta(days=1)
         return x - datetime.timedelta(days=(x.weekday() + 1) % 7)
     return 2 if last_sun(d.year, 3).replace(hour=1) <= d < last_sun(d.year, 10).replace(hour=1) else 1
+
+
+def find_match(m, events, when):
+    """stessa partita: orario vicino e nomi simili. Riserva (27/12/2026, "Man United"): una squadra identica, l'altra abbastanza simile e un solo candidato."""
+    near = [e for e in events if abs(when(e) - m["dt"].timestamp()) <= 2700]
+    for e in near:
+        if same_pair(m["h"], m["a"], e["h"], e["a"]):
+            return e
+    loose = []
+    for e in near:
+        x, y = sim(m["h"], e["h"]), sim(m["a"], e["a"])
+        if max(x, y) == 1 and min(x, y) >= 0.6:
+            loose.append(e)
+    return loose[0] if len(loose) == 1 else None
 
 
 # ---------- partite dell'app
@@ -192,9 +207,7 @@ def main():
     for m in todo:
         e = by_fm.get(m["id"])
         if not e:
-            for c in evs:
-                if abs((c["dt"] - m["dt"]).total_seconds()) <= 2700 and same_pair(m["h"], m["a"], c["h"], c["a"]):
-                    e = c; break
+            e = find_match(m, evs, lambda c: c["dt"].timestamp())
         if e:
             matched[m["id"]] = e
     STAT["livescore_abbinate"] = len(matched)
@@ -215,11 +228,8 @@ def main():
             segs += diretta_day(off)
         STAT["diretta_partite"] = len(segs)
         def djob(m):
-            ts = m["dt"].timestamp()
-            cands = [s for s in segs if abs(s["ts"] - ts) <= 2700 and same_pair(m["h"], m["a"], s["h"], s["a"])]
-            if not cands:
-                return m, None
-            return m, diretta_referee(cands[0]["id"])
+            c = find_match(m, segs, lambda s: s["ts"])
+            return m, (diretta_referee(c["id"]) if c else None)
         with ThreadPoolExecutor(8) as ex:
             for m, n in ex.map(djob, rest):
                 if n:
@@ -243,6 +253,10 @@ def main():
     old_lim = (NOW - datetime.timedelta(days=30)).strftime("%Y-%m-%dT%H:%MZ")
     for k in [k for k, v in saved.items() if str(v.get("k") or "9") < old_lim]:
         del saved[k]
+    # controllo: partite dei top campionati nelle prossime 48 ore ancora senza arbitro (avviso visibile nel run di GitHub)
+    for m in ms:
+        if m["fm"] in (47, 55, 54, 53, 87) and m["id"] not in saved and 0 <= (m["dt"] - NOW).total_seconds() <= 172800:
+            print(f"::warning::Arbitro mancante: {m['h']} - {m['a']} ({m['dt']:%d/%m %H:%M} UTC), abbinata LiveScore: {m['id'] in matched}")
     STAT["cambiate"] = ch; STAT["secondi"] = round(time.time() - t0)
     json.dump(dict(sorted(saved.items())), open(OUTF, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     print(json.dumps(STAT))
