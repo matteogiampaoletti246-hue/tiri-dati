@@ -20,7 +20,7 @@
   ]
  ],
  "doppi_uniti": 0,
- "giocatori_con_partite_aggiunte": 294,
+ "giocatori_con_partite_aggiunte": 0,
  "competizioni_partite_aggiunte": [
   [
    "EFL Cup",
@@ -224,7 +224,7 @@
   ],
   [
    "First Division A",
-   377
+   378
   ],
   [
    "First Division B",
@@ -427,8 +427,8 @@
    2
   ]
  ],
- "hit_rate_con_stagione_passata": 6925,
- "hit_rate_sotto_5": 8967,
+ "hit_rate_con_stagione_passata": 6928,
+ "hit_rate_sotto_5": 8966,
  "hit_rate_0_partite": 3533,
  "stagione_passata_non_scaricata": [],
  "kv_terze_parti": true,
@@ -773,66 +773,6 @@
    "Ángel Baena",
    "Sabadell",
    "Sabadell"
-  ],
-  [
-   "Rudi Almeida",
-   "Famalicão",
-   "Amarante FC"
-  ],
-  [
-   "Alfie Jones",
-   "Middlesbrough",
-   "Connah's Quay Nomads"
-  ],
-  [
-   "Thomas Anderson",
-   "Shrewsbury",
-   "Carlisle"
-  ],
-  [
-   "Jorge Delgado",
-   "Real Valladolid",
-   "Cultural Leonesa"
-  ],
-  [
-   "Mamady Bangré",
-   "Grenoble",
-   "Sumqayıt"
-  ],
-  [
-   "Vicko Sevelj",
-   "Dundee United",
-   "FK Neftchi"
-  ],
-  [
-   "Bernardo Oliveira",
-   "Macarthur FC",
-   "Ararat Armenia"
-  ],
-  [
-   "Saidt Mustafá",
-   "GV San José",
-   "Always Ready"
-  ],
-  [
-   "Jader",
-   "Atlético-GO",
-   "Portimonense"
-  ],
-  [
-   "GB",
-   "Vasco da Gama",
-   "Chaves"
-  ],
-  [
-   "Everardo Rose",
-   "Universidad Católica (ECU)",
-   "CD Plaza Amador"
-  ],
-  [
-   "Darwin Guagua",
-   "Independiente del Valle",
-   "Mérida"
   ]
  ],
  "esempi_sotto_5": [
@@ -146997,6 +146937,7 @@
     40
    ]
   ],
+  "fm~40~2026-2027~2023847": [],
   "fm~46~2026-2027~47532": [
    [
     "2026-07-24",
@@ -574366,6 +574307,14 @@
    [
     "2026-02-28",
     339
+   ],
+   [
+    "2025-04-05",
+    339
+   ],
+   [
+    "2025-02-23",
+    339
    ]
   ],
   "fm~339~2026~1765460": [
@@ -577769,6 +577718,10 @@
    [
     "2026-10-18",
     339
+   ],
+   [
+    "2025-04-14",
+    339
    ]
   ],
   "fm~339~2026~1739952": [
@@ -577899,6 +577852,14 @@
    [
     "2025-05-27",
     299
+   ],
+   [
+    "2025-05-23",
+    339
+   ],
+   [
+    "2025-05-17",
+    339
    ]
   ],
   "fm~339~2026~2035109": [
@@ -578929,7 +578890,28 @@
     339
    ]
   ],
-  "fm~339~2026~1367598": [],
+  "fm~339~2026~1367598": [
+   [
+    "2025-03-30",
+    339
+   ],
+   [
+    "2025-03-16",
+    339
+   ],
+   [
+    "2025-03-09",
+    339
+   ],
+   [
+    "2025-03-01",
+    339
+   ],
+   [
+    "2025-02-23",
+    339
+   ]
+  ],
   "fm~339~2026~1458871": [
    [
     "2026-11-22",
