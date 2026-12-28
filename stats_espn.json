@@ -1,24 +1,34 @@
 {
  "competizioni": {
-  "Championship 2026-2027": {
-   "con_statistiche": 1,
-   "senza": 0,
-   "da_fare": 1
-  },
-  "Eliteserien 2026": {
-   "con_statistiche": 1,
-   "senza": 0,
-   "da_fare": 1
-  },
-  "Eredivisie 2012-2013": {
-   "con_statistiche": 0,
-   "senza": 181,
-   "da_fare": 181
-  },
   "Eredivisie 2011-2012": {
    "con_statistiche": 0,
-   "senza": 232,
-   "da_fare": 232
+   "senza": 70,
+   "da_fare": 70
+  },
+  "Eredivisie 2010-2011": {
+   "con_statistiche": 0,
+   "senza": 303,
+   "da_fare": 303
+  },
+  "First Division A 2023-2024": {
+   "con_statistiche": 0,
+   "senza": 1,
+   "da_fare": 1
+  },
+  "First Division A 2018-2019": {
+   "con_statistiche": 0,
+   "senza": 64,
+   "da_fare": 64
+  },
+  "First Division A 2017-2018": {
+   "con_statistiche": 0,
+   "senza": 330,
+   "da_fare": 330
+  },
+  "First Division A 2016-2017": {
+   "con_statistiche": 0,
+   "senza": 267,
+   "da_fare": 267
   }
  }
 }
