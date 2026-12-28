@@ -63,19 +63,44 @@ const injMap = () => (RAW.infortuniKv && RAW.infortuniKv.p) || (RAW.infortuni &&
 // se si fa male di nuovo la nuova notizia ha una data piu' recente e lo rimette). Si ricostruisce solo quando cambia il file.
 let LAST_SRC = null;
 let LAST = null;
-function lastPlayed(id) {
+let TEAM_DAYS = null; // squadra -> date (ISO) delle sue partite giocate (da chi e' sceso in campo)
+let OWN_DAYS = null; // giocatore -> date (ISO) in cui e' sceso in campo
+let TEAM_OF = null;
+const isoOf = (m) => `${m.slice(0, 4)}-${m.slice(4, 6)}-${m.slice(6, 8)}`;
+function build() {
   const g = RAW.giocatori && RAW.giocatori.players;
-  if (!g) return null;
+  if (!g) return false;
   if (LAST_SRC !== g) {
     LAST_SRC = g;
-    LAST = new Map();
+    LAST = new Map(); TEAM_DAYS = new Map(); OWN_DAYS = new Map(); TEAM_OF = new Map();
     g.forEach((p) => {
       let m = '';
-      (p.h || []).forEach((r) => { if (r && r.length > 5 && r[2] && r[5] && String(r[5]) > m) m = String(r[5]); });
-      if (m) LAST.set(p.i, `${m.slice(0, 4)}-${m.slice(4, 6)}-${m.slice(6, 8)}`);
+      const own = new Set();
+      (p.h || []).forEach((r) => {
+        if (!(r && r.length > 5 && r[2] && r[5])) return;
+        const k = String(r[5]);
+        own.add(isoOf(k));
+        if (k > m) m = k;
+      });
+      if (m) LAST.set(p.i, isoOf(m));
+      OWN_DAYS.set(p.i, own);
+      TEAM_OF.set(p.i, p.t);
+      if (p.t) { const td = TEAM_DAYS.get(p.t) || new Set(); own.forEach((d) => td.add(d)); TEAM_DAYS.set(p.t, td); }
     });
   }
-  return LAST.get(id) || null;
+  return true;
+}
+function lastPlayed(id) { return build() ? LAST.get(id) || null : null; }
+
+// Squalifica gia' scontata (28/12/2026, richiesta utente): la notizia senza data di rientro ('s' = giorno della notizia) vale una giornata.
+// Se da quel giorno (compreso) la squadra ha giocato una partita e il giocatore non e' sceso in campo, l'ha saltata: ha scontato e torna disponibile.
+function banServed(id, since, today) {
+  if (!since || !build()) return false;
+  const td = TEAM_DAYS.get(TEAM_OF.get(id));
+  const own = OWN_DAYS.get(id);
+  if (!td) return false;
+  for (const d of td) if (d >= since && d < today && !(own && own.has(d))) return true;
+  return false;
 }
 
 export function injuryOf(playerId) {
@@ -85,6 +110,7 @@ export function injuryOf(playerId) {
   if (v.k) {
     if ((v.k === 'inj' || v.k === 'sus') && v.s) { const lp = lastPlayed(playerId); if (lp && lp > v.s) return null; } // ha giocato dopo la notizia: non e' piu' infortunato
     if (v.ed && v.ed <= new Date().toISOString().slice(0, 10)) return null; // rientro previsto gia' arrivato
+    if (v.k === 'sus' && !v.ed && banServed(playerId, v.s, new Date().toISOString().slice(0, 10))) return null; // squalifica scontata: la squadra ha giocato e lui l'ha saltata
     if (v.k === 'abs') return { reason: `Fuori dai convocati da ${v.n || 2} partite`, ed: null, label: null, kind: 'abs' };
     if (v.k === 'sus') return { reason: 'Squalificato', ed: v.ed || null, label: null, kind: 'sus' };
     return { reason: reasonIt(v.r), ed: v.ed || null, label: itText(v.e) || (v.ed ? fmtIso(v.ed) : null), kind: 'inj' };
