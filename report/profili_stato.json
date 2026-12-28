@@ -20,7 +20,7 @@
   ]
  ],
  "doppi_uniti": 0,
- "giocatori_con_partite_aggiunte": 43,
+ "giocatori_con_partite_aggiunte": 0,
  "competizioni_partite_aggiunte": [
   [
    "EFL Cup",
@@ -192,7 +192,7 @@
   ],
   [
    "Liga Portugal",
-   440
+   441
   ],
   [
    "2. Bundesliga",
@@ -436,8 +436,8 @@
   ]
  ],
  "hit_rate_con_stagione_passata": 6759,
- "hit_rate_sotto_5": 8931,
- "hit_rate_0_partite": 3615,
+ "hit_rate_sotto_5": 8942,
+ "hit_rate_0_partite": 3618,
  "stagione_passata_non_scaricata": [],
  "kv_terze_parti": true,
  "trasferiti": 67,
@@ -155483,6 +155483,28 @@
    [
     "2026-12-27",
     61
+   ]
+  ],
+  "fm~61~2026-2027~950660": [
+   [
+    "2026-03-03",
+    108
+   ],
+   [
+    "2026-01-27",
+    108
+   ],
+   [
+    "2026-01-24",
+    108
+   ],
+   [
+    "2026-01-17",
+    108
+   ],
+   [
+    "2026-01-12",
+    132
    ]
   ],
   "fm~71~2026-2027~389181": [
