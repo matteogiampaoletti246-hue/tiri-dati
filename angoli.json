@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-28T14:01:06+00:00",
+ "updated_at": "2026-12-29T04:38:03+00:00",
  "window": {
   "nlast": 0,
   "min_games": 1,
@@ -18,50 +18,50 @@
      "home": "Benfica",
      "away": "Sporting CP",
      "non_coperto": [],
-     "corners_home": 7.2,
+     "corners_home": 7.3,
      "corners_away": 2.8,
-     "gap": 4.3,
+     "gap": 4.5,
      "games": [
-      9,
-      9
+      10,
+      10
      ],
-     "tiri_home": 17.2,
-     "tiri_away": 10.1,
-     "tiri_gap": 7.1,
+     "tiri_home": 17.3,
+     "tiri_away": 10.0,
+     "tiri_gap": 7.3,
      "tiri_games": [
-      20,
-      20
+      21,
+      21
      ],
-     "sot_home": 5.9,
-     "sot_away": 3.8,
+     "sot_home": 6.0,
+     "sot_away": 3.9,
      "sot_gap": 2.1,
      "sot_games": [
-      20,
-      20
+      21,
+      21
      ],
      "falli_home": 12.1,
      "falli_away": 13.2,
-     "falli_gap": 1.1,
+     "falli_gap": 1.0,
      "falli_games": [
-      20,
-      20
+      21,
+      21
      ],
-     "off_home": 1.9,
-     "off_away": 1.2,
-     "off_gap": 0.6,
+     "off_home": 1.8,
+     "off_away": 1.3,
+     "off_gap": 0.5,
      "off_games": [
-      20,
-      20
+      21,
+      21
      ],
      "cards": 4.1,
      "cards_1t": 1.3,
      "cards_home": 2.0,
      "cards_away": 2.0,
-     "cards_1t_home": 0.6,
+     "cards_1t_home": 0.7,
      "cards_1t_away": 0.7,
      "games_k": [
-      20,
-      20
+      21,
+      21
      ],
      "home_logo": "https://cdn.pitchapi.dev/images/teams/f400d9a5aa24f6f0c3094f0d1598c0f56ce2b003b8282a45481dd551d75a7a20.webp",
      "away_logo": "https://cdn.pitchapi.dev/images/teams/5817bbd34cd3f72b924b6fe60740c7176bc383aa030a4d10832bffab27318dd9.webp"
@@ -244,50 +244,50 @@
      "home": "Benfica",
      "away": "Sporting CP",
      "non_coperto": [],
-     "corners_home": 7.2,
+     "corners_home": 7.3,
      "corners_away": 2.8,
-     "gap": 4.3,
+     "gap": 4.5,
      "games": [
-      9,
-      9
+      10,
+      10
      ],
-     "tiri_home": 17.2,
-     "tiri_away": 10.1,
-     "tiri_gap": 7.1,
+     "tiri_home": 17.3,
+     "tiri_away": 10.0,
+     "tiri_gap": 7.3,
      "tiri_games": [
-      20,
-      20
+      21,
+      21
      ],
-     "sot_home": 5.9,
-     "sot_away": 3.8,
+     "sot_home": 6.0,
+     "sot_away": 3.9,
      "sot_gap": 2.1,
      "sot_games": [
-      20,
-      20
+      21,
+      21
      ],
      "falli_home": 12.1,
      "falli_away": 13.2,
-     "falli_gap": 1.1,
+     "falli_gap": 1.0,
      "falli_games": [
-      20,
-      20
+      21,
+      21
      ],
-     "off_home": 1.9,
-     "off_away": 1.2,
-     "off_gap": 0.6,
+     "off_home": 1.8,
+     "off_away": 1.3,
+     "off_gap": 0.5,
      "off_games": [
-      20,
-      20
+      21,
+      21
      ],
      "cards": 4.1,
      "cards_1t": 1.3,
      "cards_home": 2.0,
      "cards_away": 2.0,
-     "cards_1t_home": 0.6,
+     "cards_1t_home": 0.7,
      "cards_1t_away": 0.7,
      "games_k": [
-      20,
-      20
+      21,
+      21
      ],
      "home_logo": "https://cdn.pitchapi.dev/images/teams/f400d9a5aa24f6f0c3094f0d1598c0f56ce2b003b8282a45481dd551d75a7a20.webp",
      "away_logo": "https://cdn.pitchapi.dev/images/teams/5817bbd34cd3f72b924b6fe60740c7176bc383aa030a4d10832bffab27318dd9.webp"
@@ -470,50 +470,50 @@
      "home": "Benfica",
      "away": "Sporting CP",
      "non_coperto": [],
-     "corners_home": 7.2,
+     "corners_home": 7.3,
      "corners_away": 2.8,
-     "gap": 4.3,
+     "gap": 4.5,
      "games": [
-      9,
-      9
+      10,
+      10
      ],
-     "tiri_home": 17.2,
-     "tiri_away": 10.1,
-     "tiri_gap": 7.1,
+     "tiri_home": 17.3,
+     "tiri_away": 10.0,
+     "tiri_gap": 7.3,
      "tiri_games": [
-      20,
-      20
+      21,
+      21
      ],
-     "sot_home": 5.9,
-     "sot_away": 3.8,
+     "sot_home": 6.0,
+     "sot_away": 3.9,
      "sot_gap": 2.1,
      "sot_games": [
-      20,
-      20
+      21,
+      21
      ],
      "falli_home": 12.1,
      "falli_away": 13.2,
-     "falli_gap": 1.1,
+     "falli_gap": 1.0,
      "falli_games": [
-      20,
-      20
+      21,
+      21
      ],
-     "off_home": 1.9,
-     "off_away": 1.2,
-     "off_gap": 0.6,
+     "off_home": 1.8,
+     "off_away": 1.3,
+     "off_gap": 0.5,
      "off_games": [
-      20,
-      20
+      21,
+      21
      ],
      "cards": 4.1,
      "cards_1t": 1.3,
      "cards_home": 2.0,
      "cards_away": 2.0,
-     "cards_1t_home": 0.6,
+     "cards_1t_home": 0.7,
      "cards_1t_away": 0.7,
      "games_k": [
-      20,
-      20
+      21,
+      21
      ],
      "home_logo": "https://cdn.pitchapi.dev/images/teams/f400d9a5aa24f6f0c3094f0d1598c0f56ce2b003b8282a45481dd551d75a7a20.webp",
      "away_logo": "https://cdn.pitchapi.dev/images/teams/5817bbd34cd3f72b924b6fe60740c7176bc383aa030a4d10832bffab27318dd9.webp"
@@ -752,50 +752,50 @@
      "home": "Benfica",
      "away": "Sporting CP",
      "non_coperto": [],
-     "corners_home": 7.2,
+     "corners_home": 7.3,
      "corners_away": 2.8,
-     "gap": 4.3,
+     "gap": 4.5,
      "games": [
-      9,
-      9
+      10,
+      10
      ],
-     "tiri_home": 17.2,
-     "tiri_away": 10.1,
-     "tiri_gap": 7.1,
+     "tiri_home": 17.3,
+     "tiri_away": 10.0,
+     "tiri_gap": 7.3,
      "tiri_games": [
-      20,
-      20
+      21,
+      21
      ],
-     "sot_home": 5.9,
-     "sot_away": 3.8,
+     "sot_home": 6.0,
+     "sot_away": 3.9,
      "sot_gap": 2.1,
      "sot_games": [
-      20,
-      20
+      21,
+      21
      ],
      "falli_home": 12.1,
      "falli_away": 13.2,
-     "falli_gap": 1.1,
+     "falli_gap": 1.0,
      "falli_games": [
-      20,
-      20
+      21,
+      21
      ],
-     "off_home": 1.9,
-     "off_away": 1.2,
-     "off_gap": 0.6,
+     "off_home": 1.8,
+     "off_away": 1.3,
+     "off_gap": 0.5,
      "off_games": [
-      20,
-      20
+      21,
+      21
      ],
      "cards": 4.1,
      "cards_1t": 1.3,
      "cards_home": 2.0,
      "cards_away": 2.0,
-     "cards_1t_home": 0.6,
+     "cards_1t_home": 0.7,
      "cards_1t_away": 0.7,
      "games_k": [
-      20,
-      20
+      21,
+      21
      ],
      "home_logo": "https://cdn.pitchapi.dev/images/teams/f400d9a5aa24f6f0c3094f0d1598c0f56ce2b003b8282a45481dd551d75a7a20.webp",
      "away_logo": "https://cdn.pitchapi.dev/images/teams/5817bbd34cd3f72b924b6fe60740c7176bc383aa030a4d10832bffab27318dd9.webp"
@@ -978,50 +978,50 @@
      "home": "Benfica",
      "away": "Sporting CP",
      "non_coperto": [],
-     "corners_home": 7.2,
+     "corners_home": 7.3,
      "corners_away": 2.8,
-     "gap": 4.3,
+     "gap": 4.5,
      "games": [
-      9,
-      9
+      10,
+      10
      ],
-     "tiri_home": 17.2,
-     "tiri_away": 10.1,
-     "tiri_gap": 7.1,
+     "tiri_home": 17.3,
+     "tiri_away": 10.0,
+     "tiri_gap": 7.3,
      "tiri_games": [
-      20,
-      20
+      21,
+      21
      ],
-     "sot_home": 5.9,
-     "sot_away": 3.8,
+     "sot_home": 6.0,
+     "sot_away": 3.9,
      "sot_gap": 2.1,
      "sot_games": [
-      20,
-      20
+      21,
+      21
      ],
      "falli_home": 12.1,
      "falli_away": 13.2,
-     "falli_gap": 1.1,
+     "falli_gap": 1.0,
      "falli_games": [
-      20,
-      20
+      21,
+      21
      ],
-     "off_home": 1.9,
-     "off_away": 1.2,
-     "off_gap": 0.6,
+     "off_home": 1.8,
+     "off_away": 1.3,
+     "off_gap": 0.5,
      "off_games": [
-      20,
-      20
+      21,
+      21
      ],
      "cards": 4.1,
      "cards_1t": 1.3,
      "cards_home": 2.0,
      "cards_away": 2.0,
-     "cards_1t_home": 0.6,
+     "cards_1t_home": 0.7,
      "cards_1t_away": 0.7,
      "games_k": [
-      20,
-      20
+      21,
+      21
      ],
      "home_logo": "https://cdn.pitchapi.dev/images/teams/f400d9a5aa24f6f0c3094f0d1598c0f56ce2b003b8282a45481dd551d75a7a20.webp",
      "away_logo": "https://cdn.pitchapi.dev/images/teams/5817bbd34cd3f72b924b6fe60740c7176bc383aa030a4d10832bffab27318dd9.webp"
@@ -1204,50 +1204,50 @@
      "home": "Benfica",
      "away": "Sporting CP",
      "non_coperto": [],
-     "corners_home": 7.2,
+     "corners_home": 7.3,
      "corners_away": 2.8,
-     "gap": 4.3,
+     "gap": 4.5,
      "games": [
-      9,
-      9
+      10,
+      10
      ],
-     "tiri_home": 17.2,
-     "tiri_away": 10.1,
-     "tiri_gap": 7.1,
+     "tiri_home": 17.3,
+     "tiri_away": 10.0,
+     "tiri_gap": 7.3,
      "tiri_games": [
-      20,
-      20
+      21,
+      21
      ],
-     "sot_home": 5.9,
-     "sot_away": 3.8,
+     "sot_home": 6.0,
+     "sot_away": 3.9,
      "sot_gap": 2.1,
      "sot_games": [
-      20,
-      20
+      21,
+      21
      ],
      "falli_home": 12.1,
      "falli_away": 13.2,
-     "falli_gap": 1.1,
+     "falli_gap": 1.0,
      "falli_games": [
-      20,
-      20
+      21,
+      21
      ],
-     "off_home": 1.9,
-     "off_away": 1.2,
-     "off_gap": 0.6,
+     "off_home": 1.8,
+     "off_away": 1.3,
+     "off_gap": 0.5,
      "off_games": [
-      20,
-      20
+      21,
+      21
      ],
      "cards": 4.1,
      "cards_1t": 1.3,
      "cards_home": 2.0,
      "cards_away": 2.0,
-     "cards_1t_home": 0.6,
+     "cards_1t_home": 0.7,
      "cards_1t_away": 0.7,
      "games_k": [
-      20,
-      20
+      21,
+      21
      ],
      "home_logo": "https://cdn.pitchapi.dev/images/teams/f400d9a5aa24f6f0c3094f0d1598c0f56ce2b003b8282a45481dd551d75a7a20.webp",
      "away_logo": "https://cdn.pitchapi.dev/images/teams/5817bbd34cd3f72b924b6fe60740c7176bc383aa030a4d10832bffab27318dd9.webp"
@@ -1430,50 +1430,50 @@
      "home": "Benfica",
      "away": "Sporting CP",
      "non_coperto": [],
-     "corners_home": 7.2,
+     "corners_home": 7.3,
      "corners_away": 2.8,
-     "gap": 4.3,
+     "gap": 4.5,
      "games": [
-      9,
-      9
+      10,
+      10
      ],
-     "tiri_home": 17.2,
-     "tiri_away": 10.1,
-     "tiri_gap": 7.1,
+     "tiri_home": 17.3,
+     "tiri_away": 10.0,
+     "tiri_gap": 7.3,
      "tiri_games": [
-      20,
-      20
+      21,
+      21
      ],
-     "sot_home": 5.9,
-     "sot_away": 3.8,
+     "sot_home": 6.0,
+     "sot_away": 3.9,
      "sot_gap": 2.1,
      "sot_games": [
-      20,
-      20
+      21,
+      21
      ],
      "falli_home": 12.1,
      "falli_away": 13.2,
-     "falli_gap": 1.1,
+     "falli_gap": 1.0,
      "falli_games": [
-      20,
-      20
+      21,
+      21
      ],
-     "off_home": 1.9,
-     "off_away": 1.2,
-     "off_gap": 0.6,
+     "off_home": 1.8,
+     "off_away": 1.3,
+     "off_gap": 0.5,
      "off_games": [
-      20,
-      20
+      21,
+      21
      ],
      "cards": 4.1,
      "cards_1t": 1.3,
      "cards_home": 2.0,
      "cards_away": 2.0,
-     "cards_1t_home": 0.6,
+     "cards_1t_home": 0.7,
      "cards_1t_away": 0.7,
      "games_k": [
-      20,
-      20
+      21,
+      21
      ],
      "home_logo": "https://cdn.pitchapi.dev/images/teams/f400d9a5aa24f6f0c3094f0d1598c0f56ce2b003b8282a45481dd551d75a7a20.webp",
      "away_logo": "https://cdn.pitchapi.dev/images/teams/5817bbd34cd3f72b924b6fe60740c7176bc383aa030a4d10832bffab27318dd9.webp"
@@ -1758,50 +1758,50 @@
      "league": "Liga Portugal",
      "home": "Benfica",
      "away": "Sporting CP",
-     "corners_home": 7.2,
+     "corners_home": 7.3,
      "corners_away": 2.8,
-     "gap": 4.3,
+     "gap": 4.5,
      "games": [
-      9,
-      9
+      10,
+      10
      ],
-     "tiri_home": 17.2,
-     "tiri_away": 10.1,
-     "tiri_gap": 7.1,
+     "tiri_home": 17.3,
+     "tiri_away": 10.0,
+     "tiri_gap": 7.3,
      "tiri_games": [
-      20,
-      20
+      21,
+      21
      ],
-     "sot_home": 5.9,
-     "sot_away": 3.8,
+     "sot_home": 6.0,
+     "sot_away": 3.9,
      "sot_gap": 2.1,
      "sot_games": [
-      20,
-      20
+      21,
+      21
      ],
      "falli_home": 12.1,
      "falli_away": 13.2,
-     "falli_gap": 1.1,
+     "falli_gap": 1.0,
      "falli_games": [
-      20,
-      20
+      21,
+      21
      ],
-     "off_home": 1.9,
-     "off_away": 1.2,
-     "off_gap": 0.6,
+     "off_home": 1.8,
+     "off_away": 1.3,
+     "off_gap": 0.5,
      "off_games": [
-      20,
-      20
+      21,
+      21
      ],
      "cards": 4.1,
      "cards_1t": 1.3,
      "cards_home": 2.0,
      "cards_away": 2.0,
-     "cards_1t_home": 0.6,
+     "cards_1t_home": 0.7,
      "cards_1t_away": 0.7,
      "games_k": [
-      20,
-      20
+      21,
+      21
      ]
     }
    ]
@@ -3333,62 +3333,6 @@
      "away_logo": "https://cdn.pitchapi.dev/images/teams/cc89aa6a111b43694223ca0506940e05f825369c259a6c8bf4ab8cf8b080a05b.webp"
     },
     {
-     "id": "m_1TzP00",
-     "date": "2026-12-30",
-     "time": "2026-12-30",
-     "league": "Premier League",
-     "home": "Manchester United",
-     "away": "Sunderland",
-     "non_coperto": [],
-     "corners_home": 6.6,
-     "corners_away": 3.2,
-     "gap": 3.4,
-     "games": [
-      11,
-      12
-     ],
-     "tiri_home": 17.7,
-     "tiri_away": 10.9,
-     "tiri_gap": 6.8,
-     "tiri_games": [
-      23,
-      23
-     ],
-     "sot_home": 5.6,
-     "sot_away": 4.0,
-     "sot_gap": 1.6,
-     "sot_games": [
-      23,
-      23
-     ],
-     "falli_home": 12.2,
-     "falli_away": 12.4,
-     "falli_gap": 0.2,
-     "falli_games": [
-      23,
-      23
-     ],
-     "off_home": 1.5,
-     "off_away": 1.7,
-     "off_gap": 0.2,
-     "off_games": [
-      23,
-      23
-     ],
-     "cards": 4.3,
-     "cards_1t": 1.5,
-     "cards_home": 2.2,
-     "cards_away": 2.1,
-     "cards_1t_home": 0.6,
-     "cards_1t_away": 0.9,
-     "games_k": [
-      23,
-      23
-     ],
-     "home_logo": "https://cdn.pitchapi.dev/images/teams/d64e82187ecc985ae095feba4db1dd6607f7009424f39a745102713bb0e1e6bb.webp",
-     "away_logo": "https://cdn.pitchapi.dev/images/teams/c7480c6686f3054f22a90d172989397e9e1716ac05bd71149b2853a7fb86c28c.webp"
-    },
-    {
      "id": "m_1nVzv6",
      "date": "2026-12-30",
      "time": "2026-12-30",
@@ -3443,6 +3387,62 @@
      ],
      "home_logo": "https://cdn.pitchapi.dev/images/teams/e300f3d515e70adaadfc6e0de7b5e5bd91fe1818b38054d6a8a363c64d0286ae.webp",
      "away_logo": "https://cdn.pitchapi.dev/images/teams/40e4779117edc3d821c9ca142e60fe85ed9bae6e44750df5173a4f39c0cf9fe8.webp"
+    },
+    {
+     "id": "m_1TzP00",
+     "date": "2026-12-30",
+     "time": "2026-12-30",
+     "league": "Premier League",
+     "home": "Manchester United",
+     "away": "Sunderland",
+     "non_coperto": [],
+     "corners_home": 6.6,
+     "corners_away": 3.2,
+     "gap": 3.4,
+     "games": [
+      11,
+      12
+     ],
+     "tiri_home": 17.7,
+     "tiri_away": 10.9,
+     "tiri_gap": 6.8,
+     "tiri_games": [
+      23,
+      23
+     ],
+     "sot_home": 5.6,
+     "sot_away": 4.0,
+     "sot_gap": 1.6,
+     "sot_games": [
+      23,
+      23
+     ],
+     "falli_home": 12.2,
+     "falli_away": 12.4,
+     "falli_gap": 0.2,
+     "falli_games": [
+      23,
+      23
+     ],
+     "off_home": 1.5,
+     "off_away": 1.7,
+     "off_gap": 0.2,
+     "off_games": [
+      23,
+      23
+     ],
+     "cards": 4.3,
+     "cards_1t": 1.5,
+     "cards_home": 2.2,
+     "cards_away": 2.1,
+     "cards_1t_home": 0.6,
+     "cards_1t_away": 0.9,
+     "games_k": [
+      23,
+      23
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/d64e82187ecc985ae095feba4db1dd6607f7009424f39a745102713bb0e1e6bb.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/c7480c6686f3054f22a90d172989397e9e1716ac05bd71149b2853a7fb86c28c.webp"
     },
     {
      "id": "m_3ZYVIN",
@@ -3838,6 +3838,59 @@
      ]
     },
     {
+     "id": "m_1nVzv6",
+     "date": "2026-12-30",
+     "time": "2026-12-30",
+     "league": "Premier League",
+     "home": "Crystal Palace",
+     "away": "AFC Bournemouth",
+     "corners_home": 5.0,
+     "corners_away": 4.8,
+     "gap": 0.2,
+     "games": [
+      11,
+      11
+     ],
+     "tiri_home": 12.3,
+     "tiri_away": 13.8,
+     "tiri_gap": 1.5,
+     "tiri_games": [
+      23,
+      23
+     ],
+     "sot_home": 4.1,
+     "sot_away": 4.9,
+     "sot_gap": 0.7,
+     "sot_games": [
+      23,
+      23
+     ],
+     "falli_home": 11.9,
+     "falli_away": 11.7,
+     "falli_gap": 0.2,
+     "falli_games": [
+      23,
+      23
+     ],
+     "off_home": 1.9,
+     "off_away": 1.4,
+     "off_gap": 0.5,
+     "off_games": [
+      23,
+      23
+     ],
+     "cards": 4.3,
+     "cards_1t": 1.6,
+     "cards_home": 2.0,
+     "cards_away": 2.3,
+     "cards_1t_home": 0.7,
+     "cards_1t_away": 0.9,
+     "games_k": [
+      23,
+      23
+     ]
+    },
+    {
      "id": "m_0FhfPd",
      "date": "2026-12-30",
      "time": "2026-12-30",
@@ -3990,59 +4043,6 @@
      "cards_home": 2.2,
      "cards_away": 2.1,
      "cards_1t_home": 0.6,
-     "cards_1t_away": 0.9,
-     "games_k": [
-      23,
-      23
-     ]
-    },
-    {
-     "id": "m_1nVzv6",
-     "date": "2026-12-30",
-     "time": "2026-12-30",
-     "league": "Premier League",
-     "home": "Crystal Palace",
-     "away": "AFC Bournemouth",
-     "corners_home": 5.0,
-     "corners_away": 4.8,
-     "gap": 0.2,
-     "games": [
-      11,
-      11
-     ],
-     "tiri_home": 12.3,
-     "tiri_away": 13.8,
-     "tiri_gap": 1.5,
-     "tiri_games": [
-      23,
-      23
-     ],
-     "sot_home": 4.1,
-     "sot_away": 4.9,
-     "sot_gap": 0.7,
-     "sot_games": [
-      23,
-      23
-     ],
-     "falli_home": 11.9,
-     "falli_away": 11.7,
-     "falli_gap": 0.2,
-     "falli_games": [
-      23,
-      23
-     ],
-     "off_home": 1.9,
-     "off_away": 1.4,
-     "off_gap": 0.5,
-     "off_games": [
-      23,
-      23
-     ],
-     "cards": 4.3,
-     "cards_1t": 1.6,
-     "cards_home": 2.0,
-     "cards_away": 2.3,
-     "cards_1t_home": 0.7,
      "cards_1t_away": 0.9,
      "games_k": [
       23,
@@ -6919,53 +6919,53 @@
      ]
     },
     {
-     "id": "m_3hZinl",
+     "id": "m_1fvNhP",
      "date": "2027-01-02",
      "time": "2027-01-02",
      "league": "Premier League",
-     "home": "Sunderland",
-     "away": "Hull City",
-     "corners_home": 7.2,
-     "corners_away": 3.1,
-     "gap": 4.2,
+     "home": "Liverpool",
+     "away": "Coventry City",
+     "corners_home": 7.8,
+     "corners_away": 3.2,
+     "gap": 4.7,
      "games": [
-      11,
+      12,
       8
      ],
-     "tiri_home": 16.9,
-     "tiri_away": 10.2,
-     "tiri_gap": 6.7,
+     "tiri_home": 20.5,
+     "tiri_away": 10.6,
+     "tiri_gap": 9.9,
      "tiri_games": [
       23,
       17
      ],
-     "sot_home": 5.6,
-     "sot_away": 3.4,
-     "sot_gap": 2.2,
+     "sot_home": 6.2,
+     "sot_away": 3.3,
+     "sot_gap": 2.9,
      "sot_games": [
       23,
       17
      ],
-     "falli_home": 10.9,
-     "falli_away": 11.7,
-     "falli_gap": 0.9,
+     "falli_home": 12.0,
+     "falli_away": 10.3,
+     "falli_gap": 1.6,
      "falli_games": [
       23,
       17
      ],
-     "off_home": 2.0,
-     "off_away": 1.3,
-     "off_gap": 0.6,
+     "off_home": 2.2,
+     "off_away": 2.2,
+     "off_gap": 0.0,
      "off_games": [
       23,
       17
      ],
-     "cards": 5.1,
-     "cards_1t": 2.2,
-     "cards_home": 2.1,
-     "cards_away": 3.0,
-     "cards_1t_home": 0.9,
-     "cards_1t_away": 1.3,
+     "cards": 3.2,
+     "cards_1t": 1.0,
+     "cards_home": 2.0,
+     "cards_away": 1.2,
+     "cards_1t_home": 0.6,
+     "cards_1t_away": 0.4,
      "games_k": [
       23,
       17
@@ -7025,53 +7025,53 @@
      ]
     },
     {
-     "id": "m_3zpPgw",
+     "id": "m_3hZinl",
      "date": "2027-01-02",
      "time": "2027-01-02",
      "league": "Premier League",
-     "home": "Arsenal",
-     "away": "Ipswich Town",
+     "home": "Sunderland",
+     "away": "Hull City",
      "corners_home": 7.2,
      "corners_away": 3.1,
-     "gap": 4.1,
+     "gap": 4.2,
      "games": [
       11,
-      9
+      8
      ],
-     "tiri_home": 17.9,
-     "tiri_away": 9.5,
-     "tiri_gap": 8.4,
+     "tiri_home": 16.9,
+     "tiri_away": 10.2,
+     "tiri_gap": 6.7,
      "tiri_games": [
       23,
       17
      ],
-     "sot_home": 6.1,
-     "sot_away": 2.8,
-     "sot_gap": 3.3,
+     "sot_home": 5.6,
+     "sot_away": 3.4,
+     "sot_gap": 2.2,
      "sot_games": [
       23,
       17
      ],
-     "falli_home": 10.7,
-     "falli_away": 12.7,
-     "falli_gap": 2.0,
+     "falli_home": 10.9,
+     "falli_away": 11.7,
+     "falli_gap": 0.9,
      "falli_games": [
       23,
       17
      ],
-     "off_home": 2.3,
-     "off_away": 1.7,
+     "off_home": 2.0,
+     "off_away": 1.3,
      "off_gap": 0.6,
      "off_games": [
       23,
       17
      ],
-     "cards": 3.7,
-     "cards_1t": 1.4,
-     "cards_home": 1.7,
-     "cards_away": 2.0,
-     "cards_1t_home": 0.6,
-     "cards_1t_away": 0.8,
+     "cards": 5.1,
+     "cards_1t": 2.2,
+     "cards_home": 2.1,
+     "cards_away": 3.0,
+     "cards_1t_home": 0.9,
+     "cards_1t_away": 1.3,
      "games_k": [
       23,
       17
@@ -7131,53 +7131,53 @@
      ]
     },
     {
-     "id": "m_1fvNhP",
+     "id": "m_3zpPgw",
      "date": "2027-01-02",
      "time": "2027-01-02",
      "league": "Premier League",
-     "home": "Liverpool",
-     "away": "Coventry City",
-     "corners_home": 7.8,
-     "corners_away": 3.2,
-     "gap": 4.7,
+     "home": "Arsenal",
+     "away": "Ipswich Town",
+     "corners_home": 7.2,
+     "corners_away": 3.1,
+     "gap": 4.1,
      "games": [
-      12,
-      8
+      11,
+      9
      ],
-     "tiri_home": 20.5,
-     "tiri_away": 10.6,
-     "tiri_gap": 9.9,
+     "tiri_home": 17.9,
+     "tiri_away": 9.5,
+     "tiri_gap": 8.4,
      "tiri_games": [
       23,
       17
      ],
-     "sot_home": 6.2,
-     "sot_away": 3.3,
-     "sot_gap": 2.9,
+     "sot_home": 6.1,
+     "sot_away": 2.8,
+     "sot_gap": 3.3,
      "sot_games": [
       23,
       17
      ],
-     "falli_home": 12.0,
-     "falli_away": 10.3,
-     "falli_gap": 1.6,
+     "falli_home": 10.7,
+     "falli_away": 12.7,
+     "falli_gap": 2.0,
      "falli_games": [
       23,
       17
      ],
-     "off_home": 2.2,
-     "off_away": 2.2,
-     "off_gap": 0.0,
+     "off_home": 2.3,
+     "off_away": 1.7,
+     "off_gap": 0.6,
      "off_games": [
       23,
       17
      ],
-     "cards": 3.2,
-     "cards_1t": 1.0,
-     "cards_home": 2.0,
-     "cards_away": 1.2,
+     "cards": 3.7,
+     "cards_1t": 1.4,
+     "cards_home": 1.7,
+     "cards_away": 2.0,
      "cards_1t_home": 0.6,
-     "cards_1t_away": 0.4,
+     "cards_1t_away": 0.8,
      "games_k": [
       23,
       17
@@ -7502,6 +7502,59 @@
      ]
     },
     {
+     "id": "m_35txD0",
+     "date": "2027-01-02",
+     "time": "2027-01-02",
+     "league": "Ligue 1",
+     "home": "Toulouse",
+     "away": "Angers",
+     "corners_home": 6.6,
+     "corners_away": 4.0,
+     "gap": 2.6,
+     "games": [
+      7,
+      6
+     ],
+     "tiri_home": 16.6,
+     "tiri_away": 10.9,
+     "tiri_gap": 5.8,
+     "tiri_games": [
+      14,
+      14
+     ],
+     "sot_home": 6.1,
+     "sot_away": 3.1,
+     "sot_gap": 3.0,
+     "sot_games": [
+      14,
+      14
+     ],
+     "falli_home": 13.9,
+     "falli_away": 12.0,
+     "falli_gap": 1.9,
+     "falli_games": [
+      14,
+      14
+     ],
+     "off_home": 1.6,
+     "off_away": 1.1,
+     "off_gap": 0.5,
+     "off_games": [
+      14,
+      14
+     ],
+     "cards": 3.9,
+     "cards_1t": 1.6,
+     "cards_home": 2.1,
+     "cards_away": 1.8,
+     "cards_1t_home": 0.9,
+     "cards_1t_away": 0.8,
+     "games_k": [
+      14,
+      14
+     ]
+    },
+    {
      "id": "m_2VkKEa",
      "date": "2027-01-02",
      "time": "2027-01-02",
@@ -7552,59 +7605,6 @@
      "games_k": [
       14,
       20
-     ]
-    },
-    {
-     "id": "m_1vile4",
-     "date": "2027-01-02",
-     "time": "2027-01-02",
-     "league": "Ligue 1",
-     "home": "Lorient",
-     "away": "Auxerre",
-     "corners_home": 6.9,
-     "corners_away": 3.2,
-     "gap": 3.7,
-     "games": [
-      7,
-      7
-     ],
-     "tiri_home": 15.7,
-     "tiri_away": 10.8,
-     "tiri_gap": 4.9,
-     "tiri_games": [
-      14,
-      14
-     ],
-     "sot_home": 5.0,
-     "sot_away": 3.6,
-     "sot_gap": 1.4,
-     "sot_games": [
-      14,
-      14
-     ],
-     "falli_home": 10.7,
-     "falli_away": 15.1,
-     "falli_gap": 4.4,
-     "falli_games": [
-      14,
-      14
-     ],
-     "off_home": 1.4,
-     "off_away": 1.3,
-     "off_gap": 0.1,
-     "off_games": [
-      14,
-      14
-     ],
-     "cards": 3.4,
-     "cards_1t": 1.1,
-     "cards_home": 1.2,
-     "cards_away": 2.2,
-     "cards_1t_home": 0.3,
-     "cards_1t_away": 0.8,
-     "games_k": [
-      14,
-      14
      ]
     },
     {
@@ -7661,52 +7661,52 @@
      ]
     },
     {
-     "id": "m_35txD0",
+     "id": "m_1vile4",
      "date": "2027-01-02",
      "time": "2027-01-02",
      "league": "Ligue 1",
-     "home": "Toulouse",
-     "away": "Angers",
-     "corners_home": 6.6,
-     "corners_away": 4.0,
-     "gap": 2.6,
+     "home": "Lorient",
+     "away": "Auxerre",
+     "corners_home": 6.9,
+     "corners_away": 3.2,
+     "gap": 3.7,
      "games": [
       7,
-      6
+      7
      ],
-     "tiri_home": 16.6,
-     "tiri_away": 10.9,
-     "tiri_gap": 5.8,
+     "tiri_home": 15.7,
+     "tiri_away": 10.8,
+     "tiri_gap": 4.9,
      "tiri_games": [
       14,
       14
      ],
-     "sot_home": 6.1,
-     "sot_away": 3.1,
-     "sot_gap": 3.0,
+     "sot_home": 5.0,
+     "sot_away": 3.6,
+     "sot_gap": 1.4,
      "sot_games": [
       14,
       14
      ],
-     "falli_home": 13.9,
-     "falli_away": 12.0,
-     "falli_gap": 1.9,
+     "falli_home": 10.7,
+     "falli_away": 15.1,
+     "falli_gap": 4.4,
      "falli_games": [
       14,
       14
      ],
-     "off_home": 1.6,
-     "off_away": 1.1,
-     "off_gap": 0.5,
+     "off_home": 1.4,
+     "off_away": 1.3,
+     "off_gap": 0.1,
      "off_games": [
       14,
       14
      ],
-     "cards": 3.9,
-     "cards_1t": 1.6,
-     "cards_home": 2.1,
-     "cards_away": 1.8,
-     "cards_1t_home": 0.9,
+     "cards": 3.4,
+     "cards_1t": 1.1,
+     "cards_home": 1.2,
+     "cards_away": 2.2,
+     "cards_1t_home": 0.3,
      "cards_1t_away": 0.8,
      "games_k": [
       14,
@@ -9186,62 +9186,6 @@
      "away_logo": "https://cdn.pitchapi.dev/images/teams/79197b8594269f02679ffd055d230e2095d99bde56994d5bc4d6b6a01a1ada13.webp"
     },
     {
-     "id": "m_40sDyx",
-     "date": "2027-01-03",
-     "time": "2027-01-03",
-     "league": "Serie A",
-     "home": "Como",
-     "away": "Lecce",
-     "non_coperto": [],
-     "corners_home": 6.8,
-     "corners_away": 2.8,
-     "gap": 4.0,
-     "games": [
-      10,
-      8
-     ],
-     "tiri_home": 17.6,
-     "tiri_away": 10.4,
-     "tiri_gap": 7.2,
-     "tiri_games": [
-      22,
-      16
-     ],
-     "sot_home": 6.4,
-     "sot_away": 3.3,
-     "sot_gap": 3.1,
-     "sot_games": [
-      22,
-      16
-     ],
-     "falli_home": 9.9,
-     "falli_away": 12.8,
-     "falli_gap": 2.9,
-     "falli_games": [
-      22,
-      16
-     ],
-     "off_home": 2.9,
-     "off_away": 2.2,
-     "off_gap": 0.7,
-     "off_games": [
-      22,
-      16
-     ],
-     "cards": 3.1,
-     "cards_1t": 1.2,
-     "cards_home": 1.2,
-     "cards_away": 1.9,
-     "cards_1t_home": 0.4,
-     "cards_1t_away": 0.8,
-     "games_k": [
-      22,
-      16
-     ],
-     "home_logo": "https://cdn.pitchapi.dev/images/teams/35f069058222c070820cbf97102be4379a619b2c9892b41f0ee6c4d1920bdec9.webp",
-     "away_logo": "https://cdn.pitchapi.dev/images/teams/fd12bd6e2b68f30eee08cea1fb48d9fb43ce61b3e152f980732e2835fb8be9fd.webp"
-    },
-    {
      "id": "m_3p0AM8",
      "date": "2027-01-03",
      "time": "2027-01-03",
@@ -9296,6 +9240,62 @@
      ],
      "home_logo": "https://cdn.pitchapi.dev/images/teams/bf074b2992c5c0d8bb4fefdf71b549070c402656ac2e6405a52e8ee9ef6c8801.webp",
      "away_logo": "https://cdn.pitchapi.dev/images/teams/108eb0aab69689251ffd6d722eff62fd754c93e39c20909a373b26464bbb38be.webp"
+    },
+    {
+     "id": "m_40sDyx",
+     "date": "2027-01-03",
+     "time": "2027-01-03",
+     "league": "Serie A",
+     "home": "Como",
+     "away": "Lecce",
+     "non_coperto": [],
+     "corners_home": 6.8,
+     "corners_away": 2.8,
+     "gap": 4.0,
+     "games": [
+      10,
+      8
+     ],
+     "tiri_home": 17.6,
+     "tiri_away": 10.4,
+     "tiri_gap": 7.2,
+     "tiri_games": [
+      22,
+      16
+     ],
+     "sot_home": 6.4,
+     "sot_away": 3.3,
+     "sot_gap": 3.1,
+     "sot_games": [
+      22,
+      16
+     ],
+     "falli_home": 9.9,
+     "falli_away": 12.8,
+     "falli_gap": 2.9,
+     "falli_games": [
+      22,
+      16
+     ],
+     "off_home": 2.9,
+     "off_away": 2.2,
+     "off_gap": 0.7,
+     "off_games": [
+      22,
+      16
+     ],
+     "cards": 3.1,
+     "cards_1t": 1.2,
+     "cards_home": 1.2,
+     "cards_away": 1.9,
+     "cards_1t_home": 0.4,
+     "cards_1t_away": 0.8,
+     "games_k": [
+      22,
+      16
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/35f069058222c070820cbf97102be4379a619b2c9892b41f0ee6c4d1920bdec9.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/fd12bd6e2b68f30eee08cea1fb48d9fb43ce61b3e152f980732e2835fb8be9fd.webp"
     },
     {
      "id": "m_3qk2Fy",
@@ -9747,59 +9747,6 @@
      ]
     },
     {
-     "id": "m_40sDyx",
-     "date": "2027-01-03",
-     "time": "2027-01-03",
-     "league": "Serie A",
-     "home": "Como",
-     "away": "Lecce",
-     "corners_home": 6.8,
-     "corners_away": 2.8,
-     "gap": 4.0,
-     "games": [
-      10,
-      8
-     ],
-     "tiri_home": 17.6,
-     "tiri_away": 10.4,
-     "tiri_gap": 7.2,
-     "tiri_games": [
-      22,
-      16
-     ],
-     "sot_home": 6.4,
-     "sot_away": 3.3,
-     "sot_gap": 3.1,
-     "sot_games": [
-      22,
-      16
-     ],
-     "falli_home": 9.9,
-     "falli_away": 12.8,
-     "falli_gap": 2.9,
-     "falli_games": [
-      22,
-      16
-     ],
-     "off_home": 2.9,
-     "off_away": 2.2,
-     "off_gap": 0.7,
-     "off_games": [
-      22,
-      16
-     ],
-     "cards": 3.1,
-     "cards_1t": 1.2,
-     "cards_home": 1.2,
-     "cards_away": 1.9,
-     "cards_1t_home": 0.4,
-     "cards_1t_away": 0.8,
-     "games_k": [
-      22,
-      16
-     ]
-    },
-    {
      "id": "m_3p0AM8",
      "date": "2027-01-03",
      "time": "2027-01-03",
@@ -9850,6 +9797,59 @@
      "games_k": [
       16,
       22
+     ]
+    },
+    {
+     "id": "m_40sDyx",
+     "date": "2027-01-03",
+     "time": "2027-01-03",
+     "league": "Serie A",
+     "home": "Como",
+     "away": "Lecce",
+     "corners_home": 6.8,
+     "corners_away": 2.8,
+     "gap": 4.0,
+     "games": [
+      10,
+      8
+     ],
+     "tiri_home": 17.6,
+     "tiri_away": 10.4,
+     "tiri_gap": 7.2,
+     "tiri_games": [
+      22,
+      16
+     ],
+     "sot_home": 6.4,
+     "sot_away": 3.3,
+     "sot_gap": 3.1,
+     "sot_games": [
+      22,
+      16
+     ],
+     "falli_home": 9.9,
+     "falli_away": 12.8,
+     "falli_gap": 2.9,
+     "falli_games": [
+      22,
+      16
+     ],
+     "off_home": 2.9,
+     "off_away": 2.2,
+     "off_gap": 0.7,
+     "off_games": [
+      22,
+      16
+     ],
+     "cards": 3.1,
+     "cards_1t": 1.2,
+     "cards_home": 1.2,
+     "cards_away": 1.9,
+     "cards_1t_home": 0.4,
+     "cards_1t_away": 0.8,
+     "games_k": [
+      22,
+      16
      ]
     },
     {
@@ -10171,59 +10171,6 @@
      ]
     },
     {
-     "id": "m_4c88cd",
-     "date": "2027-01-03",
-     "time": "2027-01-03",
-     "league": "LaLiga",
-     "home": "Málaga",
-     "away": "Elche",
-     "corners_home": 6.0,
-     "corners_away": 3.8,
-     "gap": 2.1,
-     "games": [
-      8,
-      9
-     ],
-     "tiri_home": 14.7,
-     "tiri_away": 11.8,
-     "tiri_gap": 3.0,
-     "tiri_games": [
-      17,
-      17
-     ],
-     "sot_home": 4.4,
-     "sot_away": 4.4,
-     "sot_gap": 0.1,
-     "sot_games": [
-      17,
-      17
-     ],
-     "falli_home": 12.6,
-     "falli_away": 12.0,
-     "falli_gap": 0.6,
-     "falli_games": [
-      17,
-      17
-     ],
-     "off_home": 3.0,
-     "off_away": 1.7,
-     "off_gap": 1.2,
-     "off_games": [
-      17,
-      17
-     ],
-     "cards": 4.8,
-     "cards_1t": 1.8,
-     "cards_home": 2.4,
-     "cards_away": 2.4,
-     "cards_1t_home": 1.1,
-     "cards_1t_away": 0.7,
-     "games_k": [
-      17,
-      17
-     ]
-    },
-    {
      "id": "m_3MKGgz",
      "date": "2027-01-03",
      "time": "2027-01-03",
@@ -10269,6 +10216,59 @@
      "cards_1t": 1.8,
      "cards_home": 2.4,
      "cards_away": 2.3,
+     "cards_1t_home": 1.1,
+     "cards_1t_away": 0.7,
+     "games_k": [
+      17,
+      17
+     ]
+    },
+    {
+     "id": "m_4c88cd",
+     "date": "2027-01-03",
+     "time": "2027-01-03",
+     "league": "LaLiga",
+     "home": "Málaga",
+     "away": "Elche",
+     "corners_home": 6.0,
+     "corners_away": 3.8,
+     "gap": 2.1,
+     "games": [
+      8,
+      9
+     ],
+     "tiri_home": 14.7,
+     "tiri_away": 11.8,
+     "tiri_gap": 3.0,
+     "tiri_games": [
+      17,
+      17
+     ],
+     "sot_home": 4.4,
+     "sot_away": 4.4,
+     "sot_gap": 0.1,
+     "sot_games": [
+      17,
+      17
+     ],
+     "falli_home": 12.6,
+     "falli_away": 12.0,
+     "falli_gap": 0.6,
+     "falli_games": [
+      17,
+      17
+     ],
+     "off_home": 3.0,
+     "off_away": 1.7,
+     "off_gap": 1.2,
+     "off_games": [
+      17,
+      17
+     ],
+     "cards": 4.8,
+     "cards_1t": 1.8,
+     "cards_home": 2.4,
+     "cards_away": 2.4,
      "cards_1t_home": 1.1,
      "cards_1t_away": 0.7,
      "games_k": [
@@ -13146,56 +13146,56 @@
      ]
     },
     {
-     "id": "m_4V2K8l",
+     "id": "m_1xmxJR",
      "date": "2027-01-05",
      "time": "2027-01-05",
      "league": "Premier League",
-     "home": "Arsenal",
-     "away": "Brentford",
-     "corners_home": 6.4,
-     "corners_away": 3.0,
-     "gap": 3.4,
+     "home": "Brighton & Hove Albion",
+     "away": "AFC Bournemouth",
+     "corners_home": 6.6,
+     "corners_away": 3.5,
+     "gap": 3.2,
      "games": [
       11,
-      8
+      11
      ],
-     "tiri_home": 17.6,
-     "tiri_away": 10.8,
-     "tiri_gap": 6.9,
+     "tiri_home": 17.4,
+     "tiri_away": 11.0,
+     "tiri_gap": 6.4,
      "tiri_games": [
       23,
-      17
+      23
      ],
-     "sot_home": 5.9,
-     "sot_away": 3.0,
-     "sot_gap": 2.9,
+     "sot_home": 5.2,
+     "sot_away": 3.7,
+     "sot_gap": 1.6,
      "sot_games": [
       23,
-      17
+      23
      ],
-     "falli_home": 10.3,
-     "falli_away": 13.1,
-     "falli_gap": 2.7,
+     "falli_home": 13.0,
+     "falli_away": 11.1,
+     "falli_gap": 1.8,
      "falli_games": [
       23,
-      17
+      23
      ],
-     "off_home": 2.2,
-     "off_away": 1.6,
-     "off_gap": 0.5,
+     "off_home": 1.7,
+     "off_away": 1.8,
+     "off_gap": 0.1,
      "off_games": [
       23,
-      17
+      23
      ],
-     "cards": 3.5,
-     "cards_1t": 1.1,
-     "cards_home": 1.7,
-     "cards_away": 1.8,
-     "cards_1t_home": 0.6,
-     "cards_1t_away": 0.5,
+     "cards": 4.5,
+     "cards_1t": 1.7,
+     "cards_home": 2.2,
+     "cards_away": 2.3,
+     "cards_1t_home": 0.7,
+     "cards_1t_away": 0.9,
      "games_k": [
       23,
-      17
+      23
      ]
     },
     {
@@ -13305,56 +13305,56 @@
      ]
     },
     {
-     "id": "m_1xmxJR",
+     "id": "m_4V2K8l",
      "date": "2027-01-05",
      "time": "2027-01-05",
      "league": "Premier League",
-     "home": "Brighton & Hove Albion",
-     "away": "AFC Bournemouth",
-     "corners_home": 6.6,
-     "corners_away": 3.5,
-     "gap": 3.2,
+     "home": "Arsenal",
+     "away": "Brentford",
+     "corners_home": 6.4,
+     "corners_away": 3.0,
+     "gap": 3.4,
      "games": [
       11,
-      11
+      8
      ],
-     "tiri_home": 17.4,
-     "tiri_away": 11.0,
-     "tiri_gap": 6.4,
+     "tiri_home": 17.6,
+     "tiri_away": 10.8,
+     "tiri_gap": 6.9,
      "tiri_games": [
       23,
-      23
+      17
      ],
-     "sot_home": 5.2,
-     "sot_away": 3.7,
-     "sot_gap": 1.6,
+     "sot_home": 5.9,
+     "sot_away": 3.0,
+     "sot_gap": 2.9,
      "sot_games": [
       23,
-      23
+      17
      ],
-     "falli_home": 13.0,
-     "falli_away": 11.1,
-     "falli_gap": 1.8,
+     "falli_home": 10.3,
+     "falli_away": 13.1,
+     "falli_gap": 2.7,
      "falli_games": [
       23,
-      23
+      17
      ],
-     "off_home": 1.7,
-     "off_away": 1.8,
-     "off_gap": 0.1,
+     "off_home": 2.2,
+     "off_away": 1.6,
+     "off_gap": 0.5,
      "off_games": [
       23,
-      23
+      17
      ],
-     "cards": 4.5,
-     "cards_1t": 1.7,
-     "cards_home": 2.2,
-     "cards_away": 2.3,
-     "cards_1t_home": 0.7,
-     "cards_1t_away": 0.9,
+     "cards": 3.5,
+     "cards_1t": 1.1,
+     "cards_home": 1.7,
+     "cards_away": 1.8,
+     "cards_1t_home": 0.6,
+     "cards_1t_away": 0.5,
      "games_k": [
       23,
-      23
+      17
      ]
     },
     {
@@ -13407,6 +13407,2463 @@
      "cards_1t_away": 0.6,
      "games_k": [
       23,
+      23
+     ]
+    }
+   ]
+  },
+  "2027-01-06": {
+   "analizzate": 9,
+   "con_dati": 9,
+   "corner": [
+    {
+     "id": "m_3eAZJa",
+     "date": "2027-01-06",
+     "time": "2027-01-06",
+     "league": "Serie A",
+     "home": "Lecce",
+     "away": "Parma",
+     "non_coperto": [],
+     "corners_home": 8.7,
+     "corners_away": 2.4,
+     "gap": 6.3,
+     "games": [
+      8,
+      8
+     ],
+     "tiri_home": 18.7,
+     "tiri_away": 10.4,
+     "tiri_gap": 8.3,
+     "tiri_games": [
+      16,
+      16
+     ],
+     "sot_home": 6.2,
+     "sot_away": 3.6,
+     "sot_gap": 2.6,
+     "sot_games": [
+      16,
+      16
+     ],
+     "falli_home": 13.6,
+     "falli_away": 10.3,
+     "falli_gap": 3.2,
+     "falli_games": [
+      16,
+      16
+     ],
+     "off_home": 1.9,
+     "off_away": 2.9,
+     "off_gap": 1.0,
+     "off_games": [
+      16,
+      16
+     ],
+     "cards": 4.1,
+     "cards_1t": 1.4,
+     "cards_home": 1.9,
+     "cards_away": 2.2,
+     "cards_1t_home": 0.8,
+     "cards_1t_away": 0.7,
+     "games_k": [
+      16,
+      16
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/fd12bd6e2b68f30eee08cea1fb48d9fb43ce61b3e152f980732e2835fb8be9fd.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/2bc9e6c9d46925f545749ecd287f49bb9ab6671e48084d1ad6093334b4df069d.webp"
+    },
+    {
+     "id": "m_4GQax5",
+     "date": "2027-01-06",
+     "time": "2027-01-06",
+     "league": "Serie A",
+     "home": "Juventus",
+     "away": "Torino",
+     "non_coperto": [],
+     "corners_home": 6.7,
+     "corners_away": 3.1,
+     "gap": 3.5,
+     "games": [
+      11,
+      8
+     ],
+     "tiri_home": 18.3,
+     "tiri_away": 9.5,
+     "tiri_gap": 8.8,
+     "tiri_games": [
+      22,
+      16
+     ],
+     "sot_home": 6.1,
+     "sot_away": 2.9,
+     "sot_gap": 3.2,
+     "sot_games": [
+      22,
+      16
+     ],
+     "falli_home": 11.7,
+     "falli_away": 10.3,
+     "falli_gap": 1.4,
+     "falli_games": [
+      22,
+      16
+     ],
+     "off_home": 2.2,
+     "off_away": 1.5,
+     "off_gap": 0.7,
+     "off_games": [
+      22,
+      16
+     ],
+     "cards": 2.5,
+     "cards_1t": 1.1,
+     "cards_home": 1.2,
+     "cards_away": 1.3,
+     "cards_1t_home": 0.5,
+     "cards_1t_away": 0.6,
+     "games_k": [
+      22,
+      16
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/7eaf5f4fe543152082fc53d035dc7f0663b4a090cab3ab701fc5f4df3a711784.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/9228f7a3cf4ea300f3381a9a39828e08ec959a59ccfa86d1918809dcb520a4f2.webp"
+    },
+    {
+     "id": "m_45PtIt",
+     "date": "2027-01-06",
+     "time": "2027-01-06",
+     "league": "Serie A",
+     "home": "Atalanta",
+     "away": "Como",
+     "non_coperto": [],
+     "corners_home": 5.9,
+     "corners_away": 4.0,
+     "gap": 1.9,
+     "games": [
+      12,
+      12
+     ],
+     "tiri_home": 15.8,
+     "tiri_away": 13.9,
+     "tiri_gap": 1.9,
+     "tiri_games": [
+      22,
+      22
+     ],
+     "sot_home": 5.3,
+     "sot_away": 4.7,
+     "sot_gap": 0.6,
+     "sot_games": [
+      22,
+      22
+     ],
+     "falli_home": 11.0,
+     "falli_away": 10.0,
+     "falli_gap": 1.0,
+     "falli_games": [
+      22,
+      22
+     ],
+     "off_home": 2.4,
+     "off_away": 1.7,
+     "off_gap": 0.7,
+     "off_games": [
+      22,
+      22
+     ],
+     "cards": 2.6,
+     "cards_1t": 0.9,
+     "cards_home": 1.4,
+     "cards_away": 1.2,
+     "cards_1t_home": 0.5,
+     "cards_1t_away": 0.4,
+     "games_k": [
+      22,
+      22
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/108eb0aab69689251ffd6d722eff62fd754c93e39c20909a373b26464bbb38be.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/35f069058222c070820cbf97102be4379a619b2c9892b41f0ee6c4d1920bdec9.webp"
+    },
+    {
+     "id": "m_4YjzQt",
+     "date": "2027-01-06",
+     "time": "2027-01-06",
+     "league": "Premier League",
+     "home": "Leeds United",
+     "away": "Manchester City",
+     "non_coperto": [],
+     "corners_home": 5.5,
+     "corners_away": 3.6,
+     "gap": 1.9,
+     "games": [
+      8,
+      11
+     ],
+     "tiri_home": 13.5,
+     "tiri_away": 12.0,
+     "tiri_gap": 1.4,
+     "tiri_games": [
+      17,
+      23
+     ],
+     "sot_home": 4.6,
+     "sot_away": 4.1,
+     "sot_gap": 0.5,
+     "sot_games": [
+      17,
+      23
+     ],
+     "falli_home": 13.1,
+     "falli_away": 11.4,
+     "falli_gap": 1.7,
+     "falli_games": [
+      17,
+      23
+     ],
+     "off_home": 2.4,
+     "off_away": 1.8,
+     "off_gap": 0.6,
+     "off_games": [
+      17,
+      23
+     ],
+     "cards": 3.3,
+     "cards_1t": 1.2,
+     "cards_home": 1.8,
+     "cards_away": 1.5,
+     "cards_1t_home": 0.8,
+     "cards_1t_away": 0.4,
+     "games_k": [
+      17,
+      23
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/753bf898ff7c656b5f49ca6c9d45b53049fd68f26f683117dec22f6428b92620.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/a9cf2c0ab02055725d2a2a279706c44e1d375a2d3ec3cd0f67625ba883f0257d.webp"
+    },
+    {
+     "id": "m_265oNw",
+     "date": "2027-01-06",
+     "time": "2027-01-06",
+     "league": "Premier League",
+     "home": "Ipswich Town",
+     "away": "Coventry City",
+     "non_coperto": [],
+     "corners_home": 5.2,
+     "corners_away": 3.5,
+     "gap": 1.8,
+     "games": [
+      8,
+      8
+     ],
+     "tiri_home": 16.1,
+     "tiri_away": 11.8,
+     "tiri_gap": 4.2,
+     "tiri_games": [
+      17,
+      17
+     ],
+     "sot_home": 4.9,
+     "sot_away": 3.9,
+     "sot_gap": 1.0,
+     "sot_games": [
+      17,
+      17
+     ],
+     "falli_home": 11.3,
+     "falli_away": 10.9,
+     "falli_gap": 0.4,
+     "falli_games": [
+      17,
+      17
+     ],
+     "off_home": 2.1,
+     "off_away": 1.8,
+     "off_gap": 0.2,
+     "off_games": [
+      17,
+      17
+     ],
+     "cards": 3.2,
+     "cards_1t": 1.2,
+     "cards_home": 2.0,
+     "cards_away": 1.2,
+     "cards_1t_home": 0.8,
+     "cards_1t_away": 0.4,
+     "games_k": [
+      17,
+      17
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/e07902d88b9a52a19170e00b0fadc79829ee9e3bff2d3dc3f71f63f997816209.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/6bfdc5bca0f54e9ecb03c27941a777e0fd63d96a57f3a0c6f6e1aaca96d533b6.webp"
+    }
+   ],
+   "tiri": [
+    {
+     "id": "m_4GQax5",
+     "date": "2027-01-06",
+     "time": "2027-01-06",
+     "league": "Serie A",
+     "home": "Juventus",
+     "away": "Torino",
+     "non_coperto": [],
+     "corners_home": 6.7,
+     "corners_away": 3.1,
+     "gap": 3.5,
+     "games": [
+      11,
+      8
+     ],
+     "tiri_home": 18.3,
+     "tiri_away": 9.5,
+     "tiri_gap": 8.8,
+     "tiri_games": [
+      22,
+      16
+     ],
+     "sot_home": 6.1,
+     "sot_away": 2.9,
+     "sot_gap": 3.2,
+     "sot_games": [
+      22,
+      16
+     ],
+     "falli_home": 11.7,
+     "falli_away": 10.3,
+     "falli_gap": 1.4,
+     "falli_games": [
+      22,
+      16
+     ],
+     "off_home": 2.2,
+     "off_away": 1.5,
+     "off_gap": 0.7,
+     "off_games": [
+      22,
+      16
+     ],
+     "cards": 2.5,
+     "cards_1t": 1.1,
+     "cards_home": 1.2,
+     "cards_away": 1.3,
+     "cards_1t_home": 0.5,
+     "cards_1t_away": 0.6,
+     "games_k": [
+      22,
+      16
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/7eaf5f4fe543152082fc53d035dc7f0663b4a090cab3ab701fc5f4df3a711784.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/9228f7a3cf4ea300f3381a9a39828e08ec959a59ccfa86d1918809dcb520a4f2.webp"
+    },
+    {
+     "id": "m_3eAZJa",
+     "date": "2027-01-06",
+     "time": "2027-01-06",
+     "league": "Serie A",
+     "home": "Lecce",
+     "away": "Parma",
+     "non_coperto": [],
+     "corners_home": 8.7,
+     "corners_away": 2.4,
+     "gap": 6.3,
+     "games": [
+      8,
+      8
+     ],
+     "tiri_home": 18.7,
+     "tiri_away": 10.4,
+     "tiri_gap": 8.3,
+     "tiri_games": [
+      16,
+      16
+     ],
+     "sot_home": 6.2,
+     "sot_away": 3.6,
+     "sot_gap": 2.6,
+     "sot_games": [
+      16,
+      16
+     ],
+     "falli_home": 13.6,
+     "falli_away": 10.3,
+     "falli_gap": 3.2,
+     "falli_games": [
+      16,
+      16
+     ],
+     "off_home": 1.9,
+     "off_away": 2.9,
+     "off_gap": 1.0,
+     "off_games": [
+      16,
+      16
+     ],
+     "cards": 4.1,
+     "cards_1t": 1.4,
+     "cards_home": 1.9,
+     "cards_away": 2.2,
+     "cards_1t_home": 0.8,
+     "cards_1t_away": 0.7,
+     "games_k": [
+      16,
+      16
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/fd12bd6e2b68f30eee08cea1fb48d9fb43ce61b3e152f980732e2835fb8be9fd.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/2bc9e6c9d46925f545749ecd287f49bb9ab6671e48084d1ad6093334b4df069d.webp"
+    },
+    {
+     "id": "m_0v3KST",
+     "date": "2027-01-06",
+     "time": "2027-01-06",
+     "league": "Serie A",
+     "home": "Frosinone",
+     "away": "Bologna",
+     "non_coperto": [],
+     "corners_home": 6.2,
+     "corners_away": 4.5,
+     "gap": 1.7,
+     "games": [
+      9,
+      9
+     ],
+     "tiri_home": 18.5,
+     "tiri_away": 13.5,
+     "tiri_gap": 5.0,
+     "tiri_games": [
+      16,
+      16
+     ],
+     "sot_home": 6.5,
+     "sot_away": 4.7,
+     "sot_gap": 1.8,
+     "sot_games": [
+      16,
+      16
+     ],
+     "falli_home": 14.8,
+     "falli_away": 12.2,
+     "falli_gap": 2.5,
+     "falli_games": [
+      16,
+      16
+     ],
+     "off_home": 2.3,
+     "off_away": 2.0,
+     "off_gap": 0.3,
+     "off_games": [
+      16,
+      16
+     ],
+     "cards": 4.3,
+     "cards_1t": 1.9,
+     "cards_home": 2.1,
+     "cards_away": 2.2,
+     "cards_1t_home": 1.0,
+     "cards_1t_away": 0.9,
+     "games_k": [
+      16,
+      16
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/097fc95a83112a7fa163b200006b2fdffd2823180101ff48cf116ec881a3d0f0.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/666c2362e7fc4aa2380cdb768cfe1a9539333a548feb4268b900ebba19278439.webp"
+    },
+    {
+     "id": "m_265oNw",
+     "date": "2027-01-06",
+     "time": "2027-01-06",
+     "league": "Premier League",
+     "home": "Ipswich Town",
+     "away": "Coventry City",
+     "non_coperto": [],
+     "corners_home": 5.2,
+     "corners_away": 3.5,
+     "gap": 1.8,
+     "games": [
+      8,
+      8
+     ],
+     "tiri_home": 16.1,
+     "tiri_away": 11.8,
+     "tiri_gap": 4.2,
+     "tiri_games": [
+      17,
+      17
+     ],
+     "sot_home": 4.9,
+     "sot_away": 3.9,
+     "sot_gap": 1.0,
+     "sot_games": [
+      17,
+      17
+     ],
+     "falli_home": 11.3,
+     "falli_away": 10.9,
+     "falli_gap": 0.4,
+     "falli_games": [
+      17,
+      17
+     ],
+     "off_home": 2.1,
+     "off_away": 1.8,
+     "off_gap": 0.2,
+     "off_games": [
+      17,
+      17
+     ],
+     "cards": 3.2,
+     "cards_1t": 1.2,
+     "cards_home": 2.0,
+     "cards_away": 1.2,
+     "cards_1t_home": 0.8,
+     "cards_1t_away": 0.4,
+     "games_k": [
+      17,
+      17
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/e07902d88b9a52a19170e00b0fadc79829ee9e3bff2d3dc3f71f63f997816209.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/6bfdc5bca0f54e9ecb03c27941a777e0fd63d96a57f3a0c6f6e1aaca96d533b6.webp"
+    },
+    {
+     "id": "m_45PtIt",
+     "date": "2027-01-06",
+     "time": "2027-01-06",
+     "league": "Serie A",
+     "home": "Atalanta",
+     "away": "Como",
+     "non_coperto": [],
+     "corners_home": 5.9,
+     "corners_away": 4.0,
+     "gap": 1.9,
+     "games": [
+      12,
+      12
+     ],
+     "tiri_home": 15.8,
+     "tiri_away": 13.9,
+     "tiri_gap": 1.9,
+     "tiri_games": [
+      22,
+      22
+     ],
+     "sot_home": 5.3,
+     "sot_away": 4.7,
+     "sot_gap": 0.6,
+     "sot_games": [
+      22,
+      22
+     ],
+     "falli_home": 11.0,
+     "falli_away": 10.0,
+     "falli_gap": 1.0,
+     "falli_games": [
+      22,
+      22
+     ],
+     "off_home": 2.4,
+     "off_away": 1.7,
+     "off_gap": 0.7,
+     "off_games": [
+      22,
+      22
+     ],
+     "cards": 2.6,
+     "cards_1t": 0.9,
+     "cards_home": 1.4,
+     "cards_away": 1.2,
+     "cards_1t_home": 0.5,
+     "cards_1t_away": 0.4,
+     "games_k": [
+      22,
+      22
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/108eb0aab69689251ffd6d722eff62fd754c93e39c20909a373b26464bbb38be.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/35f069058222c070820cbf97102be4379a619b2c9892b41f0ee6c4d1920bdec9.webp"
+    }
+   ],
+   "tiri_sot": [
+    {
+     "id": "m_4GQax5",
+     "date": "2027-01-06",
+     "time": "2027-01-06",
+     "league": "Serie A",
+     "home": "Juventus",
+     "away": "Torino",
+     "non_coperto": [],
+     "corners_home": 6.7,
+     "corners_away": 3.1,
+     "gap": 3.5,
+     "games": [
+      11,
+      8
+     ],
+     "tiri_home": 18.3,
+     "tiri_away": 9.5,
+     "tiri_gap": 8.8,
+     "tiri_games": [
+      22,
+      16
+     ],
+     "sot_home": 6.1,
+     "sot_away": 2.9,
+     "sot_gap": 3.2,
+     "sot_games": [
+      22,
+      16
+     ],
+     "falli_home": 11.7,
+     "falli_away": 10.3,
+     "falli_gap": 1.4,
+     "falli_games": [
+      22,
+      16
+     ],
+     "off_home": 2.2,
+     "off_away": 1.5,
+     "off_gap": 0.7,
+     "off_games": [
+      22,
+      16
+     ],
+     "cards": 2.5,
+     "cards_1t": 1.1,
+     "cards_home": 1.2,
+     "cards_away": 1.3,
+     "cards_1t_home": 0.5,
+     "cards_1t_away": 0.6,
+     "games_k": [
+      22,
+      16
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/7eaf5f4fe543152082fc53d035dc7f0663b4a090cab3ab701fc5f4df3a711784.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/9228f7a3cf4ea300f3381a9a39828e08ec959a59ccfa86d1918809dcb520a4f2.webp"
+    },
+    {
+     "id": "m_3eAZJa",
+     "date": "2027-01-06",
+     "time": "2027-01-06",
+     "league": "Serie A",
+     "home": "Lecce",
+     "away": "Parma",
+     "non_coperto": [],
+     "corners_home": 8.7,
+     "corners_away": 2.4,
+     "gap": 6.3,
+     "games": [
+      8,
+      8
+     ],
+     "tiri_home": 18.7,
+     "tiri_away": 10.4,
+     "tiri_gap": 8.3,
+     "tiri_games": [
+      16,
+      16
+     ],
+     "sot_home": 6.2,
+     "sot_away": 3.6,
+     "sot_gap": 2.6,
+     "sot_games": [
+      16,
+      16
+     ],
+     "falli_home": 13.6,
+     "falli_away": 10.3,
+     "falli_gap": 3.2,
+     "falli_games": [
+      16,
+      16
+     ],
+     "off_home": 1.9,
+     "off_away": 2.9,
+     "off_gap": 1.0,
+     "off_games": [
+      16,
+      16
+     ],
+     "cards": 4.1,
+     "cards_1t": 1.4,
+     "cards_home": 1.9,
+     "cards_away": 2.2,
+     "cards_1t_home": 0.8,
+     "cards_1t_away": 0.7,
+     "games_k": [
+      16,
+      16
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/fd12bd6e2b68f30eee08cea1fb48d9fb43ce61b3e152f980732e2835fb8be9fd.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/2bc9e6c9d46925f545749ecd287f49bb9ab6671e48084d1ad6093334b4df069d.webp"
+    },
+    {
+     "id": "m_0v3KST",
+     "date": "2027-01-06",
+     "time": "2027-01-06",
+     "league": "Serie A",
+     "home": "Frosinone",
+     "away": "Bologna",
+     "non_coperto": [],
+     "corners_home": 6.2,
+     "corners_away": 4.5,
+     "gap": 1.7,
+     "games": [
+      9,
+      9
+     ],
+     "tiri_home": 18.5,
+     "tiri_away": 13.5,
+     "tiri_gap": 5.0,
+     "tiri_games": [
+      16,
+      16
+     ],
+     "sot_home": 6.5,
+     "sot_away": 4.7,
+     "sot_gap": 1.8,
+     "sot_games": [
+      16,
+      16
+     ],
+     "falli_home": 14.8,
+     "falli_away": 12.2,
+     "falli_gap": 2.5,
+     "falli_games": [
+      16,
+      16
+     ],
+     "off_home": 2.3,
+     "off_away": 2.0,
+     "off_gap": 0.3,
+     "off_games": [
+      16,
+      16
+     ],
+     "cards": 4.3,
+     "cards_1t": 1.9,
+     "cards_home": 2.1,
+     "cards_away": 2.2,
+     "cards_1t_home": 1.0,
+     "cards_1t_away": 0.9,
+     "games_k": [
+      16,
+      16
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/097fc95a83112a7fa163b200006b2fdffd2823180101ff48cf116ec881a3d0f0.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/666c2362e7fc4aa2380cdb768cfe1a9539333a548feb4268b900ebba19278439.webp"
+    },
+    {
+     "id": "m_265oNw",
+     "date": "2027-01-06",
+     "time": "2027-01-06",
+     "league": "Premier League",
+     "home": "Ipswich Town",
+     "away": "Coventry City",
+     "non_coperto": [],
+     "corners_home": 5.2,
+     "corners_away": 3.5,
+     "gap": 1.8,
+     "games": [
+      8,
+      8
+     ],
+     "tiri_home": 16.1,
+     "tiri_away": 11.8,
+     "tiri_gap": 4.2,
+     "tiri_games": [
+      17,
+      17
+     ],
+     "sot_home": 4.9,
+     "sot_away": 3.9,
+     "sot_gap": 1.0,
+     "sot_games": [
+      17,
+      17
+     ],
+     "falli_home": 11.3,
+     "falli_away": 10.9,
+     "falli_gap": 0.4,
+     "falli_games": [
+      17,
+      17
+     ],
+     "off_home": 2.1,
+     "off_away": 1.8,
+     "off_gap": 0.2,
+     "off_games": [
+      17,
+      17
+     ],
+     "cards": 3.2,
+     "cards_1t": 1.2,
+     "cards_home": 2.0,
+     "cards_away": 1.2,
+     "cards_1t_home": 0.8,
+     "cards_1t_away": 0.4,
+     "games_k": [
+      17,
+      17
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/e07902d88b9a52a19170e00b0fadc79829ee9e3bff2d3dc3f71f63f997816209.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/6bfdc5bca0f54e9ecb03c27941a777e0fd63d96a57f3a0c6f6e1aaca96d533b6.webp"
+    },
+    {
+     "id": "m_0wceL1",
+     "date": "2027-01-06",
+     "time": "2027-01-06",
+     "league": "Premier League",
+     "home": "Fulham",
+     "away": "Tottenham Hotspur",
+     "non_coperto": [],
+     "corners_home": 5.8,
+     "corners_away": 4.6,
+     "gap": 1.1,
+     "games": [
+      8,
+      8
+     ],
+     "tiri_home": 14.0,
+     "tiri_away": 12.6,
+     "tiri_gap": 1.4,
+     "tiri_games": [
+      17,
+      17
+     ],
+     "sot_home": 4.6,
+     "sot_away": 3.8,
+     "sot_gap": 0.8,
+     "sot_games": [
+      17,
+      17
+     ],
+     "falli_home": 11.7,
+     "falli_away": 11.8,
+     "falli_gap": 0.1,
+     "falli_games": [
+      17,
+      17
+     ],
+     "off_home": 2.0,
+     "off_away": 2.0,
+     "off_gap": 0.0,
+     "off_games": [
+      17,
+      17
+     ],
+     "cards": 4.2,
+     "cards_1t": 1.9,
+     "cards_home": 2.2,
+     "cards_away": 2.0,
+     "cards_1t_home": 1.1,
+     "cards_1t_away": 0.8,
+     "games_k": [
+      17,
+      17
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/8cbb72b70c5474cfb23bc99dc7e571266268c44c844f32f03f8a0f78eb19f3cc.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/00b0e0e6c36a26b40a6526b0a180ff5b136c5a6b6510bd3d73e2e17d38c9aa9d.webp"
+    }
+   ],
+   "falli": [
+    {
+     "id": "m_3eAZJa",
+     "date": "2027-01-06",
+     "time": "2027-01-06",
+     "league": "Serie A",
+     "home": "Lecce",
+     "away": "Parma",
+     "non_coperto": [],
+     "corners_home": 8.7,
+     "corners_away": 2.4,
+     "gap": 6.3,
+     "games": [
+      8,
+      8
+     ],
+     "tiri_home": 18.7,
+     "tiri_away": 10.4,
+     "tiri_gap": 8.3,
+     "tiri_games": [
+      16,
+      16
+     ],
+     "sot_home": 6.2,
+     "sot_away": 3.6,
+     "sot_gap": 2.6,
+     "sot_games": [
+      16,
+      16
+     ],
+     "falli_home": 13.6,
+     "falli_away": 10.3,
+     "falli_gap": 3.2,
+     "falli_games": [
+      16,
+      16
+     ],
+     "off_home": 1.9,
+     "off_away": 2.9,
+     "off_gap": 1.0,
+     "off_games": [
+      16,
+      16
+     ],
+     "cards": 4.1,
+     "cards_1t": 1.4,
+     "cards_home": 1.9,
+     "cards_away": 2.2,
+     "cards_1t_home": 0.8,
+     "cards_1t_away": 0.7,
+     "games_k": [
+      16,
+      16
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/fd12bd6e2b68f30eee08cea1fb48d9fb43ce61b3e152f980732e2835fb8be9fd.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/2bc9e6c9d46925f545749ecd287f49bb9ab6671e48084d1ad6093334b4df069d.webp"
+    },
+    {
+     "id": "m_07JjTH",
+     "date": "2027-01-06",
+     "time": "2027-01-06",
+     "league": "Premier League",
+     "home": "Crystal Palace",
+     "away": "Chelsea",
+     "non_coperto": [],
+     "corners_home": 5.2,
+     "corners_away": 4.6,
+     "gap": 0.6,
+     "games": [
+      11,
+      8
+     ],
+     "tiri_home": 13.0,
+     "tiri_away": 13.2,
+     "tiri_gap": 0.2,
+     "tiri_games": [
+      23,
+      17
+     ],
+     "sot_home": 5.1,
+     "sot_away": 4.9,
+     "sot_gap": 0.2,
+     "sot_games": [
+      23,
+      17
+     ],
+     "falli_home": 12.6,
+     "falli_away": 9.9,
+     "falli_gap": 2.8,
+     "falli_games": [
+      23,
+      17
+     ],
+     "off_home": 1.9,
+     "off_away": 1.2,
+     "off_gap": 0.7,
+     "off_games": [
+      23,
+      17
+     ],
+     "cards": 4.3,
+     "cards_1t": 1.5,
+     "cards_home": 2.0,
+     "cards_away": 2.3,
+     "cards_1t_home": 0.7,
+     "cards_1t_away": 0.8,
+     "games_k": [
+      23,
+      17
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/e300f3d515e70adaadfc6e0de7b5e5bd91fe1818b38054d6a8a363c64d0286ae.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/a007eabb180fc489edfd1ca2d5cd11da574050ff0abe5cbe2ca4e2bfec082c07.webp"
+    },
+    {
+     "id": "m_0v3KST",
+     "date": "2027-01-06",
+     "time": "2027-01-06",
+     "league": "Serie A",
+     "home": "Frosinone",
+     "away": "Bologna",
+     "non_coperto": [],
+     "corners_home": 6.2,
+     "corners_away": 4.5,
+     "gap": 1.7,
+     "games": [
+      9,
+      9
+     ],
+     "tiri_home": 18.5,
+     "tiri_away": 13.5,
+     "tiri_gap": 5.0,
+     "tiri_games": [
+      16,
+      16
+     ],
+     "sot_home": 6.5,
+     "sot_away": 4.7,
+     "sot_gap": 1.8,
+     "sot_games": [
+      16,
+      16
+     ],
+     "falli_home": 14.8,
+     "falli_away": 12.2,
+     "falli_gap": 2.5,
+     "falli_games": [
+      16,
+      16
+     ],
+     "off_home": 2.3,
+     "off_away": 2.0,
+     "off_gap": 0.3,
+     "off_games": [
+      16,
+      16
+     ],
+     "cards": 4.3,
+     "cards_1t": 1.9,
+     "cards_home": 2.1,
+     "cards_away": 2.2,
+     "cards_1t_home": 1.0,
+     "cards_1t_away": 0.9,
+     "games_k": [
+      16,
+      16
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/097fc95a83112a7fa163b200006b2fdffd2823180101ff48cf116ec881a3d0f0.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/666c2362e7fc4aa2380cdb768cfe1a9539333a548feb4268b900ebba19278439.webp"
+    },
+    {
+     "id": "m_4YjzQt",
+     "date": "2027-01-06",
+     "time": "2027-01-06",
+     "league": "Premier League",
+     "home": "Leeds United",
+     "away": "Manchester City",
+     "non_coperto": [],
+     "corners_home": 5.5,
+     "corners_away": 3.6,
+     "gap": 1.9,
+     "games": [
+      8,
+      11
+     ],
+     "tiri_home": 13.5,
+     "tiri_away": 12.0,
+     "tiri_gap": 1.4,
+     "tiri_games": [
+      17,
+      23
+     ],
+     "sot_home": 4.6,
+     "sot_away": 4.1,
+     "sot_gap": 0.5,
+     "sot_games": [
+      17,
+      23
+     ],
+     "falli_home": 13.1,
+     "falli_away": 11.4,
+     "falli_gap": 1.7,
+     "falli_games": [
+      17,
+      23
+     ],
+     "off_home": 2.4,
+     "off_away": 1.8,
+     "off_gap": 0.6,
+     "off_games": [
+      17,
+      23
+     ],
+     "cards": 3.3,
+     "cards_1t": 1.2,
+     "cards_home": 1.8,
+     "cards_away": 1.5,
+     "cards_1t_home": 0.8,
+     "cards_1t_away": 0.4,
+     "games_k": [
+      17,
+      23
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/753bf898ff7c656b5f49ca6c9d45b53049fd68f26f683117dec22f6428b92620.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/a9cf2c0ab02055725d2a2a279706c44e1d375a2d3ec3cd0f67625ba883f0257d.webp"
+    },
+    {
+     "id": "m_4GQax5",
+     "date": "2027-01-06",
+     "time": "2027-01-06",
+     "league": "Serie A",
+     "home": "Juventus",
+     "away": "Torino",
+     "non_coperto": [],
+     "corners_home": 6.7,
+     "corners_away": 3.1,
+     "gap": 3.5,
+     "games": [
+      11,
+      8
+     ],
+     "tiri_home": 18.3,
+     "tiri_away": 9.5,
+     "tiri_gap": 8.8,
+     "tiri_games": [
+      22,
+      16
+     ],
+     "sot_home": 6.1,
+     "sot_away": 2.9,
+     "sot_gap": 3.2,
+     "sot_games": [
+      22,
+      16
+     ],
+     "falli_home": 11.7,
+     "falli_away": 10.3,
+     "falli_gap": 1.4,
+     "falli_games": [
+      22,
+      16
+     ],
+     "off_home": 2.2,
+     "off_away": 1.5,
+     "off_gap": 0.7,
+     "off_games": [
+      22,
+      16
+     ],
+     "cards": 2.5,
+     "cards_1t": 1.1,
+     "cards_home": 1.2,
+     "cards_away": 1.3,
+     "cards_1t_home": 0.5,
+     "cards_1t_away": 0.6,
+     "games_k": [
+      22,
+      16
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/7eaf5f4fe543152082fc53d035dc7f0663b4a090cab3ab701fc5f4df3a711784.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/9228f7a3cf4ea300f3381a9a39828e08ec959a59ccfa86d1918809dcb520a4f2.webp"
+    }
+   ],
+   "fuorigiochi": [
+    {
+     "id": "m_3eAZJa",
+     "date": "2027-01-06",
+     "time": "2027-01-06",
+     "league": "Serie A",
+     "home": "Lecce",
+     "away": "Parma",
+     "non_coperto": [],
+     "corners_home": 8.7,
+     "corners_away": 2.4,
+     "gap": 6.3,
+     "games": [
+      8,
+      8
+     ],
+     "tiri_home": 18.7,
+     "tiri_away": 10.4,
+     "tiri_gap": 8.3,
+     "tiri_games": [
+      16,
+      16
+     ],
+     "sot_home": 6.2,
+     "sot_away": 3.6,
+     "sot_gap": 2.6,
+     "sot_games": [
+      16,
+      16
+     ],
+     "falli_home": 13.6,
+     "falli_away": 10.3,
+     "falli_gap": 3.2,
+     "falli_games": [
+      16,
+      16
+     ],
+     "off_home": 1.9,
+     "off_away": 2.9,
+     "off_gap": 1.0,
+     "off_games": [
+      16,
+      16
+     ],
+     "cards": 4.1,
+     "cards_1t": 1.4,
+     "cards_home": 1.9,
+     "cards_away": 2.2,
+     "cards_1t_home": 0.8,
+     "cards_1t_away": 0.7,
+     "games_k": [
+      16,
+      16
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/fd12bd6e2b68f30eee08cea1fb48d9fb43ce61b3e152f980732e2835fb8be9fd.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/2bc9e6c9d46925f545749ecd287f49bb9ab6671e48084d1ad6093334b4df069d.webp"
+    },
+    {
+     "id": "m_4GQax5",
+     "date": "2027-01-06",
+     "time": "2027-01-06",
+     "league": "Serie A",
+     "home": "Juventus",
+     "away": "Torino",
+     "non_coperto": [],
+     "corners_home": 6.7,
+     "corners_away": 3.1,
+     "gap": 3.5,
+     "games": [
+      11,
+      8
+     ],
+     "tiri_home": 18.3,
+     "tiri_away": 9.5,
+     "tiri_gap": 8.8,
+     "tiri_games": [
+      22,
+      16
+     ],
+     "sot_home": 6.1,
+     "sot_away": 2.9,
+     "sot_gap": 3.2,
+     "sot_games": [
+      22,
+      16
+     ],
+     "falli_home": 11.7,
+     "falli_away": 10.3,
+     "falli_gap": 1.4,
+     "falli_games": [
+      22,
+      16
+     ],
+     "off_home": 2.2,
+     "off_away": 1.5,
+     "off_gap": 0.7,
+     "off_games": [
+      22,
+      16
+     ],
+     "cards": 2.5,
+     "cards_1t": 1.1,
+     "cards_home": 1.2,
+     "cards_away": 1.3,
+     "cards_1t_home": 0.5,
+     "cards_1t_away": 0.6,
+     "games_k": [
+      22,
+      16
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/7eaf5f4fe543152082fc53d035dc7f0663b4a090cab3ab701fc5f4df3a711784.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/9228f7a3cf4ea300f3381a9a39828e08ec959a59ccfa86d1918809dcb520a4f2.webp"
+    },
+    {
+     "id": "m_45PtIt",
+     "date": "2027-01-06",
+     "time": "2027-01-06",
+     "league": "Serie A",
+     "home": "Atalanta",
+     "away": "Como",
+     "non_coperto": [],
+     "corners_home": 5.9,
+     "corners_away": 4.0,
+     "gap": 1.9,
+     "games": [
+      12,
+      12
+     ],
+     "tiri_home": 15.8,
+     "tiri_away": 13.9,
+     "tiri_gap": 1.9,
+     "tiri_games": [
+      22,
+      22
+     ],
+     "sot_home": 5.3,
+     "sot_away": 4.7,
+     "sot_gap": 0.6,
+     "sot_games": [
+      22,
+      22
+     ],
+     "falli_home": 11.0,
+     "falli_away": 10.0,
+     "falli_gap": 1.0,
+     "falli_games": [
+      22,
+      22
+     ],
+     "off_home": 2.4,
+     "off_away": 1.7,
+     "off_gap": 0.7,
+     "off_games": [
+      22,
+      22
+     ],
+     "cards": 2.6,
+     "cards_1t": 0.9,
+     "cards_home": 1.4,
+     "cards_away": 1.2,
+     "cards_1t_home": 0.5,
+     "cards_1t_away": 0.4,
+     "games_k": [
+      22,
+      22
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/108eb0aab69689251ffd6d722eff62fd754c93e39c20909a373b26464bbb38be.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/35f069058222c070820cbf97102be4379a619b2c9892b41f0ee6c4d1920bdec9.webp"
+    },
+    {
+     "id": "m_07JjTH",
+     "date": "2027-01-06",
+     "time": "2027-01-06",
+     "league": "Premier League",
+     "home": "Crystal Palace",
+     "away": "Chelsea",
+     "non_coperto": [],
+     "corners_home": 5.2,
+     "corners_away": 4.6,
+     "gap": 0.6,
+     "games": [
+      11,
+      8
+     ],
+     "tiri_home": 13.0,
+     "tiri_away": 13.2,
+     "tiri_gap": 0.2,
+     "tiri_games": [
+      23,
+      17
+     ],
+     "sot_home": 5.1,
+     "sot_away": 4.9,
+     "sot_gap": 0.2,
+     "sot_games": [
+      23,
+      17
+     ],
+     "falli_home": 12.6,
+     "falli_away": 9.9,
+     "falli_gap": 2.8,
+     "falli_games": [
+      23,
+      17
+     ],
+     "off_home": 1.9,
+     "off_away": 1.2,
+     "off_gap": 0.7,
+     "off_games": [
+      23,
+      17
+     ],
+     "cards": 4.3,
+     "cards_1t": 1.5,
+     "cards_home": 2.0,
+     "cards_away": 2.3,
+     "cards_1t_home": 0.7,
+     "cards_1t_away": 0.8,
+     "games_k": [
+      23,
+      17
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/e300f3d515e70adaadfc6e0de7b5e5bd91fe1818b38054d6a8a363c64d0286ae.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/a007eabb180fc489edfd1ca2d5cd11da574050ff0abe5cbe2ca4e2bfec082c07.webp"
+    },
+    {
+     "id": "m_4YjzQt",
+     "date": "2027-01-06",
+     "time": "2027-01-06",
+     "league": "Premier League",
+     "home": "Leeds United",
+     "away": "Manchester City",
+     "non_coperto": [],
+     "corners_home": 5.5,
+     "corners_away": 3.6,
+     "gap": 1.9,
+     "games": [
+      8,
+      11
+     ],
+     "tiri_home": 13.5,
+     "tiri_away": 12.0,
+     "tiri_gap": 1.4,
+     "tiri_games": [
+      17,
+      23
+     ],
+     "sot_home": 4.6,
+     "sot_away": 4.1,
+     "sot_gap": 0.5,
+     "sot_games": [
+      17,
+      23
+     ],
+     "falli_home": 13.1,
+     "falli_away": 11.4,
+     "falli_gap": 1.7,
+     "falli_games": [
+      17,
+      23
+     ],
+     "off_home": 2.4,
+     "off_away": 1.8,
+     "off_gap": 0.6,
+     "off_games": [
+      17,
+      23
+     ],
+     "cards": 3.3,
+     "cards_1t": 1.2,
+     "cards_home": 1.8,
+     "cards_away": 1.5,
+     "cards_1t_home": 0.8,
+     "cards_1t_away": 0.4,
+     "games_k": [
+      17,
+      23
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/753bf898ff7c656b5f49ca6c9d45b53049fd68f26f683117dec22f6428b92620.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/a9cf2c0ab02055725d2a2a279706c44e1d375a2d3ec3cd0f67625ba883f0257d.webp"
+    }
+   ],
+   "cartellini": [
+    {
+     "id": "m_4GQax5",
+     "date": "2027-01-06",
+     "time": "2027-01-06",
+     "league": "Serie A",
+     "home": "Juventus",
+     "away": "Torino",
+     "non_coperto": [],
+     "corners_home": 6.7,
+     "corners_away": 3.1,
+     "gap": 3.5,
+     "games": [
+      11,
+      8
+     ],
+     "tiri_home": 18.3,
+     "tiri_away": 9.5,
+     "tiri_gap": 8.8,
+     "tiri_games": [
+      22,
+      16
+     ],
+     "sot_home": 6.1,
+     "sot_away": 2.9,
+     "sot_gap": 3.2,
+     "sot_games": [
+      22,
+      16
+     ],
+     "falli_home": 11.7,
+     "falli_away": 10.3,
+     "falli_gap": 1.4,
+     "falli_games": [
+      22,
+      16
+     ],
+     "off_home": 2.2,
+     "off_away": 1.5,
+     "off_gap": 0.7,
+     "off_games": [
+      22,
+      16
+     ],
+     "cards": 2.5,
+     "cards_1t": 1.1,
+     "cards_home": 1.2,
+     "cards_away": 1.3,
+     "cards_1t_home": 0.5,
+     "cards_1t_away": 0.6,
+     "games_k": [
+      22,
+      16
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/7eaf5f4fe543152082fc53d035dc7f0663b4a090cab3ab701fc5f4df3a711784.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/9228f7a3cf4ea300f3381a9a39828e08ec959a59ccfa86d1918809dcb520a4f2.webp"
+    },
+    {
+     "id": "m_45PtIt",
+     "date": "2027-01-06",
+     "time": "2027-01-06",
+     "league": "Serie A",
+     "home": "Atalanta",
+     "away": "Como",
+     "non_coperto": [],
+     "corners_home": 5.9,
+     "corners_away": 4.0,
+     "gap": 1.9,
+     "games": [
+      12,
+      12
+     ],
+     "tiri_home": 15.8,
+     "tiri_away": 13.9,
+     "tiri_gap": 1.9,
+     "tiri_games": [
+      22,
+      22
+     ],
+     "sot_home": 5.3,
+     "sot_away": 4.7,
+     "sot_gap": 0.6,
+     "sot_games": [
+      22,
+      22
+     ],
+     "falli_home": 11.0,
+     "falli_away": 10.0,
+     "falli_gap": 1.0,
+     "falli_games": [
+      22,
+      22
+     ],
+     "off_home": 2.4,
+     "off_away": 1.7,
+     "off_gap": 0.7,
+     "off_games": [
+      22,
+      22
+     ],
+     "cards": 2.6,
+     "cards_1t": 0.9,
+     "cards_home": 1.4,
+     "cards_away": 1.2,
+     "cards_1t_home": 0.5,
+     "cards_1t_away": 0.4,
+     "games_k": [
+      22,
+      22
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/108eb0aab69689251ffd6d722eff62fd754c93e39c20909a373b26464bbb38be.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/35f069058222c070820cbf97102be4379a619b2c9892b41f0ee6c4d1920bdec9.webp"
+    },
+    {
+     "id": "m_265oNw",
+     "date": "2027-01-06",
+     "time": "2027-01-06",
+     "league": "Premier League",
+     "home": "Ipswich Town",
+     "away": "Coventry City",
+     "non_coperto": [],
+     "corners_home": 5.2,
+     "corners_away": 3.5,
+     "gap": 1.8,
+     "games": [
+      8,
+      8
+     ],
+     "tiri_home": 16.1,
+     "tiri_away": 11.8,
+     "tiri_gap": 4.2,
+     "tiri_games": [
+      17,
+      17
+     ],
+     "sot_home": 4.9,
+     "sot_away": 3.9,
+     "sot_gap": 1.0,
+     "sot_games": [
+      17,
+      17
+     ],
+     "falli_home": 11.3,
+     "falli_away": 10.9,
+     "falli_gap": 0.4,
+     "falli_games": [
+      17,
+      17
+     ],
+     "off_home": 2.1,
+     "off_away": 1.8,
+     "off_gap": 0.2,
+     "off_games": [
+      17,
+      17
+     ],
+     "cards": 3.2,
+     "cards_1t": 1.2,
+     "cards_home": 2.0,
+     "cards_away": 1.2,
+     "cards_1t_home": 0.8,
+     "cards_1t_away": 0.4,
+     "games_k": [
+      17,
+      17
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/e07902d88b9a52a19170e00b0fadc79829ee9e3bff2d3dc3f71f63f997816209.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/6bfdc5bca0f54e9ecb03c27941a777e0fd63d96a57f3a0c6f6e1aaca96d533b6.webp"
+    },
+    {
+     "id": "m_4cJCwo",
+     "date": "2027-01-06",
+     "time": "2027-01-06",
+     "league": "Serie A",
+     "home": "Lazio",
+     "away": "Inter",
+     "non_coperto": [],
+     "corners_home": 5.7,
+     "corners_away": 4.5,
+     "gap": 1.2,
+     "games": [
+      8,
+      11
+     ],
+     "tiri_home": 14.8,
+     "tiri_away": 13.8,
+     "tiri_gap": 1.0,
+     "tiri_games": [
+      16,
+      22
+     ],
+     "sot_home": 5.5,
+     "sot_away": 4.9,
+     "sot_gap": 0.6,
+     "sot_games": [
+      16,
+      22
+     ],
+     "falli_home": 10.6,
+     "falli_away": 11.0,
+     "falli_gap": 0.4,
+     "falli_games": [
+      16,
+      22
+     ],
+     "off_home": 2.1,
+     "off_away": 2.3,
+     "off_gap": 0.2,
+     "off_games": [
+      16,
+      22
+     ],
+     "cards": 3.3,
+     "cards_1t": 1.4,
+     "cards_home": 1.7,
+     "cards_away": 1.6,
+     "cards_1t_home": 0.7,
+     "cards_1t_away": 0.7,
+     "games_k": [
+      16,
+      22
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/a6553d42eb04063e4cdafc1a197c2cc6d7ab7c35a66ca26caeeba1a6391a4175.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/66c6a85491df0b8111e1c35695ef712af120a2bf0aa9b03a877377889516611e.webp"
+    },
+    {
+     "id": "m_4YjzQt",
+     "date": "2027-01-06",
+     "time": "2027-01-06",
+     "league": "Premier League",
+     "home": "Leeds United",
+     "away": "Manchester City",
+     "non_coperto": [],
+     "corners_home": 5.5,
+     "corners_away": 3.6,
+     "gap": 1.9,
+     "games": [
+      8,
+      11
+     ],
+     "tiri_home": 13.5,
+     "tiri_away": 12.0,
+     "tiri_gap": 1.4,
+     "tiri_games": [
+      17,
+      23
+     ],
+     "sot_home": 4.6,
+     "sot_away": 4.1,
+     "sot_gap": 0.5,
+     "sot_games": [
+      17,
+      23
+     ],
+     "falli_home": 13.1,
+     "falli_away": 11.4,
+     "falli_gap": 1.7,
+     "falli_games": [
+      17,
+      23
+     ],
+     "off_home": 2.4,
+     "off_away": 1.8,
+     "off_gap": 0.6,
+     "off_games": [
+      17,
+      23
+     ],
+     "cards": 3.3,
+     "cards_1t": 1.2,
+     "cards_home": 1.8,
+     "cards_away": 1.5,
+     "cards_1t_home": 0.8,
+     "cards_1t_away": 0.4,
+     "games_k": [
+      17,
+      23
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/753bf898ff7c656b5f49ca6c9d45b53049fd68f26f683117dec22f6428b92620.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/a9cf2c0ab02055725d2a2a279706c44e1d375a2d3ec3cd0f67625ba883f0257d.webp"
+    }
+   ],
+   "cartellini_1t": [
+    {
+     "id": "m_45PtIt",
+     "date": "2027-01-06",
+     "time": "2027-01-06",
+     "league": "Serie A",
+     "home": "Atalanta",
+     "away": "Como",
+     "non_coperto": [],
+     "corners_home": 5.9,
+     "corners_away": 4.0,
+     "gap": 1.9,
+     "games": [
+      12,
+      12
+     ],
+     "tiri_home": 15.8,
+     "tiri_away": 13.9,
+     "tiri_gap": 1.9,
+     "tiri_games": [
+      22,
+      22
+     ],
+     "sot_home": 5.3,
+     "sot_away": 4.7,
+     "sot_gap": 0.6,
+     "sot_games": [
+      22,
+      22
+     ],
+     "falli_home": 11.0,
+     "falli_away": 10.0,
+     "falli_gap": 1.0,
+     "falli_games": [
+      22,
+      22
+     ],
+     "off_home": 2.4,
+     "off_away": 1.7,
+     "off_gap": 0.7,
+     "off_games": [
+      22,
+      22
+     ],
+     "cards": 2.6,
+     "cards_1t": 0.9,
+     "cards_home": 1.4,
+     "cards_away": 1.2,
+     "cards_1t_home": 0.5,
+     "cards_1t_away": 0.4,
+     "games_k": [
+      22,
+      22
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/108eb0aab69689251ffd6d722eff62fd754c93e39c20909a373b26464bbb38be.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/35f069058222c070820cbf97102be4379a619b2c9892b41f0ee6c4d1920bdec9.webp"
+    },
+    {
+     "id": "m_4GQax5",
+     "date": "2027-01-06",
+     "time": "2027-01-06",
+     "league": "Serie A",
+     "home": "Juventus",
+     "away": "Torino",
+     "non_coperto": [],
+     "corners_home": 6.7,
+     "corners_away": 3.1,
+     "gap": 3.5,
+     "games": [
+      11,
+      8
+     ],
+     "tiri_home": 18.3,
+     "tiri_away": 9.5,
+     "tiri_gap": 8.8,
+     "tiri_games": [
+      22,
+      16
+     ],
+     "sot_home": 6.1,
+     "sot_away": 2.9,
+     "sot_gap": 3.2,
+     "sot_games": [
+      22,
+      16
+     ],
+     "falli_home": 11.7,
+     "falli_away": 10.3,
+     "falli_gap": 1.4,
+     "falli_games": [
+      22,
+      16
+     ],
+     "off_home": 2.2,
+     "off_away": 1.5,
+     "off_gap": 0.7,
+     "off_games": [
+      22,
+      16
+     ],
+     "cards": 2.5,
+     "cards_1t": 1.1,
+     "cards_home": 1.2,
+     "cards_away": 1.3,
+     "cards_1t_home": 0.5,
+     "cards_1t_away": 0.6,
+     "games_k": [
+      22,
+      16
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/7eaf5f4fe543152082fc53d035dc7f0663b4a090cab3ab701fc5f4df3a711784.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/9228f7a3cf4ea300f3381a9a39828e08ec959a59ccfa86d1918809dcb520a4f2.webp"
+    },
+    {
+     "id": "m_265oNw",
+     "date": "2027-01-06",
+     "time": "2027-01-06",
+     "league": "Premier League",
+     "home": "Ipswich Town",
+     "away": "Coventry City",
+     "non_coperto": [],
+     "corners_home": 5.2,
+     "corners_away": 3.5,
+     "gap": 1.8,
+     "games": [
+      8,
+      8
+     ],
+     "tiri_home": 16.1,
+     "tiri_away": 11.8,
+     "tiri_gap": 4.2,
+     "tiri_games": [
+      17,
+      17
+     ],
+     "sot_home": 4.9,
+     "sot_away": 3.9,
+     "sot_gap": 1.0,
+     "sot_games": [
+      17,
+      17
+     ],
+     "falli_home": 11.3,
+     "falli_away": 10.9,
+     "falli_gap": 0.4,
+     "falli_games": [
+      17,
+      17
+     ],
+     "off_home": 2.1,
+     "off_away": 1.8,
+     "off_gap": 0.2,
+     "off_games": [
+      17,
+      17
+     ],
+     "cards": 3.2,
+     "cards_1t": 1.2,
+     "cards_home": 2.0,
+     "cards_away": 1.2,
+     "cards_1t_home": 0.8,
+     "cards_1t_away": 0.4,
+     "games_k": [
+      17,
+      17
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/e07902d88b9a52a19170e00b0fadc79829ee9e3bff2d3dc3f71f63f997816209.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/6bfdc5bca0f54e9ecb03c27941a777e0fd63d96a57f3a0c6f6e1aaca96d533b6.webp"
+    },
+    {
+     "id": "m_4YjzQt",
+     "date": "2027-01-06",
+     "time": "2027-01-06",
+     "league": "Premier League",
+     "home": "Leeds United",
+     "away": "Manchester City",
+     "non_coperto": [],
+     "corners_home": 5.5,
+     "corners_away": 3.6,
+     "gap": 1.9,
+     "games": [
+      8,
+      11
+     ],
+     "tiri_home": 13.5,
+     "tiri_away": 12.0,
+     "tiri_gap": 1.4,
+     "tiri_games": [
+      17,
+      23
+     ],
+     "sot_home": 4.6,
+     "sot_away": 4.1,
+     "sot_gap": 0.5,
+     "sot_games": [
+      17,
+      23
+     ],
+     "falli_home": 13.1,
+     "falli_away": 11.4,
+     "falli_gap": 1.7,
+     "falli_games": [
+      17,
+      23
+     ],
+     "off_home": 2.4,
+     "off_away": 1.8,
+     "off_gap": 0.6,
+     "off_games": [
+      17,
+      23
+     ],
+     "cards": 3.3,
+     "cards_1t": 1.2,
+     "cards_home": 1.8,
+     "cards_away": 1.5,
+     "cards_1t_home": 0.8,
+     "cards_1t_away": 0.4,
+     "games_k": [
+      17,
+      23
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/753bf898ff7c656b5f49ca6c9d45b53049fd68f26f683117dec22f6428b92620.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/a9cf2c0ab02055725d2a2a279706c44e1d375a2d3ec3cd0f67625ba883f0257d.webp"
+    },
+    {
+     "id": "m_3eAZJa",
+     "date": "2027-01-06",
+     "time": "2027-01-06",
+     "league": "Serie A",
+     "home": "Lecce",
+     "away": "Parma",
+     "non_coperto": [],
+     "corners_home": 8.7,
+     "corners_away": 2.4,
+     "gap": 6.3,
+     "games": [
+      8,
+      8
+     ],
+     "tiri_home": 18.7,
+     "tiri_away": 10.4,
+     "tiri_gap": 8.3,
+     "tiri_games": [
+      16,
+      16
+     ],
+     "sot_home": 6.2,
+     "sot_away": 3.6,
+     "sot_gap": 2.6,
+     "sot_games": [
+      16,
+      16
+     ],
+     "falli_home": 13.6,
+     "falli_away": 10.3,
+     "falli_gap": 3.2,
+     "falli_games": [
+      16,
+      16
+     ],
+     "off_home": 1.9,
+     "off_away": 2.9,
+     "off_gap": 1.0,
+     "off_games": [
+      16,
+      16
+     ],
+     "cards": 4.1,
+     "cards_1t": 1.4,
+     "cards_home": 1.9,
+     "cards_away": 2.2,
+     "cards_1t_home": 0.8,
+     "cards_1t_away": 0.7,
+     "games_k": [
+      16,
+      16
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/fd12bd6e2b68f30eee08cea1fb48d9fb43ce61b3e152f980732e2835fb8be9fd.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/2bc9e6c9d46925f545749ecd287f49bb9ab6671e48084d1ad6093334b4df069d.webp"
+    }
+   ],
+   "tutte": [
+    {
+     "id": "m_4GQax5",
+     "date": "2027-01-06",
+     "time": "2027-01-06",
+     "league": "Serie A",
+     "home": "Juventus",
+     "away": "Torino",
+     "corners_home": 6.7,
+     "corners_away": 3.1,
+     "gap": 3.5,
+     "games": [
+      11,
+      8
+     ],
+     "tiri_home": 18.3,
+     "tiri_away": 9.5,
+     "tiri_gap": 8.8,
+     "tiri_games": [
+      22,
+      16
+     ],
+     "sot_home": 6.1,
+     "sot_away": 2.9,
+     "sot_gap": 3.2,
+     "sot_games": [
+      22,
+      16
+     ],
+     "falli_home": 11.7,
+     "falli_away": 10.3,
+     "falli_gap": 1.4,
+     "falli_games": [
+      22,
+      16
+     ],
+     "off_home": 2.2,
+     "off_away": 1.5,
+     "off_gap": 0.7,
+     "off_games": [
+      22,
+      16
+     ],
+     "cards": 2.5,
+     "cards_1t": 1.1,
+     "cards_home": 1.2,
+     "cards_away": 1.3,
+     "cards_1t_home": 0.5,
+     "cards_1t_away": 0.6,
+     "games_k": [
+      22,
+      16
+     ]
+    },
+    {
+     "id": "m_3eAZJa",
+     "date": "2027-01-06",
+     "time": "2027-01-06",
+     "league": "Serie A",
+     "home": "Lecce",
+     "away": "Parma",
+     "corners_home": 8.7,
+     "corners_away": 2.4,
+     "gap": 6.3,
+     "games": [
+      8,
+      8
+     ],
+     "tiri_home": 18.7,
+     "tiri_away": 10.4,
+     "tiri_gap": 8.3,
+     "tiri_games": [
+      16,
+      16
+     ],
+     "sot_home": 6.2,
+     "sot_away": 3.6,
+     "sot_gap": 2.6,
+     "sot_games": [
+      16,
+      16
+     ],
+     "falli_home": 13.6,
+     "falli_away": 10.3,
+     "falli_gap": 3.2,
+     "falli_games": [
+      16,
+      16
+     ],
+     "off_home": 1.9,
+     "off_away": 2.9,
+     "off_gap": 1.0,
+     "off_games": [
+      16,
+      16
+     ],
+     "cards": 4.1,
+     "cards_1t": 1.4,
+     "cards_home": 1.9,
+     "cards_away": 2.2,
+     "cards_1t_home": 0.8,
+     "cards_1t_away": 0.7,
+     "games_k": [
+      16,
+      16
+     ]
+    },
+    {
+     "id": "m_0v3KST",
+     "date": "2027-01-06",
+     "time": "2027-01-06",
+     "league": "Serie A",
+     "home": "Frosinone",
+     "away": "Bologna",
+     "corners_home": 6.2,
+     "corners_away": 4.5,
+     "gap": 1.7,
+     "games": [
+      9,
+      9
+     ],
+     "tiri_home": 18.5,
+     "tiri_away": 13.5,
+     "tiri_gap": 5.0,
+     "tiri_games": [
+      16,
+      16
+     ],
+     "sot_home": 6.5,
+     "sot_away": 4.7,
+     "sot_gap": 1.8,
+     "sot_games": [
+      16,
+      16
+     ],
+     "falli_home": 14.8,
+     "falli_away": 12.2,
+     "falli_gap": 2.5,
+     "falli_games": [
+      16,
+      16
+     ],
+     "off_home": 2.3,
+     "off_away": 2.0,
+     "off_gap": 0.3,
+     "off_games": [
+      16,
+      16
+     ],
+     "cards": 4.3,
+     "cards_1t": 1.9,
+     "cards_home": 2.1,
+     "cards_away": 2.2,
+     "cards_1t_home": 1.0,
+     "cards_1t_away": 0.9,
+     "games_k": [
+      16,
+      16
+     ]
+    },
+    {
+     "id": "m_45PtIt",
+     "date": "2027-01-06",
+     "time": "2027-01-06",
+     "league": "Serie A",
+     "home": "Atalanta",
+     "away": "Como",
+     "corners_home": 5.9,
+     "corners_away": 4.0,
+     "gap": 1.9,
+     "games": [
+      12,
+      12
+     ],
+     "tiri_home": 15.8,
+     "tiri_away": 13.9,
+     "tiri_gap": 1.9,
+     "tiri_games": [
+      22,
+      22
+     ],
+     "sot_home": 5.3,
+     "sot_away": 4.7,
+     "sot_gap": 0.6,
+     "sot_games": [
+      22,
+      22
+     ],
+     "falli_home": 11.0,
+     "falli_away": 10.0,
+     "falli_gap": 1.0,
+     "falli_games": [
+      22,
+      22
+     ],
+     "off_home": 2.4,
+     "off_away": 1.7,
+     "off_gap": 0.7,
+     "off_games": [
+      22,
+      22
+     ],
+     "cards": 2.6,
+     "cards_1t": 0.9,
+     "cards_home": 1.4,
+     "cards_away": 1.2,
+     "cards_1t_home": 0.5,
+     "cards_1t_away": 0.4,
+     "games_k": [
+      22,
+      22
+     ]
+    },
+    {
+     "id": "m_4cJCwo",
+     "date": "2027-01-06",
+     "time": "2027-01-06",
+     "league": "Serie A",
+     "home": "Lazio",
+     "away": "Inter",
+     "corners_home": 5.7,
+     "corners_away": 4.5,
+     "gap": 1.2,
+     "games": [
+      8,
+      11
+     ],
+     "tiri_home": 14.8,
+     "tiri_away": 13.8,
+     "tiri_gap": 1.0,
+     "tiri_games": [
+      16,
+      22
+     ],
+     "sot_home": 5.5,
+     "sot_away": 4.9,
+     "sot_gap": 0.6,
+     "sot_games": [
+      16,
+      22
+     ],
+     "falli_home": 10.6,
+     "falli_away": 11.0,
+     "falli_gap": 0.4,
+     "falli_games": [
+      16,
+      22
+     ],
+     "off_home": 2.1,
+     "off_away": 2.3,
+     "off_gap": 0.2,
+     "off_games": [
+      16,
+      22
+     ],
+     "cards": 3.3,
+     "cards_1t": 1.4,
+     "cards_home": 1.7,
+     "cards_away": 1.6,
+     "cards_1t_home": 0.7,
+     "cards_1t_away": 0.7,
+     "games_k": [
+      16,
+      22
+     ]
+    },
+    {
+     "id": "m_265oNw",
+     "date": "2027-01-06",
+     "time": "2027-01-06",
+     "league": "Premier League",
+     "home": "Ipswich Town",
+     "away": "Coventry City",
+     "corners_home": 5.2,
+     "corners_away": 3.5,
+     "gap": 1.8,
+     "games": [
+      8,
+      8
+     ],
+     "tiri_home": 16.1,
+     "tiri_away": 11.8,
+     "tiri_gap": 4.2,
+     "tiri_games": [
+      17,
+      17
+     ],
+     "sot_home": 4.9,
+     "sot_away": 3.9,
+     "sot_gap": 1.0,
+     "sot_games": [
+      17,
+      17
+     ],
+     "falli_home": 11.3,
+     "falli_away": 10.9,
+     "falli_gap": 0.4,
+     "falli_games": [
+      17,
+      17
+     ],
+     "off_home": 2.1,
+     "off_away": 1.8,
+     "off_gap": 0.2,
+     "off_games": [
+      17,
+      17
+     ],
+     "cards": 3.2,
+     "cards_1t": 1.2,
+     "cards_home": 2.0,
+     "cards_away": 1.2,
+     "cards_1t_home": 0.8,
+     "cards_1t_away": 0.4,
+     "games_k": [
+      17,
+      17
+     ]
+    },
+    {
+     "id": "m_07JjTH",
+     "date": "2027-01-06",
+     "time": "2027-01-06",
+     "league": "Premier League",
+     "home": "Crystal Palace",
+     "away": "Chelsea",
+     "corners_home": 5.2,
+     "corners_away": 4.6,
+     "gap": 0.6,
+     "games": [
+      11,
+      8
+     ],
+     "tiri_home": 13.0,
+     "tiri_away": 13.2,
+     "tiri_gap": 0.2,
+     "tiri_games": [
+      23,
+      17
+     ],
+     "sot_home": 5.1,
+     "sot_away": 4.9,
+     "sot_gap": 0.2,
+     "sot_games": [
+      23,
+      17
+     ],
+     "falli_home": 12.6,
+     "falli_away": 9.9,
+     "falli_gap": 2.8,
+     "falli_games": [
+      23,
+      17
+     ],
+     "off_home": 1.9,
+     "off_away": 1.2,
+     "off_gap": 0.7,
+     "off_games": [
+      23,
+      17
+     ],
+     "cards": 4.3,
+     "cards_1t": 1.5,
+     "cards_home": 2.0,
+     "cards_away": 2.3,
+     "cards_1t_home": 0.7,
+     "cards_1t_away": 0.8,
+     "games_k": [
+      23,
+      17
+     ]
+    },
+    {
+     "id": "m_0wceL1",
+     "date": "2027-01-06",
+     "time": "2027-01-06",
+     "league": "Premier League",
+     "home": "Fulham",
+     "away": "Tottenham Hotspur",
+     "corners_home": 5.8,
+     "corners_away": 4.6,
+     "gap": 1.1,
+     "games": [
+      8,
+      8
+     ],
+     "tiri_home": 14.0,
+     "tiri_away": 12.6,
+     "tiri_gap": 1.4,
+     "tiri_games": [
+      17,
+      17
+     ],
+     "sot_home": 4.6,
+     "sot_away": 3.8,
+     "sot_gap": 0.8,
+     "sot_games": [
+      17,
+      17
+     ],
+     "falli_home": 11.7,
+     "falli_away": 11.8,
+     "falli_gap": 0.1,
+     "falli_games": [
+      17,
+      17
+     ],
+     "off_home": 2.0,
+     "off_away": 2.0,
+     "off_gap": 0.0,
+     "off_games": [
+      17,
+      17
+     ],
+     "cards": 4.2,
+     "cards_1t": 1.9,
+     "cards_home": 2.2,
+     "cards_away": 2.0,
+     "cards_1t_home": 1.1,
+     "cards_1t_away": 0.8,
+     "games_k": [
+      17,
+      17
+     ]
+    },
+    {
+     "id": "m_4YjzQt",
+     "date": "2027-01-06",
+     "time": "2027-01-06",
+     "league": "Premier League",
+     "home": "Leeds United",
+     "away": "Manchester City",
+     "corners_home": 5.5,
+     "corners_away": 3.6,
+     "gap": 1.9,
+     "games": [
+      8,
+      11
+     ],
+     "tiri_home": 13.5,
+     "tiri_away": 12.0,
+     "tiri_gap": 1.4,
+     "tiri_games": [
+      17,
+      23
+     ],
+     "sot_home": 4.6,
+     "sot_away": 4.1,
+     "sot_gap": 0.5,
+     "sot_games": [
+      17,
+      23
+     ],
+     "falli_home": 13.1,
+     "falli_away": 11.4,
+     "falli_gap": 1.7,
+     "falli_games": [
+      17,
+      23
+     ],
+     "off_home": 2.4,
+     "off_away": 1.8,
+     "off_gap": 0.6,
+     "off_games": [
+      17,
+      23
+     ],
+     "cards": 3.3,
+     "cards_1t": 1.2,
+     "cards_home": 1.8,
+     "cards_away": 1.5,
+     "cards_1t_home": 0.8,
+     "cards_1t_away": 0.4,
+     "games_k": [
+      17,
       23
      ]
     }
