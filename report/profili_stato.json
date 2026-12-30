@@ -20,7 +20,7 @@
   ]
  ],
  "doppi_uniti": 0,
- "giocatori_con_partite_aggiunte": 14,
+ "giocatori_con_partite_aggiunte": 0,
  "competizioni_partite_aggiunte": [
   [
    "EFL Cup",
@@ -303,16 +303,12 @@
    277
   ],
   [
-   "Ligat ha'Al",
-   271
-  ],
-  [
    "UEFA Nations League C",
    258
   ],
   [
-   "HNL",
-   253
+   "Ligat ha'Al",
+   257
   ],
   [
    "A-League",
@@ -435,9 +431,9 @@
    2
   ]
  ],
- "hit_rate_con_stagione_passata": 6743,
- "hit_rate_sotto_5": 8923,
- "hit_rate_0_partite": 3612,
+ "hit_rate_con_stagione_passata": 6742,
+ "hit_rate_sotto_5": 8934,
+ "hit_rate_0_partite": 3615,
  "stagione_passata_non_scaricata": [],
  "kv_terze_parti": true,
  "trasferiti": 69,
@@ -141892,20 +141888,7 @@
     127
    ]
   ],
-  "p_3m4HCQ": [
-   [
-    "2026-12-29",
-    127
-   ],
-   [
-    "2026-09-19",
-    127
-   ],
-   [
-    "2026-09-05",
-    127
-   ]
-  ],
+  "p_3m4HCQ": [],
   "p_1o8OET": [
    [
     "2026-12-20",
