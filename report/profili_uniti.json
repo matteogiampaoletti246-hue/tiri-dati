@@ -1,8 +1,19 @@
 {
 "nota": "unioni di profili doppi (stesso giocatore con piu' id) e collegamenti PitchAPI -> FotMob",
-"doppi_uniti": 0,
-"collegati": 6601,
-"unioni": [],
+"doppi_uniti": 1,
+"collegati": 6617,
+"unioni": [
+{
+"nome": "Gerónimo Rulli",
+"squadra": "Manchester City",
+"id_uniti": [
+"p_1ZvdSK",
+"fm~133~2026-2027~245555"
+],
+"tenuto": "p_1ZvdSK",
+"motivo": "stesso id FotMob: profilo d'archivio (calc_extra) doppio di quello PitchAPI"
+}
+],
 "collegamenti": [
 {
 "nome": "Aaron Bibout",

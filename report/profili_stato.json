@@ -1,7 +1,7 @@
 {
- "giocatori": 6774,
- "con_id_fotmob": 6619,
- "senza_id_fotmob": 155,
+ "giocatori": 6776,
+ "con_id_fotmob": 6616,
+ "senza_id_fotmob": 160,
  "squadre_pitchapi": 300,
  "squadre_abbinate": 298,
  "squadre_non_abbinate": [
@@ -19,8 +19,8 @@
    ]
   ]
  ],
- "doppi_uniti": 0,
- "giocatori_con_partite_aggiunte": 0,
+ "doppi_uniti": 1,
+ "giocatori_con_partite_aggiunte": 14,
  "competizioni_partite_aggiunte": [
   [
    "EFL Cup",
@@ -427,9 +427,9 @@
    2
   ]
  ],
- "hit_rate_con_stagione_passata": 6881,
- "hit_rate_sotto_5": 8950,
- "hit_rate_0_partite": 3510,
+ "hit_rate_con_stagione_passata": 6883,
+ "hit_rate_sotto_5": 8939,
+ "hit_rate_0_partite": 3507,
  "stagione_passata_non_scaricata": [],
  "kv_terze_parti": true,
  "trasferiti": 100,
@@ -1199,6 +1199,10 @@
    "Kalamata"
   ],
   [
+   "Babatunde Akinsola",
+   "Cercle Brugge"
+  ],
+  [
    "Bartłomiej Smolarczyk",
    "Korona Kielce"
   ],
@@ -1449,14 +1453,6 @@
   [
    "Lion Shimon Mizrachi",
    "Hapoel Jerusalem"
-  ],
-  [
-   "Loei Helf",
-   "Bnei Sakhnin"
-  ],
-  [
-   "Lovre Kulušić",
-   "Lokomotiva Zagreb"
   ]
  ],
  "partite_hit_rate": {
