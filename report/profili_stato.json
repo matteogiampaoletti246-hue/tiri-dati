@@ -303,12 +303,16 @@
    277
   ],
   [
+   "Ligat ha'Al",
+   271
+  ],
+  [
    "UEFA Nations League C",
    258
   ],
   [
-   "Ligat ha'Al",
-   257
+   "HNL",
+   253
   ],
   [
    "HNL",
@@ -435,9 +439,9 @@
    2
   ]
  ],
- "hit_rate_con_stagione_passata": 6742,
- "hit_rate_sotto_5": 8934,
- "hit_rate_0_partite": 3615,
+ "hit_rate_con_stagione_passata": 6743,
+ "hit_rate_sotto_5": 8923,
+ "hit_rate_0_partite": 3612,
  "stagione_passata_non_scaricata": [],
  "kv_terze_parti": true,
  "trasferiti": 70,
@@ -141696,6 +141700,16 @@
    ],
    [
     "2026-11-28",
+    127
+   ],
+   [
+    "2026-11-07",
+    127
+   ]
+  ],
+  "p_3m4HCQ": [
+   [
+    "2026-12-29",
     127
    ],
    [
