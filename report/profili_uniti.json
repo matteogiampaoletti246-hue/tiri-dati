@@ -10071,7 +10071,7 @@
 },
 {
 "nome": "Calegari",
-"squadra": "LA Galaxy",
+"squadra": "Eyüpspor",
 "id_uniti": [
 "p_01Elb2",
 "fm:1070331"
@@ -10880,6 +10880,17 @@
 "fm:1186444"
 ],
 "tenuto": "p_38Rd5i",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
+"nome": "Charlie Hughes",
+"squadra": "Hull City",
+"id_uniti": [
+"p_2GpvvX",
+"fm:1331703"
+],
+"tenuto": "p_2GpvvX",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
@@ -23123,6 +23134,17 @@
 "fm:1050830"
 ],
 "tenuto": "p_2ZV4YL",
+"motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
+"tipo": "collegato"
+},
+{
+"nome": "Gerónimo Rulli",
+"squadra": "Manchester City",
+"id_uniti": [
+"p_1ZvdSK",
+"fm:245555"
+],
+"tenuto": "p_1ZvdSK",
 "motivo": "profilo PitchAPI collegato al profilo FotMob (nome uguale + date 100%)",
 "tipo": "collegato"
 },
