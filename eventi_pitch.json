@@ -12,10 +12,6 @@
    "partite_con_eventi": 2,
    "da_fare": 2
   },
-  "Challenge League 2025-2026": {
-   "partite_con_eventi": 10,
-   "da_fare": 10
-  },
   "Primera Division 2025": {
    "partite_con_eventi": 16,
    "da_fare": 16
@@ -23,10 +19,10 @@
  },
  "tipi_visti": {
   "goal": 11,
-  "substitution": 271,
-  "yellowcard": 150,
+  "substitution": 190,
+  "yellowcard": 101,
   "redcard": 1
  },
- "partite_in_questo_giro": 30,
+ "partite_in_questo_giro": 20,
  "orientamento_cambi": "player esce"
 }
