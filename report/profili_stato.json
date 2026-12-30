@@ -20,7 +20,7 @@
   ]
  ],
  "doppi_uniti": 0,
- "giocatori_con_partite_aggiunte": 130,
+ "giocatori_con_partite_aggiunte": 45,
  "competizioni_partite_aggiunte": [
   [
    "EFL Cup",
@@ -272,15 +272,15 @@
   ],
   [
    "Premiership",
-   305
-  ],
-  [
-   "Premier Division",
-   288
+   306
   ],
   [
    "1. Division",
    285
+  ],
+  [
+   "Premier Division",
+   284
   ],
   [
    "1. liga",
@@ -427,9 +427,9 @@
    2
   ]
  ],
- "hit_rate_con_stagione_passata": 6878,
- "hit_rate_sotto_5": 8939,
- "hit_rate_0_partite": 3507,
+ "hit_rate_con_stagione_passata": 6881,
+ "hit_rate_sotto_5": 8950,
+ "hit_rate_0_partite": 3510,
  "stagione_passata_non_scaricata": [],
  "kv_terze_parti": true,
  "trasferiti": 100,
@@ -600910,6 +600910,10 @@
    ]
   ],
   "fm~9441~2026~1063256": [
+   [
+    "2026-12-05",
+    129
+   ],
    [
     "2026-03-19",
     9441
