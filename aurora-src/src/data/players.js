@@ -4,6 +4,7 @@ import { RAW } from './load';
 import { ensureTeam, teamByName, teamById } from './teams';
 import { norm, slug, r1, r2 } from './util';
 import { realName } from './realNames';
+import { isQualified } from './qualify';
 import { leagueById, CUP_IDS } from './leagues';
 import { playerFace, setFace, hasFace } from './faces';
 import { WORKER } from './load';
@@ -163,6 +164,8 @@ export function buildPlayers() {
       minutes5: rows.slice(0, 5).map((x) => x[2]),
       recent: rec.map((x) => ({ date: x[0], rating: x[1], minutes: x[2], goals: x[3], assists: x[4], shots: x[5], sot: x[6], xg: x[7], opp: x[8], home: !!x[9], matchId: x[10] })),
     };
+    // 4 partite da titolare o 360' in stagione: sotto, niente voto di affidabilita' (bollino NC nelle formazioni) e niente posizione in classifica
+    if (g) p.qualified = isQualified(lg[3] + cup[3], lg[0] + cup[0]);
     p.ratings5 = p.recent.slice(0, 5).map((x) => x.rating).filter((v) => v !== null && v !== undefined);
     PLAYERS.push(p);
     BY_ID[p.id] = p;

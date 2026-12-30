@@ -1,3 +1,4 @@
+import { isQualified } from './qualify';
 import { lruGet, lruSet } from '@/lib/lru';
 // Archivio storico (FotMob): classifiche, calendari, statistiche stagionali e dettaglio partite dal 2010.
 // I file stanno nel repository dati (arch/ e partite/) e si scaricano solo quando servono.
@@ -742,9 +743,13 @@ export const playerViewLists = (st, pid) => {
     if (!playerStatIsP90(st, k)) { out[k] = P[k]; return; }
     const conv = (P[k] || []).filter((r) => Number(r[4]) > 0).map((r) => [r[0], r[1], r[2], (Number(r[3]) * 90) / r[4], r[4], r[5], r[6]]);
     const me = (r) => String(r[0]) === String(pid);
-    let list = conv.filter((r) => Number(r[4]) >= 180 || me(r));
+    let list = conv.filter((r) => isQualified(r[4], r[5]) || me(r));
     if (list.length < 8) list = conv.filter((r) => Number(r[4]) >= 45 || me(r));
-    out[k] = list.sort((x, y) => y[3] - x[3]);
+    list.sort((x, y) => y[3] - x[3]);
+    // il giocatore non qualificato resta nella lista (il suo valore si vede) ma senza posizione in classifica
+    const mine = conv.find(me);
+    if (mine && !isQualified(mine[4], mine[5])) list.nc = true;
+    out[k] = list;
   });
   return out;
 };
@@ -756,7 +761,7 @@ const fouledList = (lid, sk) => once(`wf/${lid}/${sk}`, async () => {
   if (!L) return null;
   const conv = L.filter((r) => Number(r[4]) > 0).map((r) => [r[0], r[1], r[2], (Number(r[3]) * 90) / r[4], r[4], r[5], null]).sort((x, y) => y[3] - x[3]);
   // classifica e media: chi ha almeno 180' (a inizio stagione 45', come playerViewLists)
-  let rows = conv.filter((r) => Number(r[4]) >= 180);
+  let rows = conv.filter((r) => isQualified(r[4], r[5]));
   if (rows.length < 8) rows = conv.filter((r) => Number(r[4]) >= 45);
   return rows.length >= 3 ? { rows, all: conv } : null;
 });

@@ -79,7 +79,7 @@ export default function GiocatorePast({ C, id, fm, sk, current = false, teamName
     if (idx >= 0) me = me || list[idx];
     const g = groupOf(k.replace(/_team$/, ''));
     if (cat !== 'all' && catOfSeasonGroup(g) !== cat) return;
-    (groups[g] = groups[g] || []).push({ k, p90: playerStatIsP90(stats, k), st: zero ? zeroStandingOf(list, k, poolAvg(stats, k, list, id)) : standingOf(list, idx, k, poolAvg(stats, k, list, id)), title: SEASON_STAT_IT[k] || PLAYER_STAT_IT[k] || prettyKey(k) });
+    (groups[g] = groups[g] || []).push({ k, nc: !!list.nc, p90: playerStatIsP90(stats, k), st: zero ? zeroStandingOf(list, k, poolAvg(stats, k, list, id)) : standingOf(list, idx, k, poolAvg(stats, k, list, id)), title: SEASON_STAT_IT[k] || PLAYER_STAT_IT[k] || prettyKey(k) });
   });
   if (!me && Object.keys(groups).length) me = ((stats.players && stats.players.mins_played) || []).find((r) => String(r[0]) === String(id)) || null;
   if (!me) return <>{pills}<Msg C={C}>Dati non disponibili</Msg></>;
@@ -105,7 +105,7 @@ export default function GiocatorePast({ C, id, fm, sk, current = false, teamName
           <Panel key={g} C={C} style={{ borderRadius: 18, backgroundColor: `${club}1c`, borderColor: `${club}55` }}>
             <Text style={{ color: C.ink, fontSize: 14, fontWeight: '600', paddingHorizontal: 16, paddingTop: 14, paddingBottom: 6 }}>{g}</Text>
             {groups[g].map((r, i) => (
-              <BarRow key={r.k} C={C} first={i === 0} label={r.title} valueText={r.p90 ? f2(r.st.v) : fmtVal(r.k, r.st.v)} frac={r.st.frac} width={r.st.width} avgPos={r.st.avgPos} avgText={r.p90 ? f2(r.st.avg) : fmtVal(r.k, r.st.avg)} rank={r.st.rank} delay={Math.min(i, 8) * 40} />
+              <BarRow key={r.k} C={C} first={i === 0} label={r.title} valueText={r.p90 ? f2(r.st.v) : fmtVal(r.k, r.st.v)} frac={r.st.frac} width={r.st.width} avgPos={r.st.avgPos} avgText={r.p90 ? f2(r.st.avg) : fmtVal(r.k, r.st.avg)} rank={r.nc ? null : r.st.rank} delay={Math.min(i, 8) * 40} />
             ))}
           </Panel>
         ))}

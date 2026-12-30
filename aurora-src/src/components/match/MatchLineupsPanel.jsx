@@ -424,6 +424,7 @@ export default function MatchLineupsPanel({ match, view, home, away, pre }) {
     const pl = plOf(p);
     if (pre) {
       if (!pl) return null;
+      if (pl.qualified === false) return 'NC'; // pochi minuti: bollino grigio NC al posto del voto
       if (isF) {
         const tab = fouls[stat];
         if (!tab) return last.current[p.playerId] === undefined ? null : last.current[p.playerId]; // in caricamento: restano i voti di prima

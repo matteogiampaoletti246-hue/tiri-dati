@@ -14,7 +14,7 @@ const glow = (v) => {
 const DUR = 760;
 const SPREAD = 330; // ritardo massimo (ms) per ogni unita' di distanza dal centro del campo
 
-export default function VoteBadge({ v, inline = false }) {
+function VoteBadgeInner({ v, inline = false }) {
   const pill = useRef(null);
   const txt = useRef(null);
   const halo = useRef(null);
@@ -129,4 +129,13 @@ export default function VoteBadge({ v, inline = false }) {
   );
   if (inline) return pillEl;
   return <span className="absolute left-1/2 -translate-x-1/2" style={{ top: '100%', marginTop: 2 }}>{pillEl}</span>;
+}
+
+// NC = non classificato (pochi minuti): bollino grigio, stessa forma del voto
+export default function VoteBadge({ v, inline = false }) {
+  if (v === 'NC') {
+    const st = inline ? { padding: '1px 8px' } : { position: 'absolute', left: '50%', transform: 'translateX(-50%)', top: '100%', marginTop: 2, padding: '1px 6px', border: '1.5px solid rgba(0,0,0,.4)' };
+    return <span className="rounded-full text-[10.5px] font-extrabold leading-[13px] text-white" style={{ ...st, background: 'rgba(128,128,128,.7)' }}>NC</span>;
+  }
+  return <VoteBadgeInner v={v} inline={inline} />;
 }

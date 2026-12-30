@@ -17,6 +17,7 @@ import Bracket from '@/components/bracket/Bracket';
 import { isPureCup, loadBracket } from '@/data/bracket';
 import { roundBlocks, blockTag, currentBlock } from '@/data/rounds';
 import { ArchRow, StandingsPanel, fmtDate, dayKey, useTeamColors, rowBg } from './parts';
+import { isQualified } from '@/data/qualify';
 import { SkTabs, SkList } from '@/components/PageSkeletons';
 
 const TABS = [
@@ -153,7 +154,7 @@ export function statSections(stats, kind, names, col, fm, sk, mode = 'tot', only
     let list = lists[k];
     if (list && onlyTeam) list = list.filter((r) => String(r[2]) === String(onlyTeam));
     // classifiche del campionato: tutti i giocatori con almeno 180 minuti in stagione (regola fissa, ogni competizione)
-    if (list && isP && !onlyTeam) list = list.filter((r) => Number(r[4]) >= MIN_MIN);
+    if (list && isP && !onlyTeam) list = list.filter((r) => isQualified(r[4], r[5]));
     if (!list || !list.length || k.startsWith('_')) return;
     let title = SEASON_STAT_IT[k] || prettyKey(k);
     let kk = k;
@@ -162,10 +163,10 @@ export function statSections(stats, kind, names, col, fm, sk, mode = 'tot', only
       const exAll = P90_OFFICIAL[k] && exact && exact.players && exact.players[P90_OFFICIAL[k]];
       let ex = exAll && exactAgrees(exAll, lists[k]) ? exAll : null;
       if (ex && onlyTeam) ex = ex.filter((r) => String(r[2]) === String(onlyTeam));
-      if (ex && !onlyTeam) ex = ex.filter((r) => Number(r[4]) >= MIN_MIN);
+      if (ex && !onlyTeam) ex = ex.filter((r) => isQualified(r[4], r[5]));
       if (p90) {
         if (ex && ex.length) list = ex.filter((r) => Number(r[4]) > 0).map((r) => [r[0], r[1], r[2], (Number(r[3]) * 90) / r[4], r[4], r[5], r[6]]);
-        else list = list.filter((r) => r[3] != null && (onlyTeam || Number(r[4]) >= MIN_MIN));
+        else list = list.filter((r) => r[3] != null && (onlyTeam || isQualified(r[4], r[5])));
         list.sort((x, y) => y[3] - x[3]);
         title = `${title} / 90'`;
         kk = `${k}_per_90`;
@@ -178,7 +179,7 @@ export function statSections(stats, kind, names, col, fm, sk, mode = 'tot', only
       if (p90) {
         if (isRate) { /* gia' ogni 90' */ } else if (NO90.test(k)) return;
         else {
-          list = list.filter((r) => r[4] >= MIN_MIN && r[3] != null)
+          list = list.filter((r) => isQualified(r[4], r[5]) && r[3] != null)
             .map((r) => [r[0], r[1], r[2], (Number(r[3]) * 90) / r[4], r[4], r[5], r[6]])
             .sort((x, y) => y[3] - x[3]);
           if (!list.length) return;

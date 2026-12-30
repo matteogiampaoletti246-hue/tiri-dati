@@ -1,4 +1,5 @@
 // Migliori giocatori del giorno: stessa formula dell'app originale (Poisson sulla media tiri attesa).
+import { isQualified } from './qualify';
 import { FALLI_KEYS, ROLE_KEYS, autoDuel, falliKeysFor, indexRoles, loadFalli } from './calcRoles';
 import { RAW } from './load';
 import { PLAYERS } from './players';
@@ -61,7 +62,7 @@ const MIN_SEASON_MIN = 180;
 const enoughSample = (p, idx) => {
   const g = p.l[0] + p.c[0];
   const mi = p.l[3] + p.c[3];
-  return g >= 3 && mi >= MIN_SEASON_MIN && lastRows(p, idx).slice(0, 5).length >= 3;
+  return isQualified(mi, g) && lastRows(p, idx).slice(0, 5).length >= 3;
 };
 function lambdaOf(p, f, idx) {
   const g = p.l[0] + p.c[0];

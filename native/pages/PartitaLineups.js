@@ -94,7 +94,7 @@ function Badge({ v, pre, inline }) {
   const wait = v === 'load'; // voti dei falli ancora in calcolo: scheletro, mai i voti della statistica di prima
   useEffect(() => {
     if (wait) { setShown(null); setPrev(null); from.current = null; return undefined; }
-    if (!pre || v == null) { setShown(v); setPrev(v); from.current = v; return undefined; }
+    if (!pre || v == null || v === 'NC') { setShown(v); setPrev(v); from.current = v === 'NC' ? null : v; return undefined; }
     // dopo lo scheletro (primo arrivo dei voti dei falli) i numeri salgono/scendono e i colori cambiano gradualmente partendo dal centro della scala; la sola animazione locale del badge (420 ms), non tocca il caricamento
     const f = from.current == null ? (pre ? 5 : v) : from.current;
     if (f === v) { setShown(v); return undefined; }
@@ -109,6 +109,10 @@ function Badge({ v, pre, inline }) {
     return <View style={[sk, { backgroundColor: 'rgba(128,128,128,.45)' }]}><Text style={{ color: 'transparent', fontSize: inline ? 11 : 10.5, fontWeight: '800' }}>0,0</Text></View>;
   }
   if (v == null) return null;
+  if (v === 'NC') {
+    const nc = inline ? { borderRadius: 999, paddingHorizontal: 8, paddingVertical: 1 } : { position: 'absolute', alignSelf: 'center', top: '100%', marginTop: 2, borderRadius: 999, paddingHorizontal: 6, paddingVertical: 1, borderWidth: 1.5, borderColor: 'rgba(0,0,0,.4)' };
+    return <View style={[nc, { backgroundColor: 'rgba(128,128,128,.7)' }]}><Text style={{ color: '#fff', fontSize: inline ? 11 : 10.5, fontWeight: '800' }}>NC</Text></View>;
+  }
   const cur = shown == null ? v : shown;
   const bg = pre ? scoreColorSmooth(cur) : tone(v);
   const glow = pre && cur >= 8.8 ? { shadowColor: '#38BDF8', shadowOpacity: Math.min(0.85, (cur - 8.8) / 0.4), shadowRadius: 6 } : null;
@@ -462,6 +466,7 @@ export default function Formazioni({ C, match, view, home, away, pre, openRoute 
     const pl = plOf(p, match);
     if (pre) {
       if (!pl) return null;
+      if (pl.qualified === false) return 'NC'; // pochi minuti: bollino grigio NC al posto del voto
       if (isF) {
         const tab = fouls[stat];
         if (!tab || !(p.playerId in tab)) return 'load';
