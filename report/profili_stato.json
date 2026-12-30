@@ -1,7 +1,7 @@
 {
- "giocatori": 6776,
- "con_id_fotmob": 6616,
- "senza_id_fotmob": 160,
+ "giocatori": 6774,
+ "con_id_fotmob": 6619,
+ "senza_id_fotmob": 155,
  "squadre_pitchapi": 300,
  "squadre_abbinate": 298,
  "squadre_non_abbinate": [
@@ -19,7 +19,7 @@
    ]
   ]
  ],
- "doppi_uniti": 1,
+ "doppi_uniti": 0,
  "giocatori_con_partite_aggiunte": 0,
  "competizioni_partite_aggiunte": [
   [
@@ -1199,10 +1199,6 @@
    "Kalamata"
   ],
   [
-   "Babatunde Akinsola",
-   "Cercle Brugge"
-  ],
-  [
    "Bartłomiej Smolarczyk",
    "Korona Kielce"
   ],
@@ -1457,6 +1453,14 @@
   [
    "Lion Shimon Mizrachi",
    "Hapoel Jerusalem"
+  ],
+  [
+   "Loei Helf",
+   "Bnei Sakhnin"
+  ],
+  [
+   "Lovre Kulušić",
+   "Lokomotiva Zagreb"
   ]
  ],
  "partite_hit_rate": {
