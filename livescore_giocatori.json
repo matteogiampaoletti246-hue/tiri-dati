@@ -30,35 +30,10 @@
    "giocatori": 33,
    "da_fare": 1
   },
-  "FA Cup 2026-2027": {
-   "partite_completate": 44,
-   "giocatori": 1318,
-   "da_fare": 44
-  },
-  "EFL Cup 2026-2027": {
-   "partite_completate": 3,
-   "giocatori": 91,
-   "da_fare": 3
-  },
-  "Copa del Rey 2026-2027": {
-   "partite_completate": 57,
-   "giocatori": 1426,
-   "da_fare": 57
-  },
-  "Coppa Italia 2026-2027": {
-   "partite_completate": 4,
-   "giocatori": 148,
-   "da_fare": 4
-  },
   "Conference League 2026-2027": {
    "partite_completate": 2,
    "giocatori": 61,
    "da_fare": 2
-  },
-  "Copa Libertadores 2026": {
-   "partite_completate": 1,
-   "giocatori": 44,
-   "da_fare": 1
   },
   "Super League 2026-2027": {
    "partite_completate": 1,
@@ -70,203 +45,131 @@
    "giocatori": 266,
    "da_fare": 8
   },
-  "Friendlies 2026": {
-   "partite_completate": 1,
-   "giocatori": 38,
-   "da_fare": 73
-  },
-  "Premier League 2026-2027": {
-   "partite_completate": 49,
-   "giocatori": 1094,
-   "da_fare": 49
-  },
-  "Primera Division 2026-2027": {
-   "partite_completate": 89,
-   "giocatori": 2848,
-   "da_fare": 89
-  },
   "Ligat ha'Al 2026-2027": {
    "partite_completate": 2,
    "giocatori": 54,
    "da_fare": 2
-  },
-  "Coupe de France 2026-2027": {
-   "partite_completate": 26,
-   "giocatori": 381,
-   "da_fare": 26
-  },
-  "1. Division 2026-2027": {
-   "partite_completate": 105,
-   "giocatori": 3474,
-   "da_fare": 105
-  },
-  "Scottish Cup 2026-2027": {
-   "partite_completate": 5,
-   "giocatori": 5,
-   "da_fare": 5
-  },
-  "EFL Trophy 2026-2027": {
-   "partite_completate": 8,
-   "giocatori": 212,
-   "da_fare": 8
   },
   "Primera Division 2026": {
    "partite_completate": 2,
    "giocatori": 62,
    "da_fare": 2
   },
-  "Greece Cup 2026-2027": {
-   "partite_completate": 6,
-   "giocatori": 199,
-   "da_fare": 6
-  },
-  "Serie C 2026-2027": {
-   "partite_completate": 71,
-   "giocatori": 2126,
-   "da_fare": 71
-  },
-  "Belgian Cup 2026-2027": {
-   "partite_completate": 17,
-   "giocatori": 483,
-   "da_fare": 17
-  },
-  "Turkish Cup 2026-2027": {
-   "partite_completate": 38,
-   "giocatori": 516,
-   "da_fare": 38
-  },
-  "Liga AUF Uruguaya 2026": {
-   "partite_completate": 185,
-   "giocatori": 5996,
-   "da_fare": 185
-  },
-  "Swiss Cup 2026-2027": {
-   "partite_completate": 18,
-   "giocatori": 405,
-   "da_fare": 18
-  },
-  "1. Lig 2026-2027": {
-   "partite_completate": 26,
-   "giocatori": 750,
-   "da_fare": 26
-  },
-  "Superettan 2026": {
-   "partite_completate": 0,
-   "giocatori": 0,
-   "da_fare": 240
-  },
-  "Prva Liga 2026-2027": {
-   "partite_completate": 86,
-   "giocatori": 1752,
-   "da_fare": 86
-  },
-  "Slovenia Cup 2026-2027": {
-   "partite_completate": 2,
-   "giocatori": 13,
-   "da_fare": 2
-  },
-  "Slovak Cup 2026-2027": {
-   "partite_completate": 32,
-   "giocatori": 431,
-   "da_fare": 32
-  },
-  "League Cup 2026-2027": {
-   "partite_completate": 86,
-   "giocatori": 2343,
-   "da_fare": 86
-  },
-  "Premiership playoff 2025-2026": {
-   "partite_completate": 6,
-   "giocatori": 190,
-   "da_fare": 6
-  },
-  "Kup Srbije 2025-2026": {
-   "partite_completate": 3,
-   "giocatori": 54,
-   "da_fare": 3
-  },
-  "Liga Portugal 2 2026-2027": {
-   "partite_completate": 106,
-   "giocatori": 2643,
-   "da_fare": 106
-  },
-  "Taça de Portugal 2026-2027": {
-   "partite_completate": 44,
-   "giocatori": 803,
-   "da_fare": 44
-  },
   "Liga I 2026-2027": {
    "partite_completate": 3,
    "giocatori": 95,
    "da_fare": 3
-  },
-  "Cupa României 2026-2027": {
-   "partite_completate": 30,
-   "giocatori": 823,
-   "da_fare": 30
-  },
-  "Supercupa 2025-2026": {
-   "partite_completate": 1,
-   "giocatori": 36,
-   "da_fare": 1
-  },
-  "Puchar Polski 2026-2027": {
-   "partite_completate": 41,
-   "giocatori": 706,
-   "da_fare": 41
   },
   "3. Liga 2026-2027": {
    "partite_completate": 5,
    "giocatori": 150,
    "da_fare": 5
   },
-  "DFB Pokal 2026-2027": {
-   "partite_completate": 7,
-   "giocatori": 209,
-   "da_fare": 7
+  "Premier League 2026": {
+   "partite_completate": 187,
+   "giocatori": 3697,
+   "da_fare": 187
   },
-  "Nemzeti Bajnokság I 2026-2027": {
-   "partite_completate": 108,
-   "giocatori": 3751,
-   "da_fare": 108
+  "Toplyga 2026": {
+   "partite_completate": 106,
+   "giocatori": 1987,
+   "da_fare": 106
   },
-  "FAI Cup 2026": {
-   "partite_completate": 22,
-   "giocatori": 364,
-   "da_fare": 22
+  "National Division 2026-2027": {
+   "partite_completate": 2,
+   "giocatori": 34,
+   "da_fare": 2
   },
-  "Supercoppa 2025-2026": {
+  "1. CFL 2026-2027": {
+   "partite_completate": 56,
+   "giocatori": 1089,
+   "da_fare": 56
+  },
+  "Regular Season 2026": {
+   "partite_completate": 93,
+   "giocatori": 2999,
+   "da_fare": 93
+  },
+  "HNL 2026-2027": {
+   "partite_completate": 2,
+   "giocatori": 73,
+   "da_fare": 2
+  },
+  "FNL 2026-2027": {
+   "partite_completate": 50,
+   "giocatori": 1486,
+   "da_fare": 50
+  },
+  "Kategoria Superiore 2026-2027": {
+   "partite_completate": 50,
+   "giocatori": 1022,
+   "da_fare": 50
+  },
+  "Premier League 2026-2027": {
    "partite_completate": 1,
-   "giocatori": 40,
+   "giocatori": 28,
    "da_fare": 1
   },
-  "J. League 2026-2027": {
-   "partite_completate": 32,
-   "giocatori": 967,
-   "da_fare": 32
+  "Liga de Primera 2026": {
+   "partite_completate": 2,
+   "giocatori": 64,
+   "da_fare": 2
   },
-  "Premier League 2026": {
-   "partite_completate": 103,
-   "giocatori": 1725,
-   "da_fare": 152
+  "Croatian Cup 2026-2027": {
+   "partite_completate": 5,
+   "giocatori": 162,
+   "da_fare": 5
+  },
+  "Austrian Cup 2026-2027": {
+   "partite_completate": 21,
+   "giocatori": 498,
+   "da_fare": 21
+  },
+  "Erovnuli Liga 2026": {
+   "partite_completate": 116,
+   "giocatori": 2147,
+   "da_fare": 116
+  },
+  "Saudi Pro League 2026-2027": {
+   "partite_completate": 1,
+   "giocatori": 30,
+   "da_fare": 1
+  },
+  "Primera Federación 2026-2027": {
+   "partite_completate": 301,
+   "giocatori": 6154,
+   "da_fare": 301
+  },
+  "K League 1 2026": {
+   "partite_completate": 18,
+   "giocatori": 533,
+   "da_fare": 18
+  },
+  "Primera B 2026": {
+   "partite_completate": 230,
+   "giocatori": 6620,
+   "da_fare": 230
+  },
+  "FA Trophy 2026-2027": {
+   "partite_completate": 10,
+   "giocatori": 109,
+   "da_fare": 43
   }
  },
  "codici_it_visti": {
-  "4": 13638,
-  "5": 13638,
-  "36": 3770,
-  "37": 364,
-  "38": 35,
-  "39": 106,
-  "40": 62,
-  "41": 163,
-  "43": 6560,
-  "44": 155,
-  "45": 230,
-  "47": 1,
-  "57": 1,
-  "62": 34,
-  "63": 1073
+  "4": 13341,
+  "5": 13341,
+  "36": 3577,
+  "37": 383,
+  "38": 39,
+  "39": 110,
+  "40": 8,
+  "41": 15,
+  "43": 6755,
+  "44": 193,
+  "45": 177,
+  "62": 71,
+  "63": 1090
  },
  "partite_completate_in_questo_giro": 1500
 }
