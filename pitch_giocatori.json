@@ -9,17 +9,17 @@
   },
   "Premier League (ENG) 2026-2027": {
    "lega_pitch": "Premier League",
-   "partite_completate": 2,
-   "giocatori": 64,
-   "senza_abbinamento": 1,
-   "da_fare": 13
+   "partite_completate": 0,
+   "giocatori": 0,
+   "senza_abbinamento": 0,
+   "da_fare": 11
   },
   "Championship (ENG) 2026-2027": {
    "lega_pitch": "Championship",
-   "partite_completate": 9,
-   "giocatori": 277,
-   "senza_abbinamento": 3,
-   "da_fare": 27
+   "partite_completate": 0,
+   "giocatori": 0,
+   "senza_abbinamento": 0,
+   "da_fare": 18
   },
   "Ligue 1 (FRA) 2026-2027": {
    "lega_pitch": "Ligue 1",
@@ -49,13 +49,6 @@
    "senza_abbinamento": 0,
    "da_fare": 2
   },
-  "Liga Portugal (POR) 2026-2027": {
-   "lega_pitch": "Liga Portugal",
-   "partite_completate": 2,
-   "giocatori": 62,
-   "senza_abbinamento": 0,
-   "da_fare": 2
-  },
   "Premiership (SCO) 2026-2027": {
    "lega_pitch": "Premiership",
    "partite_completate": 0,
@@ -65,10 +58,10 @@
   },
   "League One (ENG) 2026-2027": {
    "lega_pitch": "League One",
-   "partite_completate": 10,
-   "giocatori": 313,
-   "senza_abbinamento": 2,
-   "da_fare": 21
+   "partite_completate": 0,
+   "giocatori": 0,
+   "senza_abbinamento": 0,
+   "da_fare": 11
   },
   "MLS (USA) 2026": {
    "lega_pitch": "MLS",
@@ -100,10 +93,10 @@
   },
   "League Two (ENG) 2026-2027": {
    "lega_pitch": "League Two",
-   "partite_completate": 12,
-   "giocatori": 349,
+   "partite_completate": 0,
+   "giocatori": 0,
    "senza_abbinamento": 0,
-   "da_fare": 13
+   "da_fare": 1
   },
   "Eerste Divisie (NED) 2026-2027": {
    "lega_pitch": "Eerste Divisie",
@@ -114,10 +107,10 @@
   },
   "Ligat ha'Al (ISR) 2026-2027": {
    "lega_pitch": "Ligat ha'Al",
-   "partite_completate": 4,
-   "giocatori": 111,
+   "partite_completate": 0,
+   "giocatori": 0,
    "senza_abbinamento": 0,
-   "da_fare": 6
+   "da_fare": 2
   },
   "Primera Division (BOL) 2026": {
    "lega_pitch": "Primera Division",
@@ -177,10 +170,10 @@
   },
   "Premier League (EGY) 2026-2027": {
    "lega_pitch": "Premier League",
-   "partite_completate": 1,
-   "giocatori": 32,
+   "partite_completate": 0,
+   "giocatori": 0,
    "senza_abbinamento": 0,
-   "da_fare": 4
+   "da_fare": 3
   },
   "Saudi Pro League (KSA) 2026-2027": {
    "lega_pitch": "Saudi Pro League",
@@ -265,13 +258,6 @@
    "giocatori": 0,
    "senza_abbinamento": 0,
    "da_fare": 5
-  },
-  "1. Liga (CZE) 2024-2025": {
-   "lega_pitch": "1. Liga",
-   "partite_completate": 193,
-   "giocatori": 5958,
-   "senza_abbinamento": 0,
-   "da_fare": 193
   },
   "Ligat ha'Al (ISR) 2024-2025": {
    "lega_pitch": "Ligat ha'Al",
@@ -435,19 +421,6 @@
    "da_fare": 3
   }
  },
- "senza_lega_pitch": [
-  [
-   "133",
-   "EFL Cup (ENG) 2026-2027",
-   4,
-   0
-  ],
-  [
-   "222",
-   "Supercoppa (ITA) 2025-2026",
-   1,
-   0
-  ]
- ],
- "partite_completate_in_questo_giro": 233
+ "senza_lega_pitch": [],
+ "partite_completate_in_questo_giro": 0
 }
