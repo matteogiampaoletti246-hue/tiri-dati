@@ -1,62 +1,25 @@
 {
  "competizioni": {
-  "FA Trophy 2026-2027": {
-   "partite_completate": 33,
-   "giocatori": 502,
-   "da_fare": 33
+  "League One 2026-2027": {
+   "partite_completate": 5,
+   "giocatori": 179,
+   "da_fare": 6
   },
-  "Copa Colombia 2026": {
-   "partite_completate": 49,
-   "giocatori": 1320,
-   "da_fare": 49
-  },
-  "Africa Cup of Nations Qualification 2026-2027": {
+  "League Two 2026-2027": {
    "partite_completate": 1,
    "giocatori": 35,
    "da_fare": 1
-  },
-  "Cymru Premier 2025-2026": {
-   "partite_completate": 39,
-   "giocatori": 777,
-   "da_fare": 39
-  },
-  "Premiership 2025-2026": {
-   "partite_completate": 33,
-   "giocatori": 689,
-   "da_fare": 33
-  },
-  "Serie C 2025-2026": {
-   "partite_completate": 31,
-   "giocatori": 513,
-   "da_fare": 31
-  },
-  "Turkish Cup 2025-2026": {
-   "partite_completate": 10,
-   "giocatori": 241,
-   "da_fare": 10
-  },
-  "Czech Cup 2025-2026": {
-   "partite_completate": 5,
-   "giocatori": 160,
-   "da_fare": 5
-  },
-  "Primera Federación 2025-2026": {
-   "partite_completate": 10,
-   "giocatori": 225,
-   "da_fare": 10
   }
  },
  "codici_it_visti": {
-  "4": 1746,
-  "5": 1746,
-  "36": 507,
-  "37": 43,
-  "38": 3,
-  "39": 9,
-  "43": 759,
-  "44": 15,
-  "45": 43,
+  "4": 49,
+  "5": 49,
+  "36": 15,
+  "37": 1,
+  "39": 2,
+  "43": 17,
+  "44": 1,
   "63": 13
  },
- "partite_completate_in_questo_giro": 211
+ "partite_completate_in_questo_giro": 6
 }
