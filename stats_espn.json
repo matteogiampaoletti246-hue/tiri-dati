@@ -1,54 +1,9 @@
 {
  "competizioni": {
-  "Primera Division 2023": {
-   "con_statistiche": 0,
-   "senza": 168,
-   "da_fare": 168
-  },
-  "Primera Division 2022": {
-   "con_statistiche": 0,
-   "senza": 277,
-   "da_fare": 277
-  },
-  "Primera Division 2021": {
-   "con_statistiche": 0,
-   "senza": 303,
-   "da_fare": 303
-  },
-  "Primera Division 2020": {
-   "con_statistiche": 0,
-   "senza": 184,
-   "da_fare": 184
-  },
-  "Ligat ha'Al 2025-2026": {
-   "con_statistiche": 0,
-   "senza": 1,
-   "da_fare": 1
-  },
-  "Ligat ha'Al 2024-2025": {
-   "con_statistiche": 0,
-   "senza": 3,
-   "da_fare": 3
-  },
-  "Ligat ha'Al 2023-2024": {
-   "con_statistiche": 0,
-   "senza": 240,
-   "da_fare": 240
-  },
-  "Ligat ha'Al 2022-2023": {
-   "con_statistiche": 0,
-   "senza": 240,
-   "da_fare": 240
-  },
-  "Ligat ha'Al 2021-2022": {
-   "con_statistiche": 0,
-   "senza": 240,
-   "da_fare": 240
-  },
   "Ligat ha'Al 2020-2021": {
    "con_statistiche": 0,
-   "senza": 131,
-   "da_fare": 240
+   "senza": 109,
+   "da_fare": 109
   }
  }
 }
