@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-31T03:33:17+00:00",
+ "updated_at": "2026-12-31T12:57:09+00:00",
  "window": {
   "nlast": 0,
   "min_games": 1,
@@ -2768,6 +2768,59 @@
      ]
     },
     {
+     "id": "m_2Qw1ky",
+     "date": "2027-01-02",
+     "time": "2027-01-02",
+     "league": "Premier League",
+     "home": "Nottingham Forest",
+     "away": "Fulham",
+     "corners_home": 5.5,
+     "corners_away": 3.9,
+     "gap": 1.6,
+     "games": [
+      8,
+      9
+     ],
+     "tiri_home": 17.3,
+     "tiri_away": 10.1,
+     "tiri_gap": 7.2,
+     "tiri_games": [
+      18,
+      18
+     ],
+     "sot_home": 5.0,
+     "sot_away": 3.3,
+     "sot_gap": 1.7,
+     "sot_games": [
+      18,
+      18
+     ],
+     "falli_home": 11.8,
+     "falli_away": 10.6,
+     "falli_gap": 1.2,
+     "falli_games": [
+      18,
+      18
+     ],
+     "off_home": 1.6,
+     "off_away": 1.6,
+     "off_gap": 0.0,
+     "off_games": [
+      18,
+      18
+     ],
+     "cards": 4.3,
+     "cards_1t": 1.5,
+     "cards_home": 2.2,
+     "cards_away": 2.1,
+     "cards_1t_home": 0.5,
+     "cards_1t_away": 1.0,
+     "games_k": [
+      18,
+      18
+     ]
+    },
+    {
      "id": "m_1fvNhP",
      "date": "2027-01-02",
      "time": "2027-01-02",
@@ -2818,59 +2871,6 @@
      "games_k": [
       24,
       18
-     ]
-    },
-    {
-     "id": "m_4KIN5J",
-     "date": "2027-01-02",
-     "time": "2027-01-02",
-     "league": "Premier League",
-     "home": "Brentford",
-     "away": "Crystal Palace",
-     "corners_home": 6.7,
-     "corners_away": 3.2,
-     "gap": 3.4,
-     "games": [
-      9,
-      12
-     ],
-     "tiri_home": 17.6,
-     "tiri_away": 11.2,
-     "tiri_gap": 6.5,
-     "tiri_games": [
-      18,
-      24
-     ],
-     "sot_home": 5.7,
-     "sot_away": 3.7,
-     "sot_gap": 2.0,
-     "sot_games": [
-      18,
-      24
-     ],
-     "falli_home": 11.2,
-     "falli_away": 10.8,
-     "falli_gap": 0.4,
-     "falli_games": [
-      18,
-      24
-     ],
-     "off_home": 1.4,
-     "off_away": 1.9,
-     "off_gap": 0.5,
-     "off_games": [
-      18,
-      24
-     ],
-     "cards": 3.8,
-     "cards_1t": 1.2,
-     "cards_home": 1.7,
-     "cards_away": 2.1,
-     "cards_1t_home": 0.5,
-     "cards_1t_away": 0.8,
-     "games_k": [
-      18,
-      24
      ]
     },
     {
@@ -2927,56 +2927,56 @@
      ]
     },
     {
-     "id": "m_2Qw1ky",
+     "id": "m_4KIN5J",
      "date": "2027-01-02",
      "time": "2027-01-02",
      "league": "Premier League",
-     "home": "Nottingham Forest",
-     "away": "Fulham",
-     "corners_home": 5.5,
-     "corners_away": 3.9,
-     "gap": 1.6,
+     "home": "Brentford",
+     "away": "Crystal Palace",
+     "corners_home": 6.7,
+     "corners_away": 3.2,
+     "gap": 3.4,
      "games": [
-      8,
-      9
+      9,
+      12
      ],
-     "tiri_home": 17.3,
-     "tiri_away": 10.1,
-     "tiri_gap": 7.2,
+     "tiri_home": 17.6,
+     "tiri_away": 11.2,
+     "tiri_gap": 6.5,
      "tiri_games": [
       18,
-      18
+      24
      ],
-     "sot_home": 5.0,
-     "sot_away": 3.3,
-     "sot_gap": 1.7,
+     "sot_home": 5.7,
+     "sot_away": 3.7,
+     "sot_gap": 2.0,
      "sot_games": [
       18,
-      18
+      24
      ],
-     "falli_home": 11.8,
-     "falli_away": 10.6,
-     "falli_gap": 1.2,
+     "falli_home": 11.2,
+     "falli_away": 10.8,
+     "falli_gap": 0.4,
      "falli_games": [
       18,
-      18
+      24
      ],
-     "off_home": 1.6,
-     "off_away": 1.6,
-     "off_gap": 0.0,
+     "off_home": 1.4,
+     "off_away": 1.9,
+     "off_gap": 0.5,
      "off_games": [
       18,
-      18
+      24
      ],
-     "cards": 4.3,
-     "cards_1t": 1.5,
-     "cards_home": 2.2,
+     "cards": 3.8,
+     "cards_1t": 1.2,
+     "cards_home": 1.7,
      "cards_away": 2.1,
      "cards_1t_home": 0.5,
-     "cards_1t_away": 1.0,
+     "cards_1t_away": 0.8,
      "games_k": [
       18,
-      18
+      24
      ]
     },
     {
@@ -6918,62 +6918,6 @@
      "away_logo": "https://cdn.pitchapi.dev/images/teams/fe961fdaaac89ab548052d63401cadf43219f461739cc8e8f99baaa07cb7ed1e.webp"
     },
     {
-     "id": "m_40ZslX",
-     "date": "2027-01-05",
-     "time": "2027-01-05",
-     "league": "Premier League",
-     "home": "Everton",
-     "away": "Aston Villa",
-     "non_coperto": [],
-     "corners_home": 6.3,
-     "corners_away": 3.3,
-     "gap": 3.0,
-     "games": [
-      9,
-      11
-     ],
-     "tiri_home": 16.1,
-     "tiri_away": 12.7,
-     "tiri_gap": 3.3,
-     "tiri_games": [
-      18,
-      24
-     ],
-     "sot_home": 5.0,
-     "sot_away": 4.0,
-     "sot_gap": 1.1,
-     "sot_games": [
-      18,
-      24
-     ],
-     "falli_home": 11.1,
-     "falli_away": 11.3,
-     "falli_gap": 0.2,
-     "falli_games": [
-      18,
-      24
-     ],
-     "off_home": 2.5,
-     "off_away": 1.1,
-     "off_gap": 1.4,
-     "off_games": [
-      18,
-      24
-     ],
-     "cards": 4.3,
-     "cards_1t": 1.6,
-     "cards_home": 1.9,
-     "cards_away": 2.3,
-     "cards_1t_home": 0.7,
-     "cards_1t_away": 0.9,
-     "games_k": [
-      18,
-      24
-     ],
-     "home_logo": "https://cdn.pitchapi.dev/images/teams/a755328b0286a79ef4e19406b2c63417922769a93ca17365b7333d4173cb9a2b.webp",
-     "away_logo": "https://cdn.pitchapi.dev/images/teams/fba3bf0754a20dffd4acc44c3d5f6b12f7d8ab9c79ae6000a745d30385cd631c.webp"
-    },
-    {
      "id": "m_4V2K8l",
      "date": "2027-01-05",
      "time": "2027-01-05",
@@ -7084,6 +7028,62 @@
      ],
      "home_logo": "https://cdn.pitchapi.dev/images/teams/edc80a6849f7358a9c1656ab7a28be3d2ed9c1acfba36b4efca7dfea00bfb769.webp",
      "away_logo": "https://cdn.pitchapi.dev/images/teams/40e4779117edc3d821c9ca142e60fe85ed9bae6e44750df5173a4f39c0cf9fe8.webp"
+    },
+    {
+     "id": "m_40ZslX",
+     "date": "2027-01-05",
+     "time": "2027-01-05",
+     "league": "Premier League",
+     "home": "Everton",
+     "away": "Aston Villa",
+     "non_coperto": [],
+     "corners_home": 6.3,
+     "corners_away": 3.3,
+     "gap": 3.0,
+     "games": [
+      9,
+      11
+     ],
+     "tiri_home": 16.1,
+     "tiri_away": 12.7,
+     "tiri_gap": 3.3,
+     "tiri_games": [
+      18,
+      24
+     ],
+     "sot_home": 5.0,
+     "sot_away": 4.0,
+     "sot_gap": 1.1,
+     "sot_games": [
+      18,
+      24
+     ],
+     "falli_home": 11.1,
+     "falli_away": 11.3,
+     "falli_gap": 0.2,
+     "falli_games": [
+      18,
+      24
+     ],
+     "off_home": 2.5,
+     "off_away": 1.1,
+     "off_gap": 1.4,
+     "off_games": [
+      18,
+      24
+     ],
+     "cards": 4.3,
+     "cards_1t": 1.6,
+     "cards_home": 1.9,
+     "cards_away": 2.3,
+     "cards_1t_home": 0.7,
+     "cards_1t_away": 0.9,
+     "games_k": [
+      18,
+      24
+     ],
+     "home_logo": "https://cdn.pitchapi.dev/images/teams/a755328b0286a79ef4e19406b2c63417922769a93ca17365b7333d4173cb9a2b.webp",
+     "away_logo": "https://cdn.pitchapi.dev/images/teams/fba3bf0754a20dffd4acc44c3d5f6b12f7d8ab9c79ae6000a745d30385cd631c.webp"
     },
     {
      "id": "m_2YVyLs",
@@ -8995,56 +8995,56 @@
      ]
     },
     {
-     "id": "m_40ZslX",
+     "id": "m_0dxeyJ",
      "date": "2027-01-05",
      "time": "2027-01-05",
      "league": "Premier League",
-     "home": "Everton",
-     "away": "Aston Villa",
-     "corners_home": 6.3,
-     "corners_away": 3.3,
-     "gap": 3.0,
+     "home": "Nottingham Forest",
+     "away": "Hull City",
+     "corners_home": 6.6,
+     "corners_away": 3.5,
+     "gap": 3.1,
      "games": [
-      9,
-      11
+      8,
+      8
      ],
-     "tiri_home": 16.1,
-     "tiri_away": 12.7,
-     "tiri_gap": 3.3,
+     "tiri_home": 18.4,
+     "tiri_away": 9.1,
+     "tiri_gap": 9.3,
      "tiri_games": [
       18,
-      24
+      18
      ],
-     "sot_home": 5.0,
-     "sot_away": 4.0,
-     "sot_gap": 1.1,
+     "sot_home": 5.6,
+     "sot_away": 3.0,
+     "sot_gap": 2.5,
      "sot_games": [
       18,
-      24
+      18
      ],
-     "falli_home": 11.1,
-     "falli_away": 11.3,
-     "falli_gap": 0.2,
+     "falli_home": 11.4,
+     "falli_away": 10.7,
+     "falli_gap": 0.8,
      "falli_games": [
       18,
-      24
+      18
      ],
-     "off_home": 2.5,
-     "off_away": 1.1,
-     "off_gap": 1.4,
+     "off_home": 1.6,
+     "off_away": 1.4,
+     "off_gap": 0.2,
      "off_games": [
       18,
-      24
+      18
      ],
-     "cards": 4.3,
-     "cards_1t": 1.6,
-     "cards_home": 1.9,
-     "cards_away": 2.3,
-     "cards_1t_home": 0.7,
-     "cards_1t_away": 0.9,
+     "cards": 5.2,
+     "cards_1t": 1.8,
+     "cards_home": 2.2,
+     "cards_away": 3.0,
+     "cards_1t_home": 0.5,
+     "cards_1t_away": 1.3,
      "games_k": [
       18,
-      24
+      18
      ]
     },
     {
@@ -9154,56 +9154,56 @@
      ]
     },
     {
-     "id": "m_0dxeyJ",
+     "id": "m_40ZslX",
      "date": "2027-01-05",
      "time": "2027-01-05",
      "league": "Premier League",
-     "home": "Nottingham Forest",
-     "away": "Hull City",
-     "corners_home": 6.6,
-     "corners_away": 3.5,
-     "gap": 3.1,
+     "home": "Everton",
+     "away": "Aston Villa",
+     "corners_home": 6.3,
+     "corners_away": 3.3,
+     "gap": 3.0,
      "games": [
-      8,
-      8
+      9,
+      11
      ],
-     "tiri_home": 18.4,
-     "tiri_away": 9.1,
-     "tiri_gap": 9.3,
+     "tiri_home": 16.1,
+     "tiri_away": 12.7,
+     "tiri_gap": 3.3,
      "tiri_games": [
       18,
-      18
+      24
      ],
-     "sot_home": 5.6,
-     "sot_away": 3.0,
-     "sot_gap": 2.5,
+     "sot_home": 5.0,
+     "sot_away": 4.0,
+     "sot_gap": 1.1,
      "sot_games": [
       18,
-      18
+      24
      ],
-     "falli_home": 11.4,
-     "falli_away": 10.7,
-     "falli_gap": 0.8,
+     "falli_home": 11.1,
+     "falli_away": 11.3,
+     "falli_gap": 0.2,
      "falli_games": [
       18,
-      18
+      24
      ],
-     "off_home": 1.6,
-     "off_away": 1.4,
-     "off_gap": 0.2,
+     "off_home": 2.5,
+     "off_away": 1.1,
+     "off_gap": 1.4,
      "off_games": [
       18,
-      18
+      24
      ],
-     "cards": 5.2,
-     "cards_1t": 1.8,
-     "cards_home": 2.2,
-     "cards_away": 3.0,
-     "cards_1t_home": 0.5,
-     "cards_1t_away": 1.3,
+     "cards": 4.3,
+     "cards_1t": 1.6,
+     "cards_home": 1.9,
+     "cards_away": 2.3,
+     "cards_1t_home": 0.7,
+     "cards_1t_away": 0.9,
      "games_k": [
       18,
-      18
+      24
      ]
     },
     {
@@ -11505,55 +11505,55 @@
      ]
     },
     {
-     "id": "m_265oNw",
+     "id": "m_07JjTH",
      "date": "2027-01-06",
      "time": "2027-01-06",
      "league": "Premier League",
-     "home": "Ipswich Town",
-     "away": "Coventry City",
-     "corners_home": 5.1,
-     "corners_away": 3.6,
-     "gap": 1.5,
+     "home": "Crystal Palace",
+     "away": "Chelsea",
+     "corners_home": 4.9,
+     "corners_away": 4.8,
+     "gap": 0.1,
      "games": [
-      9,
-      8
+      12,
+      9
      ],
-     "tiri_home": 15.8,
-     "tiri_away": 12.0,
-     "tiri_gap": 3.8,
+     "tiri_home": 12.7,
+     "tiri_away": 13.4,
+     "tiri_gap": 0.8,
      "tiri_games": [
-      18,
+      24,
       18
      ],
      "sot_home": 4.9,
-     "sot_away": 4.1,
-     "sot_gap": 0.8,
+     "sot_away": 5.1,
+     "sot_gap": 0.2,
      "sot_games": [
-      18,
+      24,
       18
      ],
-     "falli_home": 11.2,
-     "falli_away": 10.8,
-     "falli_gap": 0.4,
+     "falli_home": 12.6,
+     "falli_away": 9.9,
+     "falli_gap": 2.7,
      "falli_games": [
-      18,
+      24,
       18
      ],
-     "off_home": 2.2,
-     "off_away": 1.8,
-     "off_gap": 0.4,
+     "off_home": 2.0,
+     "off_away": 1.2,
+     "off_gap": 0.8,
      "off_games": [
-      18,
+      24,
       18
      ],
-     "cards": 3.3,
-     "cards_1t": 1.2,
-     "cards_home": 2.0,
-     "cards_away": 1.3,
-     "cards_1t_home": 0.7,
-     "cards_1t_away": 0.4,
+     "cards": 4.4,
+     "cards_1t": 1.5,
+     "cards_home": 2.1,
+     "cards_away": 2.3,
+     "cards_1t_home": 0.8,
+     "cards_1t_away": 0.8,
      "games_k": [
-      18,
+      24,
       18
      ]
     },
@@ -11611,55 +11611,55 @@
      ]
     },
     {
-     "id": "m_07JjTH",
+     "id": "m_265oNw",
      "date": "2027-01-06",
      "time": "2027-01-06",
      "league": "Premier League",
-     "home": "Crystal Palace",
-     "away": "Chelsea",
-     "corners_home": 4.9,
-     "corners_away": 4.8,
-     "gap": 0.1,
+     "home": "Ipswich Town",
+     "away": "Coventry City",
+     "corners_home": 5.1,
+     "corners_away": 3.6,
+     "gap": 1.5,
      "games": [
-      12,
-      9
+      9,
+      8
      ],
-     "tiri_home": 12.7,
-     "tiri_away": 13.4,
-     "tiri_gap": 0.8,
+     "tiri_home": 15.8,
+     "tiri_away": 12.0,
+     "tiri_gap": 3.8,
      "tiri_games": [
-      24,
+      18,
       18
      ],
      "sot_home": 4.9,
-     "sot_away": 5.1,
-     "sot_gap": 0.2,
+     "sot_away": 4.1,
+     "sot_gap": 0.8,
      "sot_games": [
-      24,
+      18,
       18
      ],
-     "falli_home": 12.6,
-     "falli_away": 9.9,
-     "falli_gap": 2.7,
+     "falli_home": 11.2,
+     "falli_away": 10.8,
+     "falli_gap": 0.4,
      "falli_games": [
-      24,
+      18,
       18
      ],
-     "off_home": 2.0,
-     "off_away": 1.2,
-     "off_gap": 0.8,
+     "off_home": 2.2,
+     "off_away": 1.8,
+     "off_gap": 0.4,
      "off_games": [
-      24,
+      18,
       18
      ],
-     "cards": 4.4,
-     "cards_1t": 1.5,
-     "cards_home": 2.1,
-     "cards_away": 2.3,
-     "cards_1t_home": 0.8,
-     "cards_1t_away": 0.8,
+     "cards": 3.3,
+     "cards_1t": 1.2,
+     "cards_home": 2.0,
+     "cards_away": 1.3,
+     "cards_1t_home": 0.7,
+     "cards_1t_away": 0.4,
      "games_k": [
-      24,
+      18,
       18
      ]
     },
