@@ -3,11 +3,12 @@
  "gia_trovate": 4271,
  "nuove": {
   "livescore": 0,
-  "diretta": 0
+  "diretta": 0,
+  "diretta_ricerca": 2
  },
  "squadre": 2792,
- "partite_lette": 168,
- "ricerche": 1,
- "totale_con_foto_extra": 4271,
- "ancora_senza": 58558
+ "partite_lette": 147,
+ "ricerche": 7,
+ "totale_con_foto_extra": 4273,
+ "ancora_senza": 58556
 }
