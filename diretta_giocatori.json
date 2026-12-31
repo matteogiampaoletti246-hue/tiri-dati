@@ -1,23 +1,13 @@
 {
  "competizioni": {
-  "Taça de Portugal 2026-2027": {
-   "partite_completate": 1,
-   "giocatori": 21,
-   "da_fare": 1
-  },
   "Saudi Pro League 2026-2027": {
-   "partite_completate": 1,
-   "giocatori": 23,
-   "da_fare": 1
-  },
-  "Cymru Premier 2026-2027": {
    "partite_completate": 0,
    "giocatori": 0,
-   "da_fare": 3
+   "da_fare": 1
   }
  },
- "partite_completate": 2,
- "giocatori": 44,
- "senza_abbinamento": 0,
- "senza_formazioni_diretta": 3
+ "partite_completate": 0,
+ "giocatori": 0,
+ "senza_abbinamento": 1,
+ "senza_formazioni_diretta": 0
 }
