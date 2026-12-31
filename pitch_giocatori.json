@@ -105,6 +105,13 @@
    "senza_abbinamento": 0,
    "da_fare": 12
   },
+  "A-League (AUS) 2026-2027": {
+   "lega_pitch": "A-League",
+   "partite_completate": 1,
+   "giocatori": 32,
+   "senza_abbinamento": 0,
+   "da_fare": 1
+  },
   "Ligat ha'Al (ISR) 2026-2027": {
    "lega_pitch": "Ligat ha'Al",
    "partite_completate": 0,
@@ -177,10 +184,10 @@
   },
   "Saudi Pro League (KSA) 2026-2027": {
    "lega_pitch": "Saudi Pro League",
-   "partite_completate": 0,
-   "giocatori": 0,
-   "senza_abbinamento": 0,
-   "da_fare": 1
+   "partite_completate": 1,
+   "giocatori": 32,
+   "senza_abbinamento": 1,
+   "da_fare": 3
   },
   "Série B (BRA) 2026": {
    "lega_pitch": "Serie B",
@@ -429,5 +436,5 @@
   }
  },
  "senza_lega_pitch": [],
- "partite_completate_in_questo_giro": 0
+ "partite_completate_in_questo_giro": 2
 }
