@@ -1,4 +1,13 @@
 {
- "competizioni": {},
- "partite_in_questo_giro": 1
+ "competizioni": {
+  "Championship 2026-2027": {
+   "con_statistiche": 1,
+   "da_fare": 2
+  },
+  "League One 2026-2027": {
+   "con_statistiche": 1,
+   "da_fare": 2
+  }
+ },
+ "partite_in_questo_giro": 15
 }
