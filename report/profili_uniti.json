@@ -1,20 +1,8 @@
 {
 "nota": "unioni di profili doppi (stesso giocatore con piu' id) e collegamenti PitchAPI -> FotMob",
-"doppi_uniti": 1,
-"collegati": 6603,
-"unioni": [
-{
-"nome": "Raúl García",
-"squadra": "Osasuna",
-"id_uniti": [
-"p_4KzVO9",
-"p_0xRVjE",
-"fm:384413"
-],
-"tenuto": "p_4KzVO9",
-"motivo": "stesso id FotMob (cognome e iniziale + date 94%; nome uguale + date 100%): PitchAPI aveva due profili"
-}
-],
+"doppi_uniti": 0,
+"collegati": 6617,
+"unioni": [],
 "collegamenti": [
 {
 "nome": "Aaron Bibout",

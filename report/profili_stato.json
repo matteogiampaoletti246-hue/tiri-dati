@@ -19,8 +19,8 @@
    ]
   ]
  ],
- "doppi_uniti": 1,
- "giocatori_con_partite_aggiunte": 16,
+ "doppi_uniti": 0,
+ "giocatori_con_partite_aggiunte": 14,
  "competizioni_partite_aggiunte": [
   [
    "EFL Cup",
@@ -291,6 +291,10 @@
    277
   ],
   [
+   "Ligat ha'Al",
+   269
+  ],
+  [
    "Swiss Cup",
    260
   ],
@@ -301,10 +305,6 @@
   [
    "HNL",
    256
-  ],
-  [
-   "Ligat ha'Al",
-   255
   ],
   [
    "A-League",
@@ -427,9 +427,9 @@
    2
   ]
  ],
- "hit_rate_con_stagione_passata": 6844,
- "hit_rate_sotto_5": 8942,
- "hit_rate_0_partite": 3553,
+ "hit_rate_con_stagione_passata": 6845,
+ "hit_rate_sotto_5": 8931,
+ "hit_rate_0_partite": 3550,
  "stagione_passata_non_scaricata": [],
  "kv_terze_parti": true,
  "trasferiti": 78,
@@ -768,11 +768,6 @@
    "Ángel Baena",
    "Sabadell",
    "Sabadell"
-  ],
-  [
-   "Rudi Almeida",
-   "Famalicão",
-   "Amarante FC"
   ],
   [
    "Bernardo Oliveira",
@@ -115690,23 +115685,23 @@
   ],
   "p_4KzVO9": [
    [
-    "2026-12-19",
+    "2026-10-11",
     87
    ],
    [
-    "2026-12-06",
+    "2026-09-16",
     87
    ],
    [
-    "2026-11-22",
+    "2026-09-12",
     87
    ],
    [
-    "2026-11-07",
+    "2026-09-06",
     87
    ],
    [
-    "2026-10-26",
+    "2026-08-27",
     87
    ]
   ],
