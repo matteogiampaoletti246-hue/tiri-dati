@@ -1,5 +1,127 @@
 {
- "competizioni": {},
- "codici_it_visti": {},
- "partite_completate_in_questo_giro": 0
+ "competizioni": {
+  "Copa del Rey 2026-2027": {
+   "partite_completate": 57,
+   "giocatori": 1426,
+   "da_fare": 57
+  },
+  "Friendlies 2026": {
+   "partite_completate": 1,
+   "giocatori": 38,
+   "da_fare": 1
+  },
+  "Premier League 2026-2027": {
+   "partite_completate": 49,
+   "giocatori": 1094,
+   "da_fare": 49
+  },
+  "Coupe de France 2026-2027": {
+   "partite_completate": 26,
+   "giocatori": 381,
+   "da_fare": 26
+  },
+  "Scottish Cup 2026-2027": {
+   "partite_completate": 5,
+   "giocatori": 5,
+   "da_fare": 5
+  },
+  "EFL Trophy 2026-2027": {
+   "partite_completate": 8,
+   "giocatori": 212,
+   "da_fare": 8
+  },
+  "Greece Cup 2026-2027": {
+   "partite_completate": 6,
+   "giocatori": 199,
+   "da_fare": 6
+  },
+  "Serie C 2026-2027": {
+   "partite_completate": 71,
+   "giocatori": 2126,
+   "da_fare": 71
+  },
+  "Belgian Cup 2026-2027": {
+   "partite_completate": 17,
+   "giocatori": 483,
+   "da_fare": 17
+  },
+  "Turkish Cup 2026-2027": {
+   "partite_completate": 38,
+   "giocatori": 516,
+   "da_fare": 38
+  },
+  "Liga AUF Uruguaya 2026": {
+   "partite_completate": 185,
+   "giocatori": 5996,
+   "da_fare": 185
+  },
+  "Swiss Cup 2026-2027": {
+   "partite_completate": 18,
+   "giocatori": 405,
+   "da_fare": 18
+  },
+  "Prva Liga 2026-2027": {
+   "partite_completate": 86,
+   "giocatori": 1752,
+   "da_fare": 86
+  },
+  "Slovenia Cup 2026-2027": {
+   "partite_completate": 2,
+   "giocatori": 13,
+   "da_fare": 2
+  },
+  "Slovak Cup 2026-2027": {
+   "partite_completate": 32,
+   "giocatori": 431,
+   "da_fare": 32
+  },
+  "League Cup 2026-2027": {
+   "partite_completate": 86,
+   "giocatori": 2346,
+   "da_fare": 86
+  },
+  "Liga Portugal 2 2026-2027": {
+   "partite_completate": 106,
+   "giocatori": 2643,
+   "da_fare": 106
+  },
+  "Taça de Portugal 2026-2027": {
+   "partite_completate": 45,
+   "giocatori": 827,
+   "da_fare": 45
+  },
+  "Cupa României 2026-2027": {
+   "partite_completate": 30,
+   "giocatori": 823,
+   "da_fare": 30
+  },
+  "Puchar Polski 2026-2027": {
+   "partite_completate": 41,
+   "giocatori": 706,
+   "da_fare": 41
+  },
+  "Nemzeti Bajnokság I 2026-2027": {
+   "partite_completate": 108,
+   "giocatori": 3751,
+   "da_fare": 108
+  }
+ },
+ "codici_it_visti": {
+  "4": 9288,
+  "5": 9288,
+  "36": 2542,
+  "37": 248,
+  "38": 28,
+  "39": 66,
+  "40": 57,
+  "41": 138,
+  "43": 4482,
+  "44": 112,
+  "45": 163,
+  "47": 1,
+  "57": 1,
+  "62": 26,
+  "63": 744
+ },
+ "partite_completate_in_questo_giro": 1017
 }
