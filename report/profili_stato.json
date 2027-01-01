@@ -427,12 +427,12 @@
    2
   ]
  ],
- "hit_rate_con_stagione_passata": 6861,
- "hit_rate_sotto_5": 8959,
- "hit_rate_0_partite": 3513,
+ "hit_rate_con_stagione_passata": 6862,
+ "hit_rate_sotto_5": 8948,
+ "hit_rate_0_partite": 3510,
  "stagione_passata_non_scaricata": [],
  "kv_terze_parti": true,
- "trasferiti": 100,
+ "trasferiti": 99,
  "esempi_trasferiti": [
   [
    "Ademola Ola-Adebomi",
@@ -795,11 +795,6 @@
    "FK Neftchi"
   ],
   [
-   "Bernardo Oliveira",
-   "Macarthur FC",
-   "Ararat Armenia"
-  ],
-  [
    "Saidt Mustafá",
    "GV San José",
    "Always Ready"
@@ -833,6 +828,11 @@
    "Tae-Hwan Kim",
    "Gimcheon Sangmu",
    "Jeju SK"
+  ],
+  [
+   "Jong-Beom Baek",
+   "Gimcheon Sangmu",
+   "FC Seoul"
   ]
  ],
  "esempi_sotto_5": [
@@ -460165,6 +460165,10 @@
   ],
   "fm~536~2026-2027~1008223": [
    [
+    "2027-01-01",
+    536
+   ],
+   [
     "2026-12-17",
     536
    ],
@@ -460178,10 +460182,6 @@
    ],
    [
     "2026-12-03",
-    536
-   ],
-   [
-    "2026-11-26",
     536
    ]
   ],
@@ -462105,6 +462105,10 @@
   ],
   "fm~536~2026-2027~697618": [
    [
+    "2027-01-01",
+    536
+   ],
+   [
     "2026-12-12",
     536
    ],
@@ -462118,10 +462122,6 @@
    ],
    [
     "2026-09-13",
-    536
-   ],
-   [
-    "2026-09-07",
     536
    ]
   ],
