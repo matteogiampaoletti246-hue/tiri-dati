@@ -15,11 +15,6 @@
    "con_mappa_tiri": 2,
    "da_fare": 2
   },
-  "Eerste Divisie 2026-2027": {
-   "con_statistiche": 1,
-   "con_mappa_tiri": 1,
-   "da_fare": 1
-  },
   "Ligat ha'Al 2026-2027": {
    "con_statistiche": 2,
    "con_mappa_tiri": 2,
@@ -33,37 +28,22 @@
   "Super Liga 2026-2027": {
    "con_statistiche": 1,
    "con_mappa_tiri": 1,
-   "da_fare": 2
+   "da_fare": 1
   },
   "Liga I 2026-2027": {
    "con_statistiche": 4,
    "con_mappa_tiri": 4,
-   "da_fare": 5
+   "da_fare": 4
   },
   "3. Liga 2026-2027": {
    "con_statistiche": 4,
    "con_mappa_tiri": 0,
    "da_fare": 4
   },
-  "Virsliga 2026": {
-   "con_statistiche": 0,
-   "con_mappa_tiri": 0,
-   "da_fare": 1
-  },
   "HNL 2026-2027": {
    "con_statistiche": 3,
    "con_mappa_tiri": 3,
-   "da_fare": 4
-  },
-  "Liga de Primera 2026": {
-   "con_statistiche": 0,
-   "con_mappa_tiri": 0,
-   "da_fare": 2
-  },
-  "Primera Division 2026": {
-   "con_statistiche": 0,
-   "con_mappa_tiri": 0,
-   "da_fare": 1
+   "da_fare": 3
   },
   "Premier League 2026-2027": {
    "con_statistiche": 3,
@@ -71,49 +51,19 @@
    "da_fare": 3
   },
   "Saudi Pro League 2026-2027": {
-   "con_statistiche": 1,
-   "con_mappa_tiri": 1,
-   "da_fare": 1
-  },
-  "Série B 2026": {
-   "con_statistiche": 0,
-   "con_mappa_tiri": 0,
+   "con_statistiche": 2,
+   "con_mappa_tiri": 2,
    "da_fare": 2
-  },
-  "Championship 2025-2026": {
-   "con_statistiche": 0,
-   "con_mappa_tiri": 0,
-   "da_fare": 3
-  },
-  "Super League 2025-2026": {
-   "con_statistiche": 0,
-   "con_mappa_tiri": 0,
-   "da_fare": 1
-  },
-  "Ligat ha'Al 2025-2026": {
-   "con_statistiche": 0,
-   "con_mappa_tiri": 0,
-   "da_fare": 1
   },
   "Liga 1 2025": {
    "con_statistiche": 34,
    "con_mappa_tiri": 34,
-   "da_fare": 41
-  },
-  "Serie A 2025": {
-   "con_statistiche": 0,
-   "con_mappa_tiri": 0,
-   "da_fare": 1
+   "da_fare": 36
   },
   "Primera Division 2025": {
    "con_statistiche": 96,
    "con_mappa_tiri": 96,
-   "da_fare": 102
-  },
-  "Eliteserien 2024": {
-   "con_statistiche": 0,
-   "con_mappa_tiri": 0,
-   "da_fare": 1
+   "da_fare": 110
   },
   "1. Liga 2024-2025": {
    "con_statistiche": 1,
@@ -123,17 +73,17 @@
   "Ligat ha'Al 2024-2025": {
    "con_statistiche": 237,
    "con_mappa_tiri": 237,
-   "da_fare": 238
+   "da_fare": 239
   },
   "Liga 1 2024": {
    "con_statistiche": 32,
    "con_mappa_tiri": 32,
-   "da_fare": 36
+   "da_fare": 32
   },
   "Primera Division 2024": {
    "con_statistiche": 78,
    "con_mappa_tiri": 78,
-   "da_fare": 214
+   "da_fare": 202
   },
   "1. liga 2024-2025": {
    "con_statistiche": 3,
@@ -148,7 +98,7 @@
   "Virsliga 2024": {
    "con_statistiche": 180,
    "con_mappa_tiri": 180,
-   "da_fare": 182
+   "da_fare": 180
   },
   "Serie A 2024": {
    "con_statistiche": 241,
