@@ -1,7 +1,7 @@
 {
  "giocatori": 6785,
- "con_id_fotmob": 6624,
- "senza_id_fotmob": 161,
+ "con_id_fotmob": 6604,
+ "senza_id_fotmob": 181,
  "squadre_pitchapi": 300,
  "squadre_abbinate": 298,
  "squadre_non_abbinate": [
@@ -19,8 +19,8 @@
    ]
   ]
  ],
- "doppi_uniti": 0,
- "giocatori_con_partite_aggiunte": 0,
+ "doppi_uniti": 17,
+ "giocatori_con_partite_aggiunte": 4916,
  "competizioni_partite_aggiunte": [
   [
    "EFL Cup",
@@ -35,12 +35,12 @@
    1275
   ],
   [
-   "Premier League",
-   1256
-  ],
-  [
    "Friendlies",
    1228
+  ],
+  [
+   "Premier League",
+   1226
   ],
   [
    "Copa Sudamericana",
@@ -395,20 +395,16 @@
    17
   ],
   [
-   "Champions League",
-   16
-  ],
-  [
    "Ligue 1",
-   15
-  ],
-  [
-   "Europa League",
    15
   ],
   [
    "Prva Liga",
    15
+  ],
+  [
+   "Champions League",
+   14
   ],
   [
    "World Cup Qualification Inter-confederation",
@@ -425,6 +421,10 @@
   [
    "Liga Portugal 2",
    2
+  ],
+  [
+   "Europa League",
+   1
   ]
  ],
  "hit_rate_con_stagione_passata": 6857,
@@ -436,37 +436,37 @@
  "esempi_trasferiti": [
   [
    "Ademola Ola-Adebomi",
-   "KSC Lokeren",
+   "WSG Tirol",
    "KSC Lokeren"
   ],
   [
    "Arne Engels",
-   "West Ham",
+   "Celtic",
    "West Ham"
   ],
   [
    "Asger Sørensen",
-   "FC København",
+   "Sparta Prague",
    "FC København"
   ],
   [
    "Bjorn Meijer",
-   "Sampdoria",
+   "Club Brugge",
    "Sampdoria"
   ],
   [
    "Brayann Pereira",
-   "West Brom",
+   "NEC Nijmegen",
    "West Brom"
   ],
   [
    "Bryan Adinany",
-   "Debrecen",
+   "Kortrijk",
    "Debrecen"
   ],
   [
    "Carlos Álvarez",
-   "América",
+   "Levante",
    "América"
   ],
   [
@@ -476,7 +476,7 @@
   ],
   [
    "Cody Drameh",
-   "Genoa",
+   "Hull City",
    "Genoa"
   ],
   [
@@ -486,7 +486,7 @@
   ],
   [
    "Diego Díaz",
-   "FC Andorra",
+   "Racing Santander",
    "FC Andorra"
   ],
   [
@@ -501,17 +501,17 @@
   ],
   [
    "Edvin Austbø",
-   "West Ham",
+   "Viking",
    "West Ham"
   ],
   [
    "Ensar Kemaloğlu",
-   "Kayserispor",
+   "Gençlerbirliği",
    "Kayserispor"
   ],
   [
    "Fernando Andrade",
-   "Bodrum FK",
+   "Erzurumspor FK",
    "Bodrum FK"
   ],
   [
@@ -521,17 +521,17 @@
   ],
   [
    "Filippo Delli Carri",
-   "Sampdoria",
+   "Monza",
    "Sampdoria"
   ],
   [
    "Fodé Doucouré",
-   "Nantes",
+   "Le Havre",
    "Nantes"
   ],
   [
    "Gabriele Zappa",
-   "Hellas Verona",
+   "Cagliari",
    "Hellas Verona"
   ],
   [
@@ -541,47 +541,47 @@
   ],
   [
    "Ibrahima Diaby",
-   "Al Ahli",
+   "Cercle Brugge",
    "Al Ahli"
   ],
   [
    "Ivan Šaranić",
-   "Bursaspor",
+   "Istra 1961",
    "Bursaspor"
   ],
   [
    "Jacques Ekomié",
-   "Wrexham",
+   "Angers",
    "Wrexham"
   ],
   [
    "James Ampofo",
-   "Esbjerg fB",
+   "Start",
    "Esbjerg fB"
   ],
   [
    "Josué Casimir",
-   "Dinamo",
+   "Auxerre",
    "Dinamo"
   ],
   [
    "Kareem Tunde",
-   "West Brom",
+   "Levante",
    "West Brom"
   ],
   [
    "Kingstone Mutandwa",
-   "Servette",
+   "Cagliari",
    "Servette"
   ],
   [
    "Korede Osundina",
-   "Muğlaspor",
+   "Casa Pia AC",
    "Muğlaspor"
   ],
   [
    "Lasso Coulibaly",
-   "Viborg",
+   "Auxerre",
    "Viborg"
   ],
   [
@@ -591,17 +591,17 @@
   ],
   [
    "Liam Millar",
-   "Birmingham",
+   "Hull City",
    "Birmingham"
   ],
   [
    "Lukás Haraslín",
-   "Al Fateh FC",
+   "Sparta Prague",
    "Al Fateh FC"
   ],
   [
    "Marco Essimi",
-   "Rodez",
+   "Alverca",
    "Rodez"
   ],
   [
@@ -611,12 +611,12 @@
   ],
   [
    "Mathis Saka",
-   "Rodez",
+   "Toulouse",
    "Rodez"
   ],
   [
    "Mattia Perin",
-   "Palermo",
+   "Juventus",
    "Palermo"
   ],
   [
@@ -626,27 +626,27 @@
   ],
   [
    "Mohammed Fuseini",
-   "Derby",
+   "Union St.Gilloise",
    "Derby"
   ],
   [
    "Nico Serrano",
-   "RC Deportivo Fabril",
+   "Athletic Club",
    "RC Deportivo Fabril"
   ],
   [
    "Nicolas Galazzi",
-   "Padova",
+   "Monza",
    "Padova"
   ],
   [
    "Nikolai Skuseth",
-   "Degerfors",
+   "Sarpsborg 08",
    "Degerfors"
   ],
   [
    "Nolan Martens",
-   "De Graafschap",
+   "Excelsior",
    "De Graafschap"
   ],
   [
@@ -656,7 +656,7 @@
   ],
   [
    "Oumar Konaté",
-   "Laval",
+   "Monaco",
    "Laval"
   ],
   [
@@ -666,37 +666,37 @@
   ],
   [
    "Patrice Čović",
-   "Dynamo Dresden",
+   "Werder Bremen",
    "Dynamo Dresden"
   ],
   [
    "Paulinho",
-   "Académico Viseu",
+   "Wieczysta Kraków",
    "Académico Viseu"
   ],
   [
    "Rachid Kouda",
-   "Mantova",
+   "Parma",
    "Mantova"
   ],
   [
    "Richard Ríos",
-   "Al Ittihad",
+   "Benfica",
    "Al Ittihad"
   ],
   [
    "Rodinei",
-   "Santos",
+   "Olympiacos",
    "Santos"
   ],
   [
    "Ruben Kristensen Alte",
-   "Viborg",
+   "Viking",
    "Viborg"
   ],
   [
    "Samuel Gueulette",
-   "UTA Arad",
+   "RAAL La Louvière",
    "UTA Arad"
   ],
   [
@@ -706,62 +706,62 @@
   ],
   [
    "Semuel Pizzignacco",
-   "Carrarese",
+   "Monza",
    "Carrarese"
   ],
   [
    "Serdar Gürler",
-   "Iğdır FK",
+   "Çorum FK",
    "Iğdır FK"
   ],
   [
    "Soliu Afolabi",
-   "FC Zbrojovka Brno",
+   "Zbrojovka Brno",
    "FC Zbrojovka Brno"
   ],
   [
    "Stephen Eustaquio",
-   "Swansea",
+   "FC Porto",
    "Swansea"
   ],
   [
    "Tamar Svetlin",
-   "Saint-Étienne",
+   "Korona Kielce",
    "Saint-Étienne"
   ],
   [
    "Teodor Berg Haltvik",
-   "Sønderjyske",
+   "KFUM",
    "Sønderjyske"
   ],
   [
    "Thelonius Bair",
-   "Bolton",
+   "Auxerre",
    "Bolton"
   ],
   [
    "Tom Strannegård",
-   "Thun",
+   "Start",
    "Thun"
   ],
   [
    "Tommaso Macchioni",
-   "Carrarese",
+   "Sassuolo",
    "Carrarese"
   ],
   [
    "Ulrik Yttergård Jenssen",
-   "OB",
+   "Lillestrøm",
    "OB"
   ],
   [
    "Umaru Konare",
-   "AD Ceuta FC",
+   "Elche",
    "AD Ceuta FC"
   ],
   [
    "Yanis Zouaoui",
-   "Montpellier",
+   "Le Havre",
    "Montpellier"
   ],
   [
@@ -771,7 +771,7 @@
   ],
   [
    "Ángel Baena",
-   "Sabadell",
+   "Widzew Łódź",
    "Sabadell"
   ],
   [
@@ -1199,8 +1199,20 @@
    "Kalamata"
   ],
   [
+   "Aviv Salem",
+   "Maccabi Petah Tikva"
+  ],
+  [
+   "Babatunde Akinsola",
+   "Cercle Brugge"
+  ],
+  [
    "Bartłomiej Smolarczyk",
    "Korona Kielce"
+  ],
+  [
+   "Bashar Abdach",
+   "Maccabi Petah Tikva"
   ],
   [
    "Beau Reus",
@@ -1209,6 +1221,10 @@
   [
    "Ben Zidane",
    "Kalamata"
+  ],
+  [
+   "Beni Souza",
+   "Estrela da Amadora"
   ],
   [
    "Benjamin Brantlind",
@@ -1255,6 +1271,10 @@
    "Heart of Midlothian"
   ],
   [
+   "Collins Sor",
+   "Amed Sportif"
+  ],
+  [
    "Daniel Paraschiv",
    "Bnei Sakhnin"
   ],
@@ -1287,12 +1307,24 @@
    "Standard Liège"
   ],
   [
+   "Dor Hevron",
+   "Maccabi Petah Tikva"
+  ],
+  [
    "Dor Hugi",
    "Maccabi Netanya"
   ],
   [
    "Dušan Vuković",
    "Lokomotiva Zagreb"
+  ],
+  [
+   "Eitan Tibi",
+   "Maccabi Petah Tikva"
+  ],
+  [
+   "Eloge Koffi Yao Guy",
+   "Maccabi Petah Tikva"
   ],
   [
    "Erbol Atabaev",
@@ -1319,6 +1351,14 @@
    "Standard Liège"
   ],
   [
+   "Guy Amos Deznet",
+   "Maccabi Petah Tikva"
+  ],
+  [
+   "Guy Hadida",
+   "Maccabi Petah Tikva"
+  ],
+  [
    "Hamza Mohammed",
    "Hapoel Jerusalem"
   ],
@@ -1337,6 +1377,10 @@
   [
    "Idan Barnes",
    "Hapoel Ramat Gan"
+  ],
+  [
+   "Ido Cohen",
+   "Maccabi Petah Tikva"
   ],
   [
    "Idris Hopi",
@@ -1413,50 +1457,6 @@
   [
    "Jorge Félix",
    "Piast Gliwice"
-  ],
-  [
-   "Joshua McPake",
-   "Heart of Midlothian"
-  ],
-  [
-   "Josip Posavec",
-   "Lokomotiva Zagreb"
-  ],
-  [
-   "José López",
-   "Zemplín Michalovce"
-  ],
-  [
-   "Juan Miguel Carrión Gallardo",
-   "Spartak Trnava"
-  ],
-  [
-   "Juani",
-   "Málaga"
-  ],
-  [
-   "Kamil Grosicki",
-   "Pogoń Szczecin"
-  ],
-  [
-   "Kamil Lukoszek",
-   "Motor Lublin"
-  ],
-  [
-   "Laurent Mendy",
-   "Heart of Midlothian"
-  ],
-  [
-   "Leart Kabashi",
-   "Heart of Midlothian"
-  ],
-  [
-   "Leeroy Owusu",
-   "Bnei Sakhnin"
-  ],
-  [
-   "Liel Deri",
-   "Beitar Jerusalem"
   ]
  ],
  "partite_hit_rate": {
@@ -115757,23 +115757,23 @@
   ],
   "p_4KzVO9": [
    [
-    "2026-10-11",
+    "2026-12-19",
     87
    ],
    [
-    "2026-09-16",
+    "2026-12-06",
     87
    ],
    [
-    "2026-09-12",
+    "2026-11-22",
     87
    ],
    [
-    "2026-09-06",
+    "2026-11-07",
     87
    ],
    [
-    "2026-08-27",
+    "2026-10-26",
     87
    ]
   ],

@@ -1515,10 +1515,10 @@
    "country": "ENG",
    "label": "Premier League",
    "league_avg": {
-    "sotAgainst": 4.467,
-    "sotFor": 4.467,
-    "totalAgainst": 13.783,
-    "totalFor": 13.783
+    "sotAgainst": 4.466,
+    "sotFor": 4.466,
+    "totalAgainst": 13.772,
+    "totalFor": 13.774
    },
    "logo": "https://cdn.pitchapi.dev/images/leagues/91b2d9475023f0a6197af3d0d9295809f8a2ba871e9a8dc538da6a3d5604bb3e.webp",
    "logos": {
@@ -1543,7 +1543,7 @@
     "Sunderland": "https://cdn.pitchapi.dev/images/teams/c7480c6686f3054f22a90d172989397e9e1716ac05bd71149b2853a7fb86c28c.webp",
     "Tottenham Hotspur": "https://cdn.pitchapi.dev/images/teams/00b0e0e6c36a26b40a6526b0a180ff5b136c5a6b6510bd3d73e2e17d38c9aa9d.webp"
    },
-   "matches": 180,
+   "matches": 181,
    "matches_without_stats": 0,
    "name": "Premier League",
    "restricted": false,
@@ -1607,11 +1607,11 @@
      "totalFor": 9.778
     },
     "Everton": {
-     "games": 18,
-     "sotAgainst": 4.278,
-     "sotFor": 4.222,
-     "totalAgainst": 15.278,
-     "totalFor": 13.5
+     "games": 19,
+     "sotAgainst": 4.368,
+     "sotFor": 4.105,
+     "totalAgainst": 15.211,
+     "totalFor": 13.263
     },
     "Fulham": {
      "games": 18,
@@ -1635,11 +1635,11 @@
      "totalFor": 10.389
     },
     "Leeds United": {
-     "games": 18,
-     "sotAgainst": 3.889,
-     "sotFor": 4.056,
-     "totalAgainst": 11.944,
-     "totalFor": 13.0
+     "games": 19,
+     "sotAgainst": 3.789,
+     "sotFor": 4.158,
+     "totalAgainst": 11.789,
+     "totalFor": 13.053
     },
     "Liverpool": {
      "games": 18,
@@ -2027,5 +2027,5 @@
   }
  },
  "season_start": "2026",
- "updated_at": "2027-01-01T13:28:28+00:00"
+ "updated_at": "2027-01-02T03:14:48+00:00"
 }
