@@ -2262,9 +2262,9 @@
 "k": "2027-01-02T15:00Z"
 },
 "5847533": {
-"n": "McNabb I.",
-"src": "Diretta",
-"at": "2027-01-01T12:25+00:00",
+"n": "Ian McNabb",
+"src": "LiveScore",
+"at": "2027-01-02T14:10+00:00",
 "k": "2027-01-02T15:00Z"
 },
 "5847534": {
@@ -2501,6 +2501,18 @@
 "at": "2026-12-21T16:53+00:00",
 "k": "2026-12-20T15:15Z"
 },
+"5868602": {
+"n": "Juan Gordillo Escamilla",
+"src": "LiveScore",
+"at": "2027-01-02T14:10+00:00",
+"k": "2027-01-03T15:15Z"
+},
+"5868603": {
+"n": "Olatz Rivera Olmedo",
+"src": "LiveScore",
+"at": "2027-01-02T14:10+00:00",
+"k": "2027-01-03T13:00Z"
+},
 "5868604": {
 "n": "Daniel Palencia Caballero",
 "src": "Diretta",
@@ -2518,6 +2530,24 @@
 "src": "LiveScore",
 "at": "2027-01-01T13:57+00:00",
 "k": "2027-01-02T20:00Z"
+},
+"5868609": {
+"n": "Germán Cid Camacho",
+"src": "LiveScore",
+"at": "2027-01-02T14:10+00:00",
+"k": "2027-01-03T17:30Z"
+},
+"5868610": {
+"n": "José Antonio Sánchez Villalobos",
+"src": "LiveScore",
+"at": "2027-01-02T14:10+00:00",
+"k": "2027-01-03T20:00Z"
+},
+"5868611": {
+"n": "Eder Mallo Fernández",
+"src": "LiveScore",
+"at": "2027-01-02T14:10+00:00",
+"k": "2027-01-03T17:30Z"
 },
 "5868612": {
 "n": "José Luis Guzmán Mansilla",
